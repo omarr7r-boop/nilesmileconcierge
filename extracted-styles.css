@@ -2377,9 +2377,10 @@ section.bg-nile-beige .limited-badge,
 /* --- DYNAMIC HEADER (Glass Pill) --- */
 :root {
   --header-light-bg: rgba(251, 250, 247, 0.85);
-  --header-dark-bg: rgba(10, 13, 16, 0.65);
+  --header-dark-bg: rgba(10, 13, 16, 0.72);
   --header-light-text: #4F6070;
   --header-dark-text: #F6F3EE;
+  --header-blur: 14px;
 }
 .site-header {
   position: fixed;
@@ -2390,32 +2391,62 @@ section.bg-nile-beige .limited-badge,
   max-width: 800px;
   z-index: 9999;
   border-radius: 50px;
-  transition: background-color 0.4s ease, border-color 0.4s ease;
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
+  background: transparent;
   border: 1px solid transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: background 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease;
 }
-/* Light Theme (Default) */
-.site-header.theme-light {
+/* At top of page (scrollY <= 50px over Hero): transparent with crisp white text/icons */
+.site-header:not(.scrolled) .logo-script,
+.site-header:not(.scrolled) .logo-tagline,
+.site-header:not(.scrolled) .icon-btn {
+  color: #FFFFFF;
+}
+.site-header:not(.scrolled) .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #E8C88A;
+}
+
+/* Scrolled (> 50px): Glassmorphic Light Mode (Default) */
+.site-header.scrolled {
   background: var(--header-light-bg);
+  -webkit-backdrop-filter: blur(var(--header-blur)) saturate(180%);
+  backdrop-filter: blur(var(--header-blur)) saturate(180%);
   border-color: rgba(255, 255, 255, 0.9);
   box-shadow: 0 4px 20px rgba(31, 42, 54, 0.08);
 }
-.site-header.theme-light .logo-script { color: var(--header-light-text); }
-.site-header.theme-light .logo-tagline { color: #6B7D8E; }
-.site-header.theme-light .icon-btn { color: var(--header-light-text); }
-.site-header.theme-light .icon-btn:hover { background: rgba(174, 145, 100, 0.12); color: #AE9164; }
+.site-header.scrolled .logo-script { color: var(--header-light-text); }
+.site-header.scrolled .logo-tagline { color: #6B7D8E; }
+.site-header.scrolled .icon-btn { color: var(--header-light-text); }
+.site-header.scrolled .icon-btn:hover { background: rgba(174, 145, 100, 0.12); color: #AE9164; }
 
-/* Dark Theme */
-.site-header.theme-dark {
+/* Scrolled (> 50px): Glassmorphic Dark Mode */
+html.dark .site-header.scrolled,
+body.dark .site-header.scrolled,
+html.dark-mode .site-header.scrolled,
+.site-header.scrolled.theme-dark {
   background: var(--header-dark-bg);
   border-color: rgba(255, 255, 255, 0.15);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
-.site-header.theme-dark .logo-script { color: var(--header-dark-text); }
-.site-header.theme-dark .logo-tagline { color: #B8C5D1; }
-.site-header.theme-dark .icon-btn { color: var(--header-dark-text); }
-.site-header.theme-dark .icon-btn:hover { background: rgba(255, 255, 255, 0.15); color: #E8C88A; }
+html.dark .site-header.scrolled .logo-script,
+body.dark .site-header.scrolled .logo-script,
+html.dark-mode .site-header.scrolled .logo-script,
+.site-header.scrolled.theme-dark .logo-script { color: var(--header-dark-text); }
+html.dark .site-header.scrolled .logo-tagline,
+body.dark .site-header.scrolled .logo-tagline,
+html.dark-mode .site-header.scrolled .logo-tagline,
+.site-header.scrolled.theme-dark .logo-tagline { color: #B8C5D1; }
+html.dark .site-header.scrolled .icon-btn,
+body.dark .site-header.scrolled .icon-btn,
+html.dark-mode .site-header.scrolled .icon-btn,
+.site-header.scrolled.theme-dark .icon-btn { color: var(--header-dark-text); }
+html.dark .site-header.scrolled .icon-btn:hover,
+body.dark .site-header.scrolled .icon-btn:hover,
+html.dark-mode .site-header.scrolled .icon-btn:hover,
+.site-header.scrolled.theme-dark .icon-btn:hover { background: rgba(255, 255, 255, 0.15); color: #E8C88A; }
 
 .header-inner {
   display: flex;
@@ -2510,7 +2541,9 @@ section.bg-nile-beige .limited-badge,
   position: fixed;
   bottom: 15px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
   width: 92%;
   max-width: 400px;
   height: 60px;
@@ -2519,11 +2552,18 @@ section.bg-nile-beige .limited-badge,
   justify-content: space-around;
   align-items: center;
   z-index: 9990;
-  transition: background-color 0.4s ease, border-color 0.4s ease;
+  transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  background: var(--header-light-bg);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 30px rgba(31, 42, 54, 0.15), inset 0 1px 0 rgba(255,255,255,0.6);
   padding: 0 8px;
+}
+.apple-dock.dock-hidden {
+  transform: translateX(-50%) translateY(150%);
+  opacity: 0;
+  pointer-events: none;
 }
 /* Dock Light */
 .apple-dock.theme-light {
@@ -2531,16 +2571,27 @@ section.bg-nile-beige .limited-badge,
   border-color: rgba(255, 255, 255, 0.9);
   box-shadow: 0 8px 30px rgba(31, 42, 54, 0.15), inset 0 1px 0 rgba(255,255,255,0.6);
 }
+.apple-dock .dock-item,
 .apple-dock.theme-light .dock-item { color: #6B7D8E; }
+.apple-dock .dock-item.active,
 .apple-dock.theme-light .dock-item.active { background: rgba(174, 145, 100, 0.15); color: #AE9164; }
 
 /* Dock Dark */
+html.dark .apple-dock,
+body.dark .apple-dock,
+html.dark-mode .apple-dock,
 .apple-dock.theme-dark {
   background: var(--header-dark-bg);
   border-color: rgba(255, 255, 255, 0.15);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
 }
+html.dark .apple-dock .dock-item,
+body.dark .apple-dock .dock-item,
+html.dark-mode .apple-dock .dock-item,
 .apple-dock.theme-dark .dock-item { color: #B8C5D1; }
+html.dark .apple-dock .dock-item.active,
+body.dark .apple-dock .dock-item.active,
+html.dark-mode .apple-dock .dock-item.active,
 .apple-dock.theme-dark .dock-item.active { background: rgba(232, 200, 138, 0.2); color: #E8C88A; }
 
 .dock-item {

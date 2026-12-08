@@ -546,12 +546,12 @@ window.dataLayer = window.dataLayer || [];
     navTick = true;
     requestAnimationFrame(()=>{
       const y = window.scrollY;
-      // بس بنضيف/نشيل كلاس scrolled — الهيدر ثابت
-      if(y > 60) header.classList.add('scrolled');
+      if(y > 50) header.classList.add('scrolled');
       else header.classList.remove('scrolled');
       navTick = false;
     });
   }
+  if (header) updateHeader();
 
   window.addEventListener('scroll', ()=>{
     updateProgress();
@@ -1778,61 +1778,48 @@ window.dataLayer = window.dataLayer || [];
 // ===== EXTRACTED SCRIPT BLOCK =====
 
 (function() {
-  // 1. إخفاء أكواد الـ CSS القديمة اللي بتظهر الصفر
-  const style = document.createElement('style');
-  style.innerHTML = '.css-counter::after { display: none !important; }';
-  document.head.appendChild(style);
+  const counters = document.querySelectorAll('#trust-stats .stat-counter');
+  if (!counters.length) return;
 
-  // 2. انتظار انتهاء سكريبت ترتيب الأقسام (1.5 ثانية) ثم تشغيل العداد
-  setTimeout(() => {
-    const counters = document.querySelectorAll('.css-counter');
-    
-    const animateCounter = (el) => {
-      if (el.dataset.animated) return; // يشتغل مرة واحدة بس
-      el.dataset.animated = 'true';
+  const animateCounter = (el) => {
+    if (el.dataset.animated) return;
+    el.dataset.animated = 'true';
 
-      const styleAttr = el.getAttribute('style') || '';
-      const match = styleAttr.match(/--target:\s*(\d+)/);
-      if (!match) return;
-      
-      const target = parseInt(match[1], 10);
-      const duration = 1800;
-      const startTime = performance.now();
-      
-      const update = (currentTime) => {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const easeOut = 1 - Math.pow(1 - progress, 3);
-        
-        el.textContent = Math.floor(easeOut * target);
-        
-        if (progress < 1) {
-          requestAnimationFrame(update);
-        } else {
-          el.textContent = target;
-        }
-      };
-      requestAnimationFrame(update);
+    const target = parseFloat(el.dataset.target);
+    if (isNaN(target)) return;
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const duration = 1600;
+    const startTime = performance.now();
+
+    const update = (currentTime) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      const current = easeOut * target;
+
+      el.textContent = decimals > 0 ? current.toFixed(decimals) : Math.floor(current);
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        el.textContent = decimals > 0 ? target.toFixed(decimals) : target;
+      }
     };
+    requestAnimationFrame(update);
+  };
 
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-
-      counters.forEach(counter => {
-        counter.textContent = '0';
-        observer.observe(counter);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        }
       });
-    } else {
-      counters.forEach(animateCounter);
-    }
-  }, 1500);
+    }, { threshold: 0.2 });
+
+    counters.forEach(counter => observer.observe(counter));
+  }
 })();
 
 // ===== EXTRACTED SCRIPT BLOCK =====
@@ -2012,6 +1999,27 @@ window.dataLayer = window.dataLayer || [];
     }, { rootMargin: '-85% 0px 0px 0px', threshold: 0 });
 
     darkSections.forEach(function(sec) { dockThemeObserver.observe(sec); });
+  }
+
+  // 3. Facebook-Style Auto-Hide Apple Dock
+  if (dock) {
+    var lastScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    var dockTicking = false;
+
+    window.addEventListener('scroll', function() {
+      if (dockTicking) return;
+      dockTicking = true;
+      requestAnimationFrame(function() {
+        var currentScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        if (currentScrollY > lastScrollY + 10 && currentScrollY > 120) {
+          dock.classList.add('dock-hidden');
+        } else if (currentScrollY < lastScrollY) {
+          dock.classList.remove('dock-hidden');
+        }
+        lastScrollY = currentScrollY;
+        dockTicking = false;
+      });
+    }, { passive: true });
   }
 
   // 3. Dock Active State (Debounced & Layout-Thrashing-Proof)
