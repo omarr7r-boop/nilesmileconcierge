@@ -529,7 +529,7 @@ window.dataLayer = window.dataLayer || [];
   const progress = document.getElementById('progress');
   let progTick = false;
   function updateProgress(){
-    if(progTick) return;
+    if(!progress || progTick) return;
     progTick = true;
     requestAnimationFrame(()=>{
       const h = document.documentElement.scrollHeight - window.innerHeight;
@@ -538,24 +538,9 @@ window.dataLayer = window.dataLayer || [];
     });
   }
 
-  /* ═════════ 3. HEADER: SMOOTH SHRINK ONLY (NO HIDE) ═════════ */
-  const header = document.getElementById('header');
-  let navTick = false;
-  function updateHeader(){
-    if(navTick) return;
-    navTick = true;
-    requestAnimationFrame(()=>{
-      const y = window.scrollY;
-      if(y > 50) header.classList.add('scrolled');
-      else header.classList.remove('scrolled');
-      navTick = false;
-    });
-  }
-  if (header) updateHeader();
-
+  /* ═════════ 3. SCROLL PROGRESS & CHIPS (Header & Dock handled by unified controller) ═════════ */
   window.addEventListener('scroll', ()=>{
     updateProgress();
-    updateHeader();
     if (typeof updateActiveChip === 'function') updateActiveChip();
     if (typeof revealManualFallback === 'function') revealManualFallback();
   }, {passive:true});
@@ -1948,119 +1933,7 @@ window.dataLayer = window.dataLayer || [];
     });
   }
 
-  // 2. True Background-Aware Header & Dock + Facebook-Style Auto-Hide Dock
-  var header = document.getElementById('header');
-  var dock = document.getElementById('appleDock');
-
-  function getScrollY() {
-    return Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
-  }
-
-  function getEffectiveBackgroundLuminance(x, y) {
-    if (!document.elementsFromPoint) return 1;
-    var els = document.elementsFromPoint(x, y);
-    for (var i = 0; i < els.length; i++) {
-      var cur = els[i];
-      if (!cur || cur === header || cur === dock || (header && header.contains(cur)) || (dock && dock.contains(cur))) {
-        continue;
-      }
-      while (cur && cur !== document.documentElement) {
-        if (cur.getAttribute && cur.getAttribute('data-surface') === 'dark') {
-          return 0.1;
-        }
-        var bg = window.getComputedStyle(cur).backgroundColor;
-        if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') {
-          var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-          if (m) {
-            var alpha = m[4] !== undefined ? parseFloat(m[4]) : 1;
-            if (alpha > 0.1) {
-              return (0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3]) / 255;
-            }
-          }
-        }
-        cur = cur.parentElement;
-      }
-    }
-    return 1;
-  }
-
-  function updateAdaptiveSurfaces() {
-    var midX = window.innerWidth / 2;
-    if (header) {
-      var headerLum = getEffectiveBackgroundLuminance(midX, 36);
-      var headerLight = headerLum > 0.5;
-      header.classList.toggle('surface-light', headerLight);
-      header.classList.toggle('surface-dark', !headerLight);
-    }
-    if (dock) {
-      var dockLum = getEffectiveBackgroundLuminance(midX, window.innerHeight - 60);
-      var dockLight = dockLum > 0.5;
-      dock.classList.toggle('surface-light', dockLight);
-      dock.classList.toggle('surface-dark', !dockLight);
-    }
-  }
-
-  updateAdaptiveSurfaces();
-
-  // 4. Guaranteed Staggered Scroll-Reveal (Fade + Rise) Choreography
-  (function() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!('IntersectionObserver' in window)) return;
-
-    var targets = document.querySelectorAll(
-      'main section:not(:first-of-type) h1, ' +
-      'main section:not(:first-of-type) h2, ' +
-      'main section:not(:first-of-type) h3, ' +
-      'main section:not(:first-of-type) .eyebrow, ' +
-      'main section:not(:first-of-type) p, ' +
-      'main section:not(:first-of-type) .card, ' +
-      'main section:not(:first-of-type) .pkg-card, ' +
-      'main section:not(:first-of-type) .grid > div'
-    );
-
-    if (!targets.length) return;
-
-    targets.forEach(function(el, index) {
-      el.setAttribute('data-reveal', '');
-      el.style.transitionDelay = ((index % 4) * 80) + 'ms';
-    });
-
-    var revealObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-
-    targets.forEach(function(el) { revealObserver.observe(el); });
-  })();
-
-  var lastScrollY = getScrollY();
-  var scrollTicking = false;
-
-  function onAnyScroll() {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    requestAnimationFrame(function() {
-      var y = getScrollY();
-      updateAdaptiveSurfaces();
-
-      if (dock) {
-        if (y > lastScrollY + 10 && y > 100) {
-          dock.classList.add('dock-hidden');
-        } else if (y < lastScrollY) {
-          dock.classList.remove('dock-hidden');
-        }
-      }
-      lastScrollY = y;
-      scrollTicking = false;
-    });
-  }
-
-  window.addEventListener('scroll', onAnyScroll, { passive: true });
-  document.addEventListener('scroll', onAnyScroll, { passive: true });
+  // 2 & 4. Header, Dock & Scroll-Reveal handled by unified initAdaptiveChrome() controller below.
 
   // 5. Unified Travel & Concierge Builder (Real-Time Quote & WhatsApp CTA)
   (function() {
@@ -2245,7 +2118,7 @@ window.dataLayer = window.dataLayer || [];
 })();
 
 
-/* ═══ ISOLATED ADAPTIVE CHROME & STAGGERED FADE-UP ═══ */
+/* ═══ SINGLE UNIFIED ADAPTIVE CHROME & STAGGERED FADE-UP CONTROLLER ═══ */
 function initAdaptiveChrome() {
   try {
     var header = document.getElementById('header');
@@ -2270,7 +2143,7 @@ function initAdaptiveChrome() {
             var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
             if (m) {
               var alpha = m[4] !== undefined ? parseFloat(m[4]) : 1;
-              if (alpha > 0.1) {
+              if (alpha > 0.15) {
                 return (0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3]) / 255;
               }
             }
@@ -2284,14 +2157,16 @@ function initAdaptiveChrome() {
     function updateChromeContrast() {
       var midX = window.innerWidth / 2;
       if (header) {
-        var hLight = getBgLuminance(midX, 36) > 0.5;
-        header.classList.toggle('is-light-bg', hLight);
-        header.classList.toggle('is-dark-bg', !hLight);
+        var hLight = getBgLuminance(midX, 32) > 0.5;
+        header.classList.remove('theme-light', 'theme-dark', 'is-light-bg', 'is-dark-bg');
+        header.classList.toggle('surface-light', hLight);
+        header.classList.toggle('surface-dark', !hLight);
       }
       if (dock) {
-        var dLight = getBgLuminance(midX, window.innerHeight - 60) > 0.5;
-        dock.classList.toggle('is-light-bg', dLight);
-        dock.classList.toggle('is-dark-bg', !dLight);
+        var dLight = getBgLuminance(midX, window.innerHeight - 45) > 0.5;
+        dock.classList.remove('theme-light', 'theme-dark', 'is-light-bg', 'is-dark-bg');
+        dock.classList.toggle('surface-light', dLight);
+        dock.classList.toggle('surface-dark', !dLight);
       }
     }
 
@@ -2308,11 +2183,17 @@ function initAdaptiveChrome() {
         if (dock) {
           if (y > lastY + 10 && y > 100) {
             dock.classList.add('dock-hidden');
+            lastY = y;
           } else if (y < lastY) {
             dock.classList.remove('dock-hidden');
+            lastY = y;
+          } else if (y <= 100) {
+            dock.classList.remove('dock-hidden');
+            lastY = y;
           }
+        } else {
+          lastY = y;
         }
-        lastY = y;
         ticking = false;
       });
     }
@@ -2327,8 +2208,16 @@ function initAdaptiveChrome() {
         'main section:not(:first-of-type) h2, ' +
         'main section:not(:first-of-type) h3, ' +
         'main section:not(:first-of-type) .eyebrow, ' +
+        'main section:not(:first-of-type) .section-header, ' +
         'main section:not(:first-of-type) .card, ' +
         'main section:not(:first-of-type) .pkg-card, ' +
+        'main section:not(:first-of-type) .surface-card, ' +
+        'main section:not(:first-of-type) .cost-cheap-card, ' +
+        'main section:not(:first-of-type) .credential-card, ' +
+        'main section:not(:first-of-type) .protocol-card, ' +
+        'main section:not(:first-of-type) .verify-card, ' +
+        'main section:not(:first-of-type) .builder-step-card, ' +
+        'main section:not(:first-of-type) .builder-summary-card, ' +
         'main section:not(:first-of-type) .grid > div'
       );
       fadeTargets.forEach(function(el, i) {
@@ -2342,8 +2231,15 @@ function initAdaptiveChrome() {
             obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.08 });
-      fadeTargets.forEach(function(el) { obs.observe(el); });
+      }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+      fadeTargets.forEach(function(el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          el.classList.add('in-view');
+        } else {
+          obs.observe(el);
+        }
+      });
     }
   } catch (e) {
     console.error(e);

@@ -2800,6 +2800,7 @@ body { padding-bottom: 90px !important; }
     max-width: 100% !important;
     width: 100% !important;
     overflow-x: hidden !important;
+    overflow-x: clip !important;
   }
 
   /* ═══ 3. fallback لـ viewport units (iOS قديم) ═══ */
@@ -4122,14 +4123,22 @@ summary:focus-visible {
 
   .card,
   .pkg-card,
+  .surface-card,
+  .surface-compare .surface-card,
+  .cost-cheap-card,
+  .credential-card,
+  .protocol-card,
+  .verify-card,
   .testimonial-card,
   .feature-card,
   .guarantee-card,
   .clinic-card,
   .trust-card,
+  .tier-section,
+  .builder-step-card,
   .modal-content,
   .search-modal-content {
-    border-radius: var(--radius-card) !important;
+    border-radius: 20px !important;
   }
 
   .accordion-item,
@@ -4230,89 +4239,14 @@ summary:focus-visible {
     stroke: #E8C88A;
   }
 
-  /* ═══ SURFACE-LIGHT & SURFACE-DARK FOR HEADER & DOCK ═══ */
-  #header.surface-light {
-    background: rgba(255, 255, 255, 0.85) !important;
-    border-color: rgba(174, 145, 100, 0.28) !important;
-  }
-  #header.surface-light .logo-script,
-  #header.surface-light .logo-tagline,
-  #header.surface-light .icon-btn {
-    color: #0F172A !important;
-  }
-  #header.surface-light .icon-btn:hover {
-    color: #AE9164 !important;
-    background: rgba(174, 145, 100, 0.12) !important;
-  }
+  /* Legacy surface-light/surface-dark block unified below */
 
-  #header.surface-dark {
-    background: rgba(11, 19, 32, 0.85) !important;
-    border-color: rgba(232, 200, 138, 0.28) !important;
-  }
-  #header.surface-dark .logo-script {
-    color: #E8C88A !important;
-  }
-  #header.surface-dark .logo-tagline,
-  #header.surface-dark .icon-btn {
-    color: #FFFFFF !important;
-  }
-  #header.surface-dark .icon-btn:hover {
-    color: #E8C88A !important;
-    background: rgba(255, 255, 255, 0.15) !important;
-  }
-
-  #appleDock.surface-light {
-    background: rgba(255, 255, 255, 0.85) !important;
-    border-color: rgba(174, 145, 100, 0.28) !important;
-  }
-  #appleDock.surface-light .dock-item {
-    color: #0F172A !important;
-  }
-  #appleDock.surface-light .dock-item.active,
-  #appleDock.surface-light .dock-item:hover {
-    color: #AE9164 !important;
-    background: rgba(174, 145, 100, 0.15) !important;
-  }
-
-  #appleDock.surface-dark {
-    background: rgba(11, 19, 32, 0.85) !important;
-    border-color: rgba(232, 200, 138, 0.28) !important;
-  }
-  #appleDock.surface-dark .dock-item {
-    color: #FFFFFF !important;
-  }
-  #appleDock.surface-dark .dock-item.active,
-  #appleDock.surface-dark .dock-item:hover {
-    color: #E8C88A !important;
-    background: rgba(232, 200, 138, 0.2) !important;
-  }
-
-  /* ═══ GUARANTEED STAGGERED SCROLL-REVEAL ═══ */
-  [data-reveal] {
-    opacity: 0 !important;
-    transform: translate3d(0, 28px, 0) !important;
-    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    will-change: opacity, transform;
-  }
-
-  [data-reveal].is-revealed {
-    opacity: 1 !important;
-    transform: translate3d(0, 0, 0) !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    [data-reveal] {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
-      will-change: auto !important;
-    }
-  }
+  /* Legacy [data-reveal] replaced by .ns-fade-up below */
 
   /* ═══ UNIFIED TRAVEL & CONCIERGE BUILDER ═══ */
   .builder-step-card {
-    background: rgba(251, 250, 247, 0.9);
-    border: 1px solid rgba(174, 145, 100, 0.22);
+    background: rgba(251, 250, 247, 0.92);
+    border: 1px solid rgba(174, 145, 100, 0.24);
     border-radius: 20px;
     padding: 1.5rem;
     box-shadow: 0 8px 30px rgba(31, 42, 54, 0.05);
@@ -4323,8 +4257,8 @@ summary:focus-visible {
     text-align: left;
     background: #FFFFFF;
     border: 1.5px solid rgba(174, 145, 100, 0.22);
-    border-radius: 16px;
-    padding: 1rem 1.1rem;
+    border-radius: 20px;
+    padding: 1rem 1.15rem;
     cursor: pointer;
     transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     display: flex;
@@ -4346,7 +4280,7 @@ summary:focus-visible {
   }
 
   .builder-option.is-selected {
-    background: rgba(174, 145, 100, 0.08);
+    background: rgba(174, 145, 100, 0.09);
     border-color: #AE9164;
     box-shadow: 0 0 0 1px rgba(174, 145, 100, 0.35), 0 10px 24px rgba(174, 145, 100, 0.14);
     transform: scale(1.01);
@@ -4383,7 +4317,7 @@ summary:focus-visible {
 
   .builder-option-desc {
     font-size: 0.78rem;
-    color: #6B7D8E;
+    color: #5A6875;
     line-height: 1.45;
   }
 
@@ -4424,13 +4358,13 @@ summary:focus-visible {
 
   .builder-summary-card {
     position: sticky;
-    top: 100px;
+    top: 96px;
     border-radius: 24px;
     padding: 1.75rem;
-    background: rgba(251, 250, 247, 0.85);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    backdrop-filter: blur(16px) saturate(180%);
-    border: 1px solid rgba(174, 145, 100, 0.32);
+    background: rgba(251, 250, 247, 0.88);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(174, 145, 100, 0.34);
     box-shadow: 0 20px 50px rgba(31, 42, 54, 0.1);
   }
 
@@ -4443,21 +4377,30 @@ summary:focus-visible {
   html.dark .builder-step-card,
   body.dark .builder-step-card,
   html.dark-mode .builder-step-card {
-    background: rgba(15, 23, 32, 0.85);
-    border-color: rgba(232, 200, 138, 0.22);
+    background: rgba(15, 23, 32, 0.88);
+    border-color: rgba(232, 200, 138, 0.24);
+  }
+
+  html.dark .builder-step-card h3,
+  body.dark .builder-step-card h3,
+  html.dark-mode .builder-step-card h3,
+  html.dark .builder-summary-card h3,
+  body.dark .builder-summary-card h3,
+  html.dark-mode .builder-summary-card h3 {
+    color: #FFFFFF !important;
   }
 
   html.dark .builder-option,
   body.dark .builder-option,
   html.dark-mode .builder-option {
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(232, 200, 138, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(232, 200, 138, 0.22);
   }
 
   html.dark .builder-option.is-selected,
   body.dark .builder-option.is-selected,
   html.dark-mode .builder-option.is-selected {
-    background: rgba(232, 200, 138, 0.12);
+    background: rgba(232, 200, 138, 0.14);
     border-color: #E8C88A;
   }
 
@@ -4469,18 +4412,46 @@ summary:focus-visible {
 
   html.dark .builder-option-desc,
   body.dark .builder-option-desc,
-  html.dark-mode .builder-option-desc {
+  html.dark-mode .builder-option-desc,
+  html.dark .builder-option-price span,
+  body.dark .builder-option-price span,
+  html.dark-mode .builder-option-price span {
     color: #B8C5D1;
+  }
+
+  html.dark .builder-option-price,
+  body.dark .builder-option-price,
+  html.dark-mode .builder-option-price {
+    color: #E8C88A;
   }
 
   html.dark .builder-summary-card,
   body.dark .builder-summary-card,
   html.dark-mode .builder-summary-card {
     background: rgba(11, 19, 32, 0.88);
-    border-color: rgba(232, 200, 138, 0.28);
+    border-color: rgba(232, 200, 138, 0.3);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
   }
 
-  /* ═══ ADAPTIVE CHROME (.is-light-bg / .is-dark-bg) ═══ */
+  html.dark .builder-summary-card .text-nile-blue,
+  body.dark .builder-summary-card .text-nile-blue,
+  html.dark-mode .builder-summary-card .text-nile-blue {
+    color: #F6F3EE !important;
+  }
+
+  html.dark .builder-summary-card .text-nile-muted,
+  body.dark .builder-summary-card .text-nile-muted,
+  html.dark-mode .builder-summary-card .text-nile-muted {
+    color: #B8C5D1 !important;
+  }
+
+  html.dark .builder-summary-card .text-nile-gold,
+  body.dark .builder-summary-card .text-nile-gold,
+  html.dark-mode .builder-summary-card .text-nile-gold {
+    color: #E8C88A !important;
+  }
+
+  /* ═══ UNIFIED ADAPTIVE CHROME (.surface-light / .surface-dark) ═══ */
   @keyframes logoGoldShimmer {
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
@@ -4494,86 +4465,118 @@ summary:focus-visible {
     animation: logoGoldShimmer 6s ease-in-out infinite !important;
   }
 
-  #header.is-light-bg {
-    background: rgba(255, 255, 255, 0.85) !important;
+  #header.surface-light {
+    background: rgba(255, 255, 255, 0.88) !important;
     border-color: rgba(174, 145, 100, 0.28) !important;
     -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
     backdrop-filter: blur(16px) saturate(180%) !important;
   }
-  #header.is-light-bg .logo-script {
+  #header.surface-light .logo-script {
     background-image: linear-gradient(110deg, #0F172A 0%, #AE9164 45%, #E8C88A 50%, #AE9164 55%, #0F172A 100%) !important;
   }
-  #header.is-light-bg .logo-concierge,
-  #header.is-light-bg .logo-tagline,
-  #header.is-light-bg .icon-btn {
+  #header.surface-light .logo-concierge,
+  #header.surface-light .logo-tagline,
+  #header.surface-light .icon-btn,
+  #header.surface-light .icon-btn svg {
     color: #0F172A !important;
+    stroke: currentColor !important;
   }
-  #header.is-light-bg .icon-btn:hover {
+  #header.surface-light .icon-btn:hover,
+  #header.surface-light .icon-btn:hover svg {
     color: #AE9164 !important;
     background: rgba(174, 145, 100, 0.12) !important;
   }
 
-  #header.is-dark-bg {
-    background: rgba(11, 19, 32, 0.85) !important;
+  #header.surface-dark {
+    background: rgba(11, 19, 32, 0.86) !important;
     border-color: rgba(232, 200, 138, 0.28) !important;
     -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
     backdrop-filter: blur(16px) saturate(180%) !important;
   }
-  #header.is-dark-bg .logo-script {
+  #header.surface-dark .logo-script {
     background-image: linear-gradient(110deg, #E8C88A 0%, #FFFFFF 45%, #F7E7CE 50%, #FFFFFF 55%, #E8C88A 100%) !important;
   }
-  #header.is-dark-bg .logo-concierge {
+  #header.surface-dark .logo-concierge {
     color: #E8C88A !important;
   }
-  #header.is-dark-bg .logo-tagline,
-  #header.is-dark-bg .icon-btn {
+  #header.surface-dark .logo-tagline,
+  #header.surface-dark .icon-btn,
+  #header.surface-dark .icon-btn svg {
     color: #FFFFFF !important;
+    stroke: currentColor !important;
   }
-  #header.is-dark-bg .icon-btn:hover {
+  #header.surface-dark .icon-btn:hover,
+  #header.surface-dark .icon-btn:hover svg {
     color: #E8C88A !important;
     background: rgba(255, 255, 255, 0.15) !important;
   }
 
-  #appleDock.is-light-bg {
-    background: rgba(255, 255, 255, 0.85) !important;
+  #appleDock {
+    transform: translate3d(-50%, 0, 0) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  #appleDock.dock-hidden {
+    transform: translate3d(-50%, 160%, 0) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  #appleDock.surface-light {
+    background: rgba(255, 255, 255, 0.88) !important;
     border-color: rgba(174, 145, 100, 0.28) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
   }
-  #appleDock.is-light-bg .dock-item {
+  #appleDock.surface-light .dock-item:not(.wa-btn),
+  #appleDock.surface-light .dock-item:not(.wa-btn) svg {
     color: #0F172A !important;
+    stroke: #0F172A !important;
   }
-  #appleDock.is-light-bg .dock-item.active,
-  #appleDock.is-light-bg .dock-item:hover {
+  #appleDock.surface-light .dock-item:not(.wa-btn).active,
+  #appleDock.surface-light .dock-item:not(.wa-btn):hover {
     color: #AE9164 !important;
     background: rgba(174, 145, 100, 0.15) !important;
   }
+  #appleDock.surface-light .dock-item:not(.wa-btn).active svg,
+  #appleDock.surface-light .dock-item:not(.wa-btn):hover svg {
+    color: #AE9164 !important;
+    stroke: #AE9164 !important;
+  }
 
-  #appleDock.is-dark-bg {
-    background: rgba(11, 19, 32, 0.85) !important;
+  #appleDock.surface-dark {
+    background: rgba(11, 19, 32, 0.86) !important;
     border-color: rgba(232, 200, 138, 0.28) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
     backdrop-filter: blur(20px) saturate(180%) !important;
   }
-  #appleDock.is-dark-bg .dock-item {
+  #appleDock.surface-dark .dock-item:not(.wa-btn),
+  #appleDock.surface-dark .dock-item:not(.wa-btn) svg {
     color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
   }
-  #appleDock.is-dark-bg .dock-item.active,
-  #appleDock.is-dark-bg .dock-item:hover {
+  #appleDock.surface-dark .dock-item:not(.wa-btn).active,
+  #appleDock.surface-dark .dock-item:not(.wa-btn):hover {
     color: #E8C88A !important;
     background: rgba(232, 200, 138, 0.2) !important;
+  }
+  #appleDock.surface-dark .dock-item:not(.wa-btn).active svg,
+  #appleDock.surface-dark .dock-item:not(.wa-btn):hover svg {
+    color: #E8C88A !important;
+    stroke: #E8C88A !important;
   }
 
   /* ═══ GUARANTEED STAGGERED FADE-UP (.ns-fade-up) ═══ */
   .ns-fade-up {
     opacity: 0 !important;
-    transform: translate3d(0, 26px, 0) !important;
+    transform: translate3d(0, 24px, 0) !important;
     transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) !important;
     will-change: opacity, transform;
   }
   .ns-fade-up.in-view {
     opacity: 1 !important;
     transform: translate3d(0, 0, 0) !important;
+    will-change: auto;
   }
   @media (prefers-reduced-motion: reduce) {
     .ns-fade-up {
