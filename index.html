@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google Tag Manager -->
-<!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ═══════════════════ SEO ═══════════════════ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://images.unsplash.com">
 <title>Nile Smile Concierge | Affordable Dental Implants in Egypt for AU, US, CA & UK Patients</title>
 <meta name="description" content="2026 Founding Cohort — 20 patients only. Affordable All-on-4 implants & full-mouth restoration in Cairo, Egypt. Save 60–75% vs US, CA, UK & AU prices. Founding pricing locked for life. Clinician-reviewed, GAHAR-accredited clinics. Documented implant warranty & VIP concierge.">
 <meta name="keywords" content="dental tourism Egypt, All-on-4 Egypt, affordable dental implants, dental care abroad, Cairo dentist international patients, dental implants Australia, cheap dental implants Sydney, dental tourism Egypt Australia">
@@ -39,22 +39,9 @@
 <link rel="manifest" href="site.webmanifest">
 
 <!-- ═══════════════════ PERFORMANCE ═══════════════════ -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="dns-prefetch" href="https://images.unsplash.com">
-<!-- (محذوف — مش محتاجين preconnect للـ CDN بعد الآن) -->
-
-<!-- Tailwind build output — preload for fastest paint -->
-<!-- Fonts: minimal weights -->
 <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-
-<!-- Hero image preload — First Contentful Paint faster -->
 <link rel="preload" as="image" href="images/spencer-davis-ONVA6s03hg8-unsplash.jpg" fetchpriority="high">
 
-<!-- ═══════════════════ ANALYTICS ═══════════════════ -->
-<!-- Google Analytics 4 — Consent-gated -->
-<!-- ═══════════════════ CRITICAL CSS ═══════════════════ -->
-<!-- ═══════════ TAILWIND — BUILD TIME (Production) ═══════════ -->
 <!-- ═══════════════════ SCHEMA.ORG ═══════════════════ -->
 <script type="application/ld+json">
 {
@@ -423,14 +410,8 @@
   }
 }
 </script>
-<!-- ═══════════════════ END HIDE REDUNDANT + SCHEMA ═══════════════════ -->
- <!-- ═══════════════════════════════════════════════════════════
-     UNIVERSAL FIX — v1.0
-     Fixes: Header size, iOS zoom, font sizes, RTL issues,
-            viewport units, touch-action, dead rules
-     ═══════════════════════════════════════════════════════════ -->
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="extracted-styles.css?v=20261209">
+  <link rel="stylesheet" href="extracted-styles.min.css?v=20261212">
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -1128,7 +1109,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
         <!-- Founder Photo -->
         <div style="position:relative;width:120px;height:120px;border-radius:50%;overflow:hidden;border:2px solid rgba(174,145,100,.5);box-shadow:0 0 0 4px rgba(174,145,100,.12),inset 0 0 24px rgba(174,145,100,.08);margin-bottom:6px;">
-          <img src="images/dr-omar.png" width="400" height="400" alt="Dr. Omar Fathi, BDS — Founder and Clinical Coordinator at Nile Smile Concierge, Cairo" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <picture>
+            <source srcset="images/dr-omar.webp" type="image/webp">
+            <img src="images/dr-omar.png" width="400" height="400" loading="lazy" decoding="async" alt="Dr. Omar Fathi, BDS — Founder and Clinical Coordinator at Nile Smile Concierge, Cairo" style="width:100%;height:100%;object-fit:cover;display:block;">
+          </picture>
         </div>
         
         <!-- Divider -->
@@ -3251,19 +3235,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section id="travel-addons" class="section bg-white reveal">
   <div class="container">
-    <div class="text-center max-w-3xl mx-auto mb-12">
+    <div class="text-center max-w-3xl mx-auto mb-12 ns-fade-up">
       <p class="eyebrow mb-4">Build Your Stay — Your Way</p>
-      <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.75rem)">Unified Travel & Concierge Builder</h2>
+      <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.75rem)">Unified Travel &amp; Concierge Builder</h2>
       <p class="text-nile-muted">Customize your 10-night Cairo stay and concierge level. Your itinerary and indicative quote update live below.</p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div class="builder-grid">
 
       <!-- LEFT COLUMN: INTERACTIVE CONFIGURATOR -->
-      <div class="lg:col-span-7 space-y-6">
+      <div class="space-y-6">
 
         <!-- Step 1: Stay & Hotel Tier -->
-        <div class="builder-step-card">
+        <div class="builder-step-card ns-fade-up">
           <div class="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-nile-gold/20">
             <div class="flex items-center gap-3">
               <span class="limited-badge" style="margin-bottom:0">Step 1</span>
@@ -3312,7 +3296,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <!-- Step 2: Airport VIP & Concierge Add-Ons -->
-        <div class="builder-step-card">
+        <div class="builder-step-card ns-fade-up">
           <div class="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-nile-gold/20">
             <div class="flex items-center gap-3">
               <span class="limited-badge" style="margin-bottom:0">Step 2</span>
@@ -3378,8 +3362,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <!-- RIGHT COLUMN: STICKY LIVE ITINERARY & QUOTE SUMMARY -->
-      <div class="lg:col-span-5">
-        <aside class="builder-summary-card" id="staySummaryCard" aria-live="polite">
+      <div>
+        <aside class="builder-summary-card ns-fade-up" id="staySummaryCard" aria-live="polite">
           <div class="flex items-center justify-between mb-4 pb-3 border-b border-nile-gold/20">
             <div>
               <p class="text-[11px] uppercase tracking-widest text-nile-gold font-semibold">Live Itinerary</p>
@@ -3404,7 +3388,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
 
           <a href="https://wa.me/201503308333" target="_blank" rel="noopener" id="stayLockPlanBtn" class="btn btn-gold w-full text-center mt-5">
-            Lock In My Custom Plan →
+            Lock In My Custom Stay →
           </a>
           <p class="text-[11px] text-nile-muted text-center mt-3">No deposit required to receive your written itinerary.</p>
         </aside>
@@ -4033,12 +4017,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="absolute top-3 left-3 bg-nile-gold text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">Before</span>
           </div>
           <div class="relative">
-            <img src="images/after2_5_2026-09-27_00-36-40.jpg" 
-                 alt="After — Zirconia smile makeover, clinical case"
-                 loading="lazy"
-                 decoding="async"
-                 width="400" height="400"
-                 class="w-full h-48 md:h-64 object-cover">
+            <picture>
+              <source srcset="images/after2_5_2026-09-27_00-36-40.webp" type="image/webp">
+              <img src="images/after2_5_2026-09-27_00-36-40.jpg" 
+                   alt="After — Zirconia smile makeover, clinical case"
+                   loading="lazy"
+                   decoding="async"
+                   width="400" height="400"
+                   class="w-full h-48 md:h-64 object-cover">
+            </picture>
             <span class="absolute top-3 right-3 bg-green-600 text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">After</span>
           </div>
         </div>
@@ -4052,21 +4039,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="card overflow-hidden">
         <div class="grid grid-cols-2">
           <div class="relative">
-            <img src="images/before3_7_2026-09-27_00-36-40.jpg" 
-                 alt="Before — Implant-supported restoration, clinical case"
-                 loading="lazy"
-                 decoding="async"
-                 width="400" height="400"
-                 class="w-full h-48 md:h-64 object-cover">
+            <picture>
+              <source srcset="images/before3_7_2026-09-27_00-36-40.webp" type="image/webp">
+              <img src="images/before3_7_2026-09-27_00-36-40.jpg" 
+                   alt="Before — Implant-supported restoration, clinical case"
+                   loading="lazy"
+                   decoding="async"
+                   width="400" height="400"
+                   class="w-full h-48 md:h-64 object-cover">
+            </picture>
             <span class="absolute top-3 left-3 bg-nile-gold text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">Before</span>
           </div>
           <div class="relative">
-            <img src="images/after3_6_2026-09-27_00-36-40.jpg" 
-                 alt="After — Implant-supported restoration, clinical case"
-                 loading="lazy"
-                 decoding="async"
-                 width="400" height="400"
-                 class="w-full h-48 md:h-64 object-cover">
+            <picture>
+              <source srcset="images/after3_6_2026-09-27_00-36-40.webp" type="image/webp">
+              <img src="images/after3_6_2026-09-27_00-36-40.jpg" 
+                   alt="After — Implant-supported restoration, clinical case"
+                   loading="lazy"
+                   decoding="async"
+                   width="400" height="400"
+                   class="w-full h-48 md:h-64 object-cover">
+            </picture>
             <span class="absolute top-3 right-3 bg-green-600 text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">After</span>
           </div>
         </div>
@@ -4560,35 +4553,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ═══ Clinic Photos — Desktop Grid ═══ -->
     <div class="clinic-desktop-grid">
       <div class="clinic-grid-item">
-        <img src="images/SHW-1.jpg" width="600" height="400" alt="Reception area" loading="lazy">
+        <picture>
+          <source srcset="images/SHW-1.webp" type="image/webp">
+          <img src="images/SHW-1.jpg" width="600" height="400" alt="Reception area" loading="lazy" decoding="async">
+        </picture>
         <div class="clinic-grid-caption">
           <p>Reception & Waiting Area</p>
           <span>Cairo Clinic</span>
         </div>
       </div>
       <div class="clinic-grid-item">
-        <img src="images/Shiny-White-23.jpg" alt="Treatment room" loading="lazy">
+        <picture>
+          <source srcset="images/Shiny-White-23.webp" type="image/webp">
+          <img src="images/Shiny-White-23.jpg" width="600" height="400" alt="Treatment room" loading="lazy" decoding="async">
+        </picture>
         <div class="clinic-grid-caption">
           <p>Treatment Room</p>
           <span>International Standards</span>
         </div>
       </div>
       <div class="clinic-grid-item">
-        <img src="images/photo_1_2026-09-27_00-36-40.jpg" alt="Modern equipment" loading="lazy">
+        <picture>
+          <source srcset="images/photo_1_2026-09-27_00-36-40.webp" type="image/webp">
+          <img src="images/photo_1_2026-09-27_00-36-40.jpg" width="600" height="400" alt="Modern equipment" loading="lazy" decoding="async">
+        </picture>
         <div class="clinic-grid-caption">
           <p>Modern Equipment</p>
           <span>Advanced Technology</span>
         </div>
       </div>
       <div class="clinic-grid-item">
-        <img src="images/photo_2_2026-09-27_00-36-40.jpg" alt="Clinic interior" loading="lazy">
+        <picture>
+          <source srcset="images/photo_2_2026-09-27_00-36-40.webp" type="image/webp">
+          <img src="images/photo_2_2026-09-27_00-36-40.jpg" width="600" height="400" alt="Clinic interior" loading="lazy" decoding="async">
+        </picture>
         <div class="clinic-grid-caption">
           <p>Clinic Interior</p>
           <span>Premium Design</span>
         </div>
       </div>
       <div class="clinic-grid-item">
-        <img src="images/photo_3_2026-09-27_00-36-40.jpg" alt="Full clinic view" loading="lazy">
+        <picture>
+          <source srcset="images/photo_3_2026-09-27_00-36-40.webp" type="image/webp">
+          <img src="images/photo_3_2026-09-27_00-36-40.jpg" width="600" height="400" alt="Full clinic view" loading="lazy" decoding="async">
+        </picture>
         <div class="clinic-grid-caption">
           <p>Full Clinic View</p>
           <span>Our Cairo Facility</span>
@@ -4601,9 +4609,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="clinic-carousel-track" id="clinicTrack">
         <!-- 1 — Reception -->
         <div class="clinic-carousel-card">
-          <img src="images/SHW-1.jpg" 
-               alt="Reception area at our Cairo partner clinic" 
-               loading="lazy">
+          <picture>
+            <source srcset="images/SHW-1.webp" type="image/webp">
+            <img src="images/SHW-1.jpg" 
+                 width="600" height="400"
+                 alt="Reception area at our Cairo partner clinic" 
+                 loading="lazy" decoding="async">
+          </picture>
           <div class="clinic-carousel-card-caption">
             <p>Reception & Waiting Area</p>
             <span>Cairo Partner Clinic</span>
@@ -4611,9 +4623,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <!-- 2 — Treatment Room -->
         <div class="clinic-carousel-card">
-          <img src="images/Shiny-White-23.jpg" 
-               alt="Dental treatment room at our partner clinic" 
-               loading="lazy">
+          <picture>
+            <source srcset="images/Shiny-White-23.webp" type="image/webp">
+            <img src="images/Shiny-White-23.jpg" 
+                 width="600" height="400"
+                 alt="Dental treatment room at our partner clinic" 
+                 loading="lazy" decoding="async">
+          </picture>
           <div class="clinic-carousel-card-caption">
             <p>Treatment Room</p>
             <span>International Standards</span>
@@ -4621,9 +4637,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <!-- 3 — Modern Equipment -->
         <div class="clinic-carousel-card">
-          <img src="images/photo_1_2026-09-27_00-36-40.jpg" 
-               alt="Modern dental equipment at our Cairo clinic" 
-               loading="lazy">
+          <picture>
+            <source srcset="images/photo_1_2026-09-27_00-36-40.webp" type="image/webp">
+            <img src="images/photo_1_2026-09-27_00-36-40.jpg" 
+                 width="600" height="400"
+                 alt="Modern dental equipment at our Cairo clinic" 
+                 loading="lazy" decoding="async">
+          </picture>
           <div class="clinic-carousel-card-caption">
             <p>Modern Equipment</p>
             <span>Advanced Technology</span>
@@ -4631,9 +4651,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <!-- 4 — Interior -->
         <div class="clinic-carousel-card">
-          <img src="images/photo_2_2026-09-27_00-36-40.jpg" 
-               alt="Clinic interior view" 
-               loading="lazy">
+          <picture>
+            <source srcset="images/photo_2_2026-09-27_00-36-40.webp" type="image/webp">
+            <img src="images/photo_2_2026-09-27_00-36-40.jpg" 
+                 width="600" height="400"
+                 alt="Clinic interior view" 
+                 loading="lazy" decoding="async">
+          </picture>
           <div class="clinic-carousel-card-caption">
             <p>Clinic Interior</p>
             <span>Premium Design</span>
@@ -4641,9 +4665,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <!-- 5 — Full View -->
         <div class="clinic-carousel-card">
-          <img src="images/photo_3_2026-09-27_00-36-40.jpg" 
-               alt="Full view of our Cairo partner clinic" 
-               loading="lazy">
+          <picture>
+            <source srcset="images/photo_3_2026-09-27_00-36-40.webp" type="image/webp">
+            <img src="images/photo_3_2026-09-27_00-36-40.jpg" 
+                 width="600" height="400"
+                 alt="Full view of our Cairo partner clinic" 
+                 loading="lazy" decoding="async">
+          </picture>
           <div class="clinic-carousel-card-caption">
             <p>Full Clinic View</p>
             <span>Our Cairo Facility</span>
@@ -5980,11 +6008,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </a>
 </nav>
 
-
-
-<!-- ═══════ SOLUTION: Performance Master Fix ═══════ -->
-<!-- ═══════════════════ CURRENCY CONVERTER ADDITION ═══════════════════ -->
-<!-- ═══════════════════ MODERN PILL BUTTONS (2026 UI/UX) ═══════════════════ -->
-  <script src="extracted-scripts.js?v=20261209" defer></script>
+  <script src="extracted-scripts.js?v=20261210" defer></script>
 </body>
 </html>
