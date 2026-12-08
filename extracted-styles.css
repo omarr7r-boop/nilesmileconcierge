@@ -3960,13 +3960,13 @@ summary:focus-visible {
 /* ===== EXTRACTED INLINE BLOCK ===== */
 
 /* 1) إيقاف كل الأنيميشن اللانهائي */
-.breathe,.waPulse,.goldFlow,.sectionFlow,.shimmer,.logoGoldSweep,
+.breathe,.waPulse,.goldFlow,.sectionFlow,
 .routeDash,.mapPinPulse,.hubPulse,.autoShine,.primaryShimmer,
 .quickDot,.trustFloat,.monogramGlow,.shine-auto::before{
   animation: none !important;
 }
 /* 2) إزالة backdrop-filter من العناصر الثقيلة */
-.site-header,.apple-dock,.card,.modal-content,.search-modal-overlay,
+.card,.modal-content,.search-modal-overlay,
 .exit-popup-overlay,.quick-bar,.sticky-mobile,.hero-content,
 .world-map-wrap,.float-wa{
   backdrop-filter: none !important;
@@ -4481,11 +4481,29 @@ summary:focus-visible {
   }
 
   /* ═══ ADAPTIVE CHROME (.is-light-bg / .is-dark-bg) ═══ */
+  @keyframes logoGoldShimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  #header .logo-script {
+    background-size: 220% 100% !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    animation: logoGoldShimmer 6s ease-in-out infinite !important;
+  }
+
   #header.is-light-bg {
     background: rgba(255, 255, 255, 0.85) !important;
     border-color: rgba(174, 145, 100, 0.28) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
   }
-  #header.is-light-bg .logo-script,
+  #header.is-light-bg .logo-script {
+    background-image: linear-gradient(110deg, #0F172A 0%, #AE9164 45%, #E8C88A 50%, #AE9164 55%, #0F172A 100%) !important;
+  }
+  #header.is-light-bg .logo-concierge,
   #header.is-light-bg .logo-tagline,
   #header.is-light-bg .icon-btn {
     color: #0F172A !important;
@@ -4498,8 +4516,13 @@ summary:focus-visible {
   #header.is-dark-bg {
     background: rgba(11, 19, 32, 0.85) !important;
     border-color: rgba(232, 200, 138, 0.28) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+    backdrop-filter: blur(16px) saturate(180%) !important;
   }
   #header.is-dark-bg .logo-script {
+    background-image: linear-gradient(110deg, #E8C88A 0%, #FFFFFF 45%, #F7E7CE 50%, #FFFFFF 55%, #E8C88A 100%) !important;
+  }
+  #header.is-dark-bg .logo-concierge {
     color: #E8C88A !important;
   }
   #header.is-dark-bg .logo-tagline,
@@ -4514,6 +4537,8 @@ summary:focus-visible {
   #appleDock.is-light-bg {
     background: rgba(255, 255, 255, 0.85) !important;
     border-color: rgba(174, 145, 100, 0.28) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
   }
   #appleDock.is-light-bg .dock-item {
     color: #0F172A !important;
@@ -4527,6 +4552,8 @@ summary:focus-visible {
   #appleDock.is-dark-bg {
     background: rgba(11, 19, 32, 0.85) !important;
     border-color: rgba(232, 200, 138, 0.28) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
   }
   #appleDock.is-dark-bg .dock-item {
     color: #FFFFFF !important;
