@@ -4479,3 +4479,79 @@ summary:focus-visible {
     background: rgba(11, 19, 32, 0.88);
     border-color: rgba(232, 200, 138, 0.28);
   }
+
+  /* ═══ ADAPTIVE CHROME (.is-light-bg / .is-dark-bg) ═══ */
+  #header.is-light-bg {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-color: rgba(174, 145, 100, 0.28) !important;
+  }
+  #header.is-light-bg .logo-script,
+  #header.is-light-bg .logo-tagline,
+  #header.is-light-bg .icon-btn {
+    color: #0F172A !important;
+  }
+  #header.is-light-bg .icon-btn:hover {
+    color: #AE9164 !important;
+    background: rgba(174, 145, 100, 0.12) !important;
+  }
+
+  #header.is-dark-bg {
+    background: rgba(11, 19, 32, 0.85) !important;
+    border-color: rgba(232, 200, 138, 0.28) !important;
+  }
+  #header.is-dark-bg .logo-script {
+    color: #E8C88A !important;
+  }
+  #header.is-dark-bg .logo-tagline,
+  #header.is-dark-bg .icon-btn {
+    color: #FFFFFF !important;
+  }
+  #header.is-dark-bg .icon-btn:hover {
+    color: #E8C88A !important;
+    background: rgba(255, 255, 255, 0.15) !important;
+  }
+
+  #appleDock.is-light-bg {
+    background: rgba(255, 255, 255, 0.85) !important;
+    border-color: rgba(174, 145, 100, 0.28) !important;
+  }
+  #appleDock.is-light-bg .dock-item {
+    color: #0F172A !important;
+  }
+  #appleDock.is-light-bg .dock-item.active,
+  #appleDock.is-light-bg .dock-item:hover {
+    color: #AE9164 !important;
+    background: rgba(174, 145, 100, 0.15) !important;
+  }
+
+  #appleDock.is-dark-bg {
+    background: rgba(11, 19, 32, 0.85) !important;
+    border-color: rgba(232, 200, 138, 0.28) !important;
+  }
+  #appleDock.is-dark-bg .dock-item {
+    color: #FFFFFF !important;
+  }
+  #appleDock.is-dark-bg .dock-item.active,
+  #appleDock.is-dark-bg .dock-item:hover {
+    color: #E8C88A !important;
+    background: rgba(232, 200, 138, 0.2) !important;
+  }
+
+  /* ═══ GUARANTEED STAGGERED FADE-UP (.ns-fade-up) ═══ */
+  .ns-fade-up {
+    opacity: 0 !important;
+    transform: translate3d(0, 26px, 0) !important;
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    will-change: opacity, transform;
+  }
+  .ns-fade-up.in-view {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ns-fade-up {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }

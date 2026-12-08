@@ -2243,3 +2243,115 @@ window.dataLayer = window.dataLayer || [];
     }
   });
 })();
+
+
+/* ═══ ISOLATED ADAPTIVE CHROME & STAGGERED FADE-UP ═══ */
+function initAdaptiveChrome() {
+  try {
+    var header = document.getElementById('header');
+    var dock = document.getElementById('appleDock');
+
+    function getScrollY() {
+      return Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
+    }
+
+    function getBgLuminance(x, y) {
+      if (!document.elementsFromPoint) return 1;
+      var els = document.elementsFromPoint(x, y);
+      for (var i = 0; i < els.length; i++) {
+        var cur = els[i];
+        if (!cur || cur === header || cur === dock || (header && header.contains(cur)) || (dock && dock.contains(cur))) {
+          continue;
+        }
+        while (cur && cur !== document.documentElement) {
+          if (cur.getAttribute && cur.getAttribute('data-surface') === 'dark') return 0.1;
+          var bg = window.getComputedStyle(cur).backgroundColor;
+          if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') {
+            var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+            if (m) {
+              var alpha = m[4] !== undefined ? parseFloat(m[4]) : 1;
+              if (alpha > 0.1) {
+                return (0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3]) / 255;
+              }
+            }
+          }
+          cur = cur.parentElement;
+        }
+      }
+      return 1;
+    }
+
+    function updateChromeContrast() {
+      var midX = window.innerWidth / 2;
+      if (header) {
+        var hLight = getBgLuminance(midX, 36) > 0.5;
+        header.classList.toggle('is-light-bg', hLight);
+        header.classList.toggle('is-dark-bg', !hLight);
+      }
+      if (dock) {
+        var dLight = getBgLuminance(midX, window.innerHeight - 60) > 0.5;
+        dock.classList.toggle('is-light-bg', dLight);
+        dock.classList.toggle('is-dark-bg', !dLight);
+      }
+    }
+
+    updateChromeContrast();
+
+    var lastY = getScrollY();
+    var ticking = false;
+    function onScrollOrResize() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function() {
+        var y = getScrollY();
+        updateChromeContrast();
+        if (dock) {
+          if (y > lastY + 10 && y > 100) {
+            dock.classList.add('dock-hidden');
+          } else if (y < lastY) {
+            dock.classList.remove('dock-hidden');
+          }
+        }
+        lastY = y;
+        ticking = false;
+      });
+    }
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    document.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', updateChromeContrast, { passive: true });
+
+    if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var fadeTargets = document.querySelectorAll(
+        'main section:not(:first-of-type) h1, ' +
+        'main section:not(:first-of-type) h2, ' +
+        'main section:not(:first-of-type) h3, ' +
+        'main section:not(:first-of-type) .eyebrow, ' +
+        'main section:not(:first-of-type) .card, ' +
+        'main section:not(:first-of-type) .pkg-card, ' +
+        'main section:not(:first-of-type) .grid > div'
+      );
+      fadeTargets.forEach(function(el, i) {
+        el.classList.add('ns-fade-up');
+        el.style.transitionDelay = ((i % 4) * 75) + 'ms';
+      });
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      fadeTargets.forEach(function(el) { obs.observe(el); });
+    }
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAdaptiveChrome);
+} else {
+  initAdaptiveChrome();
+}
