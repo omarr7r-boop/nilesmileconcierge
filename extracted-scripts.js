@@ -2141,14 +2141,29 @@ function initAdaptiveChrome() {
 
     function updateChromeContrast() {
       var midX = window.innerWidth / 2;
+      var dockY = window.innerHeight - 48;
+      var headerSurface = null;
+      var dockSurface = null;
+      var surfaces = document.querySelectorAll('[data-surface]');
+      for (var i = 0; i < surfaces.length; i++) {
+        var rect = surfaces[i].getBoundingClientRect();
+        var val = surfaces[i].getAttribute('data-surface');
+        if (headerSurface === null && rect.top <= 36 && rect.bottom >= 36) {
+          headerSurface = val;
+        }
+        if (dockSurface === null && rect.top <= dockY && rect.bottom >= dockY) {
+          dockSurface = val;
+        }
+        if (headerSurface !== null && dockSurface !== null) break;
+      }
       if (header) {
-        var hLight = getBgLuminance(midX, 32) > 0.5;
+        var hLight = headerSurface !== null ? (headerSurface === 'light') : (getBgLuminance(midX, 32) > 0.5);
         header.classList.remove('theme-light', 'theme-dark', 'is-light-bg', 'is-dark-bg');
         header.classList.toggle('surface-light', hLight);
         header.classList.toggle('surface-dark', !hLight);
       }
       if (dock) {
-        var dLight = getBgLuminance(midX, window.innerHeight - 45) > 0.5;
+        var dLight = dockSurface !== null ? (dockSurface === 'light') : (getBgLuminance(midX, window.innerHeight - 45) > 0.5);
         dock.classList.remove('theme-light', 'theme-dark', 'is-light-bg', 'is-dark-bg');
         dock.classList.toggle('surface-light', dLight);
         dock.classList.toggle('surface-dark', !dLight);
@@ -2239,25 +2254,31 @@ function initAdaptiveChrome() {
         el.classList.add('ns-fade-up');
         el.style.transitionDelay = ((i % 4) * 75) + 'ms';
       });
+      var revealTargets = document.querySelectorAll('.reveal, .ns-fade-up');
       var obs = new IntersectionObserver(function(entries) {
         entries.forEach(function(entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
+            entry.target.classList.add('is-visible', 'in-view');
             obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
-      fadeTargets.forEach(function(el) {
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      revealTargets.forEach(function(el) {
         var rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight * 0.95) {
-          el.classList.add('in-view');
+          el.classList.add('is-visible', 'in-view');
         } else {
           obs.observe(el);
         }
       });
     }
+    setTimeout(function() {
+      document.querySelectorAll('.reveal:not(.is-visible)').forEach(function(el) {
+        el.classList.add('is-visible');
+      });
+    }, 1500);
   } catch (e) {
-    console.error(e);
+    console.error('[NS AdaptiveChrome]', e);
   }
 }
 
