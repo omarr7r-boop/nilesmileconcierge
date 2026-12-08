@@ -1812,12 +1812,30 @@ window.dataLayer = window.dataLayer || [];
 (function(){
   var toggles = document.querySelectorAll('#darkModeToggle, #mobileDarkModeToggle');
   if(toggles.length === 0) return;
+
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.classList.toggle('dark-mode', dark);
+    if (document.body) {
+      document.body.classList.toggle('dark', dark);
+      document.body.classList.toggle('dark-mode', dark);
+    }
+    toggles.forEach(function(btn) {
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    });
+    if (typeof window.updateChromeContrast === 'function') {
+      window.updateChromeContrast();
+    }
+  }
+
   var isDark = localStorage.getItem('nileDarkMode') === 'true';
-  if(isDark) document.documentElement.classList.add('dark-mode');
+  applyTheme(isDark);
+
   toggles.forEach(function(btn) {
     btn.addEventListener('click', function(){
-      var dark = document.documentElement.classList.toggle('dark-mode');
+      var dark = !document.documentElement.classList.contains('dark-mode');
       localStorage.setItem('nileDarkMode', dark ? 'true' : 'false');
+      applyTheme(dark);
     });
   });
 })();
@@ -2170,6 +2188,7 @@ function initAdaptiveChrome() {
       }
     }
 
+    window.updateChromeContrast = updateChromeContrast;
     updateChromeContrast();
 
     var lastY = getScrollY();
@@ -2179,7 +2198,8 @@ function initAdaptiveChrome() {
       ticking = true;
       requestAnimationFrame(function() {
         var y = getScrollY();
-        updateChromeContrast();
+        window.updateChromeContrast = updateChromeContrast;
+    updateChromeContrast();
         if (dock) {
           if (y > lastY + 10 && y > 100) {
             dock.classList.add('dock-hidden');
