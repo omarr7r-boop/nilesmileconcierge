@@ -1948,81 +1948,91 @@ window.dataLayer = window.dataLayer || [];
     });
   }
 
-  // 2. Real-Time Luminance Detection for Header & Dock + Auto-Hide Dock
+  // 2. True Background-Aware Header & Dock + Facebook-Style Auto-Hide Dock
   var header = document.getElementById('header');
   var dock = document.getElementById('appleDock');
 
   function getScrollY() {
-    return Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+    return Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
   }
 
-  function isDarkBackgroundAt(x, y, skipEl) {
-    if (!document.elementsFromPoint) return false;
+  function getEffectiveBackgroundLuminance(x, y) {
+    if (!document.elementsFromPoint) return 1;
     var els = document.elementsFromPoint(x, y);
     for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      if (!el || el === skipEl || (skipEl && skipEl.contains(el))) continue;
-      if (el.classList && (el.classList.contains('hero') || el.classList.contains('bg-nile-blue') || el.classList.contains('bg-nile-blue-dark'))) {
-        return true;
+      var cur = els[i];
+      if (!cur || cur === header || cur === dock || (header && header.contains(cur)) || (dock && dock.contains(cur))) {
+        continue;
       }
-      var bg = window.getComputedStyle(el).backgroundColor;
-      if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)') continue;
-      var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-      if (m) {
-        var lum = (0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3]) / 255;
-        return lum < 0.5;
+      while (cur && cur !== document.documentElement) {
+        if (cur.getAttribute && cur.getAttribute('data-surface') === 'dark') {
+          return 0.1;
+        }
+        var bg = window.getComputedStyle(cur).backgroundColor;
+        if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') {
+          var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+          if (m) {
+            var alpha = m[4] !== undefined ? parseFloat(m[4]) : 1;
+            if (alpha > 0.1) {
+              return (0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3]) / 255;
+            }
+          }
+        }
+        cur = cur.parentElement;
       }
     }
-    return false;
+    return 1;
   }
 
-  function updateAdaptiveThemes() {
+  function updateAdaptiveSurfaces() {
     var midX = window.innerWidth / 2;
     if (header) {
-      var headerDark = isDarkBackgroundAt(midX, 36, header);
-      header.classList.toggle('theme-dark', headerDark);
-      header.classList.toggle('theme-light', !headerDark);
+      var headerLum = getEffectiveBackgroundLuminance(midX, 36);
+      var headerLight = headerLum > 0.5;
+      header.classList.toggle('surface-light', headerLight);
+      header.classList.toggle('surface-dark', !headerLight);
     }
     if (dock) {
-      var dockDark = isDarkBackgroundAt(midX, window.innerHeight - 60, dock);
-      dock.classList.toggle('theme-dark', dockDark);
-      dock.classList.toggle('theme-light', !dockDark);
+      var dockLum = getEffectiveBackgroundLuminance(midX, window.innerHeight - 60);
+      var dockLight = dockLum > 0.5;
+      dock.classList.toggle('surface-light', dockLight);
+      dock.classList.toggle('surface-dark', !dockLight);
     }
   }
 
-  updateAdaptiveThemes();
+  updateAdaptiveSurfaces();
 
-  // 4. Site-Wide Staggered Scroll-Reveal Motion Choreography
+  // 4. Guaranteed Staggered Scroll-Reveal (Fade + Rise) Choreography
   (function() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) return;
 
     var targets = document.querySelectorAll(
-      'section:not(.hero) .section-header, ' +
-      'section:not(.hero) .text-center, ' +
-      'section:not(.hero) .card, ' +
-      'section:not(.hero) .pkg-card, ' +
-      'section:not(.hero) .grid > div, ' +
-      'section:not(.hero) .accordion-item, ' +
-      'section:not(.hero) .faq-item, ' +
-      'section:not(.hero) details'
+      'main section:not(:first-of-type) h1, ' +
+      'main section:not(:first-of-type) h2, ' +
+      'main section:not(:first-of-type) h3, ' +
+      'main section:not(:first-of-type) .eyebrow, ' +
+      'main section:not(:first-of-type) p, ' +
+      'main section:not(:first-of-type) .card, ' +
+      'main section:not(:first-of-type) .pkg-card, ' +
+      'main section:not(:first-of-type) .grid > div'
     );
 
     if (!targets.length) return;
 
-    targets.forEach(function(el, idx) {
-      el.classList.add('ns-reveal');
-      el.style.transitionDelay = ((idx % 6) * 70) + 'ms';
+    targets.forEach(function(el, index) {
+      el.setAttribute('data-reveal', '');
+      el.style.transitionDelay = ((index % 4) * 80) + 'ms';
     });
 
     var revealObserver = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
+          entry.target.classList.add('is-revealed');
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.08 });
 
     targets.forEach(function(el) { revealObserver.observe(el); });
   })();
@@ -2030,24 +2040,87 @@ window.dataLayer = window.dataLayer || [];
   var lastScrollY = getScrollY();
   var scrollTicking = false;
 
-  window.addEventListener('scroll', function() {
+  function onAnyScroll() {
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(function() {
-      var currentScrollY = getScrollY();
-      updateAdaptiveThemes();
+      var y = getScrollY();
+      updateAdaptiveSurfaces();
 
       if (dock) {
-        if (currentScrollY > lastScrollY + 10 && currentScrollY > 100) {
+        if (y > lastScrollY + 10 && y > 100) {
           dock.classList.add('dock-hidden');
-        } else if (currentScrollY < lastScrollY) {
+        } else if (y < lastScrollY) {
           dock.classList.remove('dock-hidden');
         }
       }
-      lastScrollY = currentScrollY;
+      lastScrollY = y;
       scrollTicking = false;
     });
-  }, { passive: true });
+  }
+
+  window.addEventListener('scroll', onAnyScroll, { passive: true });
+  document.addEventListener('scroll', onAnyScroll, { passive: true });
+
+  // 5. Unified Travel & Concierge Builder (Real-Time Quote & WhatsApp CTA)
+  (function() {
+    var hotelGroup = document.getElementById('stayHotelGroup');
+    var addonsGroup = document.getElementById('stayAddonsGroup');
+    var summaryList = document.getElementById('staySummaryList');
+    var totalEl = document.getElementById('stayTotalAmount');
+    var lockBtn = document.getElementById('stayLockPlanBtn');
+    if (!hotelGroup || !addonsGroup || !summaryList || !totalEl || !lockBtn) return;
+
+    function updateStaySummary() {
+      var selectedHotel = hotelGroup.querySelector('.builder-option.is-selected');
+      var hotelName = selectedHotel ? selectedHotel.dataset.hotel : '4★ Hotel';
+      var hotelPrice = selectedHotel ? parseInt(selectedHotel.dataset.price || '0', 10) : 0;
+
+      var total = hotelPrice;
+      var lines = [
+        '<div class="flex justify-between items-center"><span class="text-nile-blue font-medium">' + hotelName + ' (10 Nights)</span><span class="font-semibold text-nile-gold">$' + hotelPrice.toLocaleString() + '</span></div>'
+      ];
+      var waItems = [hotelName + ' (10 Nights): $' + hotelPrice.toLocaleString()];
+
+      var selectedAddons = addonsGroup.querySelectorAll('.builder-option.is-selected');
+      selectedAddons.forEach(function(btn) {
+        var name = btn.dataset.addon;
+        var price = parseInt(btn.dataset.price || '0', 10);
+        total += price;
+        var priceLabel = price === 0 ? 'Included' : '+$' + price.toLocaleString();
+        lines.push('<div class="flex justify-between items-center"><span class="text-nile-muted">' + name + '</span><span class="font-semibold text-nile-blue">' + priceLabel + '</span></div>');
+        waItems.push(name + ': ' + priceLabel);
+      });
+
+      summaryList.innerHTML = lines.join('');
+      totalEl.textContent = '$' + total.toLocaleString();
+
+      var msg = 'Hello Nile Smile Concierge, I would like to lock in my custom 10-night stay plan:\n- ' + waItems.join('\n- ') + '\nEstimated Total: $' + total.toLocaleString();
+      lockBtn.href = 'https://wa.me/201503308333?text=' + encodeURIComponent(msg);
+    }
+
+    hotelGroup.addEventListener('click', function(e) {
+      var btn = e.target.closest('.builder-option');
+      if (!btn) return;
+      hotelGroup.querySelectorAll('.builder-option').forEach(function(b) {
+        b.classList.remove('is-selected');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('is-selected');
+      btn.setAttribute('aria-pressed', 'true');
+      updateStaySummary();
+    });
+
+    addonsGroup.addEventListener('click', function(e) {
+      var btn = e.target.closest('.builder-option');
+      if (!btn || btn.dataset.locked === 'true') return;
+      var isSelected = btn.classList.toggle('is-selected');
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      updateStaySummary();
+    });
+
+    updateStaySummary();
+  })();
 
   // 3. Dock Active State (Debounced & Layout-Thrashing-Proof)
   var dockItems = document.querySelectorAll('.dock-item[data-target]');

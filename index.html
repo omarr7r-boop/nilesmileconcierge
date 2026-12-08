@@ -3253,138 +3253,165 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section id="travel-addons" class="section bg-white reveal">
   <div class="container">
-    <div class="text-center max-w-3xl mx-auto mb-12">
+    <div class="text-center max-w-3xl mx-auto mb-12" data-reveal>
       <p class="eyebrow mb-4">Build Your Stay — Your Way</p>
       <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.75rem)">Unified Travel & Concierge Builder</h2>
-      <p class="text-nile-muted">Select your preferred hotel tier and add any concierge services. Prices are indicative for a standard 10-night stay and confirmed in writing after your clinical review.</p>
+      <p class="text-nile-muted">Customize your 10-night Cairo stay and concierge level. Your itinerary and indicative quote update live below.</p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-      
-      <!-- LEFT: HOTELS -->
-      <div>
-        <div class="flex items-center gap-3 mb-6 border-b border-nile-gold/20 pb-3">
-          <span class="limited-badge" style="margin-bottom:0">Step 1</span>
-          <h3 class="font-serif text-nile-blue text-2xl">Select Hotel Tier (10 Nights)</h3>
-        </div>
-        
-        <div class="space-y-4">
-          <!-- 3 Star -->
-          <div class="card p-5 flex justify-between items-center border-l-4 border-gray-400">
-            <div>
-              <h4 class="font-serif text-nile-blue text-lg">3★ Hotel</h4>
-              <p class="text-nile-muted text-xs">Sheikh Zayed / New Cairo · Breakfast & Transfers</p>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT COLUMN: INTERACTIVE CONFIGURATOR -->
+      <div class="lg:col-span-7 space-y-6">
+
+        <!-- Step 1: Stay & Hotel Tier -->
+        <div class="builder-step-card" data-reveal>
+          <div class="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-nile-gold/20">
+            <div class="flex items-center gap-3">
+              <span class="limited-badge" style="margin-bottom:0">Step 1</span>
+              <h3 class="font-serif text-nile-blue text-xl md:text-2xl">Stay & Hotel Tier (10 Nights)</h3>
             </div>
-            <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">$700</p>
-              <p class="text-[10px] text-nile-muted uppercase">$70/night</p>
-            </div>
+            <span class="text-xs text-nile-muted uppercase tracking-wider">Select 1</span>
           </div>
-          <!-- 4 Star -->
-          <div class="card p-5 flex justify-between items-center border-l-4 border-nile-gold bg-nile-gold/5">
-            <div>
-              <div class="flex items-center gap-2 mb-1">
-                <h4 class="font-serif text-nile-blue text-lg">4★ Hotel</h4>
-                <span class="bg-nile-gold text-white text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Most Chosen</span>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="stayHotelGroup" role="radiogroup" aria-label="Hotel Tier">
+            <button type="button" class="builder-option" data-hotel="3★ Hotel" data-price="700" aria-pressed="false">
+              <div class="builder-option-top">
+                <span class="builder-option-title">3★ Hotel</span>
+                <span class="builder-check" aria-hidden="true">✓</span>
               </div>
-              <p class="text-nile-muted text-xs">Novotel / Hilton / Marriott · Breakfast & Transfers</p>
-            </div>
-            <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">$1,200</p>
-              <p class="text-[10px] text-nile-muted uppercase">$120/night</p>
-            </div>
-          </div>
-          <!-- 5 Star -->
-          <div class="card p-5 flex justify-between items-center border-l-4 border-nile-blue">
-            <div>
-              <h4 class="font-serif text-nile-blue text-lg">5★ Hotel</h4>
-              <p class="text-nile-muted text-xs">Four Seasons / Ritz-Carlton · Nile/Pyramids View</p>
-            </div>
-            <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">$2,500</p>
-              <p class="text-[10px] text-nile-muted uppercase">$250/night</p>
-            </div>
-          </div>
-          <!-- 5 Star Suite -->
-          <div class="card p-5 flex justify-between items-center border-l-4 border-nile-blue">
-            <div>
-              <h4 class="font-serif text-nile-blue text-lg">5★ Suite VIP</h4>
-              <p class="text-nile-muted text-xs">Four Seasons Nile Plaza / St. Regis · Private Chauffeur</p>
-            </div>
-            <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">$4,500</p>
-              <p class="text-[10px] text-nile-muted uppercase">$450/night</p>
-            </div>
-          </div>
-        </div>
-      </div>
+              <p class="builder-option-desc">Sheikh Zayed / New Cairo · Breakfast &amp; Transfers</p>
+              <div class="builder-option-price">$700 <span>($70/night)</span></div>
+            </button>
 
-      <!-- RIGHT: CONCIERGE ADD-ONS -->
-      <div>
-        <div class="flex items-center gap-3 mb-6 border-b border-nile-gold/20 pb-3">
-          <span class="limited-badge" style="margin-bottom:0">Step 2</span>
-          <h3 class="font-serif text-nile-blue text-2xl">Optional Concierge Add-Ons</h3>
-        </div>
-
-        <div class="space-y-4">
-          <!-- Recovery Care -->
-          <div class="card p-5 flex justify-between items-center border-l-4 border-nile-gold">
-            <div>
-              <h4 class="font-serif text-nile-blue text-lg">Recovery Care</h4>
-              <p class="text-nile-muted text-xs">Daily nurse, physiotherapy, pharmacy delivery, chef meals.</p>
-            </div>
-            <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">+$1,700</p>
-              <p class="text-[10px] text-nile-muted uppercase">Per patient</p>
-            </div>
-          </div>
-          <!-- Premium Concierge -->
-          <div class="card p-5 flex justify-between items-center border-l-4 border-nile-gold bg-nile-gold/5">
-            <div>
-              <div class="flex items-center gap-2 mb-1">
-                <h4 class="font-serif text-nile-blue text-lg">Premium Concierge</h4>
-                <span class="bg-nile-gold text-white text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">Most Chosen</span>
+            <button type="button" class="builder-option is-selected" data-hotel="4★ Hotel" data-price="1200" aria-pressed="true">
+              <div class="builder-option-top">
+                <span class="builder-option-title">4★ Hotel <em class="builder-badge">Most Chosen</em></span>
+                <span class="builder-check" aria-hidden="true">✓</span>
               </div>
-              <p class="text-nile-muted text-xs">Dedicated coordinator, unlimited transfers, Nile dinner cruise.</p>
-            </div>
-            <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">+$1,700</p>
-              <p class="text-[10px] text-nile-muted uppercase">Per patient</p>
-            </div>
+              <p class="builder-option-desc">Novotel / Hilton / Marriott · Breakfast &amp; Transfers</p>
+              <div class="builder-option-price">$1,200 <span>($120/night)</span></div>
+            </button>
+
+            <button type="button" class="builder-option" data-hotel="5★ Hotel" data-price="2500" aria-pressed="false">
+              <div class="builder-option-top">
+                <span class="builder-option-title">5★ Hotel</span>
+                <span class="builder-check" aria-hidden="true">✓</span>
+              </div>
+              <p class="builder-option-desc">Four Seasons / Ritz-Carlton · Nile/Pyramids View</p>
+              <div class="builder-option-price">$2,500 <span>($250/night)</span></div>
+            </button>
+
+            <button type="button" class="builder-option" data-hotel="5★ Suite VIP" data-price="4500" aria-pressed="false">
+              <div class="builder-option-top">
+                <span class="builder-option-title">5★ Suite VIP</span>
+                <span class="builder-check" aria-hidden="true">✓</span>
+              </div>
+              <p class="builder-option-desc">Four Seasons Nile Plaza / St. Regis · Private Chauffeur</p>
+              <div class="builder-option-price">$4,500 <span>($450/night)</span></div>
+            </button>
           </div>
-          <!-- Signature VIP -->
-          <div class="card p-5 flex justify-between items-center border-l-4 border-nile-blue">
+        </div>
+
+        <!-- Step 2: Airport VIP & Concierge Add-Ons -->
+        <div class="builder-step-card" data-reveal>
+          <div class="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-nile-gold/20">
+            <div class="flex items-center gap-3">
+              <span class="limited-badge" style="margin-bottom:0">Step 2</span>
+              <h3 class="font-serif text-nile-blue text-xl md:text-2xl">Airport VIP &amp; Concierge Add-Ons</h3>
+            </div>
+            <span class="text-xs text-nile-muted uppercase tracking-wider">Optional</span>
+          </div>
+
+          <div class="space-y-3" id="stayAddonsGroup">
+            <button type="button" class="builder-option builder-option-row is-selected" data-addon="Airport VIP Fast-Track & Chauffeur" data-price="0" data-locked="true" aria-pressed="true">
+              <div class="flex-1 text-left">
+                <div class="builder-option-top">
+                  <span class="builder-option-title">Airport VIP Fast-Track &amp; Chauffeur <em class="builder-badge">Included</em></span>
+                </div>
+                <p class="builder-option-desc">Meet-and-greet at Cairo International, luggage assist &amp; private clinic transfers.</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="builder-option-price">$0</span>
+                <span class="builder-check" aria-hidden="true">✓</span>
+              </div>
+            </button>
+
+            <button type="button" class="builder-option builder-option-row" data-addon="Recovery Care" data-price="1700" aria-pressed="false">
+              <div class="flex-1 text-left">
+                <div class="builder-option-top">
+                  <span class="builder-option-title">Recovery Care</span>
+                </div>
+                <p class="builder-option-desc">Daily nurse, physiotherapy, pharmacy delivery &amp; chef-prepared soft meals.</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="builder-option-price">+$1,700</span>
+                <span class="builder-check" aria-hidden="true">✓</span>
+              </div>
+            </button>
+
+            <button type="button" class="builder-option builder-option-row is-selected" data-addon="Premium Concierge" data-price="1700" aria-pressed="true">
+              <div class="flex-1 text-left">
+                <div class="builder-option-top">
+                  <span class="builder-option-title">Premium Concierge <em class="builder-badge">Most Chosen</em></span>
+                </div>
+                <p class="builder-option-desc">Dedicated coordinator, unlimited private transfers &amp; Nile dinner cruise.</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="builder-option-price">+$1,700</span>
+                <span class="builder-check" aria-hidden="true">✓</span>
+              </div>
+            </button>
+
+            <button type="button" class="builder-option builder-option-row" data-addon="Signature VIP Experience" data-price="3000" aria-pressed="false">
+              <div class="flex-1 text-left">
+                <div class="builder-option-top">
+                  <span class="builder-option-title">Signature VIP Experience</span>
+                </div>
+                <p class="builder-option-desc">Private chef, Giza Pyramids tour, Luxor day trip, personal shopper &amp; yacht dinner.</p>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="builder-option-price">+$3,000</span>
+                <span class="builder-check" aria-hidden="true">✓</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: STICKY LIVE ITINERARY & QUOTE SUMMARY -->
+      <div class="lg:col-span-5">
+        <aside class="builder-summary-card" id="staySummaryCard" data-reveal aria-live="polite">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-nile-gold/20">
             <div>
-              <h4 class="font-serif text-nile-blue text-lg">Signature VIP Experience</h4>
-              <p class="text-nile-muted text-xs">Private chef, Giza tour, Luxor trip, personal shopper, yacht dinner.</p>
+              <p class="text-[11px] uppercase tracking-widest text-nile-gold font-semibold">Live Itinerary</p>
+              <h3 class="font-serif text-nile-blue text-2xl">Your Custom Stay</h3>
             </div>
-            <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">+$3,000</p>
-              <p class="text-[10px] text-nile-muted uppercase">Per patient</p>
+            <span class="text-xs px-3 py-1 rounded-full bg-nile-gold/15 text-nile-gold font-semibold">10 Nights</span>
+          </div>
+
+          <div class="space-y-3 text-sm mb-5" id="staySummaryList">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <div class="builder-summary-totals">
+            <div class="flex justify-between items-center text-xs text-nile-muted mb-1">
+              <span>Estimated Stay &amp; Concierge Total</span>
+              <span class="text-emerald-600 font-semibold" id="staySavingsBadge">Save ~60% vs. US/UK</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="font-serif text-3xl text-nile-gold" id="stayTotalAmount">$2,900</span>
+              <span class="text-xs text-nile-muted">Confirmed in writing</span>
             </div>
           </div>
-        </div>
+
+          <a href="https://wa.me/201503308333" target="_blank" rel="noopener" id="stayLockPlanBtn" class="btn btn-gold w-full text-center mt-5">
+            Lock In My Custom Plan →
+          </a>
+          <p class="text-[11px] text-nile-muted text-center mt-3">No deposit required to receive your written itinerary.</p>
+        </aside>
       </div>
 
-    </div>
-
-    <!-- Examples -->
-    <div class="bg-nile-beige p-6 md:p-8 border border-nile-gold/20 mt-12 max-w-4xl mx-auto">
-      <h3 class="font-serif text-nile-blue text-xl mb-6 text-center">How to Combine (Examples)</h3>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-nile-muted">
-        <div class="text-center bg-white p-4 border border-nile-gold/10">
-          <p class="font-semibold text-nile-blue mb-1">Budget-Conscious</p>
-          <p>3★ Hotel + No Add-on = <strong class="text-nile-gold">$700</strong></p>
-        </div>
-        <div class="text-center bg-white p-4 border border-nile-gold/10">
-          <p class="font-semibold text-nile-blue mb-1">Balanced</p>
-          <p>4★ Hotel + Premium Concierge = <strong class="text-nile-gold">$2,900</strong></p>
-        </div>
-        <div class="text-center bg-white p-4 border border-nile-gold/10">
-          <p class="font-semibold text-nile-blue mb-1">Full VIP</p>
-          <p>5★ Suite + Signature VIP = <strong class="text-nile-gold">$7,500</strong></p>
-        </div>
-      </div>
     </div>
   </div>
 </section>
