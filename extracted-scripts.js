@@ -1867,8 +1867,8 @@ window.dataLayer = window.dataLayer || [];
     updateClocks();
   }
 
-  // Update every 15 seconds (accurate enough for minute display)
-  setInterval(updateClocks, 15000);
+  // Update every 60 seconds (accurate enough for minute display)
+  setInterval(updateClocks, 60000);
 })();
 
 // ===== EXTRACTED SCRIPT BLOCK =====

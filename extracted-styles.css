@@ -305,7 +305,7 @@ img{
   }
   
   /* Accessible focus */
-  :focus-visible{outline:2px solid #AE9164;outline-offset:2px;border-radius:4px}
+  :focus-visible{outline:3px solid #AE9164;outline-offset:2px;border-radius:4px}
   
   /* Section anchors get offset from fixed header */
   section[id],header[id],main[id]{scroll-margin-top:92px}
@@ -1948,6 +1948,7 @@ details.science-accordion > summary:hover{
     color:#1F2A36;
     padding:.35rem 0;
   }
+  .search-modal-input:focus-visible{outline:3px solid #AE9164;outline-offset:2px;border-radius:4px}
   .search-modal-input::placeholder{color:#8FA1B2}
   .search-modal-close{
     background:transparent;
@@ -3880,10 +3881,13 @@ section.bg-white .text-nile-gold {
 .modal-close { min-width: 44px; min-height: 44px; }
 
 /* ═══ 9. focus visible واضح ═══ */
+.btn:focus-visible,
+.icon-btn:focus-visible,
+[data-toggle-target]:focus-visible,
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 2px solid #AE9164 !important;
+  outline: 3px solid #AE9164 !important;
   outline-offset: 2px !important;
   border-radius: 3px;
 }

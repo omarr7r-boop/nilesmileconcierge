@@ -419,7 +419,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="extracted-styles.min.css?v=20261215">
+  <link rel="stylesheet" href="extracted-styles.min.css?v=20261217" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="extracted-styles.min.css?v=20261217"></noscript>
 </head>
 <body>
 <div id="top"></div>
@@ -2036,7 +2037,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow mb-4">Seamless Travel</p>
       <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.5rem)">Travel &amp; Logistics — Handled</h2>
       <p class="text-nile-muted mb-6">From the moment you land in Cairo, every logistical detail is coordinated by our concierge team.</p>
-      <button onclick="const c = document.getElementById('travelDetails'); c.classList.toggle('hidden'); this.querySelector('span').textContent = c.classList.contains('hidden') ? 'Show Details ▾' : 'Hide Details ▴';"
+      <button type="button"
+              data-toggle-target="travelDetails"
+              data-show-text="Show Details ▾"
+              data-hide-text="Hide Details ▴"
+              aria-expanded="false"
+              aria-controls="travelDetails"
               class="btn btn-outline-dark inline-flex items-center gap-2"
               style="margin-bottom:1rem">
         <span>Show Details ▾</span>
@@ -4081,7 +4087,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.5rem)">From First Contact to Your New Smile</h2>
       <p class="text-nile-muted mb-6">Every step is planned, documented, and coordinated by your dedicated medical concierge.</p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <button onclick="const c=document.getElementById('journeyDetails');c.classList.toggle('hidden');this.querySelector('span').textContent=c.classList.contains('hidden')?'Show 8-Step Journey ▾':'Hide ▴';"
+        <button type="button"
+                data-toggle-target="journeyDetails"
+                data-show-text="Show 8-Step Journey ▾"
+                data-hide-text="Hide ▴"
+                aria-expanded="false"
+                aria-controls="journeyDetails"
                 class="btn btn-outline-dark inline-flex items-center gap-2">
           <span>Show 8-Step Journey ▾</span>
         </button>
@@ -5973,6 +5984,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </a>
 </nav>
 
-  <script src="extracted-scripts.js?v=20261215" defer></script>
+  <script src="extracted-scripts.js?v=20261216" defer></script>
 </body>
 </html>
