@@ -2266,3 +2266,19 @@ if (document.readyState === 'loading') {
 } else {
   initAdaptiveChrome();
 }
+
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('[data-toggle-target]');
+  if (!btn) return;
+  var targetId = btn.getAttribute('data-toggle-target');
+  var target = targetId ? document.getElementById(targetId) : null;
+  if (!target) return;
+  var isHidden = target.classList.toggle('hidden');
+  var label = btn.querySelector('span') || btn;
+  var showText = btn.getAttribute('data-show-text');
+  var hideText = btn.getAttribute('data-hide-text');
+  if (showText && hideText) {
+    label.textContent = isHidden ? showText : hideText;
+  }
+  btn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+});

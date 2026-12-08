@@ -38,6 +38,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:title" content="Nile Smile Concierge | All-on-4 from $4,490 in Cairo">
 <meta name="twitter:description" content="Clinician-reviewed dental concierge. Save 60–75% on premium implants. Founding cohort — 20 patients only.">
 <meta name="twitter:image" content="https://nilesmileconcierge.com/og-image.jpg">
+<meta name="twitter:site" content="@NileSmileC">
+<meta name="twitter:creator" content="@NileSmileC">
 
 <!-- Theme -->
 <meta name="theme-color" content="#4F6070">
@@ -417,7 +419,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="extracted-styles.min.css?v=20261214">
+  <link rel="stylesheet" href="extracted-styles.min.css?v=20261215">
 </head>
 <body>
 <div id="top"></div>
@@ -1146,7 +1148,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="text-nile-muted" style="font-size:1.05rem">
         Every patient is matched with a specialist whose experience matches their specific clinical needs.
       </p>
-      <button onclick="const c=document.getElementById('teamDetails');c.classList.toggle('hidden');this.querySelector('span').textContent=c.classList.contains('hidden')?'Show Specialists ▾':'Hide ▴';this.setAttribute('aria-expanded', !c.classList.contains('hidden'));"
+      <button type="button"
+              data-toggle-target="teamDetails"
+              data-show-text="Show Specialists ▾"
+              data-hide-text="Hide ▴"
               aria-expanded="false"
               aria-controls="teamDetails"
               class="btn btn-outline-dark inline-flex items-center gap-2 mt-6">
@@ -1192,7 +1197,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow mb-4">Anesthesia & Comfort</p>
       <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.5rem)">Your Comfort Is Our Priority</h2>
       <p class="text-nile-muted mb-6">Multiple anesthesia levels, premium implant systems, and patient eligibility criteria.</p>
-      <button onclick="const c=document.getElementById('comfortDetails');c.classList.toggle('hidden');this.querySelector('span').textContent=c.classList.contains('hidden')?'Show Full Details ▾':'Hide ▴';this.setAttribute('aria-expanded', String(!c.classList.contains('hidden')));"
+      <button type="button"
+              data-toggle-target="comfortDetails"
+              data-show-text="Show Full Details ▾"
+              data-hide-text="Hide ▴"
               aria-expanded="false"
               aria-controls="comfortDetails"
               class="btn btn-outline-dark inline-flex items-center gap-2">
@@ -5965,6 +5973,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </a>
 </nav>
 
-  <script src="extracted-scripts.js?v=20261214" defer></script>
+  <script src="extracted-scripts.js?v=20261215" defer></script>
 </body>
 </html>
