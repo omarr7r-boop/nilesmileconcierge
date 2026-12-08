@@ -1810,39 +1810,6 @@ window.dataLayer = window.dataLayer || [];
 // ===== EXTRACTED SCRIPT BLOCK =====
 
 (function(){
-  var toggles = document.querySelectorAll('#darkModeToggle, #mobileDarkModeToggle');
-  if(toggles.length === 0) return;
-
-  function applyTheme(dark) {
-    document.documentElement.classList.toggle('dark', dark);
-    document.documentElement.classList.toggle('dark-mode', dark);
-    if (document.body) {
-      document.body.classList.toggle('dark', dark);
-      document.body.classList.toggle('dark-mode', dark);
-    }
-    toggles.forEach(function(btn) {
-      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    });
-    if (typeof window.updateChromeContrast === 'function') {
-      window.updateChromeContrast();
-    }
-  }
-
-  var isDark = localStorage.getItem('nileDarkMode') === 'true';
-  applyTheme(isDark);
-
-  toggles.forEach(function(btn) {
-    btn.addEventListener('click', function(){
-      var dark = !document.documentElement.classList.contains('dark-mode');
-      localStorage.setItem('nileDarkMode', dark ? 'true' : 'false');
-      applyTheme(dark);
-    });
-  });
-})();
-
-// ===== EXTRACTED SCRIPT BLOCK =====
-
-(function(){
   'use strict';
   function centerMapOnMobile(){
     if (window.innerWidth > 767) return;
@@ -2191,6 +2158,35 @@ function initAdaptiveChrome() {
     window.updateChromeContrast = updateChromeContrast;
     updateChromeContrast();
 
+    var darkToggles = document.querySelectorAll('#darkModeToggle, #mobileDarkModeToggle');
+    function syncDarkModeState(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.classList.toggle('dark-mode', isDark);
+      if (document.body) {
+        document.body.classList.toggle('dark', isDark);
+        document.body.classList.toggle('dark-mode', isDark);
+      }
+      darkToggles.forEach(function(btn) {
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      });
+      updateChromeContrast();
+    }
+    if (darkToggles.length) {
+      var initialDark = document.documentElement.classList.contains('dark') ||
+        document.documentElement.classList.contains('dark-mode');
+      syncDarkModeState(initialDark);
+      darkToggles.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var nextDark = !document.documentElement.classList.contains('dark');
+          try {
+            localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+            localStorage.setItem('nileDarkMode', nextDark ? 'true' : 'false');
+          } catch (e) {}
+          syncDarkModeState(nextDark);
+        });
+      });
+    }
+
     var lastY = getScrollY();
     var ticking = false;
     function onScrollOrResize() {
@@ -2198,8 +2194,7 @@ function initAdaptiveChrome() {
       ticking = true;
       requestAnimationFrame(function() {
         var y = getScrollY();
-        window.updateChromeContrast = updateChromeContrast;
-    updateChromeContrast();
+        updateChromeContrast();
         if (dock) {
           if (y > lastY + 10 && y > 100) {
             dock.classList.add('dock-hidden');

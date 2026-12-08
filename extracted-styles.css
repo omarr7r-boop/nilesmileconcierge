@@ -3147,7 +3147,12 @@ body { padding-bottom: 90px !important; }
   .map-pin .pin-pulse,
   .map-pin-hub .hub-ring,
   .map-routes path{
-    animation:none;
+    animation:none !important;
+  }
+  .map-routes animate,
+  .map-pins animate,
+  .world-map-svg animateMotion{
+    display:none !important;
   }
 }
 
