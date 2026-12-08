@@ -2376,11 +2376,11 @@ section.bg-nile-beige .limited-badge,
 
 /* --- DYNAMIC HEADER (Glass Pill) --- */
 :root {
-  --header-light-bg: rgba(251, 250, 247, 0.85);
-  --header-dark-bg: rgba(10, 13, 16, 0.72);
-  --header-light-text: #4F6070;
-  --header-dark-text: #F6F3EE;
-  --header-blur: 14px;
+  --header-light-bg: rgba(251, 250, 247, 0.82);
+  --header-dark-bg: rgba(15, 23, 32, 0.72);
+  --header-light-text: #1F2A36;
+  --header-dark-text: #FFFFFF;
+  --header-blur: 16px;
 }
 .site-header {
   position: fixed;
@@ -2390,63 +2390,51 @@ section.bg-nile-beige .limited-badge,
   width: 94%;
   max-width: 800px;
   z-index: 9999;
-  border-radius: 50px;
-  background: transparent;
-  border: 1px solid transparent;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  transition: background 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease;
-}
-/* At top of page (scrollY <= 50px over Hero): transparent with crisp white text/icons */
-.site-header:not(.scrolled) .logo-script,
-.site-header:not(.scrolled) .logo-tagline,
-.site-header:not(.scrolled) .icon-btn {
-  color: #FFFFFF;
-}
-.site-header:not(.scrolled) .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: #E8C88A;
-}
-
-/* Scrolled (> 50px): Glassmorphic Light Mode (Default) */
-.site-header.scrolled {
-  background: var(--header-light-bg);
+  border-radius: 9999px;
+  background: var(--header-dark-bg);
+  border: 1px solid rgba(174, 145, 100, 0.28);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.16);
   -webkit-backdrop-filter: blur(var(--header-blur)) saturate(180%);
   backdrop-filter: blur(var(--header-blur)) saturate(180%);
-  border-color: rgba(255, 255, 255, 0.9);
+  transition: background 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Light-Glass Theme (over light sections) */
+.site-header.theme-light {
+  background: var(--header-light-bg);
+  border-color: rgba(174, 145, 100, 0.28);
   box-shadow: 0 4px 20px rgba(31, 42, 54, 0.08);
 }
-.site-header.scrolled .logo-script { color: var(--header-light-text); }
-.site-header.scrolled .logo-tagline { color: #6B7D8E; }
-.site-header.scrolled .icon-btn { color: var(--header-light-text); }
-.site-header.scrolled .icon-btn:hover { background: rgba(174, 145, 100, 0.12); color: #AE9164; }
+.site-header.theme-light .logo-script { color: var(--header-light-text); }
+.site-header.theme-light .logo-tagline { color: #6B7D8E; }
+.site-header.theme-light .icon-btn { color: var(--header-light-text); }
+.site-header.theme-light .icon-btn:hover { background: rgba(174, 145, 100, 0.12); color: #AE9164; }
 
-/* Scrolled (> 50px): Glassmorphic Dark Mode */
-html.dark .site-header.scrolled,
-body.dark .site-header.scrolled,
-html.dark-mode .site-header.scrolled,
-.site-header.scrolled.theme-dark {
+/* Dark-Glass Theme (over Hero and dark sections) */
+.site-header.theme-dark,
+html.dark .site-header,
+body.dark .site-header,
+html.dark-mode .site-header {
   background: var(--header-dark-bg);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-color: rgba(174, 145, 100, 0.28);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.32);
 }
-html.dark .site-header.scrolled .logo-script,
-body.dark .site-header.scrolled .logo-script,
-html.dark-mode .site-header.scrolled .logo-script,
-.site-header.scrolled.theme-dark .logo-script { color: var(--header-dark-text); }
-html.dark .site-header.scrolled .logo-tagline,
-body.dark .site-header.scrolled .logo-tagline,
-html.dark-mode .site-header.scrolled .logo-tagline,
-.site-header.scrolled.theme-dark .logo-tagline { color: #B8C5D1; }
-html.dark .site-header.scrolled .icon-btn,
-body.dark .site-header.scrolled .icon-btn,
-html.dark-mode .site-header.scrolled .icon-btn,
-.site-header.scrolled.theme-dark .icon-btn { color: var(--header-dark-text); }
-html.dark .site-header.scrolled .icon-btn:hover,
-body.dark .site-header.scrolled .icon-btn:hover,
-html.dark-mode .site-header.scrolled .icon-btn:hover,
-.site-header.scrolled.theme-dark .icon-btn:hover { background: rgba(255, 255, 255, 0.15); color: #E8C88A; }
+.site-header.theme-dark .logo-script,
+html.dark .site-header .logo-script,
+body.dark .site-header .logo-script,
+html.dark-mode .site-header .logo-script { color: #E8C88A; }
+.site-header.theme-dark .logo-tagline,
+html.dark .site-header .logo-tagline,
+body.dark .site-header .logo-tagline,
+html.dark-mode .site-header .logo-tagline { color: #B8C5D1; }
+.site-header.theme-dark .icon-btn,
+html.dark .site-header .icon-btn,
+body.dark .site-header .icon-btn,
+html.dark-mode .site-header .icon-btn { color: var(--header-dark-text); }
+.site-header.theme-dark .icon-btn:hover,
+html.dark .site-header .icon-btn:hover,
+body.dark .site-header .icon-btn:hover,
+html.dark-mode .site-header .icon-btn:hover { background: rgba(255, 255, 255, 0.15); color: #E8C88A; }
 
 .header-inner {
   display: flex;
@@ -2541,9 +2529,9 @@ html.dark-mode .site-header.scrolled .icon-btn:hover,
   position: fixed;
   bottom: 15px;
   left: 50%;
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-  pointer-events: auto;
+  transform: translate3d(-50%, 0, 0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
   width: 92%;
   max-width: 400px;
   height: 60px;
@@ -2552,7 +2540,7 @@ html.dark-mode .site-header.scrolled .icon-btn:hover,
   justify-content: space-around;
   align-items: center;
   z-index: 9990;
-  transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, background-color 0.3s ease, border-color 0.3s ease !important;
   background: var(--header-light-bg);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
@@ -2561,9 +2549,9 @@ html.dark-mode .site-header.scrolled .icon-btn:hover,
   padding: 0 8px;
 }
 .apple-dock.dock-hidden {
-  transform: translateX(-50%) translateY(150%);
-  opacity: 0;
-  pointer-events: none;
+  transform: translate3d(-50%, 160%, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 /* Dock Light */
 .apple-dock.theme-light {
@@ -4121,5 +4109,145 @@ summary:focus-visible {
     
     .hero-content .btn {
       margin-bottom: 0.75rem !important;
+    }
+  }
+
+  /* ═══ GLOBAL ROUNDED DESIGN SYSTEM ═══ */
+  :root {
+    --radius-card: 20px;
+    --radius-panel: 16px;
+    --radius-input: 12px;
+    --radius-pill: 9999px;
+  }
+
+  .card,
+  .pkg-card,
+  .testimonial-card,
+  .feature-card,
+  .guarantee-card,
+  .clinic-card,
+  .trust-card,
+  .modal-content,
+  .search-modal-content {
+    border-radius: var(--radius-card) !important;
+  }
+
+  .accordion-item,
+  .faq-item,
+  details,
+  .panel,
+  .implant-tier-table,
+  .brutal-table,
+  table.comparison-table {
+    border-radius: var(--radius-panel) !important;
+    overflow: hidden;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    border-radius: var(--radius-input) !important;
+  }
+
+  .btn,
+  .btn-gold,
+  .btn-outline,
+  .btn-outline-dark,
+  .badge,
+  .pill,
+  .eyebrow-pill,
+  .chip {
+    border-radius: var(--radius-pill) !important;
+  }
+
+  /* Preserve circular avatars and icon buttons */
+  .avatar,
+  .icon-btn,
+  .float-wa,
+  .rounded-full {
+    border-radius: 50% !important;
+  }
+
+  /* ═══ FIX LEFT-SHIFTED HEADINGS & EYEBROWS ON DESKTOP ═══ */
+  @media (min-width: 768px) {
+    .text-center,
+    .section-header,
+    .text-center .eyebrow,
+    .section-header .eyebrow,
+    .text-center h2,
+    .text-center h3,
+    .text-center p {
+      text-align: center !important;
+    }
+
+    .text-center .eyebrow,
+    .section-header .eyebrow {
+      display: block !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+
+  /* ═══ LUXURY REDESIGN: #science SECTION ═══ */
+  section#science {
+    background-color: #0B1320 !important;
+    background-image: radial-gradient(circle at 50% 0%, rgba(174, 145, 100, 0.14), transparent 70%) !important;
+    position: relative;
+  }
+
+  section#science .accordion-item,
+  section#science .faq-item,
+  section#science details {
+    background: rgba(255, 255, 255, 0.04) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-radius: 18px !important;
+    border: 1px solid rgba(232, 200, 138, 0.22) !important;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  }
+
+  section#science .accordion-item:hover,
+  section#science .faq-item:hover,
+  section#science details:hover {
+    transform: translateY(-3px);
+    border-color: rgba(232, 200, 138, 0.48) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), 0 0 20px rgba(232, 200, 138, 0.08);
+    background: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  section#science .accordion-item h3,
+  section#science .accordion-item summary,
+  section#science .faq-item h3,
+  section#science details summary {
+    color: #FFFFFF !important;
+  }
+
+  section#science .accordion-item svg,
+  section#science .faq-item svg,
+  section#science details svg,
+  section#science .accordion-icon {
+    color: #E8C88A !important;
+    stroke: #E8C88A;
+  }
+
+  /* ═══ SITE-WIDE STAGGERED SCROLL-REVEAL CHOREOGRAPHY ═══ */
+  .ns-reveal {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .ns-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ns-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      will-change: auto !important;
     }
   }

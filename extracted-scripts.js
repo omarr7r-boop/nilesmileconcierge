@@ -1948,79 +1948,106 @@ window.dataLayer = window.dataLayer || [];
     });
   }
 
-  // 2. Dynamic Header & Dock Theming (Pure IntersectionObserver — Zero Layout Thrashing)
+  // 2. Real-Time Luminance Detection for Header & Dock + Auto-Hide Dock
   var header = document.getElementById('header');
   var dock = document.getElementById('appleDock');
-  var darkSections = document.querySelectorAll('.hero, .bg-nile-blue, .bg-nile-blue-dark, #science, #consult, #turkey-rescue, #top-tier, #guarantees, #legal');
 
-  if (header && darkSections.length) {
-    var intersectingDarkHeader = new Set();
-    var wasHeaderDark = null;
-    var headerObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          intersectingDarkHeader.add(entry.target);
-        } else {
-          intersectingDarkHeader.delete(entry.target);
-        }
-      });
-      var isDark = intersectingDarkHeader.size > 0;
-      if (isDark !== wasHeaderDark) {
-        wasHeaderDark = isDark;
-        requestAnimationFrame(function() {
-          header.classList.toggle('theme-dark', isDark);
-          header.classList.toggle('theme-light', !isDark);
-        });
-      }
-    }, { rootMargin: '0px 0px -85% 0px', threshold: 0 });
-
-    darkSections.forEach(function(sec) { headerObserver.observe(sec); });
+  function getScrollY() {
+    return Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
   }
 
-  if (dock && darkSections.length) {
-    var intersectingDarkDock = new Set();
-    var wasDockDark = null;
-    var dockThemeObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          intersectingDarkDock.add(entry.target);
-        } else {
-          intersectingDarkDock.delete(entry.target);
-        }
-      });
-      var isDark = intersectingDarkDock.size > 0;
-      if (isDark !== wasDockDark) {
-        wasDockDark = isDark;
-        requestAnimationFrame(function() {
-          dock.classList.toggle('theme-dark', isDark);
-          dock.classList.toggle('theme-light', !isDark);
-        });
+  function isDarkBackgroundAt(x, y, skipEl) {
+    if (!document.elementsFromPoint) return false;
+    var els = document.elementsFromPoint(x, y);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (!el || el === skipEl || (skipEl && skipEl.contains(el))) continue;
+      if (el.classList && (el.classList.contains('hero') || el.classList.contains('bg-nile-blue') || el.classList.contains('bg-nile-blue-dark'))) {
+        return true;
       }
-    }, { rootMargin: '-85% 0px 0px 0px', threshold: 0 });
-
-    darkSections.forEach(function(sec) { dockThemeObserver.observe(sec); });
+      var bg = window.getComputedStyle(el).backgroundColor;
+      if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)') continue;
+      var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      if (m) {
+        var lum = (0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3]) / 255;
+        return lum < 0.5;
+      }
+    }
+    return false;
   }
 
-  // 3. Facebook-Style Auto-Hide Apple Dock
-  if (dock) {
-    var lastScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
-    var dockTicking = false;
+  function updateAdaptiveThemes() {
+    var midX = window.innerWidth / 2;
+    if (header) {
+      var headerDark = isDarkBackgroundAt(midX, 36, header);
+      header.classList.toggle('theme-dark', headerDark);
+      header.classList.toggle('theme-light', !headerDark);
+    }
+    if (dock) {
+      var dockDark = isDarkBackgroundAt(midX, window.innerHeight - 60, dock);
+      dock.classList.toggle('theme-dark', dockDark);
+      dock.classList.toggle('theme-light', !dockDark);
+    }
+  }
 
-    window.addEventListener('scroll', function() {
-      if (dockTicking) return;
-      dockTicking = true;
-      requestAnimationFrame(function() {
-        var currentScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
-        if (currentScrollY > lastScrollY + 10 && currentScrollY > 120) {
+  updateAdaptiveThemes();
+
+  // 4. Site-Wide Staggered Scroll-Reveal Motion Choreography
+  (function() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    var targets = document.querySelectorAll(
+      'section:not(.hero) .section-header, ' +
+      'section:not(.hero) .text-center, ' +
+      'section:not(.hero) .card, ' +
+      'section:not(.hero) .pkg-card, ' +
+      'section:not(.hero) .grid > div, ' +
+      'section:not(.hero) .accordion-item, ' +
+      'section:not(.hero) .faq-item, ' +
+      'section:not(.hero) details'
+    );
+
+    if (!targets.length) return;
+
+    targets.forEach(function(el, idx) {
+      el.classList.add('ns-reveal');
+      el.style.transitionDelay = ((idx % 6) * 70) + 'ms';
+    });
+
+    var revealObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    targets.forEach(function(el) { revealObserver.observe(el); });
+  })();
+
+  var lastScrollY = getScrollY();
+  var scrollTicking = false;
+
+  window.addEventListener('scroll', function() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function() {
+      var currentScrollY = getScrollY();
+      updateAdaptiveThemes();
+
+      if (dock) {
+        if (currentScrollY > lastScrollY + 10 && currentScrollY > 100) {
           dock.classList.add('dock-hidden');
         } else if (currentScrollY < lastScrollY) {
           dock.classList.remove('dock-hidden');
         }
-        lastScrollY = currentScrollY;
-        dockTicking = false;
-      });
-    }, { passive: true });
-  }
+      }
+      lastScrollY = currentScrollY;
+      scrollTicking = false;
+    });
+  }, { passive: true });
 
   // 3. Dock Active State (Debounced & Layout-Thrashing-Proof)
   var dockItems = document.querySelectorAll('.dock-item[data-target]');
