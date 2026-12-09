@@ -4821,7 +4821,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </details>
     </div>
 
-    <div class="table-wrap">
+    <details class="section-expander">
+  <summary>عرض التفاصيل</summary>
+<div class="table-wrap">
       <table>
         <thead>
           <tr>
@@ -4843,6 +4845,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </tbody>
       </table>
     </div>
+</details>
 
     <details class="section-expander">
   <summary>عرض التفاصيل</summary>
@@ -5214,7 +5217,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     progTick = true;
     requestAnimationFrame(()=>{
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = h > 0 ? (window.scrollY/h*100)+'%' : '0%';
+      if(progress) progress.style.width = h > 0 ? (window.scrollY/h*100)+'%' : '0%';
       progTick = false;
     });
   }

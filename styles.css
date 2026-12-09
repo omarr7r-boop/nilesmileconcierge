@@ -437,3 +437,116 @@ html body .btn.hidden, html body a.btn.hidden { display: none !important; }
 @media (prefers-reduced-motion: no-preference) {
   html body .js-enabled .fade-in-up { transition-duration: 0.8s !important; }
 }
+
+/* Phase 6 Hero h1 conflict resolution */
+html body .hero-content h1 {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.7) !important;
+}
+
+/* 1. Force Dark Text on Light Cards (Packages, Guarantees, Science boxes) */
+.card, .bg-white, details, .tier-section, .section-expander, .xray-card, .decoder-box, .modal-content {
+  color: #1F2A36 !important;
+}
+.card h1, .card h2, .card h3, .card h4, .card p, .card li,
+.bg-white h1, .bg-white h2, .bg-white h3, .bg-white p, .bg-white li,
+details h1, details h2, details h3, details p, details li,
+.tier-section h1, .tier-section h2, .tier-section h3, .tier-section p, .tier-section li {
+  color: #1F2A36 !important;
+}
+/* Gold accents inside light cards */
+.card .eyebrow, .bg-white .eyebrow, details .eyebrow, .tier-section .eyebrow, .card strong {
+  color: #AE9164 !important;
+}
+
+/* 2. Force Light Text on Dark Sections (Footer, Founder, Dark backgrounds) */
+.bg-nile-blue, .bg-nile-blue-dark, footer, .founder-card, section[style*="background"] {
+  color: #F6F3EE !important;
+}
+.bg-nile-blue h1, .bg-nile-blue h2, .bg-nile-blue h3, .bg-nile-blue p, .bg-nile-blue li,
+.bg-nile-blue-dark h1, .bg-nile-blue-dark h2, .bg-nile-blue-dark h3, .bg-nile-blue-dark p, .bg-nile-blue-dark li,
+.founder-card h1, .founder-card h2, .founder-card h3, .founder-card p {
+  color: #F6F3EE !important;
+}
+/* Gold accents inside dark sections */
+.bg-nile-blue .eyebrow, .bg-nile-blue-dark .eyebrow, .founder-card .eyebrow, .founder-card strong {
+  color: #E8C88A !important;
+}
+
+/* 3. Fix Hero Text (Make it white with shadow for contrast) */
+.hero-content h1, .hero-content h2, .hero-content p, .hero-content span {
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.7) !important;
+}
+.hero-content .gold-text {
+  color: #E8C88A !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.7) !important;
+}
+
+#implant3d, .threejs-container { display: none !important; }
+
+/* Only style images inside gallery/clinic/before-after containers */
+.gallery-card img,
+.clinic-carousel-card img,
+.before-after img,
+#results img,
+.clinic-desktop-grid img {
+  background-color: #EAEAEA;
+  object-fit: cover;
+}
+
+/* Add a visual fallback ONLY for images with no src or failed load */
+img[src=""], img:not([src]),
+img[data-broken="true"] {
+  background: linear-gradient(135deg, #EAEAEA 0%, #D5D5D5 100%);
+  min-height: 150px;
+  display: block;
+  border: 1px dashed #CCC;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 120px !important; /* Increase padding to clear the sticky bar and footer */
+  }
+  html body {
+    padding-bottom: 120px !important; /* Override existing html body padding-bottom !important */
+  }
+  .mobile-sticky-bar {
+    bottom: 0 !important; /* Anchor it to the very bottom */
+    border-radius: 0 !important; /* Remove pill shape to look like a native app bar */
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 1rem !important;
+  }
+  .sticky-btn { border-radius: 8px !important; }
+}
+
+/* Phase 6 rendered conflict corrections: nested accordions + package cards */
+html body .section-expander, html body .section-expander * { color: #1F2A36 !important; }
+
+html body .science-accordion, html body .science-accordion * { color: #1F2A36 !important; }
+html body .science-accordion .eyebrow,
+html body .science-accordion .text-nile-gold,
+html body .science-accordion .text-nile-gold-bright,
+html body .science-accordion .science-acc-icon { color: #8A7248 !important; }
+
+html body .tier-section .tier-toggle,
+html body .tier-section .tier-toggle * { color: #1F2A36 !important; }
+
+html body .tier-section .card h4, html body .tier-section .card p,
+html body .tier-section .card li, html body .tier-section .card span,
+html body .tier-section .card strong { color: #1F2A36 !important; }
+html body .tier-section .card .eyebrow { color: #8A7248 !important; }
+
+html body .tier-section .card .bg-nile-blue h1,
+html body .tier-section .card .bg-nile-blue h2,
+html body .tier-section .card .bg-nile-blue h3,
+html body .tier-section .card .bg-nile-blue p,
+html body .tier-section .card .bg-nile-blue li,
+html body .tier-section .card .bg-nile-blue span,
+html body .tier-section .card .bg-nile-blue strong { color: #F6F3EE !important; }
+html body .tier-section .card .bg-nile-blue .eyebrow { color: #F6F3EE !important; }
+
+/* Phase 7: preserve requested accordion toggle for nested section expanders */
+html body .section-expander > summary::after { content: "▾" !important; }

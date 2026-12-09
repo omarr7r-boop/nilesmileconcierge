@@ -4815,7 +4815,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="text-center max-w-3xl mx-auto mb-14">
       <p class="eyebrow eyebrow-light mb-4">التميز السريري والمعايير الطبية</p>
       <h2 class="mb-5" style="font-size:clamp(1.75rem,4vw,2.75rem)">العلم والأبحاث خلف كل تفصيلة في ابتسامتك</h2>
-      <p class="text-gray-300" style="font-size:1.05rem">كل خطوة وقرار في خطتك العلاجية مدعوم بأدلة سريرية ودراسات محكمة منشورة. اختر أي موضوع أدناه لتعرف كيف نضمن نجاح زراعتك بأعلى معايير الأمان.</p>
+      <details class="section-expander">
+  <summary>عرض التفاصيل</summary>
+<p class="text-gray-300" style="font-size:1.05rem">كل خطوة وقرار في خطتك العلاجية مدعوم بأدلة سريرية ودراسات محكمة منشورة. اختر أي موضوع أدناه لتعرف كيف نضمن نجاح زراعتك بأعلى معايير الأمان.</p>
+</details>
     </div>
 
     <!-- Accordion 1 — Implant Systems -->
@@ -5333,7 +5336,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     progTick = true;
     requestAnimationFrame(()=>{
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = h > 0 ? (window.scrollY/h*100)+'%' : '0%';
+      if(progress) progress.style.width = h > 0 ? (window.scrollY/h*100)+'%' : '0%';
       progTick = false;
     });
   }

@@ -5443,7 +5443,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     progTick = true;
     requestAnimationFrame(()=>{
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = h > 0 ? (window.scrollY/h*100)+'%' : '0%';
+      if(progress) progress.style.width = h > 0 ? (window.scrollY/h*100)+'%' : '0%';
       progTick = false;
     });
   }
