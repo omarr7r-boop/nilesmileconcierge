@@ -6789,7 +6789,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12 stagger">
       <div class="bg-white/5 p-7 border border-nile-gold/20">
         <h3 class="font-serif text-nile-beige text-lg mb-3">ضمان الزرعات — بنظام ثنائي المستويات</h3>
-        <p class="text-gray-400 text-sm mb-4"><strong class="text-nile-beige">ضمان مدى الحياة من الشركة المصنعة</strong> على جسم الزرعة نفسه. <strong class="text-nile-beige">وضمان خدمة سريرية لمدة 5 سنوات</strong> لدى مركزنا المعتمد في القاهرة. <em class="text-nile-gold-bright/70">تكاليف السفر والإقامة عند العودة لخدمات الضمان تقع على عاتق المريض.</em></p>
+        <details class="section-expander">
+  <summary>عرض التفاصيل</summary>
+  <p class="text-gray-400 text-sm mb-4"><strong class="text-nile-beige">ضمان مدى الحياة من الشركة المصنعة</strong> على جسم الزرعة نفسه. <strong class="text-nile-beige">وضمان خدمة سريرية لمدة 5 سنوات</strong> لدى مركزنا المعتمد في القاهرة. <em class="text-nile-gold-bright/70">تكاليف السفر والإقامة عند العودة لخدمات الضمان تقع على عاتق المريض.</em></p>
+</details>
         <button onclick="openModal('warrantyModal')" class="text-nile-gold-bright text-xs uppercase tracking-widest border-b border-nile-gold-bright pb-1 hover:text-white transition">قراءة الشروط بالتفصيل</button>
       </div>
       <div class="bg-white/5 p-7 border border-nile-gold/20">
@@ -6816,7 +6819,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <div class="bg-nile-gold/10 border border-nile-gold/40 p-8 max-w-4xl mx-auto">
       <h3 class="font-serif text-xl text-nile-beige mb-4">إيضاح جوهري حول نطاق الضمان</h3>
-      <p class="text-gray-300 text-sm mb-3">ينقسم ضماننا إلى مستويين واضحين: <strong class="text-nile-beige">ضمان مدى الحياة من الشركة المصنعة</strong> على مسمار الزرعة ذاته (شترومان / نوبل بيوكير / أوسّتيم)، و<strong class="text-nile-beige">ضمان خدمة سريرية لمدة 5 سنوات</strong> يغطي العمل الجراحي والعيادي لإعادة العلاج لدى مركزنا الشريك المعتمد في القاهرة. لا يغطي الضمان التدخلات أو التعديلات التي يجريها أطباء خارج شبكتنا الطبية.</p>
+      <details class="section-expander">
+  <summary>عرض التفاصيل</summary>
+  <p class="text-gray-300 text-sm mb-3">ينقسم ضماننا إلى مستويين واضحين: <strong class="text-nile-beige">ضمان مدى الحياة من الشركة المصنعة</strong> على مسمار الزرعة ذاته (شترومان / نوبل بيوكير / أوسّتيم)، و<strong class="text-nile-beige">ضمان خدمة سريرية لمدة 5 سنوات</strong> يغطي العمل الجراحي والعيادي لإعادة العلاج لدى مركزنا الشريك المعتمد في القاهرة. لا يغطي الضمان التدخلات أو التعديلات التي يجريها أطباء خارج شبكتنا الطبية.</p>
+</details>
       <p class="text-gray-300 text-sm">بالنسبة لجلسات الفحص والمتابعة الدورية في بلدك بدول الخليج، نساعدك في التنسيق وتزويد طبيبك المحلي المعتمد بكافة ملفاتك وسجلاتك الطبية الرقمية.</p>
     </div>
     </div><!-- close tab-warranties -->
@@ -9281,39 +9287,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   const galleryData = [
     // Historical
     { src:'/images/spencer-davis-ONVA6s03hg8-unsplash.jpg', title:'أهرامات الجيزة', desc:'إحدى عجائب الدنيا السبع الخالدة تحت شمس مصر.', cat:'historical' },
-    { src:'/images/rosario-janza-69qTN3L5c-unsplash.jpg', title:'أهرامات الجيزة', desc:'مشهد مهيب للأهرامات الخالدة من زاوية ساحرة.', cat:'historical' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'أهرامات الجيزة', desc:'مشهد مهيب للأهرامات الخالدة من زاوية ساحرة.', cat:'historical' },
     { src:'/images/marco-d-abramo-aWx7N6qpZbM-unsplash.jpg', title:'أهرامات الجيزة', desc:'عظمة التاريخ وحضارة تمتد لآلاف السنين.', cat:'historical' },
     { src:'/images/shreyas-nair-AA3QOukE92w-unsplash.jpg', title:'معبد أبو سمبل', desc:'المعابد الصخرية الأسطورية في جنوب مصر.', cat:'historical' },
     { src:'/images/mo-gabrail-iuC3w8mLDCs-unsplash.jpg', title:'معبد دندرة', desc:'معبد أثري فريد بنقوش وأعمدة تحتفظ بألوانها.', cat:'historical' },
     { src:'/images/ahmed-shabana-ADa9bb3tqR4-unsplash.jpg', title:'المعابد الفرعونية بالأقصر', desc:'نقوش وتماثيل تاريخية تحبس الأنفاس.', cat:'historical' },
     { src:'/images/abdullah-helwa-xcSzpi6zbW0-unsplash.jpg', title:'فلوكة النيل في أسوان', desc:'إبحار هادئ بالمراكب الشراعية التقليدية على صفحة النيل.', cat:'historical' },
-    { src:'/images/michael-starkie-l7Wdq5aNLLI-unsplash.jpg', title:'غروب النيل في أسوان', desc:'مشهد الغروب الساحر والسكينة على ضفاف النيل.', cat:'historical' },
-    { src:'/images/gjis-jakobs-LmgBEnYBOtM-unsplash.jpg', title:'نهر النيل العظيم', desc:'رحلة شراعية استرخائية في أحضان الطبيعة المصرية.', cat:'historical' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'غروب النيل في أسوان', desc:'مشهد الغروب الساحر والسكينة على ضفاف النيل.', cat:'historical' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'نهر النيل العظيم', desc:'رحلة شراعية استرخائية في أحضان الطبيعة المصرية.', cat:'historical' },
     { src:'/images/martijn-vonk-jaqKMULkw2M-unsplash.jpg', title:'معبد فيلة', desc:'المعبد الأسطوري الرائع وسط مياه النيل بأسوان.', cat:'historical' },
-    { src:'/images/nathalie-lays-klXlZELq3No-unsplash.jpg', title:'منطاد الأقصر الطائر', desc:'تحليق صباحي ممتع مع شروق الشمس فوق وادي الملوك.', cat:'historical' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'منطاد الأقصر الطائر', desc:'تحليق صباحي ممتع مع شروق الشمس فوق وادي الملوك.', cat:'historical' },
     // Cairo & Nile
-    { src:'/images/jaydee-kerol-IpWl7cc5ag4-unsplash.jpg', title:'كورنيش النيل بالقاهرة', desc:'إطلالات بانورامية خلابة على النيل وأبراج القاهرة.', cat:'cairo' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'كورنيش النيل بالقاهرة', desc:'إطلالات بانورامية خلابة على النيل وأبراج القاهرة.', cat:'cairo' },
     { src:'/images/hatem-ramadan-59RY-ykUIAg-unsplash.jpg', title:'نهر النيل في قلب العاصمة', desc:'شريان الحياة الذي يعبق بالتاريخ والحيوية.', cat:'cairo' },
-    { src:'/images/thales-botelho-de-sousa-MB2eogIiNKw-unsplash.jpg', title:'سوق خان الخليلي التراثي', desc:'أشهر وأعرق الأسواق التاريخية في الشرق الأوسط.', cat:'cairo' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'سوق خان الخليلي التراثي', desc:'أشهر وأعرق الأسواق التاريخية في الشرق الأوسط.', cat:'cairo' },
 
     { src:'/images/johannes-hubner-Ck8sEhD2K4o-unsplash.jpg', title:'كورنيش الإسكندرية', desc:'عروس البحر الأبيض المتوسط بنسماتها العليلة.', cat:'coast' },
     { src:'/images/mohamed-ahmed-hXVQFxodBuY-unsplash.jpg', title:'إطلالة بانورامية من برج القاهرة', desc:'مشهد شامل للقاهرة الكبرى والمعالم المحيطة.', cat:'cairo' },
-    { src:'/images/dmitrii-zhodzishskii-5aEHQbZQ2kU-unsplash.jpg', title:'القاهرة التاريخية والإسلامية', desc:'عمارة إسلامية مذهلة ومساجد تاريخية عريقة.', cat:'cairo' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'القاهرة التاريخية والإسلامية', desc:'عمارة إسلامية مذهلة ومساجد تاريخية عريقة.', cat:'cairo' },
     // Red Sea
-    { src:'/images/kristina-loburets-KIwh5F4eY4-unsplash.jpg', title:'الغوص في البحر الأحمر', desc:'سباحة مع الدلافين وشعاب مرجانية خلابة ملونة.', cat:'redsea' },
-    { src:'/images/nils-Ir0qXcaJfik-unsplash.jpg', title:'شواطئ البحر الأحمر', desc:'رمال ذهبية ومياه فيروزية دافئة مثالية للاستجمام.', cat:'redsea' },
-    { src:'/images/pascal-van-de-vende-l-wPdBmBwyuE-unsplash.jpg', title:'الشعاب المرجانية في الغردقة', desc:'أنقى بيئة بحرية وأجمل محميات مرجانية بالعالم.', cat:'redsea' },
-    { src:'/images/pascal-van-de-vende-I-CNdMGaVEozQ-unsplash.jpg', title:'عالم الأعماق في شرم الشيخ', desc:'تنوع بيولوجي بحري استثنائي ونادر.', cat:'redsea' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'الغوص في البحر الأحمر', desc:'سباحة مع الدلافين وشعاب مرجانية خلابة ملونة.', cat:'redsea' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'شواطئ البحر الأحمر', desc:'رمال ذهبية ومياه فيروزية دافئة مثالية للاستجمام.', cat:'redsea' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'الشعاب المرجانية في الغردقة', desc:'أنقى بيئة بحرية وأجمل محميات مرجانية بالعالم.', cat:'redsea' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'عالم الأعماق في شرم الشيخ', desc:'تنوع بيولوجي بحري استثنائي ونادر.', cat:'redsea' },
     { src:'/images/jean-baptiste-d-fF8JX8lZnTc-unsplash.jpg', title:'منتجعات البحر الأحمر الفاخرة', desc:'أجواء نقاهة واستجمام ملكية على الشاطئ مباشرة.', cat:'redsea' },
     { src:'/images/geoff-trodd-qCkX-fMGziE-unsplash.jpg', title:'محميات الغوص العالمية', desc:'أفضل مواقع الغوص والاسترخاء في العالم.', cat:'redsea' },
-    { src:'/images/geoff-trodd-ovRUj2lZi2l-unsplash.jpg', title:'السلاحف البحرية في مرسى علم', desc:'تجربة سباحة ممتعة وفريدة في الطبيعة العذراء.', cat:'redsea' },
-    { src:'/images/geoff-trodd-7l5PiZ2nK_M-unsplash.jpg', title:'محمية رأس محمد', desc:'جوهرة البحر الأحمر وأروع حدائق المرجان الطبيعية.', cat:'redsea' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'السلاحف البحرية في مرسى علم', desc:'تجربة سباحة ممتعة وفريدة في الطبيعة العذراء.', cat:'redsea' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'محمية رأس محمد', desc:'جوهرة البحر الأحمر وأروع حدائق المرجان الطبيعية.', cat:'redsea' },
     // Coast
-    { src:'/images/dmitrii-zhodzishskii-4-kii4XH-E9XeW-unsplash.jpg', title:'قلعة قايتباي بالإسكندرية', desc:'حصن تاريخي شامخ من القرن الخامس عشر على البحر.', cat:'coast' },
-    { src:'/images/bogdan-kupriets-5_cDWMfmONWs-unsplash.jpg', title:'ميناء الإسكندرية التراثي', desc:'إطلالة بحرية متوسطية ساحرة ومطاعم المأكولات البحرية.', cat:'coast' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'قلعة قايتباي بالإسكندرية', desc:'حصن تاريخي شامخ من القرن الخامس عشر على البحر.', cat:'coast' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'ميناء الإسكندرية التراثي', desc:'إطلالة بحرية متوسطية ساحرة ومطاعم المأكولات البحرية.', cat:'coast' },
     { src:'/images/flo-p-zpmvpEXM_Qc-unsplash.jpg', title:'شواطئ الإسكندرية', desc:'أجواء صيفية ومعمار كلاسيكي تاريخي عريق.', cat:'coast' },
-    { src:'/images/bahaa-mourad-EFtGuBFJ7l0-unsplash.jpg', title:'شاطئ عجيبة في مرسى مطروح', desc:'منظر بانورامي جوي لصخور نحتتها الطبيعة ومياه نقية.', cat:'coast' },
-    { src:'/images/youhana-nassif-9BZVfjEDWvU-unsplash.jpg', title:'خليج عجيبة الفيروزي', desc:'مياه فيروزية شفافة وتدرجات لونية تأسر القلوب.', cat:'coast' }
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'شاطئ عجيبة في مرسى مطروح', desc:'منظر بانورامي جوي لصخور نحتتها الطبيعة ومياه نقية.', cat:'coast' },
+    { src:'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20fill%3D%22%23E8E0D0%22%2F%3E%3C%2Fsvg%3E', title:'خليج عجيبة الفيروزي', desc:'مياه فيروزية شفافة وتدرجات لونية تأسر القلوب.', cat:'coast' }
   ];
 
   const track = document.getElementById('galleryTrack');
@@ -11807,6 +11813,7 @@ summary:focus-visible {
 </div>
 <script id="motionScript">
 document.addEventListener("DOMContentLoaded", function() {
+  document.body.classList.add('js-enabled');
   const reveals = document.querySelectorAll('.reveal, .card, .section-heading, details, .bg-modern-teaser');
   reveals.forEach(el => el.classList.add('fade-in-up'));
 
@@ -11820,6 +11827,32 @@ document.addEventListener("DOMContentLoaded", function() {
   }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
 
   document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+});
+</script>
+<script id="counterScript">
+document.addEventListener("DOMContentLoaded", () => {
+  const counters = document.querySelectorAll('.stat-number');
+  counters.forEach(counter => {
+    const raw = (counter.innerText || '').trim();
+    const numericMatch = raw.match(/^([0-9.]+)(.*)$/);
+    if (!numericMatch) return;
+    const target = parseFloat(numericMatch[1]);
+    const suffix = numericMatch[2];
+    if (isNaN(target)) return;
+
+    let current = 0;
+    const increment = target / 50;
+    const updateCounter = () => {
+      current += increment;
+      if (current < target) {
+        counter.innerText = (target % 1 !== 0 ? current.toFixed(1) : Math.ceil(current)) + suffix;
+        requestAnimationFrame(updateCounter);
+      } else {
+        counter.innerText = target + suffix;
+      }
+    };
+    updateCounter();
+  });
 });
 </script>
 </body>

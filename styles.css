@@ -327,15 +327,15 @@ body::after { display: none !important; } /* Remove any artificial bottom spacer
   .section { padding-top: 5rem !important; padding-bottom: 5rem !important; }
 }
 
-.fade-in-up {
+/* Make sure elements are visible by default, JS will hide them */
+.js-enabled .fade-in-up {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
-.fade-in-up.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.js-enabled .fade-in-up.is-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
 }
 
 .container, .container-narrow, .container-tight {
@@ -355,3 +355,85 @@ h1, h2, h3, h4, p, li {
 /* Final Founder contrast on actual h3; later than section light-text rules */
 .founder-card h3 { color: #F6F3EE !important; }
 section#founder .founder-card h3 { color: #F6F3EE !important; }
+
+/* 1. Force Light text on ALL dark backgrounds */
+[class*="bg-nile-blue"], [class*="bg-slate"], .founder-card, .bg-[#1F2A36], section[style*="background"] {
+  color: #F6F3EE !important;
+}
+[class*="bg-nile-blue"] *, [class*="bg-slate"] *, .founder-card * {
+  color: #F6F3EE !important;
+}
+[class*="bg-nile-blue"] h1, [class*="bg-nile-blue"] h2, [class*="bg-nile-blue"] h3,
+[class*="bg-nile-blue"] strong, [class*="bg-nile-blue"] .eyebrow {
+  color: #E8C88A !important; /* Gold for headers */
+}
+
+/* 2. Force Dark text on Light backgrounds */
+body, .card, .bg-white, .bg-modern-teaser, .decoder-box, .xray-card {
+  color: #1F2A36 !important;
+}
+body h1, body h2, body h3, .card h3 {
+  color: #1F2A36 !important;
+}
+
+/* Scoped Founder readability on the light side; preserve dark card and animated h2 */
+#founder .md\:col-span-3 p, #founder .md\:col-span-3 li,
+#founder .md\:col-span-3 span, #founder .md\:col-span-3 strong,
+#founder .md\:col-span-3 .eyebrow, #founder .md\:col-span-3 h1,
+#founder .md\:col-span-3 h3, #founder .md\:col-span-3 h4 { color: #1F2A36 !important; }
+
+/* Scoped Packages readability on light tier cards */
+.tier-section .eyebrow-light, .tier-section .eyebrow, .tier-section .tier-sub { color: #1F2A36 !important; }
+
+/* 3. Fix Button Typography (Arabic must connect) */
+.btn, button, a.btn {
+  letter-spacing: normal !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+}
+
+/* Conflict resolution: override earlier higher-specificity letter-spacing */
+html body button[class], html body button, html body .btn, html body a.btn, html body .sticky-btn,
+html body .hero-content .btn, html body .hero-content a,
+html body .hero-content .flex.flex-col.sm\:flex-row > a,
+html body #savings .btn-gold, html body #itemized .btn-gold,
+html body #journey .btn-gold:not(#heroMainCta),
+html body #reviews > .container > .text-center > div.flex > a.btn-outline-dark {
+  letter-spacing: normal !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+}
+
+@media (max-width: 767px) {
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    display: block;
+    width: 100%;
+    border: 1px solid rgba(174,145,100,0.2);
+    border-radius: 8px;
+  }
+  html body .table-wrap table {
+    min-width: 600px !important; /* Force table to be wide, allowing smooth scroll */
+  }
+}
+
+/* Preserve intentionally hidden controls after the global button display rule */
+html body button.hidden, html body button[hidden],
+html body .btn.hidden, html body a.btn.hidden { display: none !important; }
+
+/* Preserve original mobile clinic carousel behavior */
+@media (max-width: 768px) {
+  html body button.clinic-nav { display: none !important; }
+}
+
+/* Keep requested reveal timing without weakening reduced-motion preferences */
+@media (prefers-reduced-motion: no-preference) {
+  html body .js-enabled .fade-in-up { transition-duration: 0.8s !important; }
+}
