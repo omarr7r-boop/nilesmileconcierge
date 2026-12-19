@@ -1,55 +1,3 @@
-(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-N68QQVKV');
-
-// ===== EXTRACTED SCRIPT BLOCK =====
-
-window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-
-  // Only load after explicit consent
-  window.loadAnalytics = function(){
-    if (window.__analyticsLoaded) return;
-    window.__analyticsLoaded = true;
-
-    const ga = document.createElement('script');
-    ga.async = true;
-    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-P1DMJ7E22B';
-    document.head.appendChild(ga);
-
-    gtag('js', new Date());
-    gtag('config', 'G-P1DMJ7E22B', { send_page_view: true });
-
-    // Meta Pixel — consent-gated
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2856593904741515');
-    fbq('track', 'PageView');
-    // To re-enable, add a dedicated opt-in toggle in the cookie banner.
-  };
-
-  // Load on return visit if already accepted
-  if (localStorage.getItem('cookiesAccepted') === 'true') {
-    window.loadAnalytics();
-  }
-
-// ===== EXTRACTED SCRIPT BLOCK =====
-
-{
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
-
 // ===== EXTRACTED SCRIPT BLOCK =====
 
 (async function(){
@@ -646,7 +594,10 @@ window.dataLayer = window.dataLayer || [];
     if (!focusables.length) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
+    if (!open.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    } else if (e.shiftKey && document.activeElement === first) {
       e.preventDefault();
       last.focus();
     } else if (!e.shiftKey && document.activeElement === last) {
@@ -815,7 +766,7 @@ window.dataLayer = window.dataLayer || [];
     const items = category === 'all' ? galleryData : galleryData.filter(i => i.cat === category);
     track.innerHTML = items.map(item => `
       <div class="gallery-card">
-        <img src="${item.src}" loading="lazy" alt="${item.title} — ${item.desc}">
+        <img src="${item.src}" loading="lazy" width="320" height="380" alt="${item.title} — ${item.desc}" decoding="async">
         <div class="gallery-card-overlay"></div>
         <div class="gallery-card-text">
           <h3>${item.title}</h3>
@@ -852,15 +803,21 @@ window.dataLayer = window.dataLayer || [];
     lightboxImg.alt = title + ' — ' + desc;
     lightboxTitle.textContent = title;
     lightboxDesc.textContent = desc;
+    lightboxReturnFocus = document.activeElement;
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    var lightboxCloseBtn = document.getElementById('lightboxClose');
+    if (lightboxCloseBtn) lightboxCloseBtn.focus();
   });
 
+  let lightboxReturnFocus = null;
   function closeLightbox(){
+    if (!lightbox.classList.contains('open')) return;
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === 'function') lightboxReturnFocus.focus();
   }
   document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
@@ -1282,9 +1239,9 @@ window.dataLayer = window.dataLayer || [];
       const sliderHTML = `
         <div class="ba-slider-wrap">
           <div class="ba-slider">
-            <img class="ba-after" src="${afterImg}" alt="${altA}">
+            <img class="ba-after" src="${afterImg}" alt="${altA}" width="600" height="600" loading="lazy" decoding="async">
             <div class="ba-before-layer">
-              <img class="ba-before" src="${beforeImg}" alt="${altB}">
+              <img class="ba-before" src="${beforeImg}" alt="${altB}" width="600" height="600" loading="lazy" decoding="async">
             </div>
             <div class="ba-handle">
               <div class="ba-handle-circle">
