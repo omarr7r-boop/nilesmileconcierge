@@ -717,40 +717,40 @@
 (function(){
   const galleryData = [
     // Historical
-    { src:'images/spencer-davis-ONVA6s03hg8-unsplash.jpg', title:'Pyramids of Giza', desc:'The only surviving Ancient Wonder of the World.', cat:'historical' },
-    { src:'images/rosario-janza-69qTN3L5c-unsplash.jpg', title:'Pyramids of Giza', desc:'Majestic view of the ancient pyramids.', cat:'historical' },
-    { src:'images/marco-d-abramo-aWx7N6qpZbM-unsplash.jpg', title:'Pyramids of Giza', desc:'Timeless wonders under the Egyptian sun.', cat:'historical' },
-    { src:'images/shreyas-nair-AA3QOukE92w-unsplash.jpg', title:'Abu Simbel Temple', desc:'The magnificent rock-cut temples of Abu Simbel.', cat:'historical' },
-    { src:'images/mo-gabrail-iuC3w8mLDCs-unsplash.jpg', title:'Dendera Temple', desc:'An ancient Egyptian temple with stunning carvings.', cat:'historical' },
-    { src:'images/ahmed-shabana-ADa9bb3tqR4-unsplash.jpg', title:'Pharaonic Temple', desc:'Ancient carvings and seated statues of gods.', cat:'historical' },
-    { src:'images/abdullah-helwa-xcSzpi6zbW0-unsplash.jpg', title:'Aswan Feluccas', desc:'Traditional feluccas sailing on the Nile.', cat:'historical' },
-    { src:'images/michael-starkie-l7Wdq5aNLLI-unsplash.jpg', title:'Aswan Feluccas', desc:'A serene sunset on the Nile river.', cat:'historical' },
-    { src:'images/gjis-jakobs-LmgBEnYBOtM-unsplash.jpg', title:'Aswan Feluccas', desc:'Sailing on the legendary Nile river.', cat:'historical' },
-    { src:'images/martijn-vonk-jaqKMULkw2M-unsplash.jpg', title:'Philae Temple', desc:'The majestic temple on the Nile in Aswan.', cat:'historical' },
-    { src:'images/nathalie-lays-klXlZELq3No-unsplash.jpg', title:'Hot Air Balloon, Luxor', desc:'Sunrise balloon ride over the Valley of the Kings.', cat:'historical' },
+    { src:'images/spencer-davis-ONVA6s03hg8-unsplash.webp', title:'Pyramids of Giza', desc:'The only surviving Ancient Wonder of the World.', cat:'historical' },
+    { src:'images/rosario-janza-69qT-N3L5sc-unsplash.webp', title:'Pyramids of Giza', desc:'Majestic view of the ancient pyramids.', cat:'historical' },
+    { src:'images/marco-d-abramo-aWx7N6qpZbM-unsplash.webp', title:'Pyramids of Giza', desc:'Timeless wonders under the Egyptian sun.', cat:'historical' },
+    { src:'images/shreyas-nair-AA3QOukE92w-unsplash.webp', title:'Abu Simbel Temple', desc:'The magnificent rock-cut temples of Abu Simbel.', cat:'historical' },
+    { src:'images/mo-gabrail-iuC3w8mLDcs-unsplash.jpg', title:'Dendera Temple', desc:'An ancient Egyptian temple with stunning carvings.', cat:'historical' },
+    { src:'images/ahmed-shabana-ADa9bb3tqR4-unsplash.webp', title:'Pharaonic Temple', desc:'Ancient carvings and seated statues of gods.', cat:'historical' },
+    { src:'images/abdullah-helwa-xcSzpi6zbW0-unsplash.webp', title:'Aswan Feluccas', desc:'Traditional feluccas sailing on the Nile.', cat:'historical' },
+    { src:'images/michael-starkie-I7WdqSaNLII-unsplash.webp', title:'Aswan Feluccas', desc:'A serene sunset on the Nile river.', cat:'historical' },
+    { src:'images/gijs-jakobs-LmqBEnyBOTM-unsplash.webp', title:'Aswan Feluccas', desc:'Sailing on the legendary Nile river.', cat:'historical' },
+    { src:'images/martijn-vonk-jaqKMULkw2M-unsplash.webp', title:'Philae Temple', desc:'The majestic temple on the Nile in Aswan.', cat:'historical' },
+    { src:'images/nathalie-lays-k1XjZELq3No-unsplash.webp', title:'Hot Air Balloon, Luxor', desc:'Sunrise balloon ride over the Valley of the Kings.', cat:'historical' },
     // Cairo & Nile
-    { src:'images/jaydee-kerol-IpWl7cc5ag4-unsplash.jpg', title:'Nile River, Cairo', desc:'Breathtaking views of the Nile in Cairo.', cat:'cairo' },
+    { src:'images/jayde-keroi-lpWl7cc5ag4-unsplash.jpg', title:'Nile River, Cairo', desc:'Breathtaking views of the Nile in Cairo.', cat:'cairo' },
     { src:'images/hatem-ramadan-59RY-ykUIAg-unsplash.jpg', title:'Nile River, Cairo', desc:'The heart of Cairo flowing with history.', cat:'cairo' },
-    { src:'images/thales-botelho-de-sousa-MB2eogIiNKw-unsplash.jpg', title:'Khan el-Khalili', desc:"Cairo's most famous historic bazaar.", cat:'cairo' },
+    { src:'images/thales-botelho-de-sousa-MB2eoqiNKiw-unsplash.jpg', title:'Khan el-Khalili', desc:"Cairo's most famous historic bazaar.", cat:'cairo' },
 
     { src:'images/johannes-hubner-Ck8sEhD2K4o-unsplash.jpg', title:'Alexandria Coast', desc:'Mediterranean shoreline with palm trees.', cat:'coast' },
-    { src:'images/mohamed-ahmed-hXVQFxodBuY-unsplash.jpg', title:'Cairo Cityscape', desc:'View from Cairo Tower.', cat:'cairo' },
-    { src:'images/dmitrii-zhodzishskii-5aEHQbZQ2kU-unsplash.jpg', title:'Islamic Cairo', desc:'Interior of a historic mosque in Islamic Cairo.', cat:'cairo' },
+    { src:'images/mohamed-ahmed-hXVQFxodBuY-unsplash.webp', title:'Cairo Cityscape', desc:'View from Cairo Tower.', cat:'cairo' },
+    { src:'images/dmitrii-zhodzishskii-5aEHOQrb2Qk-unsplash.jpg', title:'Islamic Cairo', desc:'Interior of a historic mosque in Islamic Cairo.', cat:'cairo' },
     // Red Sea
-    { src:'images/kristina-loburets-KIwh5F4eY4-unsplash.jpg', title:'Red Sea Diving', desc:'Diving with dolphins and vibrant marine life.', cat:'redsea' },
-    { src:'images/nils-Ir0qXcaJfik-unsplash.jpg', title:'Red Sea Beach', desc:'Pristine beaches and turquoise waters.', cat:'redsea' },
-    { src:'images/pascal-van-de-vende-l-wPdBmBwyuE-unsplash.jpg', title:'Red Sea Coral Reef', desc:'Vibrant coral reefs in Hurghada &amp; Sharm.', cat:'redsea' },
-    { src:'images/pascal-van-de-vende-I-CNdMGaVEozQ-unsplash.jpg', title:'Red Sea Coral Reef', desc:'Rich underwater ecosystems.', cat:'redsea' },
-    { src:'images/jean-baptiste-d-fF8JX8lZnTc-unsplash.jpg', title:'Red Sea Beach', desc:'Relaxing by the Red Sea.', cat:'redsea' },
-    { src:'images/geoff-trodd-qCkX-fMGziE-unsplash.jpg', title:'Red Sea Coral Reef', desc:'World-class diving spots.', cat:'redsea' },
-    { src:'images/geoff-trodd-ovRUj2lZi2l-unsplash.jpg', title:'Red Sea Sea Turtle', desc:'Swimming with sea turtles.', cat:'redsea' },
-    { src:'images/geoff-trodd-7l5PiZ2nK_M-unsplash.jpg', title:'Ras Mohammed Reef', desc:'Vibrant coral reef at Ras Mohammed.', cat:'redsea' },
+    { src:'images/kristina-loburets-KIlwh5F4eY4-unsplash.jpg', title:'Red Sea Diving', desc:'Diving with dolphins and vibrant marine life.', cat:'redsea' },
+    { src:'images/nils-lr0qXcaJFik-unsplash.jpg', title:'Red Sea Beach', desc:'Pristine beaches and turquoise waters.', cat:'redsea' },
+    { src:'images/pascal-van-de-vendel-wPdbmBwyuEI-unsplash.jpg', title:'Red Sea Coral Reef', desc:'Vibrant coral reefs in Hurghada &amp; Sharm.', cat:'redsea' },
+    { src:'images/pascal-van-de-vendel-CNdMGaVEozQ-unsplash.jpg', title:'Red Sea Coral Reef', desc:'Rich underwater ecosystems.', cat:'redsea' },
+    { src:'images/jean-baptiste-d-FF8JX8lZnTc-unsplash.webp', title:'Red Sea Beach', desc:'Relaxing by the Red Sea.', cat:'redsea' },
+    { src:'images/geoff-trodd-qCkX-fMGziE-unsplash.webp', title:'Red Sea Coral Reef', desc:'World-class diving spots.', cat:'redsea' },
+    { src:'images/geoff-trodd-ovRUj2lZi2I-unsplash.jpg', title:'Red Sea Sea Turtle', desc:'Swimming with sea turtles.', cat:'redsea' },
+    { src:'images/geoff-trodd-7lsPi2Znk_M-unsplash.jpg', title:'Ras Mohammed Reef', desc:'Vibrant coral reef at Ras Mohammed.', cat:'redsea' },
     // Coast
-    { src:'images/dmitrii-zhodzishskii-4-kii4XH-E9XeW-unsplash.jpg', title:'Citadel of Qaitbay', desc:'A 15th-century fortress in Alexandria.', cat:'coast' },
-    { src:'images/bogdan-kupriets-5_cDWMfmONWs-unsplash.jpg', title:'Alexandria Harbor', desc:"Beautiful views of Alexandria's historic harbor.", cat:'coast' },
+    { src:'images/dmitrii-zhodzishskii-4rXHE9XeW_A-unsplash.jpg', title:'Citadel of Qaitbay', desc:'A 15th-century fortress in Alexandria.', cat:'coast' },
+    { src:'images/bogdan-kupriets-5_cDMmfONWs-unsplash.jpg', title:'Alexandria Harbor', desc:"Beautiful views of Alexandria's historic harbor.", cat:'coast' },
     { src:'images/flo-p-zpmvpEXM_Qc-unsplash.jpg', title:'Alexandria Harbor', desc:'The historic harbor of Alexandria.', cat:'coast' },
-    { src:'images/bahaa-mourad-EFtGuBFJ7l0-unsplash.jpg', title:'Agiba Beach', desc:'Stunning aerial view in Marsa Matrouh.', cat:'coast' },
-    { src:'images/youhana-nassif-9BZVfjEDWvU-unsplash.jpg', title:'Agiba Beach', desc:'Crystal clear waters and stunning cliffs.', cat:'coast' }
+    { src:'images/bahaa-mourad-EitGuBFJ7l0-unsplash.jpg', title:'Agiba Beach', desc:'Stunning aerial view in Marsa Matrouh.', cat:'coast' },
+    { src:'images/youhana-nassif-9BZVf-jEDwU-unsplash.jpg', title:'Agiba Beach', desc:'Crystal clear waters and stunning cliffs.', cat:'coast' }
   ];
 
   const track = document.getElementById('galleryTrack');
