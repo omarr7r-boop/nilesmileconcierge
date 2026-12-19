@@ -497,6 +497,25 @@ window.loadAnalytics = function(){
     }
 </script>
 <link rel="stylesheet" href="/styles.css">
+<!-- Phase 23: Speculation Rules — prerender Arabic packages, prefetch same-origin pages -->
+<script type="speculationrules">
+{
+  "prerender": [
+    {
+      "source": "document",
+      "where": { "href_matches": "/ar/packages/*" },
+      "eagerness": "moderate"
+    }
+  ],
+  "prefetch": [
+    {
+      "source": "document",
+      "where": { "href_matches": "/*" },
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div id="top"></div>
