@@ -4752,4 +4752,7 @@ html.dark-mode body a.btn-outline-dark[href="#packages"] {
   border-color: #7D6337 !important;
 }
 
+/* === Phase 20: Results eyebrow WCAG AA on light background === */
+#results .eyebrow { color: #7D6337 !important; }
+
 
