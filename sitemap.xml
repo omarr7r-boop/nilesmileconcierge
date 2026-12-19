@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nilesmileconcierge.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ar/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ar/faq.html"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ar/comfort.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/comfort.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ar/comfort.html"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ar/science.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/science.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ar/science.html"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ar/destination.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/destination.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ar/destination.html"/>
+  </url>
+</urlset>
