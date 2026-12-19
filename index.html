@@ -124,7 +124,7 @@ window.loadAnalytics = function(){
 <meta name="apple-mobile-web-app-title" content="Nile Smile">
 <link rel="manifest" href="site.webmanifest">
 <!-- ═══════════════════ PERFORMANCE ═══════════════════ -->
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Italianno&family=Montserrat:wght@400&family=Playfair+Display:wght@500;600&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Italianno&family=Montserrat:wght@100..900&family=Playfair+Display:wght@400..900&display=optional" rel="stylesheet">
 <link rel="preload" as="image" href="/images/hero-pyramids-768.jpg" media="(max-width: 767px)" imagesrcset="/images/hero-pyramids-480.jpg 480w, /images/hero-pyramids-768.jpg 768w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" href="/images/hero-pyramids-1920.jpg" media="(min-width: 768px)" fetchpriority="high">
 <script type="application/ld+json">
@@ -5754,5 +5754,8 @@ Upload your X-ray. A licensed dentist will review it and send you a <strong>pers
 </nav>
 <script src="extracted-scripts.js?v=20261218" defer="defer"></script>
 <script src="savings-calculator.js?v=20261219" defer></script>
+<script>
+(function(){try{var p=performance;function push(n,v,d){(window.dataLayer=window.dataLayer||[]).push({event:'web_vitals',metric_name:n,metric_value:v,metric_delta:d})}try{var o=new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.entryType==='largest-contentful-paint'){push('LCP',Math.round(e.startTime),Math.round(e.startTime))}if(e.entryType==='layout-shift'&&!e.hadRecentInput){push('CLS',+e.value.toFixed(4),+e.value.toFixed(4))}if(e.entryType==='event'&&e.interactionId){push('INP',Math.round(e.duration),Math.round(e.duration))}})});o.observe({type:'largest-contentful-paint',buffered:true});o.observe({type:'layout-shift',buffered:true});o.observe({type:'event',buffered:true,durationThreshold:40})}catch(_){}}catch(_){}})();
+</script>
 </body>
 </html>
