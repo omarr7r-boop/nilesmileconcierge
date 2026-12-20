@@ -467,25 +467,6 @@ window.dataLayer = window.dataLayer || [];
      Fixes: Header size, iOS zoom, font sizes, RTL issues,
             viewport units, touch-action, dead rules
      ═══════════════════════════════════════════════════════════ -->
-<!-- Phase 23: Speculation Rules — prerender Arabic packages, prefetch same-origin pages -->
-<script type="speculationrules">
-{
-  "prerender": [
-    {
-      "source": "document",
-      "where": { "href_matches": "/ar/packages/*" },
-      "eagerness": "moderate"
-    }
-  ],
-  "prefetch": [
-    {
-      "source": "document",
-      "where": { "href_matches": "/*" },
-      "eagerness": "moderate"
-    }
-  ]
-}
-</script>
 </head>
 <body>
 <header class="site-header theme-light" id="header">

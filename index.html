@@ -125,7 +125,7 @@ window.loadAnalytics = function(){
 <link rel="manifest" href="site.webmanifest">
 <!-- ═══════════════════ PERFORMANCE ═══════════════════ -->
 <link href="https://fonts.googleapis.com/css2?family=Italianno&display=fallback" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Montserrat:wght@400&family=Playfair+Display:wght@500;600&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&family=Montserrat:wght@400&family=Playfair+Display:wght@500;600&display=optional" rel="stylesheet">
 <link rel="preload" as="image" href="/images/hero-pyramids-768.jpg" media="(max-width: 767px)" imagesrcset="/images/hero-pyramids-480.jpg 480w, /images/hero-pyramids-768.jpg 768w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" href="/images/hero-pyramids-1920.jpg" media="(min-width: 768px)" fetchpriority="high">
 <script type="application/ld+json">
@@ -489,34 +489,7 @@ window.loadAnalytics = function(){
       } catch (e) {}
     })();
 </script>
-<script type="importmap">
-{
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
-</script>
 <link rel="stylesheet" href="/styles.css">
-<!-- Phase 23: Speculation Rules — prerender Arabic packages, prefetch same-origin pages -->
-<script type="speculationrules">
-{
-  "prerender": [
-    {
-      "source": "document",
-      "where": { "href_matches": "/ar/packages/*" },
-      "eagerness": "moderate"
-    }
-  ],
-  "prefetch": [
-    {
-      "source": "document",
-      "where": { "href_matches": "/*" },
-      "eagerness": "moderate"
-    }
-  ]
-}
-</script>
 </head>
 <body>
 <div id="top"></div>
