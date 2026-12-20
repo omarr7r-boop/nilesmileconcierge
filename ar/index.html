@@ -72,7 +72,8 @@ window.dataLayer = window.dataLayer || [];
 <!-- Tailwind build output — preload for fastest paint -->
 <link rel="stylesheet" href="/styles.css">
 <!-- Fonts: minimal weights + Arabic Google Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Italianno&family=Playfair+Display:wght@500;600&display=optional" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italianno&display=fallback" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Playfair+Display:wght@500;600&display=optional" rel="stylesheet">
 <!-- Hero image preload — First Contentful Paint faster -->
 <link rel="preload" as="image" href="/images/hero-pyramids-768.jpg" media="(max-width: 767px)" imagesrcset="/images/hero-pyramids-480.jpg 480w, /images/hero-pyramids-768.jpg 768w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" href="/images/hero-pyramids-1920.jpg" media="(min-width: 768px)" fetchpriority="high">
@@ -523,7 +524,7 @@ EN
 <!-- ═══════════════════ HEADER — MODERN 2026 ═══════════════════ -->
 <!-- ═══════════════════ /HEADER ═══════════════════ -->
 <main id="main">
-<section class="hero">
+<section data-surface="dark" class="hero">
 <div class="hero-bg">
 <img src="/images/hero-pyramids-768.jpg" srcset="/images/hero-pyramids-480.jpg 480w, /images/hero-pyramids-768.jpg 768w, /images/hero-pyramids-1280.jpg 1280w, /images/hero-pyramids-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" loading="eager" decoding="async" alt="أهرامات الجيزة في وقت الغروب" id="heroImg"> <div class="hero-overlay"></div>
 </div>
@@ -562,7 +563,7 @@ EN
 </a>
 </section>
 <!-- ═══════════════════ PRICE ANCHOR ═══════════════════ -->
-<section id="price-anchor" class="reveal" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#0A0D10 0%,#1F2A36 50%,#2A3744 100%);color:#fff;padding:5rem 1.25rem">
+<section data-surface="dark" id="price-anchor" class="reveal" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#0A0D10 0%,#1F2A36 50%,#2A3744 100%);color:#fff;padding:5rem 1.25rem">
 <!-- Gold accent top -->
 <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#E8C88A,transparent)" aria-hidden="true"></div>
 <div class="container" style="max-width:72rem;margin:0 auto">
@@ -661,7 +662,7 @@ EN
 </section>
 <!-- ═══════════════════ /PRICE ANCHOR ═══════════════════ -->
 <!-- ═══════════════════ WORLD'S ONLY TOP TIER — NEW ═══════════════════ -->
-<section id="top-tier" class="reveal" style="position:relative;overflow:hidden;background:linear-gradient(160deg,#0A0D10 0%,#1F2A36 45%,#2A3744 100%);color:#fff;padding:5rem 1.25rem">
+<section data-surface="dark" id="top-tier" class="reveal" style="position:relative;overflow:hidden;background:linear-gradient(160deg,#0A0D10 0%,#1F2A36 45%,#2A3744 100%);color:#fff;padding:5rem 1.25rem">
 <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,#E8C88A 30%,#C9A96E 70%,transparent)" aria-hidden="true"></div>
 <div style="position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(232,200,138,.06) 0%,transparent 50%)" aria-hidden="true"></div>
 <div class="container" style="max-width:72rem;margin:0 auto;position:relative;z-index:1">
@@ -802,7 +803,7 @@ EN
 </section>
 <!-- ═══════════════════ /WORLD'S ONLY TOP TIER ═══════════════════ -->
 <!-- ═══════════════════ TRUST STATS ═══════════════════ -->
-<section id="trust-stats" class="section bg-white reveal" style="padding:3.5rem 1.25rem">
+<section data-surface="light" id="trust-stats" class="section bg-white reveal" style="padding:3.5rem 1.25rem">
 <h2 class="sr-only">أرقام وإحصائيات الثقة</h2>
 <div class="container"> <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10 stagger">
 <div class="text-center">
@@ -832,7 +833,7 @@ EN
 </div>
 </div>
 </section>
-<section id="quote-decoder" class="section bg-nile-beige">
+<section data-surface="light" id="quote-decoder" class="section bg-nile-beige">
 <div class="container-narrow">
 <div class="decoder-header">
 <span class="eyebrow">أداة تفاعلية</span>
@@ -886,7 +887,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ TRUST BAR ═══════════════════ -->
-<section id="trust" class="bg-white border-y border-nile-gold/15 py-8">
+<section data-surface="light" id="trust" class="bg-white border-y border-nile-gold/15 py-8">
 <h2 class="sr-only">اعتماداتنا وتراخيصنا الرسمية</h2>
 <div class="container px-5"> <p class="eyebrow text-center mb-6">مراكزنا الشريكة معتمدة ومطابقة لأعلى المعايير العالمية</p>
 <div class="flex flex-wrap justify-center items-center gap-x-10 gap-y-6 md:gap-x-14 opacity-70">
@@ -914,7 +915,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ GLOBAL PATIENTS — WORLD MAP ═══════════════════ -->
-<section id="global-patients" class="section bg-nile-beige reveal">
+<section data-surface="light" id="global-patients" class="section bg-nile-beige reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-10">
 <p class="eyebrow mb-4">مرضانا الكرام من كافة دول الخليج</p>
@@ -1111,7 +1112,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ FOUNDER ═══════════════════ -->
-<section id="founder" class="section reveal">
+<section data-surface="light" id="founder" class="section reveal">
 <div class="container grid grid-cols-1 md:grid-cols-5 gap-12 lg:gap-16 items-center">
 <!-- Founder Identity Card (2/5) -->
 <div class="md:col-span-2 relative max-w-sm mx-auto md:mx-0 w-full">
@@ -1160,7 +1161,7 @@ EN
 </section>
 <!-- Section moved to after Comparison -->
 <!-- ═══════════════════ TEAM ═══════════════════ -->
-<section id="team" class="section bg-white reveal">
+<section data-surface="light" id="team" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-8">
 <p class="eyebrow mb-4">شبكتنا الطبية المعتمدة</p>
@@ -1202,7 +1203,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ ANESTHESIA & IMPLANT OPTIONS ═══════════════════ -->
-<section class="section bg-modern-teaser">
+<section data-surface="light" class="section bg-modern-teaser">
 <div class="container-narrow" style="text-align:center">
 <h2 class="section-heading">راحة المريض</h2>
 <p style="color:#5A6875; margin-bottom: 2rem;">خطوات واضحة وعناية مريحة من بداية الإجراء حتى التعافي.</p>
@@ -1210,7 +1211,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ SCIENCE ═══════════════════ -->
-<section class="section bg-modern-teaser">
+<section data-surface="light" class="section bg-modern-teaser">
 <div class="container-narrow" style="text-align:center">
 <h2 class="section-heading">العلوم والتكنولوجيا</h2>
 <p style="color:#5A6875; margin-bottom: 2rem;">اكتشف كيف نستخدم أحدث تقنيات الزراعة الرقمية.</p>
@@ -1218,7 +1219,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ IMPLANT SYSTEMS — FULL TRANSPARENCY ═══════════════════ -->
-<section id="implant-systems" class="section bg-white reveal">
+<section data-surface="light" id="implant-systems" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-12">
 <p class="eyebrow mb-4">شفافية مطلقة أمامك</p>
@@ -1322,7 +1323,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ TECHNOLOGY STACK — 2026 ═══════════════════ -->
-<section id="technology-stack" class="section bg-nile-beige reveal">
+<section data-surface="light" id="technology-stack" class="section bg-nile-beige reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-10">
 <p class="eyebrow mb-4">التكنولوجيا وراء دقة زراعتك</p>
@@ -1349,7 +1350,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ THE BRUTAL TRUTH ABOUT CHEAP IMPLANTS ═══════════════════ -->
-<section id="brutal-truth" class="section bg-white reveal">
+<section data-surface="light" id="brutal-truth" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-10">
 <p class="eyebrow mb-4" style="color:#C85A5A">الحقيقة المجردة بلا تجميل</p>
@@ -1409,7 +1410,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ SURFACE & MATERIAL — THE DIFFERENCE YOU CAN'T SEE ═══════════════════ -->
-<section id="surface-material" class="section bg-nile-beige reveal">
+<section data-surface="light" id="surface-material" class="section bg-nile-beige reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-10">
 <p class="eyebrow mb-4">علم وهندسة المواد</p>
@@ -1444,7 +1445,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ CLINICAL PROTOCOL — PREHABILITATION & PREVENTION ═══════════════════ -->
-<section id="clinical-protocol" class="section bg-white reveal">
+<section data-surface="light" id="clinical-protocol" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-10">
 <p class="eyebrow mb-4">البروتوكول الطبي الذي تتجاهله أغلب العيادات</p>
@@ -1480,7 +1481,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ THE REAL COST OF CHEAP ═══════════════════ -->
-<section id="cost-of-cheap" class="section bg-white reveal">
+<section data-surface="light" id="cost-of-cheap" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-12">
 <p class="eyebrow mb-4">الحسبة الحقيقية بالأرقام</p>
@@ -1515,7 +1516,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ WARRANTY — WHAT ACTUALLY TRAVELS ═══════════════════ -->
-<section id="warranty-truth" class="section bg-white reveal">
+<section data-surface="light" id="warranty-truth" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-12">
 <p class="eyebrow mb-4">حقيقة الضمان بلا تجميل</p>
@@ -1568,7 +1569,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ DOCTOR CREDENTIALS WALL ═══════════════════ -->
-<section id="doctor-credentials" class="section bg-nile-beige reveal">
+<section data-surface="light" id="doctor-credentials" class="section bg-nile-beige reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-12">
 <p class="eyebrow mb-4">الأطباء خلف ابتسامتك</p>
@@ -1601,7 +1602,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ VERIFY US — CREDENTIALS & DOCUMENTS ═══════════════════ -->
-<section id="verify-us" class="section bg-white reveal">
+<section data-surface="light" id="verify-us" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-10">
 <p class="eyebrow mb-4">لا تأخذ كلامنا على عواهنه.. تحقق بنفسك</p>
@@ -1636,7 +1637,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ BONE GRAFT MATERIALS TABLE ═══════════════════ -->
-<section id="bone-graft" class="section bg-nile-blue text-white reveal">
+<section data-surface="dark" id="bone-graft" class="section bg-nile-blue text-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-12">
 <p class="eyebrow eyebrow-light mb-4">علم وهندسة المواد</p>
@@ -1666,7 +1667,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ CROWN MATERIALS TABLE ═══════════════════ -->
-<section id="crown-materials" class="section bg-white reveal">
+<section data-surface="light" id="crown-materials" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-12">
 <p class="eyebrow mb-4">المواد التعويضية والتجميلية</p>
@@ -1696,7 +1697,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ ORTHODONTICS ═══════════════════ -->
-<section id="orthodontics" class="section bg-nile-beige reveal">
+<section data-surface="light" id="orthodontics" class="section bg-nile-beige reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-12">
 <p class="eyebrow mb-4">تقويم وتجميل الأسنان</p>
@@ -1727,7 +1728,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ TRAVEL & LOGISTICS ═══════════════════ -->
-<section id="travel" class="section bg-white reveal">
+<section data-surface="light" id="travel" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-12">
 <p class="eyebrow mb-4">رحلة ميسرة بلا أي عناء</p>
@@ -1782,7 +1783,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ ACADEMIC PEDIGREE ═══════════════════ -->
-<section id="academic" class="section bg-nile-blue text-white reveal">
+<section data-surface="dark" id="academic" class="section bg-nile-blue text-white reveal">
 <div class="container">
 <div class="text-center mb-12">
 <p class="eyebrow eyebrow-light mb-4">المكانة الأكاديمية الرفيعة</p>
@@ -1809,7 +1810,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ WHY EGYPT ═══════════════════ -->
-<section id="why-egypt" class="section reveal">
+<section data-surface="light" id="why-egypt" class="section reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-12">
 <p class="eyebrow mb-4">الوجهة المثالية</p>
@@ -1854,7 +1855,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ PREMIUM VALUE ═══════════════════ -->
-<section id="why-prices" class="section bg-white reveal">
+<section data-surface="light" id="why-prices" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-14">
 <p class="eyebrow mb-4">القيمة الحقيقية التي تدفع مقابلها</p>
@@ -1893,7 +1894,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ PACKAGES ═══════════════════ -->
-<section id="packages" class="section bg-nile-beige reveal">
+<section data-surface="light" id="packages" class="section bg-nile-beige reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-10">
 <p class="eyebrow mb-4">أسعار شفافة ومحددة — دون أي رسوم خفية</p>
@@ -2642,7 +2643,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ TURKEY RESCUE — NEW STANDALONE SECTION ═══════════════════ -->
-<section id="turkey-rescue" class="section reveal" style="background:linear-gradient(135deg,#0A0D10 0%,#1F2A36 50%,#2A3744 100%);color:#fff;position:relative;overflow:hidden">
+<section data-surface="dark" id="turkey-rescue" class="section reveal" style="background:linear-gradient(135deg,#0A0D10 0%,#1F2A36 50%,#2A3744 100%);color:#fff;position:relative;overflow:hidden">
 <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#E8C88A,transparent)" aria-hidden="true"></div>
 <div class="container" style="max-width:72rem;margin:0 auto">
 <div class="text-center max-w-3xl mx-auto mb-10">
@@ -2753,7 +2754,7 @@ EN
 </section>
 <!-- ═══════════════════ /TURKEY RESCUE ═══════════════════ -->
 <!-- ═══════════════════ COMPARISON — AGGRESSIVE ═══════════════════ -->
-<section id="comparison" class="section reveal" style="background:linear-gradient(180deg,#FBFAF7 0%,#F6F3EE 100%)">
+<section data-surface="light" id="comparison" class="section reveal" style="background:linear-gradient(180deg,#FBFAF7 0%,#F6F3EE 100%)">
 <div class="container">
 <div class="text-center mb-12 max-w-3xl mx-auto">
 <p class="eyebrow mb-4">المقارنة الصريحة والشفافة</p>
@@ -2841,7 +2842,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ /COMPARISON ═══════════════════ -->
-<!-- ═══════════════════ DESTINATION COMPARISON — DEEP DIVE ═══════════════════ --><section class="section bg-modern-teaser">
+<!-- ═══════════════════ DESTINATION COMPARISON — DEEP DIVE ═══════════════════ --><section data-surface="light" class="section bg-modern-teaser">
 <div class="container-narrow" style="text-align:center">
 <h2 class="section-heading">تفاصيل الوجهة</h2>
 <p style="color:#5A6875; margin-bottom: 2rem;">كل تفاصيل القاهرة والإقامة والسفر وتجربة رحلتك العلاجية.</p>
@@ -2849,7 +2850,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ WHO IS THIS FOR ═══════════════════ -->
-<section id="who-for" class="section reveal">
+<section data-surface="light" id="who-for" class="section reveal">
 <div class="container grid grid-cols-1 md:grid-cols-2 gap-8">
 <div class="card card-top-blue p-8">
 <h3 class="text-2xl md:text-3xl font-serif text-nile-blue mb-6">لمن صُممت هذه الخدمة الطبية؟</h3>
@@ -2872,7 +2873,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ HOTEL & CONCIERGE ADD-ONS — SEPARATED ═══════════════════ -->
-<section id="travel-addons" class="section bg-white reveal" style="position:relative">
+<section data-surface="light" id="travel-addons" class="section bg-white reveal" style="position:relative">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-12">
 <p class="eyebrow mb-4">صمّم إقامتك — بأسلوبك وراحتك</p>
@@ -3003,7 +3004,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ PRICE ESTIMATOR ═══════════════════ -->
-<section id="estimator" class="section bg-nile-blue text-white reveal">
+<section data-surface="dark" id="estimator" class="section bg-nile-blue text-white reveal">
 <div class="container-narrow">
 <div class="text-center mb-10">
 <p class="eyebrow eyebrow-light mb-4">حاسبة التكلفة الفورية</p>
@@ -3097,7 +3098,7 @@ EN
 </div>
 </section>
 <script src="/ar/app.js" defer="defer"></script>
-<section id="savings" class="section bg-nile-blue-dark text-white reveal">
+<section data-surface="dark" id="savings" class="section bg-nile-blue-dark text-white reveal">
 <div class="container-narrow">
 <div class="text-center mb-10">
 <p class="eyebrow eyebrow-light mb-4">وفر ميزانيتك بذكاء</p>
@@ -3173,7 +3174,7 @@ EN
 </section>
 <!-- ═══════════════════ /SAVINGS CALCULATOR ═══════════════════ -->
 <!-- ═══════════════════ FULL GUARANTEES ═══════════════════ -->
-<section id="guarantees" class="section bg-nile-blue-dark text-white reveal">
+<section data-surface="dark" id="guarantees" class="section bg-nile-blue-dark text-white reveal">
 <div class="container">
 <div class="text-center mb-12">
 <p class="eyebrow eyebrow-light mb-4">حمايتك وحقوقك أولاً</p>
@@ -3304,7 +3305,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ IMPLANT PASSPORT ═══════════════════ -->
-<section id="implant-passport" class="section bg-white reveal">
+<section data-surface="light" id="implant-passport" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-10">
 <p class="eyebrow mb-4">إثبات الجودة والأمان الطبي</p>
@@ -3327,7 +3328,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ RISKS & COMPLICATIONS ═══════════════════ -->
-<section id="risks" class="section bg-white reveal">
+<section data-surface="light" id="risks" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-12">
 <p class="eyebrow mb-4">الشفافية والأمان الطبي</p>
@@ -3362,7 +3363,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ MEDICAL TRANSPARENCY / REALISTIC EXPECTATIONS ═══════════════════ -->
-<section id="expectations" class="section bg-white reveal">
+<section data-surface="light" id="expectations" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-14">
 <p class="eyebrow mb-4">الشفافية الطبية الكاملة</p>
@@ -3478,7 +3479,7 @@ EN
 </div>
 </section>
 <!-- ═══ Guarantees Tabs Styles + Script ═══ -->
-<section id="payment" class="section bg-nile-beige reveal">
+<section data-surface="light" id="payment" class="section bg-nile-beige reveal">
 <div class="container-narrow">
 <div class="text-center mb-12">
 <p class="eyebrow mb-4">الأمان المالي وحماية أموالك</p>
@@ -3511,7 +3512,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ CLINICAL WORK ═══════════════════ -->
-<section id="results" class="section reveal" style="background:linear-gradient(180deg,#FBFAF7 0%,#F6F3EE 50%,#EDE6DA 100%)">
+<section data-surface="light" id="results" class="section reveal" style="background:linear-gradient(180deg,#FBFAF7 0%,#F6F3EE 50%,#EDE6DA 100%)">
 <div class="container">
 <div class="text-center mb-12 max-w-3xl mx-auto">
 <p class="eyebrow mb-4">من واقع ممارستنا وسجلاتنا الإكلينيكية</p>
@@ -3610,7 +3611,7 @@ EN
 </section>
 <!-- HOW IT WORKS — مدمج في قسم Journey أدناه -->
 <!-- ═══════════════════ PATIENT JOURNEY ═══════════════════ -->
-<section id="journey" class="section bg-white reveal">
+<section data-surface="light" id="journey" class="section bg-white reveal">
 <div class="container">
 <div class="text-center mb-8 max-w-3xl mx-auto">
 <p class="eyebrow mb-4">خطوات رحلتك العلاجية المتكاملة</p>
@@ -3769,7 +3770,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ TREATMENT TIMELINE ═══════════════════ -->
-<section id="timeline" class="section bg-nile-beige reveal">
+<section data-surface="light" id="timeline" class="section bg-nile-beige reveal">
 <div class="container">
 <div class="text-center mb-12 max-w-3xl mx-auto">
 <p class="eyebrow mb-4">جدول رحلتك العلاجية (10 أيام)</p>
@@ -3870,7 +3871,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ RECOVERY TIMELINE ═══════════════════ -->
-<section id="recovery" class="section bg-white reveal">
+<section data-surface="light" id="recovery" class="section bg-white reveal">
 <div class="container">
 <div class="text-center mb-12 max-w-3xl mx-auto">
 <p class="eyebrow mb-4">ماذا تتوقع خلال فترة الشفاء؟</p>
@@ -3923,7 +3924,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ DISCOVER EGYPT ═══════════════════ -->
-<section id="discover-egypt" class="section bg-nile-blue-dark text-white reveal">
+<section data-surface="dark" id="discover-egypt" class="section bg-nile-blue-dark text-white reveal">
 <div class="container">
 <div class="text-center mb-10 max-w-3xl mx-auto">
 <p class="eyebrow eyebrow-light mb-4">استجمام وراحة إلى جانب العلاج</p>
@@ -3951,7 +3952,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ CURATED TOURS ═══════════════════ -->
-<section id="curated-tours" class="section bg-white reveal">
+<section data-surface="light" id="curated-tours" class="section bg-white reveal">
 <div class="container">
 <div class="text-center max-w-3xl mx-auto mb-14">
 <p class="eyebrow mb-4">إضافات سياحية وترفيهية اختيارية</p>
@@ -4042,7 +4043,7 @@ EN
 </div>
 </div>
 <!-- ═══════════════════ LOCATION / MAPS ═══════════════════ -->
-<section id="location" class="section bg-white reveal">
+<section data-surface="light" id="location" class="section bg-white reveal">
 <div class="container">
 <div class="text-center mb-12 max-w-3xl mx-auto">
 <p class="eyebrow mb-4">موقعنا في القاهرة</p>
@@ -4153,7 +4154,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ FOUNDING PATIENTS PROGRAM ═══════════════════ -->
-<section id="reviews" class="section bg-nile-beige reveal">
+<section data-surface="light" id="reviews" class="section bg-nile-beige reveal">
 <div class="container">
 <div class="text-center mb-14 max-w-3xl mx-auto">
 <p class="eyebrow mb-4">برنامج المرضى الأوائل</p>
@@ -4300,7 +4301,7 @@ EN
 </section>
 <!-- ═══════════════════ PATIENT STORIES ═══════════════════ -->
 <!-- ═══════════════════ PATIENT STORIES ═══════════════════ -->
-<section id="patient-stories" class="section bg-nile-beige reveal">
+<section data-surface="light" id="patient-stories" class="section bg-nile-beige reveal">
 <div class="container">
 <div class="pst-head">
 <p class="pst-eyebrow">قصص نجاح حقيقية</p>
@@ -4396,7 +4397,7 @@ EN
 </section>
 <!-- ═══════════════════ /PATIENT STORIES ═══════════════════ -->
 <!-- ═══════════════════ PEACE OF MIND — NEW ═══════════════════ -->
-<section id="peace-of-mind" class="section bg-white reveal">
+<section data-surface="light" id="peace-of-mind" class="section bg-white reveal">
 <div class="container">
 <div class="text-center mb-12 max-w-3xl mx-auto">
 <p class="eyebrow mb-4">ماذا بعد عودتك إلى وطنك؟</p>
@@ -4452,7 +4453,7 @@ EN
 </section>
 <!-- ═══════════════════ /PEACE OF MIND ═══════════════════ -->
 <!-- ═══════════════════ LEGAL FRAMEWORK ═══════════════════ -->
-<section id="legal" class="section bg-nile-blue-dark text-white reveal">
+<section data-surface="dark" id="legal" class="section bg-nile-blue-dark text-white reveal">
 <div class="container-narrow">
 <div class="text-center mb-12">
 <p class="eyebrow eyebrow-light mb-4">الحماية القانونية وحقوق المريض</p>
@@ -4513,7 +4514,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ FAQ ═══════════════════ -->
-<section class="section bg-modern-teaser">
+<section data-surface="light" class="section bg-modern-teaser">
 <div class="container-narrow" style="text-align:center">
 <h2 class="section-heading">الأسئلة الشائعة</h2>
 <p style="color:#5A6875; margin-bottom: 2rem;">كل ما تحتاج معرفته عن زراعة الأسنان في القاهرة.</p>
@@ -4521,7 +4522,7 @@ EN
 </div>
 </section>
 <!-- ═══════════════════ CONSULTATION / LEAD ═══════════════════ -->
-<section id="consult" class="section bg-nile-blue text-white reveal">
+<section data-surface="dark" id="consult" class="section bg-nile-blue text-white reveal">
 <div class="container-narrow text-center">
 <p class="eyebrow eyebrow-light mb-4">التقييم الإكلينيكي والاستشارة المجانية</p>
 <h2 class="mb-4" style="font-size:clamp(1.75rem,4vw,2.5rem)">لست مستعداً للحجز بعد؟<br><span class="italic font-normal gold-text">احصل على تقييم سريري مجاني لأشعتك.</span></h2>
@@ -4658,7 +4659,7 @@ EN
 <p class="xbt-note">بدون أي التزام. سجلاتك سرية ولا يراجعها إلا أطباء مرخصون في مراكزنا الشريكة المعتمدة من GAHAR وISO بالقاهرة.</p>
 </div>
 </section>
-<section id="xray-form" class="section">
+<section data-surface="light" id="xray-form" class="section">
 <div class="container-narrow">
 <div class="xray-card">
 <div class="xray-header">
