@@ -17,6 +17,3 @@ node_modules/
 .DS_Store
 .env
 audit/
-
-# Trae share artifacts
-.trae-html-share-packages/
