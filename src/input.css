@@ -5434,3 +5434,24 @@ span.label-optional {
   border-color: rgba(246, 243, 238, 0.4) !important;
   background: rgba(246, 243, 238, 0.08) !important;
 }
+
+
+/* ===== EN-only contrast fixes (dark #journey + light #results & phone link) ===== */
+
+/* 1) EN dark mode: #journey "Quick 5-Step Overview" button on dark section */
+html[lang="en"].dark-mode body #journey button.btn-gold:not(#heroMainCta),
+html[lang="en"].dark-mode body #journey a.btn-gold:not(#heroMainCta) {
+  color: #E8C88A !important;
+  border-color: rgba(232, 200, 138, 0.55) !important;
+  background: transparent !important;
+}
+
+/* 2) EN light mode: #results beige early-program link (mirrors AR Fix 6) */
+html[lang="en"]:not(.dark-mode) .bg-nile-beige a.text-nile-gold {
+  color: #5A4628 !important;
+}
+
+/* 3) EN light mode: #location contact-card phone link on .bg-nile-blue (#F6F3EE on #4F6070) */
+html[lang="en"]:not(.dark-mode) #location .bg-nile-blue a[href^="tel:"] {
+  color: #F6F3EE !important;
+}
