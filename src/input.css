@@ -5139,3 +5139,8 @@ h4 { font-size: clamp(1rem, 1.2vw, 1.2rem); }
   font-weight: 400;
   font-style: normal;
 }
+
+/* P1-Fast: ensure muted text stays readable on dark surfaces in light mode (WCAG AA 9.80:1 on #1F2A36) */
+[data-surface="dark"] .text-nile-muted {
+  color: #CBD5E1;
+}
