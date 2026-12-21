@@ -5272,3 +5272,11 @@ html.dark-mode #travel-addons h3.text-nile-blue { color: #F6F3EE !important; }
 #founder span, #team span, #quote-decoder .eyebrow, #quote-decoder button, #trust p.eyebrow, #global-patients p.eyebrow { font-size: 12px !important; }
 html.dark-mode #travel-addons h3.text-nile-blue { color: #F6F3EE !important; }
 html.dark-mode #packages .toggle-text { color: #F6F3EE !important; }
+
+/* === P1-A11Y-11: real contrast fixes === */
+#packages > a.btn.btn-gold { background-color: #7A5F32 !important; color: #FFFFFF !important; border-color: #7A5F32 !important; }
+#travel-addons > span.limited-badge, #travel-addons > span.text-xs.px-3 { background-color: #5A4A2A !important; color: #FFFDF9 !important; border-color: #5A4A2A !important; }
+#travel-addons > span#staySavingsBadge { background-color: #047857 !important; color: #FFFFFF !important; }
+html.dark-mode #journey > button.btn.btn-gold { background-color: #E8C88A !important; color: #14181D !important; border-color: #E8C88A !important; }
+html[dir="rtl"] #header > span.logo-concierge, .is-ar #header > span.logo-concierge { color: #E8C88A !important; }
+html.dark-mode[dir="rtl"] #header > span.logo-tagline, html.dark-mode .is-ar #header > span.logo-tagline { color: #E8C88A !important; }
