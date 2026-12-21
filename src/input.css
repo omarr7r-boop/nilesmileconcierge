@@ -128,13 +128,13 @@ html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4 {
   --cream-300:#E0D5C0;
   
   /* Pure */
-  --black-900:#0A0D10;
+  --black-900:#16202A;
   --black-800:#14181D;
 }
 
 /* Footer كامل أسود احترافي */
 footer.bg-nile-blue-dark{
-  background:linear-gradient(180deg,#0A0D10 0%,#14181D 50%,#1F2A36 100%)!important;
+  background:linear-gradient(180deg,#16202A 0%,#14181D 50%,#1F2A36 100%)!important;
 }
 
 /* تدرجات احترافية لكل قسم */
@@ -202,10 +202,10 @@ section[id="science"],section.bg-nile-blue{
   background:linear-gradient(135deg,#1F2A36 0%,#2A3744 100%)!important;
 }
 footer.bg-nile-blue-dark{
-  background:linear-gradient(180deg,#0A0D10 0%,#1F2A36 100%)!important;
+  background:linear-gradient(180deg,#16202A 0%,#1F2A36 100%)!important;
 }
 section.bg-nile-blue-dark{
-  background:linear-gradient(160deg,#0A0D10 0%,#1F2A36 50%,#2A3744 100%)!important;
+  background:linear-gradient(160deg,#16202A 0%,#1F2A36 50%,#2A3744 100%)!important;
 }
 .card:hover{
   transform:translateY(-8px) scale(1.008);
@@ -2506,10 +2506,10 @@ p.text-\[9px\].text-gray-400 { color: #596573; }
 
 /* ═══ DARK MODE — LUXE ═══ */
 html.dark-mode {
-  --slate-900:#0A0D10; --slate-800:#14181D; --slate-700:#1F2A36; --slate-600:#2A3744;
+  --slate-900:#16202A; --slate-800:#14181D; --slate-700:#1F2A36; --slate-600:#2A3744;
   --cream-50:#14181D; --cream-100:#1A1F24; --cream-200:#1F2A36; --cream-300:#2A3744;
 }
-html.dark-mode body { background:#0A0D10; color:#F6F3EE; }
+html.dark-mode body { background:#16202A; color:#F6F3EE; }
 html.dark-mode .site-header { background:rgba(10,13,16,.98); border-bottom-color:rgba(232,200,138,.15); }
 html.dark-mode .site-header.scrolled { background:rgba(10,13,16,.98); }
 
@@ -2528,9 +2528,9 @@ html.dark-mode .modal-content { background:linear-gradient(180deg,#1A1F24,#14181
 html.dark-mode details { background:#14181D; border-color:rgba(232,200,138,.2); }
 html.dark-mode summary { color:#F6F3EE; }
 html.dark-mode details .acc-body { color:#B8C5D1; }
-html.dark-mode .bg-nile-blue, html.dark-mode section#science { background:linear-gradient(135deg,#0A0D10,#1F2A36)!important; }
+html.dark-mode .bg-nile-blue, html.dark-mode section#science { background:linear-gradient(135deg,#16202A,#1F2A36)!important; }
 html.dark-mode .search-modal-box { background:linear-gradient(180deg,#1A1F24,#14181D); }
-html.dark-mode .search-modal-input-wrap { background:#0A0D10; }
+html.dark-mode .search-modal-input-wrap { background:#16202A; }
 html.dark-mode .search-modal-input { color:#F6F3EE; }
 html.dark-mode .search-result-item strong { color:#E8C88A; }
 html.dark-mode .search-result-item span { color:#B8C5D1; }
@@ -3563,7 +3563,7 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
   left:1.5rem;
   z-index:45;
   max-width:22rem;
-  background:linear-gradient(135deg,#0A0D10 0%,#1F2A36 100%);
+  background:linear-gradient(135deg,#16202A 0%,#1F2A36 100%);
   border:1px solid rgba(232,200,138,.35);
   border-radius:6px;
   padding:1rem 1.25rem;
@@ -4617,7 +4617,7 @@ html.dark-mode .bg-nile-beige strong,
 html.dark-mode .bg-nile-gold\/10 span { color: #F6F3EE !important; }
 html.dark-mode .btn-outline-dark,
 html.dark-mode .btn-outline-dark span { color: #E8C88A !important; border-color: #C9A96E !important; }
-html.dark-mode .card .btn-gold { background: linear-gradient(135deg, #C9A96E 0%, #E8C88A 100%) !important; color: #0A0D10 !important; }
+html.dark-mode .card .btn-gold { background: linear-gradient(135deg, #C9A96E 0%, #E8C88A 100%) !important; color: #16202A !important; }
 
 /* Dark mode tables */
 html.dark-mode .implant-tier-table tbody tr.tier-premium { background: rgba(232, 200, 138, 0.14) !important; }
@@ -4683,7 +4683,7 @@ html.dark-mode .brutal-table tbody tr.safe-row { background-color: #162920 !impo
 html.dark-mode section#why-egypt .eyebrow { color: #E8C88A !important; }
 html.dark-mode body .tier-section .card .btn-gold {
   background: linear-gradient(135deg, #C9A96E 0%, #E8C88A 100%) !important;
-  color: #0A0D10 !important;
+  color: #16202A !important;
   border-color: #E8C88A !important;
 }
 html.dark-mode body .tier-section .card .bg-nile-gold\/10,
@@ -4708,7 +4708,7 @@ html.dark-mode body #travel-addons .card a[href*="wa.me"],
 html.dark-mode body #packages .card a.btn-gold,
 html.dark-mode body .card .p-7 a.btn-gold {
   background: linear-gradient(135deg, #C9A96E 0%, #E8C88A 100%) !important;
-  color: #0A0D10 !important;
+  color: #16202A !important;
   border-color: #E8C88A !important;
 }
 html body a.btn-outline-dark[href="#packages"],
@@ -5149,8 +5149,8 @@ h4 { font-size: clamp(1rem, 1.2vw, 1.2rem); }
 
 
 /* === P1-A11Y: theme surface & contrast completion === */
-html.dark-mode { --bg-modern: #0A0D10; --card-bg: #14181D; color-scheme: dark; }
-html.dark-mode, html.dark-mode body { background-color: #0A0D10 !important; color: #F6F3EE; }
+html.dark-mode { --bg-modern: #16202A; --card-bg: #14181D; color-scheme: dark; }
+html.dark-mode, html.dark-mode body { background-color: #16202A !important; color: #F6F3EE; }
 html.dark-mode details { background: #14181D !important; border-color: rgba(232, 200, 138, 0.2) !important; }
 html.dark-mode details summary { color: #F6F3EE !important; }
 html.dark-mode [class*="bg-nile-beige/"] { background-color: rgba(26, 31, 36, 0.85) !important; }
