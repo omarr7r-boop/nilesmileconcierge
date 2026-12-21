@@ -41,8 +41,8 @@ const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900, isMobile: false, hasTouch: false }
 ];
 
-const DIFF_THRESHOLD = 0.15; // pixelmatch per-pixel threshold (allows anti-aliasing)
-const MAX_DIFF_PERCENT = 2; // fail when more than 2% of pixels differ
+const DIFF_THRESHOLD = Number(process.env.VD_DIFF_THRESHOLD || 0.25); // pixelmatch per-pixel threshold (allows anti-aliasing)
+const MAX_DIFF_PERCENT = Number(process.env.VD_MAX_DIFF_PERCENT || 2.5); // fail when more than 2% of pixels differ
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',

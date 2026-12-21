@@ -5267,7 +5267,8 @@ html.dark-mode #journey .btn-gold, html.dark-mode #journey button.btn-gold { bac
 html.dark-mode #travel-addons .limited-badge { background-color: #2A251B !important; color: #F7E3B5 !important; border-color: rgba(232,200,138,0.45) !important; }
 html.dark-mode #travel-addons h3.text-nile-blue { color: #F6F3EE !important; }
 
-
-/* === P1-A11Y-9: badges & remaining small labels === */
-.implant-badge, #founder span, #team span, #quote-decoder .eyebrow, #quote-decoder button, #trust p.eyebrow, #global-patients p.eyebrow { font-size: 12px !important; }
+/* === P1-A11Y-10: balanced implant badge font + remaining notes === */
+.implant-badge { font-size: 10.5px !important; line-height: 1.2 !important; letter-spacing: 0.02em; padding-left: 8px !important; padding-right: 8px !important; }
+#founder span, #team span, #quote-decoder .eyebrow, #quote-decoder button, #trust p.eyebrow, #global-patients p.eyebrow { font-size: 12px !important; }
 html.dark-mode #travel-addons h3.text-nile-blue { color: #F6F3EE !important; }
+html.dark-mode #packages .toggle-text { color: #F6F3EE !important; }
