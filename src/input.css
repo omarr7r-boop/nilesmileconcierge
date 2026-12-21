@@ -5280,3 +5280,56 @@ html.dark-mode #packages .toggle-text { color: #F6F3EE !important; }
 html.dark-mode #journey > button.btn.btn-gold { background-color: #E8C88A !important; color: #14181D !important; border-color: #E8C88A !important; }
 html[dir="rtl"] #header > span.logo-concierge, .is-ar #header > span.logo-concierge { color: #E8C88A !important; }
 html.dark-mode[dir="rtl"] #header > span.logo-tagline, html.dark-mode .is-ar #header > span.logo-tagline { color: #E8C88A !important; }
+
+
+/* ===== P0 CSS Block — affects AR + EN ===== */
+
+/* Fix 1: kill content-visibility (white gap on iPhone Safari) */
+main > section {
+  content-visibility: visible !important;
+  contain-intrinsic-size: none !important;
+}
+
+/* Fix 3: mobile header — compact, no logo overlap */
+@media (max-width: 767px) {
+  .logo { min-width: 0; }
+  .logo-script {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .logo-tagline { display: none; }
+  .logo-concierge { font-size: 0.62rem; }
+  .header-actions { gap: 0.35rem; }
+  .header-actions .icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 0.65rem;
+  }
+  .header-cta {
+    font-size: 0.65rem;
+    padding: 0.55rem 0.75rem;
+    letter-spacing: 0;
+  }
+}
+
+/* Fix 4: form controls in dark sections */
+[data-surface="dark"] select,
+[data-surface="dark"] input,
+[data-surface="dark"] textarea {
+  color-scheme: dark;
+  background: rgba(42, 55, 68, 0.6);
+  color: #F6F3EE;
+  border-color: rgba(232, 200, 138, 0.35);
+}
+[data-surface="dark"] select option {
+  background: #1F2A36;
+  color: #F6F3EE;
+}
+[data-surface="dark"] select:focus,
+[data-surface="dark"] input:focus,
+[data-surface="dark"] textarea:focus {
+  outline: 2px solid #E8C88A;
+  outline-offset: 2px;
+}
