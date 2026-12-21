@@ -24,7 +24,7 @@ window.dataLayer = window.dataLayer || [];
     var b = document.getElementById('cookieBanner');
     if (b) b.classList.add('hidden');
     document.body.classList.remove('has-cookie-banner');
-    if (window.loadAnalytics) window.loadAnalytics();
+    if (window.loadAllConsent) window.loadAllConsent();
   };
 </script>
 <!-- End Google Consent Mode v2 -->
@@ -87,18 +87,20 @@ window.dataLayer = window.dataLayer || [];
   window.loadAnalytics = function(){
     if (window.__analyticsLoaded) return;
     window.__analyticsLoaded = true;
-    gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    gtag('consent','update',{analytics_storage:'granted'});
     if (window.loadGTM) window.loadGTM();
-
-    const ga = document.createElement('script');
+    var ga = document.createElement('script');
     ga.async = true;
     ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-P1DMJ7E22B';
     document.head.appendChild(ga);
-
     gtag('js', new Date());
     gtag('config', 'G-P1DMJ7E22B', { send_page_view: true });
+  };
 
-    // Meta Pixel — consent-gated
+window.loadMarketing = function(){
+    if (window.__marketingLoaded) return;
+    window.__marketingLoaded = true;
+    gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -109,13 +111,15 @@ window.dataLayer = window.dataLayer || [];
     'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', '2856593904741515');
     fbq('track', 'PageView');
-    // To re-enable, add a dedicated opt-in toggle in the cookie banner.
+  };
+
+window.loadAllConsent = function(){
+    if (window.loadAnalytics) window.loadAnalytics();
+    if (window.loadMarketing) window.loadMarketing();
   };
 
   // Load on return visit if already accepted
-  if (localStorage.getItem('cookiesAccepted') === 'true') {
-    window.loadAnalytics();
-  }
+  if (localStorage.getItem('cookiesAccepted') === 'true') { window.loadAllConsent(); }
 </script>
 <!-- ═══════════════════ CRITICAL CSS ═══════════════════ -->
 <!-- ═══════════ TAILWIND — BUILD TIME (Production) ═══════════ -->
