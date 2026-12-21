@@ -5406,14 +5406,14 @@ div[class*="bg-gray-50"] span.text-gray-400 {
   color: #6B7280 !important;
 }
 
-/* Fix 6: early-program link a.text-nile-gold on bg-nile-beige */
-.bg-nile-beige a.text-nile-gold,
-.bg-nile-beige .text-nile-gold {
+/* Fix 6 (narrow) — AR early-program link ONLY (avoid EN side effect) */
+html[lang="ar"] .bg-nile-beige a.text-nile-gold,
+html[lang="ar"] .bg-nile-beige a.inline-flex.text-nile-gold {
   color: #5A4628 !important;
 }
 
-/* Fix 7: .card-top-gold "20%" text-nile-gold on white (30px large text needs 3.0) */
-.card.card-top-gold .text-nile-gold {
+/* Fix 7 (narrow) — beat #reviews specificity + light mode only */
+html:not(.dark-mode) body section#reviews .card.card-top-gold .text-nile-gold.font-serif {
   color: #8A7248 !important;
 }
 
