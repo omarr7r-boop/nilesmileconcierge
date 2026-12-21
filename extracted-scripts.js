@@ -2260,3 +2260,14 @@ document.addEventListener('click', function(e) {
   }
   btn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
 });
+
+/* P0-8 Header scrolled state (EN) */
+window.addEventListener('scroll', function() {
+  var header = document.getElementById('header');
+  if (!header) return;
+  if (window.scrollY > 60) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+}, { passive: true });

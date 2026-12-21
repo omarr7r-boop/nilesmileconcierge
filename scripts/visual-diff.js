@@ -23,6 +23,7 @@ const PORT = Number(process.env.VISUAL_PORT || 8771);
 const BASELINE_DIR = path.join(__dirname, 'baseline');
 const DIFF_DIR = path.join(__dirname, 'diffs');
 const SAVE_BASELINE = process.argv.includes('--save-baseline');
+const DOM_ONLY = process.argv.includes('--dom-only');
 
 const CHROME_PATH =
   process.env.CHROME_PATH ||
@@ -145,7 +146,9 @@ async function ensureServer() {
   }
 }
 
-async function capturePage(browser, pagePath, viewport) {
+async function capturePage(browser, pagePath, viewport, options = {}) {
+  const wantAudit = options.audit === true;
+  const wantScreenshot = options.screenshot !== false;
   const context = await browser.createBrowserContext();
   try {
     const page = await context.newPage();
@@ -207,25 +210,30 @@ async function capturePage(browser, pagePath, viewport) {
     });
 
     // Freeze animations/transitions so screenshots are deterministic.
-    await page.addStyleTag({
-      content: [
-        '*, *::before, *::after {',
-        '  animation: none !important;',
-        '  transition: none !important;',
-        '  scroll-behavior: auto !important;',
-        '  caret-color: transparent !important;',
-        '}',
-        'html, body { scroll-behavior: auto !important; }',
-        // ar/app.js tags sections/details/cards with .fade-in-up (opacity:0 until
-        // IntersectionObserver adds .is-visible). Force them visible so capture
-        // does not depend on observer timing and no blocks render blank.
-        '.fade-in-up, .reveal, .stagger > * { opacity: 1 !important; transform: none !important; }',
-        // content-visibility:auto sections render as 800px placeholders until
-        // scrolled into view, which leaves blank bands in fullPage screenshots
-        // and hides regressions inside them. Force full rendering for capture.
-        'main > section { content-visibility: visible !important; contain-intrinsic-size: none !important; }'
-      ].join('\n')
-    });
+    // Injected with a known id so the DOM audit (A6) can temporarily disable
+    // it to observe the page's real content-visibility rules.
+    await page.evaluate((css) => {
+      const style = document.createElement('style');
+      style.id = 'vd-freeze-style';
+      style.textContent = css;
+      document.head.appendChild(style);
+    }, [
+      '*, *::before, *::after {',
+      '  animation: none !important;',
+      '  transition: none !important;',
+      '  scroll-behavior: auto !important;',
+      '  caret-color: transparent !important;',
+      '}',
+      'html, body { scroll-behavior: auto !important; }',
+      // ar/app.js tags sections/details/cards with .fade-in-up (opacity:0 until
+      // IntersectionObserver adds .is-visible). Force them visible so capture
+      // does not depend on observer timing and no blocks render blank.
+      '.fade-in-up, .reveal, .stagger > * { opacity: 1 !important; transform: none !important; }',
+      // content-visibility:auto sections render as 800px placeholders until
+      // scrolled into view, which leaves blank bands in fullPage screenshots
+      // and hides regressions inside them. Force full rendering for capture.
+      'main > section { content-visibility: visible !important; contain-intrinsic-size: none !important; }'
+    ].join('\n'));
 
     // Scroll through the page to trigger IntersectionObserver reveals and lazy images.
     await page.evaluate(async () => {
@@ -260,11 +268,277 @@ async function capturePage(browser, pagePath, viewport) {
 
     await new Promise((r) => setTimeout(r, 400));
 
-    const shot = await page.screenshot({ fullPage: true, type: 'png' });
-    return Buffer.from(shot);
+    // DOM assertions (A1–A6 + contrast) — evaluated on the settled page.
+    let audit = null;
+    if (wantAudit) {
+      audit = await page.evaluate(runDomAuditInPage);
+    }
+
+    let buf = null;
+    if (wantScreenshot) {
+      const shot = await page.screenshot({ fullPage: true, type: 'png' });
+      buf = Buffer.from(shot);
+    }
+    return { buffer: buf, audit };
   } finally {
     await context.close().catch(() => {});
   }
+}
+
+/**
+ * In-page DOM audit. Runs inside the browser via page.evaluate, so it must be
+ * self-contained (no references to Node-side variables).
+ *
+ * Assertions:
+ *   A1  .logo-script / .logo-concierge must not overlap (header logo)
+ *   A2  #header stays at viewport top 0 after scrollTo(0, 500)
+ *   A3  no [data-surface="dark"] element has #0A0D10 in its background
+ *   A4  no horizontal overflow (scrollWidth <= innerWidth + 1)
+ *   A5  every <img> has width + height attributes
+ *   A6  no <section> has content-visibility: auto
+ *   CONTRAST  text contrast (WCAG AA); gradient-clipped text is skipped
+ */
+async function runDomAuditInPage() {
+  const results = [];
+  const add = (id, name, status, detail) => results.push({ id, name, status, detail });
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const labelOf = (el) => {
+    if (!el) return '(none)';
+    let s = el.tagName.toLowerCase();
+    if (el.id) s += '#' + el.id;
+    const cls = typeof el.className === 'string' ? el.className.trim() : '';
+    if (cls) s += '.' + cls.split(/\s+/).slice(0, 2).join('.');
+    return s;
+  };
+
+  // A1 — logo script / concierge overlap
+  try {
+    const scope = document.querySelector('#header') || document;
+    const a = scope.querySelector('.logo-script');
+    const b = scope.querySelector('.logo-concierge');
+    if (!a || !b) {
+      add('A1', 'logo script/concierge no overlap', 'SKIP',
+        'missing element(s): .logo-script=' + !!a + ', .logo-concierge=' + !!b);
+    } else {
+      const ra = a.getBoundingClientRect();
+      const rb = b.getBoundingClientRect();
+      const overlap = !(ra.right <= rb.left || rb.right <= ra.left || ra.bottom <= rb.top || rb.bottom <= ra.top);
+      const fmt = (r) => `[${r.left.toFixed(1)},${r.top.toFixed(1)}-${r.right.toFixed(1)},${r.bottom.toFixed(1)}]`;
+      add('A1', 'logo script/concierge no overlap', overlap ? 'FAIL' : 'PASS',
+        `.logo-script ${fmt(ra)} vs .logo-concierge ${fmt(rb)} -> ${overlap ? 'OVERLAP' : 'no overlap'}`);
+    }
+  } catch (e) {
+    add('A1', 'logo script/concierge no overlap', 'FAIL', 'error: ' + e.message);
+  }
+
+  // A2 — header sticky at viewport top 0 after scrolling
+  try {
+    const header = document.querySelector('#header');
+    if (!header) {
+      add('A2', 'header sticky at top 0 after scrollTo(0,500)', 'SKIP', '#header not found');
+    } else {
+      window.scrollTo(0, 500);
+      await sleep(150);
+      const rect = header.getBoundingClientRect();
+      const sy = window.scrollY;
+      const top = rect.top;
+      window.scrollTo(0, 0);
+      await sleep(150);
+      const pass = Math.abs(top) <= 0.5;
+      add('A2', 'header sticky at top 0 after scrollTo(0,500)', pass ? 'PASS' : 'FAIL',
+        `scrollY=${sy}, header.getBoundingClientRect().top=${top.toFixed(2)}px, position=${getComputedStyle(header).position}`);
+    }
+  } catch (e) {
+    add('A2', 'header sticky at top 0 after scrollTo(0,500)', 'FAIL', 'error: ' + e.message);
+  }
+
+  // A3 — dark surfaces must not use #0A0D10 backgrounds
+  try {
+    const els = Array.from(document.querySelectorAll('[data-surface="dark"]'));
+    const bad = [];
+    for (const el of els) {
+      const cs = getComputedStyle(el);
+      const blob = [cs.backgroundColor || '', cs.backgroundImage || '', el.getAttribute('style') || ''].join(' ').toLowerCase();
+      const hit = blob.indexOf('#0a0d10') !== -1 || /rgba?\(\s*10\s*,\s*13\s*,\s*16\b/.test(blob);
+      if (hit) bad.push(labelOf(el));
+    }
+    if (!els.length) {
+      add('A3', 'no #0A0D10 background on [data-surface="dark"]', 'SKIP', 'no [data-surface="dark"] elements on page');
+    } else {
+      add('A3', 'no #0A0D10 background on [data-surface="dark"]', bad.length ? 'FAIL' : 'PASS',
+        `${els.length} dark element(s) checked; ${bad.length} with #0A0D10 background` + (bad.length ? ': ' + bad.slice(0, 5).join(', ') : ''));
+    }
+  } catch (e) {
+    add('A3', 'no #0A0D10 background on [data-surface="dark"]', 'FAIL', 'error: ' + e.message);
+  }
+
+  // A4 — horizontal overflow
+  try {
+    const sw = document.documentElement.scrollWidth;
+    const iw = window.innerWidth;
+    add('A4', 'no horizontal overflow', sw <= iw + 1 ? 'PASS' : 'FAIL',
+      `documentElement.scrollWidth=${sw}px, window.innerWidth=${iw}px`);
+  } catch (e) {
+    add('A4', 'no horizontal overflow', 'FAIL', 'error: ' + e.message);
+  }
+
+  // A5 — every <img> has width and height attributes
+  try {
+    const imgs = Array.from(document.querySelectorAll('img'));
+    const missing = imgs.filter((img) => {
+      const w = (img.getAttribute('width') || '').trim();
+      const h = (img.getAttribute('height') || '').trim();
+      return !w || !h;
+    });
+    add('A5', 'every <img> has width and height attributes', missing.length ? 'FAIL' : 'PASS',
+      `${imgs.length} <img> checked; ${missing.length} missing width/height` +
+      (missing.length ? ': ' + missing.slice(0, 5).map((i) => i.getAttribute('src') || '(no src)').join(', ') : ''));
+  } catch (e) {
+    add('A5', 'every <img> has width and height attributes', 'FAIL', 'error: ' + e.message);
+  }
+
+  // A6 — no section with content-visibility: auto (observe real page CSS by
+  // temporarily disabling the capture-only freeze style)
+  try {
+    const style = document.getElementById('vd-freeze-style');
+    const prev = style ? style.disabled : false;
+    if (style) style.disabled = true;
+    const sections = Array.from(document.querySelectorAll('section'));
+    const bad = [];
+    for (const s of sections) {
+      if (getComputedStyle(s).contentVisibility === 'auto') bad.push(labelOf(s));
+    }
+    if (style) style.disabled = prev;
+    add('A6', 'no section with content-visibility:auto', bad.length ? 'FAIL' : 'PASS',
+      `${sections.length} section(s) checked; ${bad.length} with content-visibility:auto` + (bad.length ? ': ' + bad.slice(0, 5).join(', ') : ''));
+  } catch (e) {
+    add('A6', 'no section with content-visibility:auto', 'FAIL', 'error: ' + e.message);
+  }
+
+  // CONTRAST — WCAG AA text contrast; skip gradient-clipped (.gold-text) text
+  try {
+    const parse = (str) => {
+      if (!str) return null;
+      const m = String(str).match(/rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?\s*\)/i);
+      if (!m) return null;
+      return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+    };
+    const channel = (v) => {
+      v = v / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    };
+    const luminance = (c) => 0.2126 * channel(c.r) + 0.7152 * channel(c.g) + 0.0722 * channel(c.b);
+    const ratioOf = (c1, c2) => {
+      const l1 = luminance(c1);
+      const l2 = luminance(c2);
+      const hi = Math.max(l1, l2);
+      const lo = Math.min(l1, l2);
+      return (hi + 0.05) / (lo + 0.05);
+    };
+    const SKIP_TAGS = /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE|META|LINK|HEAD|BR|HR|IMG|PICTURE|SOURCE|VIDEO|AUDIO|IFRAME|CANVAS|OBJECT|EMBED|INPUT|SELECT|TEXTAREA|OPTION)$/;
+    const elements = document.body ? Array.from(document.body.querySelectorAll('*')) : [];
+    let checked = 0;
+    let skippedGradient = 0;
+    let skippedBg = 0;
+    const violations = [];
+    for (const el of elements) {
+      if (SKIP_TAGS.test(el.tagName)) continue;
+      if (el.closest && el.closest('svg')) continue;
+      let hasText = false;
+      for (const n of el.childNodes) {
+        if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim().length > 0) { hasText = true; break; }
+      }
+      if (!hasText) continue;
+      let visible = true;
+      try {
+        if (typeof el.checkVisibility === 'function') {
+          visible = el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+        } else {
+          const r0 = el.getBoundingClientRect();
+          const cs0 = getComputedStyle(el);
+          visible = r0.width > 0 && r0.height > 0 && cs0.visibility !== 'hidden' && cs0.display !== 'none';
+        }
+      } catch (e) { visible = true; }
+      if (!visible) continue;
+      const cs = getComputedStyle(el);
+      // Task 3: gradient-clipped text (.gold-text) is not a solid color — skip it.
+      // Note: computed -webkit-text-fill-color is serialized as rgba(0, 0, 0, 0)
+      // for `transparent`, so accept both representations.
+      const fillParsed = parse(cs.webkitTextFillColor);
+      const fillTransparent = cs.webkitTextFillColor === 'transparent' || (fillParsed && fillParsed.a === 0);
+      const clipText = cs.backgroundClip === 'text' || cs.webkitBackgroundClip === 'text';
+      if (fillTransparent && clipText) {
+        skippedGradient++;
+        continue;
+      }
+      const fgRaw = parse(cs.color);
+      if (!fgRaw || fgRaw.a === 0) continue;
+      // Composite the ancestor background colors root -> element.
+      const chain = [];
+      for (let n = el; n && n.nodeType === 1; n = n.parentElement) chain.push(n);
+      chain.reverse();
+      let bg = { r: 255, g: 255, b: 255 };
+      let imageVisible = false;
+      for (const n of chain) {
+        const ncs = getComputedStyle(n);
+        const hasImg = !!(ncs.backgroundImage && ncs.backgroundImage !== 'none');
+        if (hasImg) imageVisible = true;
+        const c = parse(ncs.backgroundColor);
+        if (c && c.a > 0) {
+          if (c.a >= 0.999) {
+            bg = { r: c.r, g: c.g, b: c.b };
+            if (!hasImg) imageVisible = false;
+          } else {
+            bg = {
+              r: c.r * c.a + bg.r * (1 - c.a),
+              g: c.g * c.a + bg.g * (1 - c.a),
+              b: c.b * c.a + bg.b * (1 - c.a)
+            };
+          }
+        }
+      }
+      // Background image/gradient => effective color is ambiguous; skip.
+      if (imageVisible) { skippedBg++; continue; }
+      const fg = {
+        r: fgRaw.r * fgRaw.a + bg.r * (1 - fgRaw.a),
+        g: fgRaw.g * fgRaw.a + bg.g * (1 - fgRaw.a),
+        b: fgRaw.b * fgRaw.a + bg.b * (1 - fgRaw.a)
+      };
+      const ratio = ratioOf(fg, bg);
+      const fontSize = parseFloat(cs.fontSize) || 16;
+      const fw = cs.fontWeight;
+      const weight = fw === 'bold' || fw === 'bolder' ? 700 : (parseInt(fw, 10) || 400);
+      const large = fontSize >= 24 || (fontSize >= 18.66 && weight >= 700);
+      const threshold = large ? 3 : 4.5;
+      checked++;
+      if (ratio < threshold - 0.01) {
+        const text = Array.from(el.childNodes)
+          .filter((n) => n.nodeType === 3)
+          .map((n) => n.nodeValue.trim())
+          .join(' ')
+          .replace(/\s+/g, ' ')
+          .slice(0, 40);
+        violations.push({
+          el: labelOf(el),
+          text,
+          ratio: +ratio.toFixed(2),
+          need: threshold,
+          font: `${fontSize}px/${weight}`,
+          fg: cs.color,
+          bg: `rgb(${Math.round(bg.r)}, ${Math.round(bg.g)}, ${Math.round(bg.b)})`
+        });
+      }
+    }
+    const detail = `${checked} text element(s) checked; ${skippedGradient} gradient-clipped skipped; ${skippedBg} over image/gradient backgrounds skipped; ${violations.length} below WCAG AA`;
+    add('CONTRAST', 'text contrast WCAG AA (gradient-clipped text skipped)', violations.length ? 'FAIL' : 'PASS',
+      detail + (violations.length
+        ? ' | ' + violations.slice(0, 6).map((v) => `${v.el} "${v.text}" ${v.ratio}:1 < ${v.need}:1 (${v.font}, ${v.fg} on ${v.bg})`).join(' ; ')
+        : ''));
+  } catch (e) {
+    add('CONTRAST', 'text contrast WCAG AA (gradient-clipped text skipped)', 'FAIL', 'error: ' + e.message);
+  }
+
+  return { assertions: results };
 }
 
 function formatBytes(n) {
@@ -284,6 +558,56 @@ function printTable(rows) {
   console.log(widths.map((w) => '-'.repeat(w)).join('-+-'));
   for (const r of rows) {
     console.log(line([r.page, r.viewport, formatBytes(r.baselineBytes), formatBytes(r.currentBytes), r.diffPercent == null ? '-' : r.diffPercent.toFixed(3) + '%', r.status]));
+  }
+}
+
+function printDomAudit(rows) {
+  if (!rows.length) return;
+  const ids = rows[0].audit.assertions.map((a) => a.id);
+  const headers = ['page', 'viewport', ...ids, 'DOM'];
+  const widths = headers.map((h) => h.length);
+  const tableRows = rows.map((r) => {
+    const vals = [
+      r.page,
+      r.viewport,
+      ...r.audit.assertions.map((a) => a.status),
+      r.audit.assertions.some((a) => a.status === 'FAIL') ? 'FAIL' : 'PASS'
+    ];
+    vals.forEach((v, i) => { widths[i] = Math.max(widths[i], String(v).length); });
+    return vals;
+  });
+  console.log('');
+  console.log('DOM assertions:');
+  const line = (vals) => vals.map((v, i) => String(v).padEnd(widths[i])).join(' | ');
+  console.log(line(headers));
+  console.log(widths.map((w) => '-'.repeat(w)).join('-+-'));
+  for (const vals of tableRows) console.log(line(vals));
+
+  const details = [];
+  for (const r of rows) {
+    for (const a of r.audit.assertions) {
+      if (a.status !== 'PASS') {
+        details.push(`  [${a.status}] ${r.page} @ ${r.viewport} ${a.id}: ${a.detail}`);
+      }
+    }
+  }
+  if (details.length) {
+    console.log('DOM assertion details (non-PASS):');
+    for (const d of details) console.log(d);
+  }
+
+  const pageLabels = [];
+  for (const r of rows) if (!pageLabels.includes(r.page)) pageLabels.push(r.page);
+  console.log('DOM per page:');
+  for (const label of pageLabels) {
+    const failing = [];
+    for (const r of rows) {
+      if (r.page !== label) continue;
+      for (const a of r.audit.assertions) {
+        if (a.status === 'FAIL' && !failing.includes(a.id)) failing.push(a.id);
+      }
+    }
+    console.log(`  ${label}: ${failing.length ? 'FAIL (' + failing.join(', ') + ')' : 'PASS'}`);
   }
 }
 
@@ -339,7 +663,7 @@ async function main() {
     if (SAVE_BASELINE) {
       const saved = [];
       for (const job of jobs) {
-        const buf = await capturePage(browser, job.page.path, job.viewport);
+        const { buffer: buf } = await capturePage(browser, job.page.path, job.viewport, { audit: false, screenshot: true });
         const outPath = path.join(BASELINE_DIR, `${job.slug}.png`);
         fs.writeFileSync(outPath, buf);
         saved.push({ file: `scripts/baseline/${job.slug}.png`, bytes: buf.length });
@@ -354,10 +678,21 @@ async function main() {
     }
 
     const rows = [];
+    const auditRows = [];
     let anyFail = false;
+    let anyAuditFail = false;
     for (const job of jobs) {
+      const { buffer: currentBuf, audit } = await capturePage(browser, job.page.path, job.viewport, {
+        audit: true,
+        screenshot: !DOM_ONLY
+      });
+      const viewportLabel = `${job.viewport.width}x${job.viewport.height}`;
+      auditRows.push({ page: job.page.label, viewport: viewportLabel, audit });
+      if (audit && audit.assertions.some((a) => a.status === 'FAIL')) anyAuditFail = true;
+
+      if (DOM_ONLY) continue;
+
       const baselinePath = path.join(BASELINE_DIR, `${job.slug}.png`);
-      const currentBuf = await capturePage(browser, job.page.path, job.viewport);
 
       if (!fs.existsSync(baselinePath)) {
         rows.push({
@@ -437,14 +772,31 @@ async function main() {
       rows.push(row);
     }
 
+    if (DOM_ONLY) {
+      printDomAudit(auditRows);
+      console.log('');
+      if (anyAuditFail) {
+        console.log('RESULT: FAIL — DOM assertions failed.');
+        process.exitCode = 1;
+      } else {
+        console.log('RESULT: PASS — all DOM assertions passed.');
+        process.exitCode = 0;
+      }
+      return;
+    }
+
     console.log('');
     printTable(rows);
+    printDomAudit(auditRows);
     console.log('');
-    if (anyFail) {
-      console.log('RESULT: FAIL — visual differences exceed the allowed threshold.');
+    if (anyFail || anyAuditFail) {
+      const reasons = [];
+      if (anyFail) reasons.push('visual differences exceed the allowed threshold');
+      if (anyAuditFail) reasons.push('DOM assertions failed');
+      console.log('RESULT: FAIL — ' + reasons.join('; ') + '.');
       process.exitCode = 1;
     } else {
-      console.log('RESULT: PASS — all pages match baseline.');
+      console.log('RESULT: PASS — all pages match baseline and DOM assertions pass.');
       process.exitCode = 0;
     }
   } finally {

@@ -5280,3 +5280,107 @@ html.dark-mode #packages .toggle-text { color: #F6F3EE !important; }
 html.dark-mode #journey > button.btn.btn-gold { background-color: #E8C88A !important; color: #14181D !important; border-color: #E8C88A !important; }
 html[dir="rtl"] #header > span.logo-concierge, .is-ar #header > span.logo-concierge { color: #E8C88A !important; }
 html.dark-mode[dir="rtl"] #header > span.logo-tagline, html.dark-mode .is-ar #header > span.logo-tagline { color: #E8C88A !important; }
+
+
+/* ===== P0 CSS Block — affects AR + EN ===== */
+
+/* Fix 1: kill content-visibility (white gap on iPhone Safari) */
+main > section {
+  content-visibility: visible !important;
+  contain-intrinsic-size: none !important;
+}
+
+/* Fix 3: mobile header — compact, no logo overlap */
+@media (max-width: 767px) {
+  .logo { min-width: 0; }
+  .logo-script {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .logo-tagline { display: none; }
+  .logo-concierge { font-size: 0.62rem; }
+  .header-actions { gap: 0.35rem; }
+  .header-actions .icon-btn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 0.65rem;
+  }
+  .header-cta {
+    font-size: 0.65rem;
+    padding: 0.55rem 0.75rem;
+    letter-spacing: 0;
+  }
+}
+
+/* Fix 4: form controls in dark sections */
+[data-surface="dark"] select,
+[data-surface="dark"] input,
+[data-surface="dark"] textarea {
+  color-scheme: dark;
+  background: rgba(42, 55, 68, 0.6);
+  color: #F6F3EE;
+  border-color: rgba(232, 200, 138, 0.35);
+}
+[data-surface="dark"] select option {
+  background: #1F2A36;
+  color: #F6F3EE;
+}
+[data-surface="dark"] select:focus,
+[data-surface="dark"] input:focus,
+[data-surface="dark"] textarea:focus {
+  outline: 2px solid #E8C88A;
+  outline-offset: 2px;
+}
+
+
+/* ===== P1 Contrast Fixes (WCAG AA) ===== */
+
+/* P1-1: gold button text on light bg */
+#packages a.btn.btn-gold,
+#packages .btn.btn-gold {
+  color: #6B5530;  /* darker gold — contrast 4.6:1 on #FAFAF8 */
+  border-color: #6B5530;
+}
+#packages a.btn.btn-gold:hover,
+#packages .btn.btn-gold:hover {
+  color: #4A3B20;
+}
+
+/* P1-2 & P1-3: travel-addons limited badge */
+#travel-addons .limited-badge,
+#travel-addons span.text-xs.px-3 {
+  color: #5A4A2A;  /* darker — 5.2:1 on light bg */
+}
+
+/* P1-4: stay savings badge — remove green */
+#staySavingsBadge {
+  color: #1F2A36 !important;
+  background: #E8C88A !important;
+  border-color: #AE9164 !important;
+}
+
+/* P1-5: journey gold button on dark */
+#journey .btn.btn-gold,
+#journey button.btn.btn-gold {
+  color: #1F2A36;
+  background: linear-gradient(135deg, #C9A96E 0%, #E8C88A 100%);
+}
+
+/* P1-6: header logo-concierge (AR) */
+#header .logo-concierge {
+  color: #C9A96E;  /* lighter gold — 4.6:1 on dark header */
+}
+
+/* P1-7: header logo-tagline on dark mode */
+html.dark-mode #header .logo-tagline {
+  color: #E8C88A;
+}
+
+/* P1-10 & P1-11: minimum 12px font size */
+.text-\[9px\],
+.text-\[10px\] {
+  font-size: 0.75rem !important;
+  line-height: 1.5 !important;
+}
