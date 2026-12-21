@@ -5384,3 +5384,53 @@ html.dark-mode #header .logo-tagline {
   font-size: 0.75rem !important;
   line-height: 1.5 !important;
 }
+
+
+/* ===== P1-B: Fix 10 real WCAG AA contrast failures ===== */
+
+/* Fix 1: #packages CTA gold button on light bg — specificity MUST beat existing !important */
+#packages .container .mt-16.text-center a.btn.btn-gold,
+#packages .container .mt-16.text-center button.btn-gold {
+  color: #4A3820 !important;
+  border-color: #4A3820 !important;
+  background: linear-gradient(135deg, #C9A96E 0%, #E8C88A 100%) !important;
+}
+#packages .container .mt-16.text-center a.btn.btn-gold:hover,
+#packages .container .mt-16.text-center button.btn-gold:hover {
+  color: #2E2214 !important;
+}
+
+/* Fix 2-5: 4 "✗" spans text-gray-400 on #F9FAFB */
+.bg-gray-50 ul li span.text-gray-400.text-xl,
+div[class*="bg-gray-50"] span.text-gray-400 {
+  color: #6B7280 !important;
+}
+
+/* Fix 6: early-program link a.text-nile-gold on bg-nile-beige */
+.bg-nile-beige a.text-nile-gold,
+.bg-nile-beige .text-nile-gold {
+  color: #5A4628 !important;
+}
+
+/* Fix 7: .card-top-gold "20%" text-nile-gold on white (30px large text needs 3.0) */
+.card.card-top-gold .text-nile-gold {
+  color: #8A7248 !important;
+}
+
+/* Fix 8: span.label-optional on white */
+span.label-optional {
+  color: #5A6875 !important;
+}
+
+/* Fix 9: cookie banner privacy button text-nile-gold-bright on #4F6070 */
+#cookieBanner button.text-nile-gold-bright,
+#cookieBanner .text-nile-gold-bright {
+  color: #F5E9D0 !important;
+}
+
+/* Fix 10: cookie banner reject button — override the html:not(.dark-mode) rule */
+#cookieBanner button#cookieReject.btn.btn-outline-dark {
+  color: #F6F3EE !important;
+  border-color: rgba(246, 243, 238, 0.4) !important;
+  background: rgba(246, 243, 238, 0.08) !important;
+}
