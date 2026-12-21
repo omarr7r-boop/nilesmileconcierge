@@ -1,0 +1,14 @@
+{
+  "name": "nile-smile-concierge",
+  "private": true,
+  "scripts": {
+    "visual:baseline": "node scripts/visual-diff.js --save-baseline",
+    "visual:check": "node scripts/visual-diff.js",
+    "lighthouse:ar": "node scripts/lighthouse-mobile.js ar"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0",
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
+  }
+}
