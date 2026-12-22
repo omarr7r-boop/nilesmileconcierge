@@ -12665,5 +12665,37 @@ summary:focus-visible {
 })();
 </script>
 
+
+<style id="founderAvatarFix">
+  #founder .founder-card img,
+  #founder img[src*="dr-omar"] {
+    width: 120px !important;
+    height: 120px !important;
+    min-width: 120px !important;
+    min-height: 120px !important;
+    max-width: 120px !important;
+    max-height: 120px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 9999px !important;
+    object-fit: cover !important;
+    object-position: 50% 18% !important;
+    flex: 0 0 120px !important;
+    display: block !important;
+  }
+  #founder .founder-card > div:has(img[src*="dr-omar"]),
+  #founder .founder-card > span:has(img[src*="dr-omar"]) {
+    width: 124px !important;
+    height: 124px !important;
+    min-width: 124px !important;
+    min-height: 124px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 9999px !important;
+    overflow: hidden !important;
+    flex: 0 0 124px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+</style>
 </body>
 </html>
