@@ -9,7 +9,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-N68QQVKV');</script>
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <style id="viewTransitionsStyles">
 /* ═══ VIEW TRANSITIONS — SMOOTH SPATIAL NAVIGATION ═══ */
 @view-transition {
@@ -12301,6 +12301,448 @@ summary:focus-visible {
       });
     });
   });
+</script>
+
+<style id="sitePolishV2">
+  /* 1. Eliminate white bottom strip on desktop & iOS Safari */
+  html {
+    background-color: #1F2A36 !important;
+  }
+  body {
+    background-color: #F6F3EE;
+  }
+  html.dark-mode body {
+    background-color: #0A0D10;
+  }
+  html body,
+  html body.has-sticky-mobile,
+  html body.has-cookie-banner {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  footer.bg-nile-blue-dark {
+    margin-bottom: 0 !important;
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html body.has-cookie-banner footer.bg-nile-blue-dark {
+    padding-bottom: calc(9.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  @media (max-width: 767px) {
+    footer.bg-nile-blue-dark {
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    html body.has-cookie-banner footer.bg-nile-blue-dark {
+      padding-bottom: calc(11.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+
+  /* 2. Unified luxury gold hairline divider across sections */
+  section.section {
+    position: relative;
+  }
+  section.section:not(.hero):not(#price-anchor):not(#top-tier):not(#turkey-rescue):not(#comparison):not(#results)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(90deg, transparent 4%, rgba(174,145,100,.5) 30%, #E8C88A 50%, rgba(174,145,100,.5) 70%, transparent 96%);
+  }
+
+  /* 3. Tighter, balanced vertical spacing */
+  section.section {
+    padding: 3.75rem 1.5rem !important;
+  }
+  #price-anchor,
+  #top-tier {
+    padding-top: 3.75rem !important;
+    padding-bottom: 3.75rem !important;
+  }
+  section.section .text-center.mb-12 {
+    margin-bottom: 2.25rem !important;
+  }
+  section.section .text-center.mb-10 {
+    margin-bottom: 1.75rem !important;
+  }
+  #cost-of-cheap .text-center.mt-10 {
+    margin-top: 1.75rem !important;
+  }
+  @media (max-width: 767px) {
+    section.section {
+      padding: 2.75rem 1rem !important;
+    }
+    #price-anchor,
+    #top-tier {
+      padding-top: 2.75rem !important;
+      padding-bottom: 2.75rem !important;
+    }
+    section.section .text-center.mb-12 {
+      margin-bottom: 1.75rem !important;
+    }
+  }
+
+  /* 4. Un-clip 68ch inside cards, callouts, and warning boxes + align full width */
+  .container .warning-box,
+  .container .cost-cheap-grid,
+  #brutal-truth [style*="border-left:"],
+  #brutal-truth [style*="border-right:"],
+  #brutal-truth [style*="border-inline-start:"] {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+  }
+  .container .warning-box p,
+  .container .card p,
+  .container .cost-cheap-card p,
+  .container [style*="border-left:"] p,
+  .container [style*="border-right:"] p,
+  .container [style*="border-inline-start:"] p,
+  .container [class*="border-l-"] p,
+  .container [class*="border-r-"] p,
+  .container [style*="rgba(200,90,90"] p,
+  .container [class*="bg-nile-gold/"] p {
+    max-width: none !important;
+  }
+
+  /* 5. Meet the Founder: centered mobile layout + RTL polish */
+  @media (max-width: 767px) {
+    #founder .md\:col-span-2 {
+      max-width: 20.5rem !important;
+      width: calc(100% - 1rem) !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    #founder .md\:col-span-2 > div[aria-hidden="true"] {
+      transform: translate(6px, 6px) !important;
+    }
+    html[dir="rtl"] #founder .md\:col-span-2 > div[aria-hidden="true"] {
+      transform: translate(-6px, 6px) !important;
+    }
+    #founder .md\:col-span-3 {
+      text-align: center !important;
+    }
+    #founder .md\:col-span-3 > p {
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    #founder .md\:col-span-3 > ul {
+      display: inline-flex !important;
+      flex-direction: column !important;
+      text-align: start !important;
+      max-width: 24rem !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    #founder .md\:col-span-3 > p.italic {
+      border-left: none !important;
+      border-right: none !important;
+      border-top: 1px solid rgba(174,145,100,.35) !important;
+      padding: 0.9rem 0.5rem 0 !important;
+      max-width: 34rem !important;
+    }
+  }
+  @media (min-width: 768px) {
+    html[dir="rtl"] #founder .md\:col-span-3 > p.italic {
+      border-left: none !important;
+      border-right: 2px solid rgba(174,145,100,.4) !important;
+      padding-left: 0 !important;
+      padding-right: 0.75rem !important;
+    }
+    html[dir="rtl"] #founder .md\:col-span-2 > div[aria-hidden="true"] {
+      transform: translate(-10px, 10px) !important;
+    }
+  }
+
+  /* 6. Travel & Concierge Builder: sleek horizontal scroll-snap carousels */
+  #travel-addons .container > .grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+  #travel-addons .space-y-4 {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 1rem !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 0.35rem 0.15rem 0.75rem !important;
+    margin: 0 !important;
+    scrollbar-width: none;
+  }
+  #travel-addons .space-y-4::-webkit-scrollbar {
+    display: none;
+  }
+  #travel-addons .space-y-4 > .card {
+    margin-top: 0 !important;
+    flex: 0 0 84% !important;
+    min-width: 0 !important;
+    scroll-snap-align: start !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: stretch !important;
+    gap: 1rem !important;
+    padding: 1.35rem !important;
+    border-radius: 10px !important;
+    border-left: 1px solid rgba(174,145,100,.22) !important;
+    border-right: 1px solid rgba(174,145,100,.22) !important;
+    border-bottom: 1px solid rgba(174,145,100,.22) !important;
+    border-top: 3px solid #AE9164 !important;
+    box-shadow: 0 8px 24px rgba(31,42,54,.06) !important;
+  }
+  #travel-addons .space-y-4 > .card.border-gray-400 {
+    border-top-color: #94A3B8 !important;
+  }
+  #travel-addons .space-y-4 > .card.border-nile-blue {
+    border-top-color: #1F2A36 !important;
+  }
+  #travel-addons .space-y-4 > .card > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.45rem !important;
+    flex: 1 1 auto !important;
+  }
+  #travel-addons .space-y-4 > .card > div:first-child > div.flex {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    margin-bottom: 0.1rem !important;
+  }
+  #travel-addons .space-y-4 > .card h4 {
+    margin: 0 !important;
+    line-height: 1.25 !important;
+  }
+  #travel-addons .space-y-4 > .card span.rounded-full {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    line-height: 1.2 !important;
+    padding: 0.25rem 0.65rem !important;
+  }
+  #travel-addons .space-y-4 > .card > div:last-child {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: baseline !important;
+    gap: 0.75rem !important;
+    width: 100% !important;
+    text-align: start !important;
+    border-top: 1px solid rgba(174,145,100,.22) !important;
+    padding-top: 0.75rem !important;
+    margin-top: auto !important;
+  }
+  #travel-addons .space-y-4 > .card > div:last-child p {
+    margin: 0 !important;
+    white-space: nowrap !important;
+  }
+  #travel-addons .space-y-4 > .card > div:last-child p:first-child {
+    font-size: 1.35rem !important;
+    font-weight: 600 !important;
+    line-height: 1.15 !important;
+  }
+  #travel-addons .space-y-4 > .card > div:last-child p:last-child {
+    font-size: 0.65rem !important;
+    letter-spacing: 0.06em !important;
+  }
+  @media (min-width: 640px) {
+    #travel-addons .space-y-4 > .card {
+      flex: 0 0 46% !important;
+    }
+  }
+  @media (min-width: 1024px) {
+    #travel-addons .space-y-4 > .card {
+      flex: 0 0 30% !important;
+    }
+    #travel-addons .space-y-4.ta-count-3 > .card {
+      flex: 1 1 0 !important;
+    }
+  }
+  #travel-addons .ta-carousel-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 0.45rem;
+  }
+  #travel-addons .ta-arrow {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(174,145,100,.45);
+    background: #FFFFFF;
+    color: #1F2A36;
+    font-size: 1.15rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  #travel-addons .ta-arrow:hover {
+    background: #AE9164;
+    color: #FFFFFF;
+  }
+  #travel-addons .ta-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  #travel-addons .ta-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: rgba(174,145,100,.32);
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: width 0.2s, background-color 0.2s;
+  }
+  #travel-addons .ta-dot.is-active {
+    width: 1.3rem;
+    background: #AE9164;
+  }
+  #travel-addons .bg-nile-beige {
+    max-width: 100% !important;
+    margin-top: 2rem !important;
+    border-radius: 10px !important;
+  }
+  @media (max-width: 767px) {
+    #travel-addons .bg-nile-beige .grid {
+      display: flex !important;
+      flex-direction: row !important;
+      overflow-x: auto !important;
+      scroll-snap-type: x mandatory !important;
+      -webkit-overflow-scrolling: touch !important;
+      gap: 0.75rem !important;
+      padding-bottom: 0.35rem !important;
+      scrollbar-width: none;
+    }
+    #travel-addons .bg-nile-beige .grid::-webkit-scrollbar {
+      display: none;
+    }
+    #travel-addons .bg-nile-beige .grid > div {
+      flex: 0 0 80% !important;
+      scroll-snap-align: start !important;
+      border-radius: 8px !important;
+    }
+  }
+  html.dark-mode #travel-addons .space-y-4 > .card {
+    background: linear-gradient(180deg, #1A1F24, #14181D) !important;
+    border-left-color: rgba(232,200,138,.18) !important;
+    border-right-color: rgba(232,200,138,.18) !important;
+    border-bottom-color: rgba(232,200,138,.18) !important;
+  }
+  html.dark-mode #travel-addons .space-y-4 > .card.border-nile-blue {
+    border-top-color: #E8C88A !important;
+  }
+  html.dark-mode #travel-addons .bg-nile-beige {
+    background: linear-gradient(180deg, #1A1F24, #14181D) !important;
+  }
+  html.dark-mode #travel-addons .bg-nile-beige .bg-white {
+    background: #14181D !important;
+  }
+  html.dark-mode #travel-addons .ta-arrow {
+    background: #1A1F24 !important;
+    border-color: rgba(232,200,138,.35) !important;
+    color: #E8C88A !important;
+  }
+</style>
+<script id="travelCarouselJS">
+(function () {
+  var root = document.getElementById('travel-addons');
+  if (!root) return;
+  var isRtl = document.documentElement.dir === 'rtl';
+  var isAr = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
+  var tracks = root.querySelectorAll('.space-y-4');
+  tracks.forEach(function (track) {
+    if (track.parentElement && track.parentElement.classList.contains('ta-carousel-shell')) return;
+    var cards = Array.prototype.filter.call(track.children, function (el) {
+      return el.classList && el.classList.contains('card');
+    });
+    if (cards.length < 2) return;
+    track.classList.add('ta-track', 'ta-count-' + cards.length);
+
+    var shell = document.createElement('div');
+    shell.className = 'ta-carousel-shell';
+    track.parentNode.insertBefore(shell, track);
+    shell.appendChild(track);
+
+    var nav = document.createElement('div');
+    nav.className = 'ta-carousel-nav';
+
+    var prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'ta-arrow ta-prev';
+    prevBtn.setAttribute('aria-label', isAr ? '\u0627\u0644\u0633\u0627\u0628\u0642' : 'Previous');
+    prevBtn.innerHTML = isRtl ? '&#8250;' : '&#8249;';
+
+    var dotsWrap = document.createElement('div');
+    dotsWrap.className = 'ta-dots';
+    var dots = cards.map(function (_, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'ta-dot' + (i === 0 ? ' is-active' : '');
+      d.setAttribute('aria-label', (isAr ? '\u062e\u064a\u0627\u0631 ' : 'Option ') + (i + 1));
+      d.addEventListener('click', function () {
+        var tr = track.getBoundingClientRect();
+        var cr = cards[i].getBoundingClientRect();
+        var offset = isRtl ? (cr.right - tr.right) : (cr.left - tr.left);
+        track.scrollBy({ left: offset, behavior: 'smooth' });
+      });
+      dotsWrap.appendChild(d);
+      return d;
+    });
+
+    var nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'ta-arrow ta-next';
+    nextBtn.setAttribute('aria-label', isAr ? '\u0627\u0644\u062a\u0627\u0644\u064a' : 'Next');
+    nextBtn.innerHTML = isRtl ? '&#8249;' : '&#8250;';
+
+    function scrollStep(dir) {
+      var step = Math.round(cards[0].getBoundingClientRect().width + 16);
+      track.scrollBy({ left: (isRtl ? -1 : 1) * dir * step, behavior: 'smooth' });
+    }
+    prevBtn.addEventListener('click', function () { scrollStep(-1); });
+    nextBtn.addEventListener('click', function () { scrollStep(1); });
+
+    var ticking = false;
+    track.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var tr = track.getBoundingClientRect();
+        var best = 0;
+        var bestDist = Infinity;
+        cards.forEach(function (c, i) {
+          var cr = c.getBoundingClientRect();
+          var dist = Math.abs(isRtl ? (cr.right - tr.right) : (cr.left - tr.left));
+          if (dist < bestDist) { bestDist = dist; best = i; }
+        });
+        dots.forEach(function (d, i) { d.classList.toggle('is-active', i === best); });
+        ticking = false;
+      });
+    }, { passive: true });
+
+    function updateNav() {
+      nav.style.display = track.scrollWidth > track.clientWidth + 8 ? 'flex' : 'none';
+    }
+    nav.appendChild(prevBtn);
+    nav.appendChild(dotsWrap);
+    nav.appendChild(nextBtn);
+    shell.appendChild(nav);
+    updateNav();
+    window.addEventListener('resize', updateNav);
+  });
+})();
 </script>
 </body>
 </html>
