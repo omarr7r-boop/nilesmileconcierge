@@ -11566,6 +11566,25 @@ summary:focus-visible {
 [dir="rtl"] .td-green {
   text-align: right;
 }
+
+  /* fix: center-68ch */
+  .container p.eyebrow,
+  .container-narrow p.eyebrow { max-width: none; }
+  .container .text-center > p:not(.text-left):not(.text-right):not(.text-start):not(.text-end):not([style*="text-align:left"]):not([style*="text-align: left"]):not([style*="text-align:right"]):not([style*="text-align: right"]),
+  .container-narrow .text-center > p:not(.text-left):not(.text-right):not(.text-start):not(.text-end):not([style*="text-align:left"]):not([style*="text-align: left"]):not([style*="text-align:right"]):not([style*="text-align: right"]),
+  .container p.text-center,
+  .container-narrow p.text-center,
+  .container [style*="text-align:center"] > p:not([style*="text-align:left"]):not([style*="text-align: left"]):not([style*="text-align:right"]):not([style*="text-align: right"]),
+  .container [style*="text-align: center"] > p:not([style*="text-align:left"]):not([style*="text-align: left"]):not([style*="text-align:right"]):not([style*="text-align: right"]),
+  .container-narrow [style*="text-align:center"] > p:not([style*="text-align:left"]):not([style*="text-align: left"]):not([style*="text-align:right"]):not([style*="text-align: right"]),
+  .container-narrow [style*="text-align: center"] > p:not([style*="text-align:left"]):not([style*="text-align: left"]):not([style*="text-align:right"]):not([style*="text-align: right"]),
+  .container p[style*="text-align:center"],
+  .container p[style*="text-align: center"],
+  .container-narrow p[style*="text-align:center"],
+  .container-narrow p[style*="text-align: center"] {
+    margin-left: auto;
+    margin-right: auto;
+  }
 </style>
 
 <!-- ═══ COUNTERS FIX — BULLETPROOF JS ═══ -->
