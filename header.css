@@ -1,214 +1,213 @@
-/* ??? Nile Smile Concierge ? Single Source of Truth for Header & Logo ??? */
+/* Nile Smile Concierge ? Unified Header v2 (Single Source of Truth, Zero !important, EN === AR) */
 :root {
-  --nsc-header-light-bg: rgba(251, 250, 247, 0.85);
-  --nsc-header-dark-bg: rgba(10, 13, 16, 0.78);
-  --nsc-header-light-text: #4F6070;
-  --nsc-header-dark-text: #F6F3EE;
-  --nsc-header-light-sub: #6B7D8E;
-  --nsc-header-dark-sub: #B8C5D1;
-  --nsc-gold: #AE9164;
-  --nsc-gold-light: #E8C88A;
+  --nsc-h-bg-light: rgba(251, 250, 247, 0.85);
+  --nsc-h-bg-dark: rgba(10, 13, 16, 0.78);
+  --nsc-h-text-light: #4F6070;
+  --nsc-h-text-dark: #F6F3EE;
+  --nsc-h-sub-light: #6B7D8E;
+  --nsc-h-sub-dark: #B8C5D1;
+  --nsc-h-gold: #AE9164;
+  --nsc-h-gold-light: #E8C88A;
+  --nsc-h-height: 48px;
+  --nsc-h-max-w: 800px;
+  --nsc-cta-height: 28px;
+}
+@media (min-width: 768px) {
+  :root { --nsc-h-height: 52px; }
 }
 
-/* Shared brand wordmark (keeps footer .logo-script intact) */
 .logo-script {
   font-family: 'Italianno', cursive;
   font-size: 1.9rem;
   line-height: 0.85;
 }
 @media (min-width: 768px) {
-  .logo-script {
-    font-size: 2.2rem;
-  }
+  .logo-script { font-size: 2.2rem; }
 }
 
-/* ??? Glass Pill Header Container ??? */
-.site-header {
+header.site-header {
+  box-sizing: border-box;
   position: fixed;
   top: 8px;
   inset-inline: 0;
   margin-inline: auto;
+  inline-size: 96%;
   width: 96%;
-  max-width: 800px;
+  max-inline-size: var(--nsc-h-max-w);
+  max-width: var(--nsc-h-max-w);
+  block-size: var(--nsc-h-height);
+  height: var(--nsc-h-height);
   z-index: 1000;
-  border-radius: 50px;
+  border-radius: 999px;
   border: 1px solid transparent;
+  overflow: visible;
   -webkit-backdrop-filter: blur(16px) saturate(180%);
   backdrop-filter: blur(16px) saturate(180%);
-  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 @media (min-width: 768px) {
-  .site-header {
+  header.site-header {
     top: 10px;
+    inline-size: 94%;
     width: 94%;
-    max-width: 800px;
   }
 }
+header.site-header *,
+header.site-header *::before,
+header.site-header *::after {
+  box-sizing: border-box;
+}
 
-/* Light Theme */
-.site-header.theme-light {
-  background: var(--nsc-header-light-bg);
+/* Themes */
+header.site-header.theme-light {
+  background: var(--nsc-h-bg-light);
   border-color: rgba(255, 255, 255, 0.9);
   box-shadow: 0 4px 20px rgba(31, 42, 54, 0.08);
 }
-.site-header.theme-light .logo-script,
-.site-header.theme-light .icon-btn {
-  color: var(--nsc-header-light-text);
+header.site-header.theme-light .logo-script,
+header.site-header.theme-light .icon-btn {
+  color: var(--nsc-h-text-light);
 }
-.site-header.theme-light .logo-tagline {
-  color: var(--nsc-header-light-sub);
+header.site-header.theme-light .logo-tagline {
+  color: var(--nsc-h-sub-light);
 }
-.site-header.theme-light .icon-btn:hover {
+header.site-header.theme-light .icon-btn:hover {
   background: rgba(174, 145, 100, 0.12);
-  color: var(--nsc-gold);
+  color: var(--nsc-h-gold);
 }
 
-/* Dark Theme & Explicit Dark Mode (always beats .theme-light without !important) */
-.site-header.theme-dark,
-html.dark-mode .site-header,
-html.dark-mode .site-header.theme-light,
-html.dark-mode .site-header.theme-dark {
-  background: var(--nsc-header-dark-bg);
+header.site-header.theme-dark,
+html.dark-mode header.site-header,
+html.dark-mode header.site-header.theme-light,
+html.dark-mode header.site-header.theme-dark {
+  background: var(--nsc-h-bg-dark);
   border-color: rgba(255, 255, 255, 0.15);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
-.site-header.theme-dark .logo-script,
-.site-header.theme-dark .icon-btn,
-html.dark-mode .site-header .logo-script,
-html.dark-mode .site-header.theme-light .logo-script,
-html.dark-mode .site-header .icon-btn,
-html.dark-mode .site-header.theme-light .icon-btn {
-  color: var(--nsc-header-dark-text);
+header.site-header.theme-dark .logo-script,
+header.site-header.theme-dark .icon-btn,
+html.dark-mode header.site-header .logo-script,
+html.dark-mode header.site-header.theme-light .logo-script,
+html.dark-mode header.site-header .icon-btn,
+html.dark-mode header.site-header.theme-light .icon-btn {
+  color: var(--nsc-h-text-dark);
 }
-.site-header.theme-dark .logo-tagline,
-html.dark-mode .site-header .logo-tagline,
-html.dark-mode .site-header.theme-light .logo-tagline {
-  color: var(--nsc-header-dark-sub);
+header.site-header.theme-dark .logo-tagline,
+html.dark-mode header.site-header .logo-tagline,
+html.dark-mode header.site-header.theme-light .logo-tagline {
+  color: var(--nsc-h-sub-dark);
 }
-.site-header.theme-dark .icon-btn:hover,
-html.dark-mode .site-header .icon-btn:hover,
-html.dark-mode .site-header.theme-light .icon-btn:hover {
+header.site-header.theme-dark .icon-btn:hover,
+html.dark-mode header.site-header .icon-btn:hover,
+html.dark-mode header.site-header.theme-light .icon-btn:hover {
   background: rgba(255, 255, 255, 0.15);
-  color: var(--nsc-gold-light);
+  color: var(--nsc-h-gold-light);
 }
 
-/* Inner Row */
-.site-header .header-inner {
+/* Inner layout ? locked to pill height */
+header.site-header .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  min-height: 48px;
-  padding: 0 0.75rem;
+  height: 100%;
+  min-height: 0;
+  padding-inline: 0.75rem;
+  padding-block: 0;
 }
 @media (min-width: 768px) {
-  .site-header .header-inner {
-    min-height: 54px;
-    padding: 0 1.25rem;
+  header.site-header .header-inner {
+    padding-inline: 1.15rem;
   }
 }
 
-/* Logo Block */
-.site-header .logo {
+/* Brand mark */
+header.site-header .logo {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  height: 100%;
   text-decoration: none;
-  margin-inline-start: 0.25rem;
-  min-width: 0;
+  min-inline-size: 0;
 }
-.site-header .logo-script {
+header.site-header .logo-script {
   font-family: 'Italianno', cursive;
-  font-size: 1.75rem;
+  font-size: 1.7rem;
   line-height: 0.85;
   white-space: nowrap;
   direction: ltr;
   unicode-bidi: isolate;
 }
-.site-header .logo-text-group {
+header.site-header .logo-text-group {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-width: 0;
+  min-inline-size: 0;
+  line-height: 1.1;
 }
-.site-header .logo-concierge {
+header.site-header .logo-concierge {
   font-family: 'Montserrat', sans-serif;
   font-size: 0.5625rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  line-height: 1.2;
-  color: var(--nsc-gold);
+  line-height: 1.15;
+  color: var(--nsc-h-gold);
   white-space: nowrap;
 }
-.site-header .logo-tagline {
+header.site-header .logo-tagline {
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.5rem;
+  font-size: 0.48rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  line-height: 1.2;
-  margin-top: 1px;
+  line-height: 1.15;
+  margin-block-start: 1px;
   white-space: nowrap;
 }
 @media (min-width: 768px) {
-  .site-header .logo {
-    margin-inline-start: 0;
-    gap: 12px;
-  }
-  .site-header .logo-script {
-    font-size: 2.15rem;
-  }
-  .site-header .logo-concierge {
-    font-size: 0.625rem;
-    letter-spacing: 4px;
-  }
-  .site-header .logo-tagline {
-    font-size: 0.5625rem;
-    letter-spacing: 0.12em;
-  }
+  header.site-header .logo { gap: 11px; }
+  header.site-header .logo-script { font-size: 2.05rem; }
+  header.site-header .logo-concierge { font-size: 0.625rem; letter-spacing: 4px; }
+  header.site-header .logo-tagline { font-size: 0.54rem; letter-spacing: 0.12em; }
 }
 
-/* RTL Arabic Logo Typography */
-html[dir="rtl"] .site-header .logo-concierge,
-html[lang="ar"] .site-header .logo-concierge {
+/* RTL typography only ? zero geometry changes */
+html[dir="rtl"] header.site-header .logo-concierge,
+html[lang="ar"] header.site-header .logo-concierge {
   font-family: 'IBM Plex Sans Arabic', sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: none;
 }
-html[dir="rtl"] .site-header .logo-tagline,
-html[lang="ar"] .site-header .logo-tagline {
+html[dir="rtl"] header.site-header .logo-tagline,
+html[lang="ar"] header.site-header .logo-tagline {
   font-family: 'IBM Plex Sans Arabic', sans-serif;
-  font-size: 0.5625rem;
+  font-size: 0.54rem;
   letter-spacing: 0;
   text-transform: none;
 }
 @media (min-width: 768px) {
-  html[dir="rtl"] .site-header .logo-concierge,
-  html[lang="ar"] .site-header .logo-concierge {
-    font-size: 0.78rem;
-  }
-  html[dir="rtl"] .site-header .logo-tagline,
-  html[lang="ar"] .site-header .logo-tagline {
-    font-size: 0.625rem;
-  }
+  html[dir="rtl"] header.site-header .logo-concierge,
+  html[lang="ar"] header.site-header .logo-concierge { font-size: 0.75rem; }
+  html[dir="rtl"] header.site-header .logo-tagline,
+  html[lang="ar"] header.site-header .logo-tagline { font-size: 0.58rem; }
 }
 
-/* Actions & Buttons */
-.site-header .header-actions {
+/* Actions & icons */
+header.site-header .header-actions {
   display: flex;
   align-items: center;
   gap: 0.25rem;
   flex-shrink: 0;
 }
-.site-header .icon-btn {
+header.site-header .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  inline-size: 30px;
+  block-size: 30px;
   border: none;
   background: transparent;
   border-radius: 50%;
@@ -216,30 +215,33 @@ html[lang="ar"] .site-header .logo-tagline {
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.site-header .lang-btn {
-  width: auto;
-  min-width: 34px;
-  padding: 0 10px;
+header.site-header .lang-btn {
+  inline-size: auto;
+  min-inline-size: 32px;
+  padding-inline: 8px;
+  padding-block: 0;
   border-radius: 999px;
   font-family: 'IBM Plex Sans Arabic', 'Montserrat', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   line-height: 1;
 }
-html[dir="rtl"] .site-header .lang-btn,
-html[lang="ar"] .site-header .lang-btn {
+html[dir="rtl"] header.site-header .lang-btn,
+html[lang="ar"] header.site-header .lang-btn {
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.04em;
 }
 
-/* Decoupled Header CTA (immune to global .btn / .btn-gold rules) */
-.site-header .header-cta {
+/* Compact decoupled Consult CTA (28px tall, immune to global .btn) */
+header.site-header .header-cta {
   display: none;
   align-items: center;
   justify-content: center;
-  height: 34px;
-  padding: 0 18px;
+  block-size: var(--nsc-cta-height);
+  height: var(--nsc-cta-height);
+  padding-inline: 12px;
+  padding-block: 0;
   margin-inline-start: 4px;
   border-radius: 999px;
   border: none;
@@ -247,35 +249,28 @@ html[lang="ar"] .site-header .lang-btn {
   background-size: 200% auto;
   color: #1F2A36;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 3px 12px rgba(174, 145, 100, 0.28);
-  transition: background-position 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+  box-shadow: 0 2px 10px rgba(174, 145, 100, 0.25);
+  transition: background-position 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
 }
-html[dir="rtl"] .site-header .header-cta,
-html[lang="ar"] .site-header .header-cta {
+html[dir="rtl"] header.site-header .header-cta,
+html[lang="ar"] header.site-header .header-cta {
   font-family: 'IBM Plex Sans Arabic', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   letter-spacing: 0;
 }
-.site-header .header-cta:hover {
+header.site-header .header-cta:hover {
   background-position: right center;
-  box-shadow: 0 6px 18px rgba(174, 145, 100, 0.42);
+  box-shadow: 0 4px 14px rgba(174, 145, 100, 0.38);
   transform: translateY(-1px);
 }
 @media (min-width: 768px) {
-  .site-header .icon-btn {
-    width: 34px;
-    height: 34px;
-  }
-  .site-header .lang-btn {
-    width: auto;
-    padding: 0 10px;
-  }
-  .site-header .header-cta {
-    display: inline-flex;
-  }
+  header.site-header .icon-btn { inline-size: 32px; block-size: 32px; }
+  header.site-header .lang-btn { inline-size: auto; padding-inline: 8px; }
+  header.site-header .header-cta { display: inline-flex; }
 }

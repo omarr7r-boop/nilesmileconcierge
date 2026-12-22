@@ -3124,7 +3124,7 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
   }
 
   /* ═══ 9. منع أي عنصر من تجاوز عرض الشاشة ═══ */
-  #main, section, footer, header, .container, .container-narrow {
+  #main, section, footer, .container, .container-narrow {
     max-width: 100% !important;
     overflow-x: clip !important;
   }
