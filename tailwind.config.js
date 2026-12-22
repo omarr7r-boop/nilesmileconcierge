@@ -2,8 +2,7 @@
 module.exports = {
   content: [
     "./index.html",
-    "./ar/**/*.html",
-    "./gulf-landing.html"
+    "./ar/**/*.html"
   ],
   theme: {
     extend: {
