@@ -3425,12 +3425,7 @@ body { padding-bottom: 90px !important; }
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
-    /* تقليل blur لتسريع الأداء على iOS القديم */
-    .site-header {
-      -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
-      backdrop-filter: blur(12px) saturate(160%) !important;
     }
-  }
 
 </style>
 <!-- ═══════════════════════════════════════════════════════════
@@ -12165,44 +12160,6 @@ summary:focus-visible {
 <!-- ═══════════════════════════════════════════════════════════
      MASTER FIX: Fixes Logo Links, Dark Text, Mobile Lag, & Overlaps
      ═══════════════════════════════════════════════════════════ -->
-<style id="masterFixForMobileAndColors">
-  /* 1. إصلاح لون النص في قسم المؤسس ليكون مقروءاً */
-  #founder p, 
-  #founder .text-nile-muted, 
-  #founder .text-nile-blue {
-    color: #F6F3EE !important; /* لون أبيض/كريمي فاتح جداً */
-  }
-  #founder strong {
-    color: #E8C88A !important; /* إبراز الأسماء بالذهبي */
-  }
-
-  @media (max-width: 767px) {
-    body {
-      padding-bottom: 90px !important; /* مسافة للأزرار السفلية */
-    }
-  }
-
-  /* 3. منع التجمد (Lag) على الموبايل: إيقاف الحركات الثقيلة والزجاج */
-  @media (max-width: 767px) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.2s !important;
-    }
-    .site-header, .apple-dock, .card, .modal-content {
-      -webkit-backdrop-filter: none !important;
-      backdrop-filter: none !important;
-      background: #1F2A36 !important; /* خلفية صلبة لتفادي البطء */
-    }
-    .site-header.theme-light {
-      background: #FBFAF7 !important;
-    }
-    /* إيقاف نبض الواتساب العائم */
-    .float-wa, .sticky-mobile a {
-      animation: none !important;
-    }
-  }
-</style>
 
 <script id="masterFixForLogoLinks">
   document.addEventListener('DOMContentLoaded', function() {
