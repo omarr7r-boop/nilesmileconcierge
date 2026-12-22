@@ -1893,35 +1893,7 @@ details.science-accordion > summary:hover{
     min-width: 28px !important;
     height: 15px !important;
     padding: 0 5px !important;
-  }
-
-  /* Logo — أصغر + اخفي الـ slogan */
-  .logo-script{
-    font-size: 2rem !important;
-    line-height: .9 !important;
-  }
-  .logo-sans{
-    font-size: .52rem !important;
-    letter-spacing: .22em !important;
-    margin-top: 1px !important;
-  }
-  .logo-slogan{
-    display: block !important;
-    font-size: .42rem !important;
-    letter-spacing: .14em !important;
-    margin-top: 2px !important;
-    opacity: .8 !important;
-  }
-  .site-header nav{
-    min-height: 60px !important;
-    padding-top: .5rem !important;
-    padding-bottom: .5rem !important;
-  }
-  .site-header.scrolled nav{
-    min-height: 50px !important;
-  }
-
-  /* Hero — قلل الحشو */
+  }/* Hero — قلل الحشو */
   .hero{
     padding: 8rem 1rem 4rem !important;
     min-height: 90svh !important;
@@ -3263,26 +3235,7 @@ body { padding-bottom: 90px !important; }
     .header-inner {
       min-height: 46px !important;
       padding: 0 0.75rem !important;
-    }
-    .logo {
-      gap: 4px !important;
-      margin-left: 0 !important;
-    }
-    .logo-script {
-      font-size: 1.35rem !important;
-      line-height: 1 !important;
-    }
-    .logo-sans {
-      font-size: 0.58rem !important;
-      letter-spacing: 0.2em !important;
-      margin-top: 1px !important;
-    }
-    /* إخفاء السطر الثالث نهائيًا */
-    body .logo-slogan,
-    .site-header .logo-slogan {
-      display: none !important;
-    }
-    .icon-btn {
+    }.icon-btn {
       width: 30px !important;
       height: 30px !important;
     }
@@ -3325,15 +3278,7 @@ body { padding-bottom: 90px !important; }
       min-height: 48px !important;
       letter-spacing: 0.05em !important;
     }
-  }
-
-  /* ═══ 6. إلغاء قاعدة nav الميتة (لا يوجد <nav>) ═══ */
-  .site-header nav,
-  .site-header.scrolled nav {
-    min-height: unset !important;
-  }
-
-  /* ═══ 7. تصحيح موقع زر الواتساب في RTL ═══ */
+  }/* ═══ 7. تصحيح موقع زر الواتساب في RTL ═══ */
   html[dir="rtl"] .float-wa,
   [dir="rtl"] .float-wa {
     right: auto !important;
@@ -3362,15 +3307,6 @@ body { padding-bottom: 90px !important; }
   /* ═══ 10. تقليل وزن الخط العربي قليلًا للقراءة الأريح ═══ */
   html[dir="rtl"] body {
     font-weight: 400 !important;
-  }
-</style>
-<style id="desktopHeaderFix">
-  @media (min-width: 768px) {
-    .site-header { max-width: 720px !important; top: 12px !important; }
-    .header-inner { min-height: 56px !important; padding: 0 1.25rem !important; }
-    .logo-script { font-size: 1.8rem !important; }
-    .header-cta { padding: 0.4rem 1.2rem !important; font-size: 0.7rem !important; min-height: 38px !important; }
-    .hero { padding-top: 8rem !important; }
   }
 </style>
 </head>
@@ -12698,46 +12634,5 @@ summary:focus-visible {
   }
 </style>
 
-<style id="logoCanonicalFix">
-  .site-header .logo {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-    direction: ltr !important;
-  }
-  .site-header .logo-inner {
-    transform: none !important;
-    transition: none !important;
-    will-change: auto !important;
-  }
-  .site-header.scrolled .logo-inner {
-    transform: none !important;
-  }
-  .site-header .logo-script {
-    font-family: 'Italianno', cursive !important;
-    font-size: 1.95rem !important;
-    line-height: 0.9 !important;
-    flex-shrink: 0 !important;
-  }
-  .site-header .logo-text-group {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    line-height: 1.05 !important;
-  }
-  .site-header.scrolled .logo-script {
-    font-size: 1.75rem !important;
-  }
-  @media (min-width: 768px) {
-    .site-header .logo-script {
-      font-size: 2.2rem !important;
-    }
-    .site-header.scrolled .logo-script {
-      font-size: 1.9rem !important;
-    }
-  }
-</style>
 </body>
 </html>
