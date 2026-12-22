@@ -16,5 +16,3 @@ tailwindcss.exe
 node_modules/
 .DS_Store
 .env
-audit/
-.trae-html-share-packages/

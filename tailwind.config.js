@@ -1,28 +1,33 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    "./index.html",
-    "./ar/**/*.html",
-    "./gulf-landing.html"
-  ],
+  content: ["./index.html", "./**/*.html", "!./node_modules/**"],
   theme: {
     extend: {
       colors: {
-        "nile-blue": "#4F6070",
-        "nile-blue-dark": "#3A4855",
-        "nile-beige": "#F6F3EE",
-        "nile-gold": {
-          DEFAULT: "#AE9164",
-          light: "#C9A96E",
-          bright: "#E8C88A"
-        },
-        "nile-ink": "#1A202C",
-        "nile-muted": "#5A6877"
+        nile: {
+          blue: '#4F6070',
+          'blue-dark': '#3A4855',
+          'blue-light': '#6B7D8E',
+          gold: '#AE9164',
+          'gold-light': '#C9A96E',
+          'gold-bright': '#E8C88A',
+          beige: '#F6F3EE',
+          'beige-warm': '#EDE6DA',
+          cream: '#FBFAF7',
+          ink: '#1a202c',
+          muted: '#5A6875'
+        }
       },
       fontFamily: {
-        sans: ["Montserrat", "system-ui", "sans-serif"],
-        serif: ["Playfair Display", "Georgia", "serif"],
-        arabic: ["IBM Plex Sans Arabic", "Almarai", "sans-serif"]
+        script: ['"Italianno"', 'cursive'],
+        sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif']
+      },
+      boxShadow: {
+        soft: '0 4px 24px rgba(79,96,112,.08)',
+        medium: '0 8px 40px rgba(79,96,112,.12)',
+        gold: '0 8px 32px rgba(174,145,100,.28)',
+        'gold-lg': '0 16px 48px rgba(174,145,100,.38)'
       }
     }
   },

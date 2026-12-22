@@ -1,3 +1,55 @@
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N68QQVKV');
+
+// ===== EXTRACTED SCRIPT BLOCK =====
+
+window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  // Only load after explicit consent
+  window.loadAnalytics = function(){
+    if (window.__analyticsLoaded) return;
+    window.__analyticsLoaded = true;
+
+    const ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-P1DMJ7E22B';
+    document.head.appendChild(ga);
+
+    gtag('js', new Date());
+    gtag('config', 'G-P1DMJ7E22B', { send_page_view: true });
+
+    // Meta Pixel — consent-gated
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2856593904741515');
+    fbq('track', 'PageView');
+    // To re-enable, add a dedicated opt-in toggle in the cookie banner.
+  };
+
+  // Load on return visit if already accepted
+  if (localStorage.getItem('cookiesAccepted') === 'true') {
+    window.loadAnalytics();
+  }
+
+// ===== EXTRACTED SCRIPT BLOCK =====
+
+{
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+
 // ===== EXTRACTED SCRIPT BLOCK =====
 
 (async function(){
@@ -477,7 +529,7 @@
   const progress = document.getElementById('progress');
   let progTick = false;
   function updateProgress(){
-    if(!progress || progTick) return;
+    if(progTick) return;
     progTick = true;
     requestAnimationFrame(()=>{
       const h = document.documentElement.scrollHeight - window.innerHeight;
@@ -486,9 +538,24 @@
     });
   }
 
-  /* ═════════ 3. SCROLL PROGRESS & CHIPS (Header & Dock handled by unified controller) ═════════ */
+  /* ═════════ 3. HEADER: SMOOTH SHRINK ONLY (NO HIDE) ═════════ */
+  const header = document.getElementById('header');
+  let navTick = false;
+  function updateHeader(){
+    if(navTick) return;
+    navTick = true;
+    requestAnimationFrame(()=>{
+      const y = window.scrollY;
+      // بس بنضيف/نشيل كلاس scrolled — الهيدر ثابت
+      if(y > 60) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+      navTick = false;
+    });
+  }
+
   window.addEventListener('scroll', ()=>{
     updateProgress();
+    updateHeader();
     if (typeof updateActiveChip === 'function') updateActiveChip();
     if (typeof revealManualFallback === 'function') revealManualFallback();
   }, {passive:true});
@@ -594,10 +661,7 @@
     if (!focusables.length) return;
     const first = focusables[0];
     const last = focusables[focusables.length - 1];
-    if (!open.contains(document.activeElement)) {
-      e.preventDefault();
-      first.focus();
-    } else if (e.shiftKey && document.activeElement === first) {
+    if (e.shiftKey && document.activeElement === first) {
       e.preventDefault();
       last.focus();
     } else if (!e.shiftKey && document.activeElement === last) {
@@ -718,39 +782,39 @@
   const galleryData = [
     // Historical
     { src:'images/spencer-davis-ONVA6s03hg8-unsplash.jpg', title:'Pyramids of Giza', desc:'The only surviving Ancient Wonder of the World.', cat:'historical' },
-    { src:'images/rosario-janza-69qT-N3L5sc-unsplash.jpg', title:'Pyramids of Giza', desc:'Majestic view of the ancient pyramids.', cat:'historical' },
+    { src:'images/rosario-janza-69qTN3L5c-unsplash.jpg', title:'Pyramids of Giza', desc:'Majestic view of the ancient pyramids.', cat:'historical' },
     { src:'images/marco-d-abramo-aWx7N6qpZbM-unsplash.jpg', title:'Pyramids of Giza', desc:'Timeless wonders under the Egyptian sun.', cat:'historical' },
     { src:'images/shreyas-nair-AA3QOukE92w-unsplash.jpg', title:'Abu Simbel Temple', desc:'The magnificent rock-cut temples of Abu Simbel.', cat:'historical' },
     { src:'images/mo-gabrail-iuC3w8mLDCs-unsplash.jpg', title:'Dendera Temple', desc:'An ancient Egyptian temple with stunning carvings.', cat:'historical' },
     { src:'images/ahmed-shabana-ADa9bb3tqR4-unsplash.jpg', title:'Pharaonic Temple', desc:'Ancient carvings and seated statues of gods.', cat:'historical' },
     { src:'images/abdullah-helwa-xcSzpi6zbW0-unsplash.jpg', title:'Aswan Feluccas', desc:'Traditional feluccas sailing on the Nile.', cat:'historical' },
-    { src:'images/michael-starkie-I7WdqSaNLII-unsplash.jpg', title:'Aswan Feluccas', desc:'A serene sunset on the Nile river.', cat:'historical' },
-    { src:'images/gijs-jakobs-LmqBEnyBOTM-unsplash.jpg', title:'Aswan Feluccas', desc:'Sailing on the legendary Nile river.', cat:'historical' },
+    { src:'images/michael-starkie-l7Wdq5aNLLI-unsplash.jpg', title:'Aswan Feluccas', desc:'A serene sunset on the Nile river.', cat:'historical' },
+    { src:'images/gjis-jakobs-LmgBEnYBOtM-unsplash.jpg', title:'Aswan Feluccas', desc:'Sailing on the legendary Nile river.', cat:'historical' },
     { src:'images/martijn-vonk-jaqKMULkw2M-unsplash.jpg', title:'Philae Temple', desc:'The majestic temple on the Nile in Aswan.', cat:'historical' },
-    { src:'images/nathalie-lays-k1XjZELq3No-unsplash.jpg', title:'Hot Air Balloon, Luxor', desc:'Sunrise balloon ride over the Valley of the Kings.', cat:'historical' },
+    { src:'images/nathalie-lays-klXlZELq3No-unsplash.jpg', title:'Hot Air Balloon, Luxor', desc:'Sunrise balloon ride over the Valley of the Kings.', cat:'historical' },
     // Cairo & Nile
-    { src:'images/jayde-keroi-lpWl7cc5ag4-unsplash.jpg', title:'Nile River, Cairo', desc:'Breathtaking views of the Nile in Cairo.', cat:'cairo' },
+    { src:'images/jaydee-kerol-IpWl7cc5ag4-unsplash.jpg', title:'Nile River, Cairo', desc:'Breathtaking views of the Nile in Cairo.', cat:'cairo' },
     { src:'images/hatem-ramadan-59RY-ykUIAg-unsplash.jpg', title:'Nile River, Cairo', desc:'The heart of Cairo flowing with history.', cat:'cairo' },
-    { src:'images/thales-botelho-de-sousa-MB2eoqiNKiw-unsplash.jpg', title:'Khan el-Khalili', desc:"Cairo's most famous historic bazaar.", cat:'cairo' },
+    { src:'images/thales-botelho-de-sousa-MB2eogIiNKw-unsplash.jpg', title:'Khan el-Khalili', desc:"Cairo's most famous historic bazaar.", cat:'cairo' },
 
     { src:'images/johannes-hubner-Ck8sEhD2K4o-unsplash.jpg', title:'Alexandria Coast', desc:'Mediterranean shoreline with palm trees.', cat:'coast' },
     { src:'images/mohamed-ahmed-hXVQFxodBuY-unsplash.jpg', title:'Cairo Cityscape', desc:'View from Cairo Tower.', cat:'cairo' },
-    { src:'images/dmitrii-zhodzishskii-5aEHOQrb2Qk-unsplash.jpg', title:'Islamic Cairo', desc:'Interior of a historic mosque in Islamic Cairo.', cat:'cairo' },
+    { src:'images/dmitrii-zhodzishskii-5aEHQbZQ2kU-unsplash.jpg', title:'Islamic Cairo', desc:'Interior of a historic mosque in Islamic Cairo.', cat:'cairo' },
     // Red Sea
-    { src:'images/kristina-loburets-KIlwh5F4eY4-unsplash.jpg', title:'Red Sea Diving', desc:'Diving with dolphins and vibrant marine life.', cat:'redsea' },
-    { src:'images/nils-lr0qXcaJFik-unsplash.jpg', title:'Red Sea Beach', desc:'Pristine beaches and turquoise waters.', cat:'redsea' },
-    { src:'images/pascal-van-de-vendel-wPdbmBwyuEI-unsplash.jpg', title:'Red Sea Coral Reef', desc:'Vibrant coral reefs in Hurghada &amp; Sharm.', cat:'redsea' },
-    { src:'images/pascal-van-de-vendel-CNdMGaVEozQ-unsplash.jpg', title:'Red Sea Coral Reef', desc:'Rich underwater ecosystems.', cat:'redsea' },
+    { src:'images/kristina-loburets-KIwh5F4eY4-unsplash.jpg', title:'Red Sea Diving', desc:'Diving with dolphins and vibrant marine life.', cat:'redsea' },
+    { src:'images/nils-Ir0qXcaJfik-unsplash.jpg', title:'Red Sea Beach', desc:'Pristine beaches and turquoise waters.', cat:'redsea' },
+    { src:'images/pascal-van-de-vende-l-wPdBmBwyuE-unsplash.jpg', title:'Red Sea Coral Reef', desc:'Vibrant coral reefs in Hurghada &amp; Sharm.', cat:'redsea' },
+    { src:'images/pascal-van-de-vende-I-CNdMGaVEozQ-unsplash.jpg', title:'Red Sea Coral Reef', desc:'Rich underwater ecosystems.', cat:'redsea' },
     { src:'images/jean-baptiste-d-fF8JX8lZnTc-unsplash.jpg', title:'Red Sea Beach', desc:'Relaxing by the Red Sea.', cat:'redsea' },
     { src:'images/geoff-trodd-qCkX-fMGziE-unsplash.jpg', title:'Red Sea Coral Reef', desc:'World-class diving spots.', cat:'redsea' },
-    { src:'images/geoff-trodd-ovRUj2lZi2I-unsplash.jpg', title:'Red Sea Sea Turtle', desc:'Swimming with sea turtles.', cat:'redsea' },
-    { src:'images/geoff-trodd-7lsPi2Znk_M-unsplash.jpg', title:'Ras Mohammed Reef', desc:'Vibrant coral reef at Ras Mohammed.', cat:'redsea' },
+    { src:'images/geoff-trodd-ovRUj2lZi2l-unsplash.jpg', title:'Red Sea Sea Turtle', desc:'Swimming with sea turtles.', cat:'redsea' },
+    { src:'images/geoff-trodd-7l5PiZ2nK_M-unsplash.jpg', title:'Ras Mohammed Reef', desc:'Vibrant coral reef at Ras Mohammed.', cat:'redsea' },
     // Coast
-    { src:'images/dmitrii-zhodzishskii-4rXHE9XeW_A-unsplash.jpg', title:'Citadel of Qaitbay', desc:'A 15th-century fortress in Alexandria.', cat:'coast' },
-    { src:'images/bogdan-kupriets-5_cDMmfONWs-unsplash.jpg', title:'Alexandria Harbor', desc:"Beautiful views of Alexandria's historic harbor.", cat:'coast' },
+    { src:'images/dmitrii-zhodzishskii-4-kii4XH-E9XeW-unsplash.jpg', title:'Citadel of Qaitbay', desc:'A 15th-century fortress in Alexandria.', cat:'coast' },
+    { src:'images/bogdan-kupriets-5_cDWMfmONWs-unsplash.jpg', title:'Alexandria Harbor', desc:"Beautiful views of Alexandria's historic harbor.", cat:'coast' },
     { src:'images/flo-p-zpmvpEXM_Qc-unsplash.jpg', title:'Alexandria Harbor', desc:'The historic harbor of Alexandria.', cat:'coast' },
-    { src:'images/bahaa-mourad-EitGuBFJ7l0-unsplash.jpg', title:'Agiba Beach', desc:'Stunning aerial view in Marsa Matrouh.', cat:'coast' },
-    { src:'images/youhana-nassif-9BZVf-jEDwU-unsplash.jpg', title:'Agiba Beach', desc:'Crystal clear waters and stunning cliffs.', cat:'coast' }
+    { src:'images/bahaa-mourad-EFtGuBFJ7l0-unsplash.jpg', title:'Agiba Beach', desc:'Stunning aerial view in Marsa Matrouh.', cat:'coast' },
+    { src:'images/youhana-nassif-9BZVfjEDWvU-unsplash.jpg', title:'Agiba Beach', desc:'Crystal clear waters and stunning cliffs.', cat:'coast' }
   ];
 
   const track = document.getElementById('galleryTrack');
@@ -766,7 +830,7 @@
     const items = category === 'all' ? galleryData : galleryData.filter(i => i.cat === category);
     track.innerHTML = items.map(item => `
       <div class="gallery-card">
-        <img src="${item.src}" loading="lazy" width="320" height="380" alt="${item.title} — ${item.desc}" decoding="async">
+        <img src="${item.src}" loading="lazy" alt="${item.title} — ${item.desc}">
         <div class="gallery-card-overlay"></div>
         <div class="gallery-card-text">
           <h3>${item.title}</h3>
@@ -803,21 +867,15 @@
     lightboxImg.alt = title + ' — ' + desc;
     lightboxTitle.textContent = title;
     lightboxDesc.textContent = desc;
-    lightboxReturnFocus = document.activeElement;
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    var lightboxCloseBtn = document.getElementById('lightboxClose');
-    if (lightboxCloseBtn) lightboxCloseBtn.focus();
   });
 
-  let lightboxReturnFocus = null;
   function closeLightbox(){
-    if (!lightbox.classList.contains('open')) return;
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    if (lightboxReturnFocus && typeof lightboxReturnFocus.focus === 'function') lightboxReturnFocus.focus();
   }
   document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
@@ -1239,9 +1297,9 @@
       const sliderHTML = `
         <div class="ba-slider-wrap">
           <div class="ba-slider">
-            <img class="ba-after" src="${afterImg}" alt="${altA}" width="600" height="600" loading="lazy" decoding="async">
+            <img class="ba-after" src="${afterImg}" alt="${altA}">
             <div class="ba-before-layer">
-              <img class="ba-before" src="${beforeImg}" alt="${altB}" width="600" height="600" loading="lazy" decoding="async">
+              <img class="ba-before" src="${beforeImg}" alt="${altB}">
             </div>
             <div class="ba-handle">
               <div class="ba-handle-circle">
@@ -1720,48 +1778,76 @@
 // ===== EXTRACTED SCRIPT BLOCK =====
 
 (function() {
-  const counters = document.querySelectorAll('#trust-stats .stat-counter');
-  if (!counters.length) return;
+  // 1. إخفاء أكواد الـ CSS القديمة اللي بتظهر الصفر
+  const style = document.createElement('style');
+  style.innerHTML = '.css-counter::after { display: none !important; }';
+  document.head.appendChild(style);
 
-  const animateCounter = (el) => {
-    if (el.dataset.animated) return;
-    el.dataset.animated = 'true';
+  // 2. انتظار انتهاء سكريبت ترتيب الأقسام (1.5 ثانية) ثم تشغيل العداد
+  setTimeout(() => {
+    const counters = document.querySelectorAll('.css-counter');
+    
+    const animateCounter = (el) => {
+      if (el.dataset.animated) return; // يشتغل مرة واحدة بس
+      el.dataset.animated = 'true';
 
-    const target = parseFloat(el.dataset.target);
-    if (isNaN(target)) return;
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    const duration = 1600;
-    const startTime = performance.now();
-
-    const update = (currentTime) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      const current = easeOut * target;
-
-      el.textContent = decimals > 0 ? current.toFixed(decimals) : Math.floor(current);
-
-      if (progress < 1) {
-        requestAnimationFrame(update);
-      } else {
-        el.textContent = decimals > 0 ? target.toFixed(decimals) : target;
-      }
-    };
-    requestAnimationFrame(update);
-  };
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          observer.unobserve(entry.target);
+      const styleAttr = el.getAttribute('style') || '';
+      const match = styleAttr.match(/--target:\s*(\d+)/);
+      if (!match) return;
+      
+      const target = parseInt(match[1], 10);
+      const duration = 1800;
+      const startTime = performance.now();
+      
+      const update = (currentTime) => {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        
+        el.textContent = Math.floor(easeOut * target);
+        
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = target;
         }
-      });
-    }, { threshold: 0.2 });
+      };
+      requestAnimationFrame(update);
+    };
 
-    counters.forEach(counter => observer.observe(counter));
-  }
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      counters.forEach(counter => {
+        counter.textContent = '0';
+        observer.observe(counter);
+      });
+    } else {
+      counters.forEach(animateCounter);
+    }
+  }, 1500);
+})();
+
+// ===== EXTRACTED SCRIPT BLOCK =====
+
+(function(){
+  var toggles = document.querySelectorAll('#darkModeToggle, #mobileDarkModeToggle');
+  if(toggles.length === 0) return;
+  var isDark = localStorage.getItem('nileDarkMode') === 'true';
+  if(isDark) document.documentElement.classList.add('dark-mode');
+  toggles.forEach(function(btn) {
+    btn.addEventListener('click', function(){
+      var dark = document.documentElement.classList.toggle('dark-mode');
+      localStorage.setItem('nileDarkMode', dark ? 'true' : 'false');
+    });
+  });
 })();
 
 // ===== EXTRACTED SCRIPT BLOCK =====
@@ -1824,8 +1910,8 @@
     updateClocks();
   }
 
-  // Update every 60 seconds (accurate enough for minute display)
-  setInterval(updateClocks, 60000);
+  // Update every 15 seconds (accurate enough for minute display)
+  setInterval(updateClocks, 15000);
 })();
 
 // ===== EXTRACTED SCRIPT BLOCK =====
@@ -1875,67 +1961,58 @@
     });
   }
 
-  // 2 & 4. Header, Dock & Scroll-Reveal handled by unified initAdaptiveChrome() controller below.
+  // 2. Dynamic Header & Dock Theming (Pure IntersectionObserver — Zero Layout Thrashing)
+  var header = document.getElementById('header');
+  var dock = document.getElementById('appleDock');
+  var darkSections = document.querySelectorAll('.hero, .bg-nile-blue, .bg-nile-blue-dark, #science, #consult, #turkey-rescue, #top-tier, #guarantees, #legal');
 
-  // 5. Unified Travel & Concierge Builder (Real-Time Quote & WhatsApp CTA)
-  (function() {
-    var hotelGroup = document.getElementById('stayHotelGroup');
-    var addonsGroup = document.getElementById('stayAddonsGroup');
-    var summaryList = document.getElementById('staySummaryList');
-    var totalEl = document.getElementById('stayTotalAmount');
-    var lockBtn = document.getElementById('stayLockPlanBtn');
-    if (!hotelGroup || !addonsGroup || !summaryList || !totalEl || !lockBtn) return;
-
-    function updateStaySummary() {
-      var selectedHotel = hotelGroup.querySelector('.builder-option.is-selected');
-      var hotelName = selectedHotel ? selectedHotel.dataset.hotel : '4★ Hotel';
-      var hotelPrice = selectedHotel ? parseInt(selectedHotel.dataset.price || '0', 10) : 0;
-
-      var total = hotelPrice;
-      var lines = [
-        '<div class="flex justify-between items-center"><span class="text-nile-blue font-medium">' + hotelName + ' (10 Nights)</span><span class="font-semibold text-nile-gold">$' + hotelPrice.toLocaleString() + '</span></div>'
-      ];
-      var waItems = [hotelName + ' (10 Nights): $' + hotelPrice.toLocaleString()];
-
-      var selectedAddons = addonsGroup.querySelectorAll('.builder-option.is-selected');
-      selectedAddons.forEach(function(btn) {
-        var name = btn.dataset.addon;
-        var price = parseInt(btn.dataset.price || '0', 10);
-        total += price;
-        var priceLabel = price === 0 ? 'Included' : '+$' + price.toLocaleString();
-        lines.push('<div class="flex justify-between items-center"><span class="text-nile-muted">' + name + '</span><span class="font-semibold text-nile-blue">' + priceLabel + '</span></div>');
-        waItems.push(name + ': ' + priceLabel);
+  if (header && darkSections.length) {
+    var intersectingDarkHeader = new Set();
+    var wasHeaderDark = null;
+    var headerObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          intersectingDarkHeader.add(entry.target);
+        } else {
+          intersectingDarkHeader.delete(entry.target);
+        }
       });
+      var isDark = intersectingDarkHeader.size > 0;
+      if (isDark !== wasHeaderDark) {
+        wasHeaderDark = isDark;
+        requestAnimationFrame(function() {
+          header.classList.toggle('theme-dark', isDark);
+          header.classList.toggle('theme-light', !isDark);
+        });
+      }
+    }, { rootMargin: '0px 0px -85% 0px', threshold: 0 });
 
-      summaryList.innerHTML = lines.join('');
-      totalEl.textContent = '$' + total.toLocaleString();
+    darkSections.forEach(function(sec) { headerObserver.observe(sec); });
+  }
 
-      var msg = 'Hello Nile Smile Concierge, I would like to lock in my custom 10-night stay plan:\n- ' + waItems.join('\n- ') + '\nEstimated Total: $' + total.toLocaleString();
-      lockBtn.href = 'https://wa.me/201503308333?text=' + encodeURIComponent(msg);
-    }
-
-    hotelGroup.addEventListener('click', function(e) {
-      var btn = e.target.closest('.builder-option');
-      if (!btn) return;
-      hotelGroup.querySelectorAll('.builder-option').forEach(function(b) {
-        b.classList.remove('is-selected');
-        b.setAttribute('aria-pressed', 'false');
+  if (dock && darkSections.length) {
+    var intersectingDarkDock = new Set();
+    var wasDockDark = null;
+    var dockThemeObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          intersectingDarkDock.add(entry.target);
+        } else {
+          intersectingDarkDock.delete(entry.target);
+        }
       });
-      btn.classList.add('is-selected');
-      btn.setAttribute('aria-pressed', 'true');
-      updateStaySummary();
-    });
+      var isDark = intersectingDarkDock.size > 0;
+      if (isDark !== wasDockDark) {
+        wasDockDark = isDark;
+        requestAnimationFrame(function() {
+          dock.classList.toggle('theme-dark', isDark);
+          dock.classList.toggle('theme-light', !isDark);
+        });
+      }
+    }, { rootMargin: '-85% 0px 0px 0px', threshold: 0 });
 
-    addonsGroup.addEventListener('click', function(e) {
-      var btn = e.target.closest('.builder-option');
-      if (!btn || btn.dataset.locked === 'true') return;
-      var isSelected = btn.classList.toggle('is-selected');
-      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-      updateStaySummary();
-    });
-
-    updateStaySummary();
-  })();
+    darkSections.forEach(function(sec) { dockThemeObserver.observe(sec); });
+  }
 
   // 3. Dock Active State (Debounced & Layout-Thrashing-Proof)
   var dockItems = document.querySelectorAll('.dock-item[data-target]');
@@ -2058,216 +2135,3 @@
     }
   });
 })();
-
-
-/* ═══ SINGLE UNIFIED ADAPTIVE CHROME & STAGGERED FADE-UP CONTROLLER ═══ */
-function initAdaptiveChrome() {
-  try {
-    var header = document.getElementById('header');
-    var dock = document.getElementById('appleDock');
-
-    function getScrollY() {
-      return Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0, document.body.scrollTop || 0);
-    }
-
-    function getBgLuminance(x, y) {
-      if (!document.elementsFromPoint) return 1;
-      var els = document.elementsFromPoint(x, y);
-      for (var i = 0; i < els.length; i++) {
-        var cur = els[i];
-        if (!cur || cur === header || cur === dock || (header && header.contains(cur)) || (dock && dock.contains(cur))) {
-          continue;
-        }
-        while (cur && cur !== document.documentElement) {
-          if (cur.getAttribute && cur.getAttribute('data-surface') === 'dark') return 0.1;
-          var bg = window.getComputedStyle(cur).backgroundColor;
-          if (bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)') {
-            var m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
-            if (m) {
-              var alpha = m[4] !== undefined ? parseFloat(m[4]) : 1;
-              if (alpha > 0.15) {
-                return (0.2126 * +m[1] + 0.7152 * +m[2] + 0.0722 * +m[3]) / 255;
-              }
-            }
-          }
-          cur = cur.parentElement;
-        }
-      }
-      return 1;
-    }
-
-    function updateChromeContrast() {
-      var midX = window.innerWidth / 2;
-      var dockY = window.innerHeight - 48;
-      var headerSurface = null;
-      var dockSurface = null;
-      var surfaces = document.querySelectorAll('[data-surface]');
-      for (var i = 0; i < surfaces.length; i++) {
-        var rect = surfaces[i].getBoundingClientRect();
-        var val = surfaces[i].getAttribute('data-surface');
-        if (headerSurface === null && rect.top <= 36 && rect.bottom >= 36) {
-          headerSurface = val;
-        }
-        if (dockSurface === null && rect.top <= dockY && rect.bottom >= dockY) {
-          dockSurface = val;
-        }
-        if (headerSurface !== null && dockSurface !== null) break;
-      }
-      if (header) {
-        var hLight = headerSurface !== null ? (headerSurface === 'light') : (getBgLuminance(midX, 32) > 0.5);
-        header.classList.remove('theme-light', 'theme-dark', 'is-light-bg', 'is-dark-bg');
-        header.classList.toggle('surface-light', hLight);
-        header.classList.toggle('surface-dark', !hLight);
-      }
-      if (dock) {
-        var dLight = dockSurface !== null ? (dockSurface === 'light') : (getBgLuminance(midX, window.innerHeight - 45) > 0.5);
-        dock.classList.remove('theme-light', 'theme-dark', 'is-light-bg', 'is-dark-bg');
-        dock.classList.toggle('surface-light', dLight);
-        dock.classList.toggle('surface-dark', !dLight);
-      }
-    }
-
-    window.updateChromeContrast = updateChromeContrast;
-    updateChromeContrast();
-
-    var darkToggles = document.querySelectorAll('#darkModeToggle, #mobileDarkModeToggle');
-    function syncDarkModeState(isDark) {
-      document.documentElement.classList.toggle('dark', isDark);
-      document.documentElement.classList.toggle('dark-mode', isDark);
-      if (document.body) {
-        document.body.classList.toggle('dark', isDark);
-        document.body.classList.toggle('dark-mode', isDark);
-      }
-      darkToggles.forEach(function(btn) {
-        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      });
-      updateChromeContrast();
-    }
-    if (darkToggles.length) {
-      var initialDark = document.documentElement.classList.contains('dark') ||
-        document.documentElement.classList.contains('dark-mode');
-      syncDarkModeState(initialDark);
-      darkToggles.forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var nextDark = !document.documentElement.classList.contains('dark');
-          try {
-            localStorage.setItem('theme', nextDark ? 'dark' : 'light');
-            localStorage.setItem('nileDarkMode', nextDark ? 'true' : 'false');
-          } catch (e) {}
-          syncDarkModeState(nextDark);
-        });
-      });
-    }
-
-    var lastY = getScrollY();
-    var ticking = false;
-    function onScrollOrResize() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function() {
-        var y = getScrollY();
-        updateChromeContrast();
-        if (dock) {
-          if (y > lastY + 10 && y > 100) {
-            dock.classList.add('dock-hidden');
-            lastY = y;
-          } else if (y < lastY) {
-            dock.classList.remove('dock-hidden');
-            lastY = y;
-          } else if (y <= 100) {
-            dock.classList.remove('dock-hidden');
-            lastY = y;
-          }
-        } else {
-          lastY = y;
-        }
-        ticking = false;
-      });
-    }
-
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    document.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', updateChromeContrast, { passive: true });
-
-    if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-      var fadeTargets = document.querySelectorAll(
-        'main section:not(:first-of-type) h1, ' +
-        'main section:not(:first-of-type) h2, ' +
-        'main section:not(:first-of-type) h3, ' +
-        'main section:not(:first-of-type) .eyebrow, ' +
-        'main section:not(:first-of-type) .section-header, ' +
-        'main section:not(:first-of-type) .card, ' +
-        'main section:not(:first-of-type) .pkg-card, ' +
-        'main section:not(:first-of-type) .surface-card, ' +
-        'main section:not(:first-of-type) .cost-cheap-card, ' +
-        'main section:not(:first-of-type) .credential-card, ' +
-        'main section:not(:first-of-type) .protocol-card, ' +
-        'main section:not(:first-of-type) .verify-card, ' +
-        'main section:not(:first-of-type) .builder-step-card, ' +
-        'main section:not(:first-of-type) .builder-summary-card, ' +
-        'main section:not(:first-of-type) .grid > div'
-      );
-      fadeTargets.forEach(function(el, i) {
-        el.classList.add('ns-fade-up');
-        el.style.transitionDelay = ((i % 4) * 75) + 'ms';
-      });
-      var revealTargets = document.querySelectorAll('.reveal, .ns-fade-up');
-      var obs = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible', 'in-view');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-      revealTargets.forEach(function(el) {
-        var rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95) {
-          el.classList.add('is-visible', 'in-view');
-        } else {
-          obs.observe(el);
-        }
-      });
-    }
-    setTimeout(function() {
-      document.querySelectorAll('.reveal:not(.is-visible)').forEach(function(el) {
-        el.classList.add('is-visible');
-      });
-    }, 1500);
-  } catch (e) {
-    console.error('[NS AdaptiveChrome]', e);
-  }
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initAdaptiveChrome);
-} else {
-  initAdaptiveChrome();
-}
-
-document.addEventListener('click', function(e) {
-  var btn = e.target.closest('[data-toggle-target]');
-  if (!btn) return;
-  var targetId = btn.getAttribute('data-toggle-target');
-  var target = targetId ? document.getElementById(targetId) : null;
-  if (!target) return;
-  var isHidden = target.classList.toggle('hidden');
-  var label = btn.querySelector('span') || btn;
-  var showText = btn.getAttribute('data-show-text');
-  var hideText = btn.getAttribute('data-hide-text');
-  if (showText && hideText) {
-    label.textContent = isHidden ? showText : hideText;
-  }
-  btn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
-});
-
-/* P0-8 Header scrolled state (EN) */
-window.addEventListener('scroll', function() {
-  var header = document.getElementById('header');
-  if (!header) return;
-  if (window.scrollY > 60) {
-    header.classList.add('scrolled');
-  } else {
-    header.classList.remove('scrolled');
-  }
-}, { passive: true });
