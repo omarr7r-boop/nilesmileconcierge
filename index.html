@@ -11585,6 +11585,27 @@ summary:focus-visible {
     margin-left: auto;
     margin-right: auto;
   }
+
+  /* fix: remove-bottom-white-strip */
+  html body,
+  html body.has-sticky-mobile,
+  html body.has-cookie-banner {
+    padding-bottom: 0 !important;
+  }
+  footer.bg-nile-blue-dark {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html body.has-cookie-banner footer.bg-nile-blue-dark {
+    padding-bottom: calc(10rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  @media (max-width: 767px) {
+    footer.bg-nile-blue-dark {
+      padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    html body.has-cookie-banner footer.bg-nile-blue-dark {
+      padding-bottom: calc(12rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
 </style>
 
 <!-- ═══ COUNTERS FIX — BULLETPROOF JS ═══ -->
