@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="nsGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C88A"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#AE9164"/>
+    </linearGradient>
+    <mask id="hollowArch">
+      <rect width="64" height="64" fill="white"/>
+      <path d="M18 64 A14 14 0 0 1 46 64 Z" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#hollowArch)">
+    <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-weight="700" font-size="34" letter-spacing="-1.5" fill="url(#nsGold)">NS</text>
+  </g>
+</svg>
