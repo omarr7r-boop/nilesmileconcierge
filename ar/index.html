@@ -12777,5 +12777,47 @@ summary:focus-visible {
     justify-content: center !important;
   }
 </style>
+
+<style id="logoCanonicalFix">
+  .site-header .logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    direction: ltr !important;
+  }
+  .site-header .logo-inner {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+  .site-header.scrolled .logo-inner {
+    transform: none !important;
+  }
+  .site-header .logo-script {
+    font-family: 'Italianno', cursive !important;
+    font-size: 1.95rem !important;
+    line-height: 0.9 !important;
+    flex-shrink: 0 !important;
+  }
+  .site-header .logo-text-group {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    line-height: 1.05 !important;
+  }
+  .site-header.scrolled .logo-script {
+    font-size: 1.75rem !important;
+  }
+  @media (min-width: 768px) {
+    .site-header .logo-script {
+      font-size: 2.2rem !important;
+    }
+    .site-header.scrolled .logo-script {
+      font-size: 1.9rem !important;
+    }
+  }
+</style>
 </body>
 </html>
