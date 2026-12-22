@@ -2103,7 +2103,7 @@ details.science-accordion > summary:hover{
         "itemOffered": {
           "@type": "Service",
           "name": "Single Implant — الأساسية",
-          "description": "زرعة Osstem كورية + تاج زيركونيا ألماني. الفئة الأساسية. سعر تفضيلي 2026."
+          "description": "زرعة Osstem كورية + تاج زيركونيا ألماني. الفئة الأساسية. سعر تفضيلي."
         },
         "price": "2250",
         "priceCurrency": "SAR",
@@ -2125,7 +2125,7 @@ details.science-accordion > summary:hover{
         "itemOffered": {
           "@type": "Service",
           "name": "All-on-4 — الأساسية",
-          "description": "4 زرعات Osstem + جسر أسنان ثابت. الفئة الأساسية. سعر تفضيلي 2026."
+          "description": "4 زرعات Osstem + جسر أسنان ثابت. الفئة الأساسية. سعر تفضيلي."
         },
         "price": "16800",
         "priceCurrency": "SAR",
@@ -2136,7 +2136,7 @@ details.science-accordion > summary:hover{
         "itemOffered": {
           "@type": "Service",
           "name": "All-on-6 — الأساسية",
-          "description": "6 زرعات Osstem + جسر أسنان ثابت. الفئة الأساسية. سعر تفضيلي 2026."
+          "description": "6 زرعات Osstem + جسر أسنان ثابت. الفئة الأساسية. سعر تفضيلي."
         },
         "price": "20800",
         "priceCurrency": "SAR",
@@ -2926,7 +2926,7 @@ body { padding-bottom: 90px !important; }
   display: flex !important;
   flex-direction: column !important;
   gap: 1rem !important;
-  max-width: 30rem !important;
+  max-width: 48rem !important;
   margin: 2rem auto 0 !important;
   align-items: stretch !important;
   padding: 0 1rem !important;
@@ -3113,7 +3113,7 @@ body { padding-bottom: 90px !important; }
   .table-wrap,
   .gallery-track,
   .clinic-carousel-track {
-    touch-action: pan-x !important;
+    touch-action: pan-x pan-y pinch-zoom !important;
     overscroll-behavior-x: contain !important;
   }
 
@@ -3200,7 +3200,6 @@ body { padding-bottom: 90px !important; }
   .table-wrap,
   .gallery-track,
   .clinic-carousel-track,
-  .table-wrap table,
   .world-map-svg {
     overflow-x: auto !important;
   }
@@ -3324,6 +3323,30 @@ body { padding-bottom: 90px !important; }
   }
 </style>
 <link rel="stylesheet" href="/header.css?v=20261222-2">
+<style id="xbt-styles">
+#xray-before-travel{background:linear-gradient(180deg,#fbfaf7,#f6f3ee 55%,#efe8dc)!important;color:#1f2a36!important;content-visibility:visible!important;contain-intrinsic-size:auto!important}
+#xray-before-travel .xbt-head{max-width:46rem;margin:0 auto 2.2rem;text-align:center!important}
+#xray-before-travel .xbt-eyebrow{display:inline-block!important;color:#7d6337!important;font-size:.85rem!important;font-weight:700!important;letter-spacing:.15em!important;text-transform:uppercase!important;margin:0 0 .75rem!important;text-align:center!important}
+#xray-before-travel h2{color:#1f2a36!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#1f2a36!important;font-family:Playfair Display,Georgia,serif;font-size:clamp(1.75rem,4vw,2.5rem)!important;line-height:1.18;margin:0 0 .9rem!important;text-align:center!important}
+#xray-before-travel .xbt-sub{color:#465364!important;font-size:1rem;line-height:1.7;max-width:44rem;margin:0 auto!important;text-align:center!important}
+#xray-before-travel .xbt-grid{display:grid;grid-template-columns:1fr;gap:1.1rem;max-width:64rem;margin:0 auto 2.2rem!important;padding:0!important;list-style:none!important}
+@media (min-width:768px) {
+  #xray-before-travel .xbt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#xray-before-travel .xbt-step{background:#fff!important;border:1px solid rgba(125,99,55,.24)!important;border-radius:10px!important;padding:1.5rem!important;margin:0!important;text-align:start!important;box-shadow:0 10px 28px rgba(31,42,54,.06)!important}
+#xray-before-travel .xbt-num{display:inline-flex!important;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;margin-bottom:.9rem;border-radius:999px!important;background:#7d6337!important;color:#fff!important;font-weight:700;font-size:.95rem;line-height:1}
+#xray-before-travel .xbt-step h3{color:#1f2a36!important;font-family:Playfair Display,Georgia,serif;font-size:1.18rem!important;line-height:1.35;margin:0 0 .5rem!important;text-align:start!important}
+#xray-before-travel .xbt-step p{color:#465364!important;font-size:.93rem;line-height:1.65;margin:0!important;text-align:start!important}
+#xray-before-travel .xbt-cta{max-width:26rem;margin:0 auto;text-align:center!important}
+#xray-before-travel .xbt-note{color:#465364!important;font-size:.78rem!important;line-height:1.6;max-width:44rem;margin:.9rem auto 0!important;text-align:center!important}
+html.dark-mode #xray-before-travel{background:linear-gradient(180deg,#14181d,#1a1f24)!important;color:#f6f3ee!important}
+html.dark-mode #xray-before-travel .xbt-eyebrow{color:#e8c88a!important}
+html.dark-mode #xray-before-travel .xbt-step h3,html.dark-mode #xray-before-travel h2{color:#f6f3ee!important}
+html.dark-mode #xray-before-travel h2{-webkit-text-fill-color:#f6f3ee!important}
+html.dark-mode #xray-before-travel .xbt-note,html.dark-mode #xray-before-travel .xbt-step p,html.dark-mode #xray-before-travel .xbt-sub{color:#c9d2dc!important}
+html.dark-mode #xray-before-travel .xbt-step{background:#1f262e!important;border-color:hsla(40,67%,73%,.28)!important;box-shadow:none!important}
+html.dark-mode #xray-before-travel .xbt-num{background:#e8c88a!important;color:#14181d!important}
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -3403,7 +3426,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div style="display:inline-flex;align-items:center;gap:.4rem;background:rgba(232,200,138,.15);border:1px solid rgba(232,200,138,.5);padding:.3rem .85rem;border-radius:100px;font-family:'IBM Plex Sans Arabic','Montserrat',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.08em;color:#E8C88A;margin-bottom:1rem">
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M12 2l9 4v6c0 5.5-3.8 10.7-9 12-5.2-1.3-9-6.5-9-12V6l9-4z"/><path d="M9 12l2 2 4-4"/></svg>
-عرض تأسيسي محدود — الأسعار تنتهي 31 ديسمبر 2026 — المقاعد تنفد
+عرض تأسيسي محدود — الأسعار تنتهي <span class="js-offer-end">نهاية الشهر الحالي</span> — المقاعد تنفد
 </div>
     <h1 class="text-white mb-4" style="font-size:clamp(1.9rem,5.2vw,3.8rem);line-height:1.15;letter-spacing:0">
       في الرياض تدفع <span style="text-decoration:line-through;text-decoration-color:rgba(200,90,90,.7);text-decoration-thickness:3px">190,000 ريال</span> • في القاهرة <span class="gold-text">43,000 ريال</span> لنفس الزرعات السويسرية
@@ -3413,7 +3436,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <strong class="text-white font-semibold">وش تنتظر؟ استرجع ابتسامتك وثقتك بدون ألم وبأعلى معايير الجودة العالمية.</strong> زرعات <span dir="ltr" class="inline-block">Straumann</span> السويسرية · <span dir="ltr" class="inline-block">Nobel Biocare</span> · <span dir="ltr" class="inline-block">Bego</span> الألمانية. وفر أكثر من 65% مع ضمان ذهبي موثق مدى الحياة وجواز زراعة دولي رسمي.
     </p>
 
-    <div class="flex flex-col sm:flex-row gap-3 justify-center" style="max-width:34rem;margin:0 auto">
+    <div class="flex flex-col sm:flex-row gap-3 justify-center" style="max-width:48rem;margin:0 auto">
       <a href="#consult" id="heroMainCta" class="btn btn-gold shine-auto">احجز استشارتك الطبية المجانية الآن ←</a>
       <a href="#turkey-rescue" class="btn btn-outline">تصحيح وإنقاذ الحالات المعقدة — 950 ريال ←</a>
     </div>
@@ -3491,7 +3514,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- NILE SMILE (Actual) -->
       <div style="background:linear-gradient(135deg,rgba(174,145,100,.12),rgba(232,200,138,.06));border:1.5px solid rgba(232,200,138,.5);border-radius:4px;padding:2rem;position:relative;box-shadow:0 20px 60px rgba(174,145,100,.15)">
         <!-- Gold badge -->
-        <div style="position:absolute;top:-12px;left:2rem;background:linear-gradient(135deg,#AE9164,#E8C88A);color:#1F2A36;font-family:'IBM Plex Sans Arabic','Montserrat',sans-serif;font-size:.65rem;font-weight:700;padding:.4rem 1rem;border-radius:100px;box-shadow:0 4px 14px rgba(174,145,100,.5)">
+        <div style="position:absolute;top:-12px;right:2rem;background:linear-gradient(135deg,#AE9164,#E8C88A);color:#1F2A36;font-family:'IBM Plex Sans Arabic','Montserrat',sans-serif;font-size:.65rem;font-weight:700;padding:.4rem 1rem;border-radius:100px;box-shadow:0 4px 14px rgba(174,145,100,.5)">
           سعرك التوفيري في القاهرة
         </div>
         <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-top:.75rem">
@@ -3504,7 +3527,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </p>
             <p style="font-size:.85rem;color:#8FA1B2;margin-top:.4rem;text-decoration:line-through">السعر المعتاد: 60,000 ريال</p>
             <p style="font-size:.92rem;color:#F6F3EE;margin-top:.75rem;font-weight:500;line-height:1.7">
-              عرض خاص لمرضى السعودية والخليج 2026. ترميم الفكين بالكامل — زرعات سويسرية/ألمانية، جسور زيركونيا، وخدمة كونسيرج فندقية متكاملة تريحك من أول يوم.
+              عرض خاص لمرضى السعودية والخليج <span class="js-offer-year">للموسم الحالي</span>. ترميم الفكين بالكامل — زرعات سويسرية/ألمانية، جسور زيركونيا، وخدمة كونسيرج فندقية متكاملة تريحك من أول يوم.
             </p>
           </div>
           <div style="flex-shrink:0">
@@ -3523,7 +3546,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         لا تدفع أضعاف التكلفة في الرياض أو دبي. احتفظ بفارق السعر لعائلتك.
       </p>
       <p style="font-family:'Almarai','Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);line-height:1;color:#E8C88A;font-weight:700">
-        توفير من 144,000 إلى 257,000 ريال
+        توفير من 147,000 إلى 257,000 ريال
       </p>
       <p style="color:#8FA1B2;font-size:.88rem;margin-top:.75rem">
         مقارنة بنفس الإجراء بنفس الجودة في كبرى عيادات الرياض ودبي — مبلغ ضخم تحتفظ فيه لنفسك ولعائلتك!
@@ -3730,7 +3753,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="font-serif text-nile-gold" style="font-size:clamp(2rem,5vw,3.5rem);line-height:1">
           <span class="css-counter" style="--target:20"></span>
         </p>
-        <p class="text-nile-blue text-xs md:text-sm uppercase tracking-widest font-semibold mt-3">مقعداً فقط لدفعة مرضى الخليج — 2026</p>
+        <p class="text-nile-blue text-xs md:text-sm uppercase tracking-widest font-semibold mt-3">مقعداً فقط لدفعة مرضى الخليج — <span class="js-offer-year">الحالي</span></p>
       </div>
       <div class="text-center">
         <p class="font-serif text-nile-gold" style="font-size:clamp(2rem,5vw,3.5rem);line-height:1">
@@ -5341,22 +5364,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow mb-4">أسعار شفافة ومحددة — دون أي رسوم خفية</p>
       <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.75rem)">باقات العلاج وزراعة الأسنان</h2>
       <p class="text-nile-muted mb-4" style="font-size:1.05rem"><strong class="text-nile-blue">تسعير العلاج الطبي فقط.</strong> تتوفر خيارات الفنادق والتنقلات وخدمات الكونسيرج كإضافات اختيارية منفصلة — لتكون على دراية تامة بما تدفعه مقابل العلاج الطبي، وما تخصصه لراحتك وإقامتك.</p>
-      <div class="bg-nile-gold/10 border-2 border-nile-gold/40 p-5 max-w-3xl mx-auto mt-5 text-left">
+      <div class="bg-nile-gold/10 border-2 border-nile-gold/40 p-5 max-w-3xl mx-auto mt-5 text-right">
         <p class="text-sm text-nile-blue leading-relaxed font-semibold mb-3">
           <strong>اختر المستوى المناسب لك — 3 خيارات للماركات، 3 مستويات للأسعار، و3 معايير للخدمة</strong>
         </p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-          <div class="bg-white p-3 border-l-4 border-gray-400">
+          <div class="bg-white p-3 border-r-4 border-gray-400">
             <p class="text-xs uppercase tracking-widest font-bold text-gray-600 mb-1">الباقة الاقتصادية الذكية (Smart Choice)</p>
             <p class="text-sm font-semibold text-nile-blue">زرعات كورية معتمدة</p>
             <p class="text-xs text-nile-muted mt-1"><span dir="ltr" class="inline-block">Osstem</span> / <span dir="ltr" class="inline-block">Dentium</span> — سعر اقتصادي مع الالتزام الكامل بالبروتوكول الطبي</p>
           </div>
-          <div class="bg-white p-3 border-l-4 border-nile-gold">
+          <div class="bg-white p-3 border-r-4 border-nile-gold">
             <p class="text-xs uppercase tracking-widest font-bold text-nile-gold mb-1">الباقة المتميزة (Premium)</p>
             <p class="text-sm font-semibold text-nile-blue">زرعات أوروبية</p>
             <p class="text-xs text-nile-muted mt-1"><span dir="ltr" class="inline-block">Bego</span> / <span dir="ltr" class="inline-block">Camlog</span> / <span dir="ltr" class="inline-block">Anthogyr</span> — صناعة ألمانية وفرنسية معتمدة</p>
           </div>
-          <div class="bg-white p-3 border-l-4 border-nile-blue">
+          <div class="bg-white p-3 border-r-4 border-nile-blue">
             <p class="text-xs uppercase tracking-widest font-bold text-nile-blue mb-1">باقة النخبة (VIP Signature)</p>
             <p class="text-sm font-semibold text-nile-blue">زرعات سويسرية وأمريكية رائدة</p>
             <p class="text-xs text-nile-muted mt-1"><span dir="ltr" class="inline-block">Straumann</span> / <span dir="ltr" class="inline-block">Nobel Biocare</span> / <span dir="ltr" class="inline-block">Zimmer</span> — القمة العالمية في زراعة الأسنان</p>
@@ -5457,7 +5480,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="p-7 flex-1 flex flex-col">
               <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026</p>
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
                 <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">2,250 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
                 <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 3,370 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 1,120 ريال</span></p>
               </div>
@@ -5475,7 +5498,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">المدة الزمنية:</strong> زيارة واحدة فقط — 5 إلى 7 أيام.
               </div>
-              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A9%20%D8%A7%D9%84%D9%85%D9%81%D8%B1%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(2%D8%8C250%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A9%20%D8%A7%D9%84%D9%85%D9%81%D8%B1%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(2%D8%8C250%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
             </div>
           </div>
 
@@ -5488,7 +5511,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="p-7 flex-1 flex flex-col">
               <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026</p>
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
                 <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">11,200 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
                 <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 15,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 3,800 ريال</span></p>
               </div>
@@ -5506,7 +5529,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">المدة الزمنية:</strong> زيارة إلى زيارتين (فترة التئام 3 إلى 4 أشهر بينهما).
               </div>
-              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B7%D9%82%D9%85%20%D8%A7%D9%84%D9%85%D8%AB%D8%A8%D8%AA%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(11%D8%8C200%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B7%D9%82%D9%85%20%D8%A7%D9%84%D9%85%D8%AB%D8%A8%D8%AA%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(11%D8%8C200%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
             </div>
           </div>
 
@@ -5519,7 +5542,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="p-7 flex-1 flex flex-col">
               <div class="text-center pb-6 mb-6 border-nile-gold/20 border-b">
-                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026</p>
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
                 <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">16,800 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
                 <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 22,500 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 5,700 ريال</span></p>
               </div>
@@ -5537,7 +5560,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان — 7–8 أيام ثم 5–7 أيام، وبينهما 3–6 أشهر التئام.
               </div>
-              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-4%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(16%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-4%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(16%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
             </div>
           </div>
 
@@ -5550,7 +5573,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="p-7 flex-1 flex flex-col">
               <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">سعر تأسيسي محدود — دفعة 2026</p>
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">سعر تأسيسي محدود — دفعة <span class="js-offer-year">الحالي</span></p>
                 <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">20,800 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
                 <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 28,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 7,200 ريال</span></p>
               </div>
@@ -5568,7 +5591,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان — 7–10 أيام ثم 5–7 أيام، وبينهما 3–6 أشهر التئام.
               </div>
-              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-6%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(20%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-6%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(20%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
             </div>
           </div>
 
@@ -5603,7 +5626,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="p-7 flex-1 flex flex-col">
           <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026 فقط</p>
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span> فقط</p>
             <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">18,700 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
             <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 35,600 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 16,900 ريال</span></p>
             <p class="text-xs text-nile-gold italic mt-2">تسعير الإجراء الطبي فقط. الفندق والتنقلات إضافة اختيارية — تبدأ من 2,600 ريال.</p>
@@ -5623,7 +5646,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">المدة الزمنية:</strong> 7 إلى 8 أيام في <strong>زيارة واحدة فقط</strong> — تشكيل اللثة ← التحضير ← تهيئة الأنسجة ← التجربة والمطابقة ← التركيب النهائي الدائم
           </div>
-          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D9%8A%D8%AC%D8%A7%D9%86%20%D8%A7%D9%84%D8%B2%D9%8A%D8%B1%D9%83%D9%88%D9%86%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(18%D8%8C700%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D9%8A%D8%AC%D8%A7%D9%86%20%D8%A7%D9%84%D8%B2%D9%8A%D8%B1%D9%83%D9%88%D9%86%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(18%D8%8C700%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
         </div>
       </div>
 
@@ -5636,7 +5659,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="p-7 flex-1 flex flex-col">
           <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026 فقط</p>
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span> فقط</p>
             <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">24,300 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
             <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 33,700 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 9,400 ريال</span></p>
             <p class="text-xs text-nile-gold italic mt-2">تسعير الإجراء الطبي فقط. الفندق والتنقلات إضافة اختيارية — تبدأ من 2,600 ريال.</p>
@@ -5665,7 +5688,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="flex justify-between border-t border-nile-gold/30 pt-1 mt-1"><span class="font-semibold text-nile-blue">الإجمالي التقريبي:</span><span class="font-semibold text-nile-blue">حوالي 30,600 ريال</span></div>
             <p class="mt-2 italic text-[10px]">قارن مع السعر في عيادات الخليج للفك الواحد: 70,000 إلى 110,000 ريال</p>
           </div>
-          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D8%B1%D9%85%D9%8A%D9%85%20%D9%81%D9%83%20%D9%83%D8%A7%D9%85%D9%84%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(24%D8%8C300%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D8%B1%D9%85%D9%8A%D9%85%20%D9%81%D9%83%20%D9%83%D8%A7%D9%85%D9%84%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(24%D8%8C300%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
         </div>
       </div>
 
@@ -5678,7 +5701,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="p-7 flex-1 flex flex-col">
           <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026 فقط</p>
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span> فقط</p>
             <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">43,000 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
             <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 60,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 17,000 ريال</span></p>
             <p class="text-xs text-nile-gold italic mt-2">تسعير الإجراء الطبي فقط. الفندق والتنقلات إضافة اختيارية — تبدأ من 2,600 ريال.</p>
@@ -5706,7 +5729,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="flex justify-between border-t border-nile-gold/30 pt-1 mt-1"><span class="font-semibold text-nile-blue">الإجمالي التقريبي:</span><span class="font-semibold text-nile-blue">حوالي 51,000 ريال</span></div>
             <p class="mt-2 italic text-[10px]">قارن مع السعر في عيادات الخليج للفكين: 190,000 إلى 300,000+ ريال</p>
           </div>
-          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%AA%D8%A3%D9%87%D9%8A%D9%84%20%D8%A7%D9%84%D9%81%D9%83%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%20(43%D8%8C000%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%AA%D8%A3%D9%87%D9%8A%D9%84%20%D8%A7%D9%84%D9%81%D9%83%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%20(43%D8%8C000%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
         </div>
       </div>
 
@@ -5719,7 +5742,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="p-7 flex-1 flex flex-col">
           <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026 فقط</p>
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span> فقط</p>
             <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">30,000 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
             <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 41,200 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 11,200 ريال</span></p>
             <p class="text-xs text-nile-gold italic mt-2">تسعير الإجراء الطبي فقط. الفندق والتنقلات إضافة اختيارية — تبدأ من 2,600 ريال.</p>
@@ -5740,7 +5763,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">المدة الزمنية:</strong> بروتوكول مرحلي: التقييم والإزالة في 7–14 يوماً. في حال الحاجة لترقيع عظمي، تترك 4–6 أشهر للالتئام قبل وضع الزرعات الجديدة. المجموع: 6–9 أشهر عبر زيارتين إلى ثلاث زيارات.
           </div>
-          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D9%88%D8%AA%D8%B5%D8%AD%D9%8A%D8%AD%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%B4%D9%84%D8%A9%20(30%D8%8C000%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D9%88%D8%AA%D8%B5%D8%AD%D9%8A%D8%AD%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%B4%D9%84%D8%A9%20(30%D8%8C000%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
         </div>
       </div>
 
@@ -5753,9 +5776,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="p-7">
           <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026 فقط</p>
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span> فقط</p>
             <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">33,400 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
-            <p class="text-xs mt-1" style="color:#AE9164;font-style:italic">سعر مثبت ومضمون لدفعة 2026</p>
+            <p class="text-xs mt-1" style="color:#AE9164;font-style:italic">سعر مثبت ومضمون لدفعة <span class="js-offer-year">الحالي</span></p>
             <p class="text-xs text-nile-gold italic mt-2">تسعير الإجراء الطبي فقط. الفندق والتنقلات إضافة اختيارية — تبدأ من 2,600 ريال.</p>
           </div>
           <h4 class="font-serif text-nile-blue mb-3">ما تشمله الخطة العلاجية الكاملة</h4>
@@ -5774,7 +5797,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">المدة الزمنية:</strong> 6 إلى 12 شهراً إجمالاً. متابعة دورية عن بعد. النتيجة النهائية مضمونة ومحددة وفق خطة المحاكاة الرقمية.
           </div>
-          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D9%88%D9%8A%D9%85%20%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D9%81%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(33%D8%8C400%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D9%88%D9%8A%D9%85%20%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D9%81%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(33%D8%8C400%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
         </div>
       </div>
 
@@ -5787,7 +5810,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="p-7 flex-1 flex flex-col">
           <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026</p>
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
             <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">3,370 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
             <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 4,870 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 1,500 ريال</span></p>
           </div>
@@ -5806,7 +5829,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">المدة الزمنية:</strong> زيارة واحدة — 5 إلى 7 أيام.
           </div>
-          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A9%20%D8%A7%D9%84%D9%85%D9%81%D8%B1%D8%AF%D8%A9%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(3%D8%8C370%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A9%20%D8%A7%D9%84%D9%85%D9%81%D8%B1%D8%AF%D8%A9%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(3%D8%8C370%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
         </div>
       </div>
 
@@ -5819,7 +5842,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="p-7 flex-1 flex flex-col">
           <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026</p>
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
             <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">16,800 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
             <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 22,500 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 5,700 ريال</span></p>
           </div>
@@ -5837,7 +5860,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">المدة الزمنية:</strong> زيارة إلى زيارتين — 7–8 أيام ثم 4–5 أيام، وبينهما 3–4 أشهر التئام.
           </div>
-          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B7%D9%82%D9%85%20%D8%A7%D9%84%D9%85%D8%AB%D8%A8%D8%AA%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(16%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B7%D9%82%D9%85%20%D8%A7%D9%84%D9%85%D8%AB%D8%A8%D8%AA%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(16%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
         </div>
       </div>
 
@@ -5850,7 +5873,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="p-7 flex-1 flex flex-col">
           <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026</p>
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
             <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">30,000 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
             <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 43,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 13,000 ريال</span></p>
           </div>
@@ -5869,7 +5892,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان — 7–10 أيام ثم 5–7 أيام، وبينهما 3–6 أشهر التئام.
           </div>
-          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-6%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(30%D8%8C000%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-6%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(30%D8%8C000%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
         </div>
       </div>
 
@@ -5907,7 +5930,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="p-7 flex-1 flex flex-col">
               <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026</p>
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
                 <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">31,800 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
                 <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 37,500 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 5,700 ريال</span></p>
               </div>
@@ -5925,7 +5948,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان — 7–8 أيام ثم 5–7 أيام، وبينهما 3–6 أشهر التئام.
               </div>
-              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-4%20%D8%B3%D9%8A%D8%AC%D9%86%D8%AA%D8%B4%D8%B1%20(31%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-4%20%D8%B3%D9%8A%D8%AC%D9%86%D8%AA%D8%B4%D8%B1%20(31%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
             </div>
           </div>
 
@@ -5938,7 +5961,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="p-7 flex-1 flex flex-col">
               <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026</p>
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
                 <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">37,500 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
                 <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 45,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 7,500 ريال</span></p>
               </div>
@@ -5956,7 +5979,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان — 7–10 أيام ثم 5–7 أيام، وبينهما 3–6 أشهر التئام.
               </div>
-              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-6%20%D8%B3%D9%8A%D8%AC%D9%86%D8%AA%D8%B4%D8%B1%20(37%D8%8C500%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-6%20%D8%B3%D9%8A%D8%AC%D9%86%D8%AA%D8%B4%D8%B1%20(37%D8%8C500%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
             </div>
           </div>
 
@@ -5969,7 +5992,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="p-7 flex-1 flex flex-col">
               <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
-                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة 2026</p>
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
                 <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">74,600 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
                 <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 100,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 25,400 ريال</span></p>
               </div>
@@ -5987,7 +6010,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان إلى 3 زيارات — 7–14 يوماً ثم 5–7 أيام، وبينهما 4–6 أشهر التئام.
               </div>
-              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AC%D8%B1%D8%A7%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%88%D8%AC%D9%86%D9%8A%D8%A9%20(74%D8%8C600%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر 2026 ←</a>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AC%D8%B1%D8%A7%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%88%D8%AC%D9%86%D9%8A%D8%A9%20(74%D8%8C600%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
             </div>
           </div>
 
@@ -6037,7 +6060,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </table>
       </div>
       <p class="text-xs text-nile-muted italic text-center mt-4 max-w-3xl mx-auto">
-        <strong class="text-nile-blue">الأسعار التأسيسية — خاصة بدفعة 2026 فقط.</strong> تعود الأسعار المعتادة لاحقاً — باقات الأساسي: 3,370 / 15,000 / 22,500 / 28,000 ريال. باقات بريميوم: 4,870 / 22,500 / 33,700 / 35,600 / 41,200 / 43,000 / 60,000 / 33,400 ريال. المستوى الأول: 37,500 / 45,000 / 100,000 ريال.
+        <strong class="text-nile-blue">الأسعار التأسيسية — خاصة بدفعة <span class="js-offer-year">الحالي</span> فقط.</strong> تعود الأسعار المعتادة لاحقاً — باقات الأساسي: 3,370 / 15,000 / 22,500 / 28,000 ريال. باقات بريميوم: 4,870 / 22,500 / 33,700 / 35,600 / 41,200 / 43,000 / 60,000 / 33,400 ريال. المستوى الأول: 37,500 / 45,000 / 100,000 ريال.
       </p>
     </div>
 
@@ -6561,7 +6584,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">4. خدمات الكونسيرج والرعاية (اختياري)</label>
         <select id="estAddon" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
           <option value="0">— بدون خدمات إضافية —</option>
-          <option value="6400">باقة العناية والتعافي الفائقة (+6,400 ريال)</option>
+          <option value="7900">باقة العناية والتعافي الفائقة (+7,900 ريال)</option>
           <option value="6400">الكونسيرج المتميز بريميوم (+6,400 ريال)</option>
           <option value="11250">تجربة كبار الشخصيات الحصرية VIP (+11,250 ريال)</option>
         </select>
@@ -6574,7 +6597,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div id="estBreakdown" class="text-xs text-gray-300 mt-3 space-y-1"></div>
         <div class="limited-badge" style="justify-content:center;margin:.75rem auto .5rem">
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-  عرض تأسيسي محدود — ساري لعام 2026 فقط
+  عرض تأسيسي محدود — ينتهي <span class="js-offer-end">نهاية الشهر الحالي</span>
 </div>
 <p class="text-gray-400 text-xs italic mt-2">تقدير استرشادي. موسم الذروة قد يؤثر على أسعار الفنادق بنسبة 20–40%. يُحدد عرض السعر الرسمي النهائي المكتوب بعد دراسة الأشعة بواسطة الاستشاري.</p>
       </div>
@@ -6650,9 +6673,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="text-gray-300 text-sm max-w-2xl mx-auto">اختر دولتك ونوع الإجراء المطلوب — وشوف الفرق الحقيقي والأرقام بالأمانة جنباً إلى جنب.</p>
       <div class="limited-badge" style="justify-content:center;margin:.75rem auto .5rem">
   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-  عرض تأسيسي محدود — ساري لعام 2026 فقط
+  عرض تأسيسي محدود — ينتهي <span class="js-offer-end">نهاية الشهر الحالي</span>
 </div>
-<p class="text-nile-gold-bright text-xs italic mt-2 max-w-xl mx-auto">أسعار نايل سمايل تعكس <strong>عرض التدشين المحدود لعام 2026</strong> مع خيارات الإقامة والتنقلات والكونسيرج.</p>
+<p class="text-nile-gold-bright text-xs italic mt-2 max-w-xl mx-auto">أسعار نايل سمايل تعكس <strong>عرض التدشين المحدود لعام <span class="js-offer-year">الحالي</span></strong> مع خيارات الإقامة والتنقلات والكونسيرج.</p>
     </div>
 
     <div class="bg-white/5 border border-nile-gold/30 p-6 md:p-10 max-w-2xl mx-auto">
@@ -7311,9 +7334,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow mb-4">سجل نجاحاتنا الموثق</p>
       <div class="bg-nile-beige p-8 md:p-12 border-t-4 border-nile-gold">
         <h3 class="font-serif text-nile-blue text-2xl mb-4">هذه الحالات هي مجرد بداية لمسيرة طويلة</h3>
-        <p class="text-nile-muted mb-5">يمتلك الفريق الطبي الاستشاري خلف نايل سمايل كونسيرج خبرة تزيد عن 10 أعوام. وينطلق سجل حالاتنا الموثق لعام 2026 مع نخبة مرضانا الأوائل بموافقة كتابية كاملة.</p>
+        <p class="text-nile-muted mb-5">يمتلك الفريق الطبي الاستشاري خلف نايل سمايل كونسيرج خبرة تزيد عن 10 أعوام. وينطلق سجل حالاتنا الموثق لعام <span class="js-offer-year">الحالي</span> مع نخبة مرضانا الأوائل بموافقة كتابية كاملة.</p>
         <a href="#reviews" class="inline-flex items-center gap-2 text-nile-gold text-sm font-semibold border-b border-nile-gold hover:text-nile-blue hover:border-nile-blue transition pb-1">
-          تعرف على برنامج المرضى الأوائل لعام 2026 ←
+          تعرف على برنامج المرضى الأوائل لعام <span class="js-offer-year">الحالي</span> ←
         </a>
       </div>
     </div>
@@ -7902,8 +7925,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container">
     <div class="text-center mb-14 max-w-3xl mx-auto">
       <p class="eyebrow mb-4">برنامج المرضى الأوائل</p>
-      <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.4rem,3vw,1.8rem);font-weight:800;color:#1F2A36">20 مقعداً حصرياً للمرضى الأوائل — <span class="gold-text italic">لعام 2026 فقط</span></h2>
-      <p class="text-nile-muted" style="font-size:1.05rem">يمتلك فريقنا الطبي الجراحي خبرة سريرية تفوق 10 أعوام. ولتدشين دفعتنا لعام 2026، نتيح <strong class="text-nile-blue">20 مقعداً بأسعار تأسيسية مخفضة ومثبتة مدى الحياة</strong> — مقابل تقييمك الصادق وتوثيق حالتك العلاجية بموافقتك.</p>
+      <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.4rem,3vw,1.8rem);font-weight:800;color:#1F2A36">20 مقعداً حصرياً للمرضى الأوائل — <span class="gold-text italic">لعام <span class="js-offer-year">الحالي</span> فقط</span></h2>
+      <p class="text-nile-muted" style="font-size:1.05rem">يمتلك فريقنا الطبي الجراحي خبرة سريرية تفوق 10 أعوام. ولتدشين دفعتنا لعام <span class="js-offer-year">الحالي</span>، نتيح <strong class="text-nile-blue">20 مقعداً بأسعار تأسيسية مخفضة ومثبتة مدى الحياة</strong> — مقابل تقييمك الصادق وتوثيق حالتك العلاجية بموافقتك.</p>
       <p class="text-nile-gold italic text-sm mt-4" style="font-size:.9rem">لماذا 20 مريضاً فقط؟ لأن المؤسس يراجع كل ملف إكلينيكي شخصياً. اخترنا العناية الفائقة على حساب الأعداد التجارية — منذ اليوم الأول.</p>
     </div>
 
@@ -8003,14 +8026,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </table>
         </div>
         <p class="text-xs text-nile-muted italic text-center mt-4 max-w-3xl mx-auto">
-          الأسعار التأسيسية سارية حصراً لأول 20 مريضاً حتى 31 ديسمبر 2026. ويبدأ العمل بالأسعار القياسية في يناير 2027. وتظل الأسعار التأسيسية مثبتة مدى الحياة لأعضاء هذه الدفعة.
+          الأسعار التأسيسية سارية حصراً لأول 20 مريضاً حتى <span class="js-offer-end">نهاية الشهر الحالي</span>. ويبدأ العمل بالأسعار القياسية في <span class="js-offer-next">الشهر القادم</span>. وتظل الأسعار التأسيسية مثبتة مدى الحياة لأعضاء هذه الدفعة.
         </p>
       </div>
     </div>
 
     <!-- Founding Spots Info -->
     <div class="text-center mb-10">
-      <p class="eyebrow mb-4">دفعة حصرية محدودة — ينتهي التسجيل في 31 ديسمبر 2026</p>
+      <p class="eyebrow mb-4">دفعة حصرية محدودة — ينتهي التسجيل في <span class="js-offer-end">نهاية الشهر الحالي</span></p>
       <h3 class="font-serif text-nile-blue text-2xl mb-4">الدفعة الأولى — <span class="text-nile-gold">20 مريضاً فقط</span></h3>
       <div class="flex items-center justify-center gap-3 mb-4">
         <div class="flex -space-x-2">
@@ -8027,7 +8050,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <p class="text-nile-gold text-xs italic">مقاعد محدودة — الأولوية بأسبقية التسجيل</p>
       </div>
-      <p class="text-nile-muted text-sm max-w-2xl mx-auto mb-6">تم حصر دفعة المرضى الأوائل لعام 2026 في 20 مريضاً فقط لضمان الإشراف والمراجعة الشخصية المباشرة لكل حالة من قِبل المؤسس شخصياً.</p>
+      <p class="text-nile-muted text-sm max-w-2xl mx-auto mb-6">تم حصر دفعة المرضى الأوائل لعام <span class="js-offer-year">الحالي</span> في 20 مريضاً فقط لضمان الإشراف والمراجعة الشخصية المباشرة لكل حالة من قِبل المؤسس شخصياً.</p>
       <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D9%85%D8%AA%D8%A8%D9%82%D9%8A%D8%A9%20%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D9%85%D8%B1%D8%B6%D9%89%20%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D9%86" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-nile-gold text-sm font-semibold border-b border-nile-gold hover:text-nile-blue hover:border-nile-blue transition pb-1">
         التحقق من المقاعد المتبقية عبر الواتساب ←
       </a>
@@ -8519,6 +8542,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </a>
 </div>
   </div>
+</section>
+
+
+<!-- === X-RAY BEFORE TRAVEL === -->
+<section id="xray-before-travel" data-surface="light" class="section reveal">
+<div class="container-narrow">
+<div class="xbt-head text-center">
+<p class="xbt-eyebrow">الأشعة قبل السفر</p>
+<h2>اعرف خطتك العلاجية قبل ما تسافر</h2>
+<p class="xbt-sub">ابعت أشعتك أو مسح CBCT الأول. يراجعها طبيب أسنان مرخص ويرجع لك خطة مكتوبة — تسافر وأنت متأكد، بدون تجارب ولا مفاجآت.</p>
+</div>
+<ol class="xbt-grid">
+<li class="xbt-step">
+<span class="xbt-num">1</span>
+<h3>ابعت الأشعة</h3>
+<p>ارفع الأشعة البانورامية أو مسح CBCT أو صور واضحة لفمك عبر النموذج الآمن أو واتساب — دقيقتان فقط.</p>
+</li>
+<li class="xbt-step">
+<span class="xbt-num">2</span>
+<h3>مراجعة الطبيب</h3>
+<p>يراجع طبيب أسنان مرخص كثافة العظم وتاريخك الطبي وهدفك، ويخبرك بصراحة إذا كانت الزراعة مناسبة لك.</p>
+</li>
+<li class="xbt-step">
+<span class="xbt-num">3</span>
+<h3>خطة العلاج وعرض السعر</h3>
+<p>تستلم خطة مكتوبة تتضمن العلاج المقترح وعدد الجلسات وسعراً واضحاً — قبل ما تحجز تذاكر الطيران.</p>
+</li>
+</ol>
+<div class="xbt-cta text-center">
+<a href="#consult" class="btn btn-gold">ارفع أشعتك الآن — مراجعة مجانية</a>
+</div>
+<p class="xbt-note">بدون أي التزام. سجلاتك سرية ولا يراجعها إلا أطباء مرخصون في مراكزنا الشريكة المعتمدة من GAHAR وISO بالقاهرة.</p>
+</div>
 </section>
 
 <!-- ═══════════════════ CONSULTATION / LEAD ═══════════════════ -->
@@ -9774,7 +9830,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="sticky-cta-inner">
     <div class="sticky-cta-text">
       <p class="sticky-cta-eyebrow">تقييم سريري مجاني للأشعة</p>
-      <p class="sticky-cta-headline">وفر حتى 33% مقارنة بالأسعار القياسية — لعام 2026 فقط</p>
+      <p class="sticky-cta-headline">وفر حتى 33% مقارنة بالأسعار القياسية — ينتهي <span class="js-offer-end">نهاية الشهر الحالي</span></p>
       <p class="sticky-cta-sub">بإشراف ودراسة استشاري جراحة معتمد — الرد خلال 24–72 ساعة</p>
     </div>
     <div class="sticky-cta-actions">
@@ -10960,7 +11016,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       'implant-systems': { title:'أنظمة الزرعات — شفافية مطلقة', kw:'سترومان نوبل بيوكير أوستيم مقارنة ماركات زراعة' },
       'brutal-truth':    { title:'الحقيقة الصادمة حول الزرعات الرخيصة', kw:'زرعات رخيصة مخاطر فشل تجاري تقليد' },
       'surface-material':{ title:'علوم الأسطح والسبائك الحيوية', kw:'أسطح روكسوليد تيتانيوم اندماج عظمي' },
-      'technology-stack':{ title:'منظومة التكنولوجيا المتقدمة 2026', kw:'أشعة مقطعية روبوت دلائل جراحية ذكاء اصطناعي' },
+      'technology-stack':{ title:'منظومة التكنولوجيا المتقدمة', kw:'أشعة مقطعية روبوت دلائل جراحية ذكاء اصطناعي' },
       'clinical-protocol':{ title:'البروتوكول الإكلينيكي الوقائي', kw:'وقاية التهاب الأنسجة صيانة نظافة فم' },
       'cost-of-cheap':   { title:'التكلفة الحقيقية للزرعات الرديئة', kw:'تكلفة رخيص فشل استبدال إعادة علاج' },
       'warranty-truth':  { title:'حقيقة الضمان الطبي العالمي', kw:'ضمان الشركة المصنعة ضمان العيادة مدى الحياة رقم التشغيلة' },
@@ -11766,7 +11822,7 @@ summary:focus-visible {
   padding: 2rem !important;
 }
 #travel-addons .grid.lg\:grid-cols-2 > div:first-child{
-  border-right: 1px solid rgba(174,145,100,.2) !important;
+  border-left: 1px solid rgba(174,145,100,.2) !important;
   background: linear-gradient(180deg,#FBF7EF 0%,#F6F3EE 100%) !important;
 }
 #travel-addons .grid.lg\:grid-cols-2 > div:last-child{
@@ -11774,7 +11830,7 @@ summary:focus-visible {
 }
 @media (max-width: 1023px){
   #travel-addons .grid.lg\:grid-cols-2 > div:first-child{
-    border-right: none !important;
+    border-left: none !important;
     border-bottom: 1px solid rgba(174,145,100,.2) !important;
   }
 }
@@ -12428,5 +12484,35 @@ summary:focus-visible {
   }
 </style>
 
+<script id="dynamicOfferDate">
+(function(){
+  try {
+    var now = new Date();
+    var end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    var daysLeft = Math.ceil((end.getTime() - now.getTime()) / 86400000);
+    if (daysLeft < 10) {
+      end = new Date(now.getFullYear(), now.getMonth() + 2, 0);
+    }
+    var next = new Date(end.getFullYear(), end.getMonth() + 1, 1);
+    var enLong = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var enShort = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var arMonths = ['\u064a\u0646\u0627\u064a\u0631','\u0641\u0628\u0631\u0627\u064a\u0631','\u0645\u0627\u0631\u0633','\u0623\u0628\u0631\u064a\u0644','\u0645\u0627\u064a\u0648','\u064a\u0648\u0646\u064a\u0648','\u064a\u0648\u0644\u064a\u0648','\u0623\u063a\u0633\u0637\u0633','\u0633\u0628\u062a\u0645\u0628\u0631','\u0623\u0643\u062a\u0648\u0628\u0631','\u0646\u0648\u0641\u0645\u0628\u0631','\u062f\u064a\u0633\u0645\u0628\u0631'];
+    var isAr = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
+    var endTxt = isAr
+      ? end.getDate() + ' ' + arMonths[end.getMonth()] + ' ' + end.getFullYear()
+      : end.getDate() + ' ' + enLong[end.getMonth()] + ' ' + end.getFullYear();
+    var endShortTxt = isAr
+      ? endTxt
+      : end.getDate() + ' ' + enShort[end.getMonth()] + ' ' + end.getFullYear();
+    var nextTxt = isAr
+      ? arMonths[next.getMonth()] + ' ' + next.getFullYear()
+      : enLong[next.getMonth()] + ' ' + next.getFullYear();
+    document.querySelectorAll('.js-offer-end').forEach(function(el){ el.textContent = endTxt; });
+    document.querySelectorAll('.js-offer-end-short').forEach(function(el){ el.textContent = endShortTxt; });
+    document.querySelectorAll('.js-offer-next').forEach(function(el){ el.textContent = nextTxt; });
+    document.querySelectorAll('.js-offer-year').forEach(function(el){ el.textContent = String(end.getFullYear()); });
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
