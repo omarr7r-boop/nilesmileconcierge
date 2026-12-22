@@ -3346,6 +3346,18 @@ html.dark-mode #xray-before-travel .xbt-note,html.dark-mode #xray-before-travel 
 html.dark-mode #xray-before-travel .xbt-step{background:#1f262e!important;border-color:hsla(40,67%,73%,.28)!important;box-shadow:none!important}
 html.dark-mode #xray-before-travel .xbt-num{background:#e8c88a!important;color:#14181d!important}
 </style>
+<style id="contentVisibilityOptimization">
+  /* Batch 3: skip layout/paint for heavy below-the-fold sections until near viewport */
+  #packages,
+  #science,
+  #comparison,
+  #faq,
+  #discover-egypt {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 800px;
+  }
+</style>
+
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -6637,7 +6649,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     if(t === 0){
       out.textContent = '—';
-      if(brk) brk.innerHTML = '';
+      if(brk) brk.replaceChildren();
       return;
     }
 
@@ -6649,12 +6661,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     out.textContent = fmt(low) + ' – ' + fmt(high);
 
     if(brk){
-      let b = '';
-      b += '<div>العلاج الطبي السريري: ' + fmt(t) + '</div>';
-      if(h > 0) b += '<div>الإقامة الفندقية (10 ليالٍ): ' + fmt(h) + '</div>';
-      if(a > 0) b += '<div>خدمات الكونسيرج والرعاية: ' + fmt(a) + '</div>';
-      if(flightCost > 0) b += '<div>تذاكر الطيران التقديرية: ' + fmt(flightCost) + ' (' + (visits||1) + ' رحلة' + ')</div>';
-      brk.innerHTML = b;
+      const rows = ['العلاج الطبي السريري: ' + fmt(t)];
+      if(h > 0) rows.push('الإقامة الفندقية (10 ليالٍ): ' + fmt(h));
+      if(a > 0) rows.push('خدمات الكونسيرج والرعاية: ' + fmt(a));
+      if(flightCost > 0) rows.push('تذاكر الطيران التقديرية: ' + fmt(flightCost) + ' (' + (visits||1) + ' رحلة' + ')');
+      brk.replaceChildren();
+      rows.forEach(function(text){
+        const row = document.createElement('div');
+        row.textContent = text;
+        brk.appendChild(row);
+      });
     }
   }
 
@@ -8777,7 +8793,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     // Success state
     form.classList.remove('form-loading');
-    form.innerHTML = '<div style="background:rgba(174,145,100,.1);border:1px solid rgba(174,145,100,.4);padding:2rem;border-radius:4px;text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="color:#E8C88A;font-family:Playfair Display,serif;font-size:1.5rem;margin-bottom:.75rem">شكراً لتواصلك معنا</h3><p style="color:#F6F3EE;font-size:.95rem;line-height:1.7">سيقوم استشاري زراعة الأسنان بدراسة أشعتك وإعداد خطتك المكتوبة خلال <strong style="color:#E8C88A">48 ساعة عمل من استلام الأشعة</strong>.</p><p style="color:#8FA1B2;font-size:.8rem;margin-top:1rem">تم فتح محادثة الواتساب لك تلقائياً — وإذا لم تفتح، يرجى مراسلتنا على: <a href="https://wa.me/201503308333" target="_blank" style="color:#C9A96E;text-decoration:underline">+20 150 330 8333</a>.</p></div>';
+    var successTpl = document.getElementById('formSuccessTemplate');
+    if(successTpl){
+      form.replaceChildren(successTpl.content.cloneNode(true));
+    }
   });
 })();
     </script>
@@ -9590,16 +9609,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function render(category){
     const items = category === 'all' ? galleryData : galleryData.filter(i => i.cat === category);
-    track.innerHTML = items.map(item => `
-      <div class="gallery-card">
-        <img src="${item.src}" loading="lazy" decoding="async" width="${item.w}" height="${item.h}" alt="${item.title} — ${item.desc}">
-        <div class="gallery-card-overlay"></div>
-        <div class="gallery-card-text">
-          <h3>${item.title}</h3>
-          <p>${item.desc}</p>
-        </div>
-      </div>
-    `).join('');
+    const frag = document.createDocumentFragment();
+    items.forEach(item => {
+      const src = typeof item.src === 'string' && /^\/?images\/[A-Za-z0-9._\/-]+\.webp$/.test(item.src) ? item.src : '';
+      if(!src) return;
+      const card = document.createElement('div');
+      card.className = 'gallery-card';
+
+      const img = document.createElement('img');
+      img.setAttribute('src', src);
+      img.setAttribute('loading', 'lazy');
+      img.setAttribute('decoding', 'async');
+      img.setAttribute('width', String(item.w));
+      img.setAttribute('height', String(item.h));
+      img.setAttribute('alt', item.title + ' — ' + item.desc);
+      card.appendChild(img);
+
+      const overlay = document.createElement('div');
+      overlay.className = 'gallery-card-overlay';
+      card.appendChild(overlay);
+
+      const text = document.createElement('div');
+      text.className = 'gallery-card-text';
+      const h3 = document.createElement('h3');
+      h3.textContent = item.title;
+      const p = document.createElement('p');
+      p.textContent = item.desc;
+      text.appendChild(h3);
+      text.appendChild(p);
+      card.appendChild(text);
+      frag.appendChild(card);
+    });
+    track.replaceChildren(frag);
     track.scrollLeft = 0;
 
     // اربط onerror كـ listener (بدون inline)
@@ -10431,21 +10472,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       // Show success state
       const box = exitPopup.querySelector('.exit-popup-box');
-      const successHTML = `
-        <div class="exit-popup-success">
-          <div class="exit-popup-success-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <h3>تم استلام طلبك بنجاح</h3>
-          <p>فتحنا لك محادثة الواتساب. سيقوم استشاري زراعة الأسنان بدراسة حالتك وإرسال مراجعة إكلينيكية مكتوبة خلال <strong>48 ساعة عمل من استلام الأشعة</strong>.</p>
-          <p style="margin-top:1rem;font-size:.78rem;color:#AE9164;font-style:italic">إذا لم تفتح محادثة الواتساب تلقائياً، يمكنك مراسلتنا مباشرة على: 333 330 150 20+.</p>
-        </div>
-      `;
-      // Keep close button, replace rest
-      const closeBtn = box.querySelector('.exit-popup-close');
-      box.innerHTML = '';
-      box.appendChild(closeBtn);
-      box.insertAdjacentHTML('beforeend', successHTML);
+      const successTpl = document.getElementById('exitSuccessTemplate');
+      if (box && successTpl) {
+        const closeBtn = box.querySelector('.exit-popup-close');
+        const frag = document.createDocumentFragment();
+        if (closeBtn) frag.appendChild(closeBtn);
+        frag.appendChild(successTpl.content.cloneNode(true));
+        box.replaceChildren(frag);
+      }
 
       // Auto-close after 6s
       setTimeout(() => closePopup(), 6000);
@@ -11073,16 +11107,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return results.slice(0, 8);
   }
 
-  /* ───── Highlight matched text ───── */
-  function highlight(text, query){
-    if(!query) return text;
+  /* ───── Safe highlight helpers ───── */
+  function safeAnchor(anchor){
+    if(typeof anchor !== 'string') return '';
+    if(/^#[A-Za-z0-9_-]+$/.test(anchor)) return anchor;
+    if(/^\/(?!\/)[A-Za-z0-9_\-./]*$/.test(anchor)) return anchor;
+    return '';
+  }
+
+  function appendHighlighted(parent, text, query){
+    text = String(text == null ? '' : text);
+    if(!query){
+      parent.appendChild(document.createTextNode(text));
+      return;
+    }
     var terms = query.toLowerCase().split(/\s+/).filter(function(t){ return t.length > 1; });
-    var out = text;
-    terms.forEach(function(t){
-      var re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-      out = out.replace(re, '<mark>$1</mark>');
-    });
-    return out;
+    if(!terms.length){
+      parent.appendChild(document.createTextNode(text));
+      return;
+    }
+    var pattern = terms.map(function(t){
+      return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }).join('|');
+    var re = new RegExp('(' + pattern + ')', 'gi');
+    var last = 0;
+    var match;
+    while((match = re.exec(text)) !== null){
+      if(match.index > last) parent.appendChild(document.createTextNode(text.slice(last, match.index)));
+      var mark = document.createElement('mark');
+      mark.textContent = match[0];
+      parent.appendChild(mark);
+      last = match.index + match[0].length;
+      if(match[0].length === 0) re.lastIndex++;
+    }
+    if(last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
   }
 
   /* ───── Render results ───── */
@@ -11097,29 +11155,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     activeIndex = 0;
 
     if(!query || query.length < 2){
-      resultsEl.innerHTML = '<div class="search-empty">' +
-        '<strong>ابدأ الكتابة للبحث…</strong>' +
-        'ابحث عن: الباقات، الأسعار، النتائج، المؤسس، الضمان، الأسئلة الشائعة، الجولات — أي شيء.' +
-      '</div>';
+      resultsEl.replaceChildren();
+      var hint = document.createElement('div');
+      hint.className = 'search-empty';
+      var hintStrong = document.createElement('strong');
+      hintStrong.textContent = 'ابدأ الكتابة للبحث…';
+      hint.appendChild(hintStrong);
+      hint.appendChild(document.createTextNode('ابحث عن: الباقات، الأسعار، النتائج، المؤسس، الضمان، الأسئلة الشائعة، الجولات — أي شيء.'));
+      resultsEl.appendChild(hint);
       return;
     }
 
     if(currentResults.length === 0){
-      resultsEl.innerHTML = '<div class="search-empty">' +
-        '<strong>لم يتم العثور على نتائج</strong>' +
-        'جرّب: "الباقات"، "الأسعار"، "المؤسس"، "الضمان"، "الجولات"، "الأسئلة الشائعة"' +
-      '</div>';
+      resultsEl.replaceChildren();
+      var empty = document.createElement('div');
+      empty.className = 'search-empty';
+      var emptyStrong = document.createElement('strong');
+      emptyStrong.textContent = 'لم يتم العثور على نتائج';
+      empty.appendChild(emptyStrong);
+      empty.appendChild(document.createTextNode('جرّب: "الباقات"، "الأسعار"، "المؤسس"، "الضمان"، "الجولات"، "الأسئلة الشائعة"'));
+      resultsEl.appendChild(empty);
       return;
     }
 
-    resultsEl.innerHTML = currentResults.map(function(r, i){
-      return '<a href="' + r.item.anchor + '" class="search-result-item' +
-        (i === 0 ? ' active' : '') + '" data-index="' + i + '">' +
-        '<strong>' + highlight(r.item.title, query) + '</strong>' +
-        '<span>الانتقال إلى القسم ←</span>' +
-      '</a>';
-    }).join('');
+    var frag = document.createDocumentFragment();
+    currentResults.forEach(function(r, i){
+      var href = safeAnchor(r.item && r.item.anchor);
+      if(!href) return;
+      var a = document.createElement('a');
+      a.setAttribute('href', href);
+      a.className = 'search-result-item' + (i === 0 ? ' active' : '');
+      a.setAttribute('data-index', String(i));
+      var strong = document.createElement('strong');
+      appendHighlighted(strong, r.item.title, query);
+      var span = document.createElement('span');
+      span.textContent = 'الانتقال إلى القسم ←';
+      a.appendChild(strong);
+      a.appendChild(span);
+      frag.appendChild(a);
+    });
+    resultsEl.replaceChildren(frag);
   }
+
 
   function openSearch(){
     if(!modal) return;
@@ -11152,10 +11229,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function jumpToActive(){
     if(currentResults.length === 0) return;
-    var target = currentResults[activeIndex].item.anchor;
+    var target = safeAnchor(currentResults[activeIndex] && currentResults[activeIndex].item && currentResults[activeIndex].item.anchor);
+    if(!target) return;
     closeSearch();
     setTimeout(function(){
-      var el = document.querySelector(target);
+      if(target.charAt(0) !== '#'){
+        window.location.assign(target);
+        return;
+      }
+      var el = document.getElementById(target.slice(1));
       if(el){
         var headerH = (document.querySelector('.site-header') || {}).offsetHeight || 0;
         var y = el.getBoundingClientRect().top + window.pageYOffset - headerH - 20;
@@ -11163,6 +11245,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
     }, 150);
   }
+
 
   /* ───── Attach events ───── */
   var trigger = document.getElementById('searchTrigger');
@@ -12587,5 +12670,19 @@ summary:focus-visible {
   } catch (e) {}
 })();
 </script>
+<template id="formSuccessTemplate">
+  <div style="background:rgba(174,145,100,.1);border:1px solid rgba(174,145,100,.4);padding:2rem;border-radius:4px;text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="color:#E8C88A;font-family:Playfair Display,serif;font-size:1.5rem;margin-bottom:.75rem">شكراً لتواصلك معنا</h3><p style="color:#F6F3EE;font-size:.95rem;line-height:1.7">سيقوم استشاري زراعة الأسنان بدراسة أشعتك وإعداد خطتك المكتوبة خلال <strong style="color:#E8C88A">48 ساعة عمل من استلام الأشعة</strong>.</p><p style="color:#8FA1B2;font-size:.8rem;margin-top:1rem">تم فتح محادثة الواتساب لك تلقائياً — وإذا لم تفتح، يرجى مراسلتنا على: <a href="https://wa.me/201503308333" target="_blank" style="color:#C9A96E;text-decoration:underline">+20 150 330 8333</a>.</p></div>
+</template>
+<template id="exitSuccessTemplate">
+  <div class="exit-popup-success">
+    <div class="exit-popup-success-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>تم استلام طلبك بنجاح</h3>
+    <p>فتحنا لك محادثة الواتساب. سيقوم استشاري زراعة الأسنان بدراسة حالتك وإرسال مراجعة إكلينيكية مكتوبة خلال <strong>48 ساعة عمل من استلام الأشعة</strong>.</p>
+    <p style="margin-top:1rem;font-size:.78rem;color:#AE9164;font-style:italic">إذا لم تفتح محادثة الواتساب تلقائياً، يمكنك مراسلتنا مباشرة على: 333 330 150 20+.</p>
+  </div>
+</template>
+
 </body>
 </html>
