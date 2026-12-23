@@ -79,8 +79,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- (محذوف — مش محتاجين preconnect للـ CDN بعد الآن) -->
 
 <!-- Tailwind build output — preload for fastest paint -->
-<link rel="preload" href="styles.css?v=20261223-3" as="style">
-<link rel="stylesheet" href="styles.css?v=20261223-3">
+<link rel="preload" href="styles.css?v=20261223-5" as="style">
+<link rel="stylesheet" href="styles.css?v=20261223-5">
 
 <!-- Fonts: minimal weights -->
 <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -942,7 +942,7 @@ img{
   .td-label{font-weight:600;color:#4F6070}
   .td-center{text-align:center}
   .td-highlight{background:rgba(246,243,238,.6);font-weight:600;color:#4F6070;text-align:center}
-  .td-gold{font-weight:700;color:#AE9164}
+  .td-gold{font-weight:700;color:#7D6337}
   .td-green{font-weight:600;color:#2F855A}
   .td-muted{color:#718096}
 
@@ -1128,6 +1128,7 @@ img{
 .gallery-lightbox.open{display:flex;animation:lightboxIn .35s ease}
 @keyframes lightboxIn{from{opacity:0}to{opacity:1}}
 .gallery-lightbox img{
+  width:auto;height:auto;
   max-width:90vw;max-height:78vh;object-fit:contain;
   border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6);
   border:1px solid rgba(201,169,110,.3);
@@ -2555,7 +2556,7 @@ details.science-accordion > summary:hover{
 .implant-badge{display:inline-block;padding:.2rem .7rem;border-radius:100px;font-family:'Montserrat',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .implant-badge.premium{background:linear-gradient(135deg,#AE9164,#E8C88A);color:#1F2A36}
 .implant-badge.mid{background:#8FA1B2;color:#1F2A36}
-.implant-badge.entry{background:#C85A5A;color:#fff}
+.implant-badge.entry{background:#A63A3A;color:#fff}
 .survival-bar{height:8px;border-radius:4px;background:#E8E8E8;overflow:hidden;margin-top:4px}
 .survival-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#AE9164,#E8C88A)}
 .survival-bar-fill.low{background:linear-gradient(90deg,#C85A5A,#E8938C)}
@@ -6330,19 +6331,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <tr>
             <td class="td-label"><strong>Implant Brand</strong></td>
             <td class="td-green td-center" style="font-weight:600">✓ Named in writing<br><span style="font-size:.75rem;color:#5A6875">Straumann · Nobel · Bego</span></td>
-            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ "Swiss titanium"<br><span style="font-size:.75rem;color:#8FA1B2">unknown brand</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ "Swiss titanium"<br><span class="comparison-muted" style="font-size:.75rem">unknown brand</span></td>
             <td class="td-center">✓ Named<br><span style="font-size:.75rem;color:#5A6875">Same brands</span></td>
           </tr>
           <tr>
             <td class="td-label"><strong>Price Honesty</strong></td>
             <td class="td-green td-center" style="font-weight:600">✓ Written price lock<br><span style="font-size:.75rem;color:#5A6875">No surprise fees</span></td>
-            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ Bait &amp; switch<br><span style="font-size:.75rem;color:#8FA1B2">+50–100% on arrival</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ Bait &amp; switch<br><span class="comparison-muted" style="font-size:.75rem">+50–100% on arrival</span></td>
             <td class="td-center">✓ Transparent</td>
           </tr>
           <tr>
             <td class="td-label"><strong>Treatment Window</strong></td>
             <td class="td-green td-center" style="font-weight:600">✓ Minimum 7 days<br><span style="font-size:.75rem;color:#5A6875">Proper healing</span></td>
-            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ 3–5 day rush<br><span style="font-size:.75rem;color:#8FA1B2">Unethical</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ 3–5 day rush<br><span class="comparison-muted" style="font-size:.75rem">Unethical</span></td>
             <td class="td-center">✓ Proper protocol</td>
           </tr>
           <tr>
@@ -6354,7 +6355,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <tr>
             <td class="td-label"><strong>Written Warranty</strong></td>
             <td class="td-green td-center" style="font-weight:600">✓ Lifetime + 5-year<br><span style="font-size:.75rem;color:#5A6875">Enforceable</span></td>
-            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ Verbal promise<br><span style="font-size:.75rem;color:#8FA1B2">Unenforceable</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ Verbal promise<br><span class="comparison-muted" style="font-size:.75rem">Unenforceable</span></td>
             <td class="td-center">✓ Written</td>
           </tr>
           <tr>
@@ -6372,7 +6373,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <tr>
             <td class="td-label"><strong>Full Mouth — True Cost</strong></td>
             <td class="td-gold td-center" style="font-weight:700;font-size:1.05rem">$11,490 Premium<br><span style="font-size:.7rem;font-weight:400;color:#5A6875">Top Tier: on request</span></td>
-            <td class="td-center" style="color:#C85A5A;font-weight:600">$6,000 → $15,000<br><span style="font-size:.7rem;color:#8FA1B2">after "adjustments"</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">$6,000 → $15,000<br><span class="comparison-muted" style="font-size:.7rem">after "adjustments"</span></td>
             <td class="td-center" style="font-weight:600">$50,000 – $80,000</td>
           </tr>
           <tr>
@@ -7873,7 +7874,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- Lightbox Modal -->
 <div id="galleryLightbox" class="gallery-lightbox" aria-hidden="true">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
-  <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Gallery preview">
+  <img id="lightboxImg" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Gallery preview">
   <div class="lightbox-caption">
     <h4 id="lightboxTitle">&nbsp;</h4>
     <p id="lightboxDesc">&nbsp;</p>
@@ -8957,7 +8958,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
     <p>We use cookies to improve your experience. By continuing, you agree to our <button type="button" onclick="openModal('privacyModal')" class="text-nile-gold-bright underline hover:text-white transition cursor-pointer">Privacy Policy</button>.</p>
     <div class="flex gap-2 flex-shrink-0">
-  <button type="button" onclick="document.getElementById('cookieBanner').classList.add('hidden'); document.body.classList.remove('has-cookie-banner'); localStorage.setItem('cookiesAccepted','rejected');" class="btn btn-outline-dark whitespace-nowrap" style="background:transparent;color:#F6F3EE;border-color:rgba(246,243,238,.3);cursor:pointer;position:relative;z-index:999999;pointer-events:auto;">Reject</button>
+  <button type="button" onclick="document.getElementById('cookieBanner').classList.add('hidden'); document.body.classList.remove('has-cookie-banner'); localStorage.setItem('cookiesAccepted','rejected');" class="btn btn-outline-dark whitespace-nowrap" id="cookieReject" style="background:transparent;color:#F6F3EE;border-color:rgba(246,243,238,.3);cursor:pointer;position:relative;z-index:999999;pointer-events:auto;">Reject</button>
   <button type="button" onclick="document.getElementById('cookieBanner').classList.add('hidden'); document.body.classList.remove('has-cookie-banner'); localStorage.setItem('cookiesAccepted','true'); if(window.loadAnalytics) window.loadAnalytics();" class="btn btn-gold shine-auto whitespace-nowrap" style="cursor:pointer;position:relative;z-index:999999;pointer-events:auto;">Accept</button>
 </div>
   </div>
@@ -10500,7 +10501,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .ba-handle-circle::after{content:'';width:24px;height:24px;background:linear-gradient(135deg,transparent 46%,#1F2A36 46%,#1F2A36 54%,transparent 54%),linear-gradient(90deg,transparent 46%,#1F2A36 46%,#1F2A36 54%,transparent 54%);-webkit-mask:radial-gradient(circle,transparent 60%,#000 60%);mask:radial-gradient(circle,transparent 60%,#000 60%);display:none}
 @keyframes baPulse{0%,100%{transform:scale(1);box-shadow:0 8px 24px rgba(174,145,100,.6),0 0 0 3px rgba(255,255,255,.25)}50%{transform:scale(1.08);box-shadow:0 12px 32px rgba(174,145,100,.8),0 0 0 6px rgba(255,255,255,.15)}}
 .ba-label{position:absolute;top:1rem;font-family:'Montserrat',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.4rem .9rem;border-radius:2px;z-index:4;pointer-events:none}
-.ba-label-before{left:1rem;background:#AE9164;color:#fff}
+.ba-label-before{left:1rem;background:#7D6337;color:#fff}
 .ba-label-after{right:1rem;background:#2F855A;color:#fff}
 @media(max-width:640px){.ba-handle-circle{width:38px;height:38px}.ba-label{font-size:.55rem;padding:.3rem .7rem;top:.75rem}}
 </style>

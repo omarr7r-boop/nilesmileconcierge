@@ -27,3 +27,5 @@ audit/
 /snippet_critical_perf.html
 /snippet_hero_h1.html
 /verify.js
+
+scripts/diffs/

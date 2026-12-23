@@ -76,7 +76,7 @@
 <!-- (لا يوجد CDN خارجي للصور — كل الصور من مجلد images/ المحلي) -->
 
 <!-- Tailwind build output — preload for fastest paint -->
-<link rel="stylesheet" href="/styles.css?v=20261223-3">
+<link rel="stylesheet" href="/styles.css?v=20261223-5">
 <link rel="stylesheet" href="/header.css?v=20261223-3">
 
 <!-- Fonts: minimal weights + Arabic Google Fonts -->
@@ -2244,15 +2244,38 @@
     return results.slice(0, 8);
   }
 
-  /* ───── Highlight matched text ───── */
+  /* ───── HTML escaping + highlighted text ───── */
+  function escHtml(str){
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function highlight(text, query){
-    if(!query) return text;
+    var source = String(text == null ? '' : text);
+    if(!query) return escHtml(source);
     var terms = query.toLowerCase().split(/\s+/).filter(function(t){ return t.length > 1; });
-    var out = text;
-    terms.forEach(function(t){
-      var re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-      out = out.replace(re, '<mark>$1</mark>');
-    });
+    if(!terms.length) return escHtml(source);
+    var pattern = terms.map(function(t){
+      return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }).sort(function(a, b){ return b.length - a.length; }).join('|');
+    var re = new RegExp(pattern, 'gi');
+    var out = '';
+    var lastIndex = 0;
+    var match;
+    while((match = re.exec(source)) !== null){
+      if(!match[0]){
+        re.lastIndex++;
+        continue;
+      }
+      out += escHtml(source.slice(lastIndex, match.index));
+      out += '<mark>' + escHtml(match[0]) + '</mark>';
+      lastIndex = match.index + match[0].length;
+    }
+    out += escHtml(source.slice(lastIndex));
     return out;
   }
 
@@ -2284,8 +2307,9 @@
     }
 
     resultsEl.innerHTML = currentResults.map(function(r, i){
-      return '<a href="' + r.item.anchor + '" class="search-result-item' +
-        (i === 0 ? ' active' : '') + '" data-index="' + i + '">' +
+      var anchor = (typeof r.item.anchor === 'string' && r.item.anchor.charAt(0) === '#') ? r.item.anchor : '#';
+      return '<a href="' + escHtml(anchor) + '" class="search-result-item' +
+        (i === 0 ? ' active' : '') + '" data-index="' + escHtml(i) + '">' +
         '<strong>' + highlight(r.item.title, query) + '</strong>' +
         '<span>الانتقال إلى القسم ←</span>' +
       '</a>';

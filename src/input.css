@@ -425,7 +425,7 @@ body, section.bg-nile-beige {
 html body { background-color: var(--bg-modern) !important; }
 
 /* Upgrade all cards to modern rounded floating cards */
-.card, .tier-section, .science-accordion, .accordion-item, details, .clinic-carousel-card, .gallery-card, .decoder-box, .xray-card {
+.card, .tier-section, .science-accordion, .accordion-item, details, .clinic-carousel-card, .decoder-box, .xray-card {
   background-color: var(--card-bg) !important;
   border-radius: var(--radius-lg) !important;
   border: 1px solid rgba(174,145,100,0.1) !important;
@@ -1388,6 +1388,7 @@ html body .section-expander > summary::after { content: "▾" !important; }
 .gallery-lightbox.open{display:flex;animation:lightboxIn .35s ease}
 @keyframes lightboxIn{from{opacity:0}to{opacity:1}}
 .gallery-lightbox img{
+  width:auto;height:auto;
   max-width:90vw;max-height:78vh;object-fit:contain;
   border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6);
   border:1px solid rgba(201,169,110,.3);
@@ -3812,7 +3813,7 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
 .ba-handle-circle::after{content:'';width:24px;height:24px;background:linear-gradient(135deg,transparent 46%,#1F2A36 46%,#1F2A36 54%,transparent 54%),linear-gradient(90deg,transparent 46%,#1F2A36 46%,#1F2A36 54%,transparent 54%);-webkit-mask:radial-gradient(circle,transparent 60%,#000 60%);mask:radial-gradient(circle,transparent 60%,#000 60%);display:none}
 @keyframes baPulse{0%,100%{transform:scale(1);box-shadow:0 8px 24px rgba(174,145,100,.6),0 0 0 3px rgba(255,255,255,.25)}50%{transform:scale(1.08);box-shadow:0 12px 32px rgba(174,145,100,.8),0 0 0 6px rgba(255,255,255,.15)}}
 .ba-label{position:absolute;top:1rem;font-family:'Montserrat',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.4rem .9rem;border-radius:2px;z-index:4;pointer-events:none}
-.ba-label-before{left:1rem;background:#AE9164;color:#fff}
+.ba-label-before{left:1rem;background:#7D6337;color:#fff}
 .ba-label-after{right:1rem;background:#2F855A;color:#fff}
 @media(max-width:640px){.ba-handle-circle{width:38px;height:38px}.ba-label{font-size:.55rem;padding:.3rem .7rem;top:.75rem}}
 
@@ -4016,7 +4017,7 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
 /* ═══ 1. تحسين التباين (WCAG AA) ═══ */
 :root {
   --nile-muted-readable: #4A5568; /* كان #5A6875 — أغمق */
-  --nile-gold-readable: #8A7248;  /* للنصوص الذهبية على بيج */
+  --nile-gold-readable: #7D6337;  /* للنصوص الذهبية على بيج */
 }
 .text-nile-muted,
 body {
@@ -4025,9 +4026,9 @@ body {
 .gold-text,
 .gold-grad,
 .section-heading,
-section.bg-nile-beige .text-nile-gold,
-section.bg-white .text-nile-gold {
-  color: #8A7248;
+.bg-nile-beige .text-nile-gold,
+.bg-white .text-nile-gold {
+  color: #7D6337;
 }
 
 /* ═══ 2. الحد الأدنى لحجم النصوص (12px) ═══ */
@@ -5105,6 +5106,8 @@ html:not(.dark-mode) body #science .text-nile-beige, html:not(.dark-mode) body #
 html:not(.dark-mode) body #turkey-rescue .bg-white span, html:not(.dark-mode) body #turkey-rescue .bg-white .text-white, html:not(.dark-mode) body #turkey-rescue .bg-white .inline-block, html:not(.dark-mode) body #turkey-rescue .card span, html:not(.dark-mode) body #turkey-rescue .card .text-white { color: #1F2A36 !important; }
 html:not(.dark-mode) body #turkey-rescue .card .text-nile-gold, html:not(.dark-mode) body #turkey-rescue .card .text-nile-gold-bright, html:not(.dark-mode) body #turkey-rescue .bg-white .text-nile-gold-bright { color: #7D6337 !important; }
 html:not(.dark-mode) body #comparison td.td-center { color: #9B2C2C !important; }
+.comparison-muted { color: #5B6B7C; }
+html.dark-mode .comparison-muted { color: #B8C5D1 !important; }
 
 
 /* === P1-A11Y-6: micro-type & remaining contrast === */
