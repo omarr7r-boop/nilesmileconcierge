@@ -29,3 +29,6 @@ audit/
 /verify.js
 
 scripts/diffs/
+.dev.vars
+.wrangler/
+worker/node_modules/
