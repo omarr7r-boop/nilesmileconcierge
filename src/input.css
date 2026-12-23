@@ -2908,8 +2908,9 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
     color: #1F2A36 !important;
   }
 
-  /* Tier Toggle RTL */
-  .tier-section[open] .tier-toggle::before {
+  /* Tier Toggle — Arabic only (prevents 'إغلاق' leaking into EN UI) */
+  html[dir="rtl"] .tier-section[open] .tier-toggle::before,
+  html[lang="ar"] .tier-section[open] .tier-toggle::before {
     content: 'إغلاق' !important;
   }
 
