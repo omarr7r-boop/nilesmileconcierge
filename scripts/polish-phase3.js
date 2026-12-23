@@ -1,15 +1,30 @@
 #!/usr/bin/env node
 'use strict';
 
+/**
+ * ONE-SHOT Phase-3 migration script.
+ *
+ * ⚠️ Re-run safety: this script REGENERATES assets/site.css and rewrites the
+ * gallery block in assets/site.js. It is idempotent for structure — site.css is
+ * fully overwritten (never appended), so re-running will NOT duplicate @layer or
+ * any other CSS blocks. However, it WILL overwrite manual post-generation edits
+ * (tourism transit strings, is-subpage banner padding, the reduced-motion block).
+ * Only run it against a clean tree; do not re-run to "re-apply" hand edits.
+ */
+
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 
-// 1. DEDUPLICATE & MODERNIZE assets/site.css
+// 1. DEDUPLICATE & MODERNIZE assets/site.css (idempotent)
 let siteCss = fs.readFileSync(path.join(ROOT, 'assets', 'site.css'), 'utf8');
+const modernMarker = '/* ═══ MODERN 2026 LAYER';
 const phase1Idx = siteCss.indexOf('/* ═══ PHASE 1 2026 TOKENS');
-const legacyRaw = phase1Idx !== -1 ? siteCss.slice(0, phase1Idx) : siteCss;
+const legacySliceEnd = siteCss.indexOf(modernMarker) !== -1 ? siteCss.indexOf(modernMarker) : (phase1Idx !== -1 ? phase1Idx : siteCss.length);
+let legacyRaw = siteCss.slice(0, legacySliceEnd)
+  .replace(/^@layer legacy;[\s\S]*?@layer legacy\s*\{/m, '')
+  .replace(/\}\s*$/, '');
 
 // Trim redundant sharp-corner rules from legacyRaw while preserving all layout rules
 const legacyCleaned = legacyRaw
@@ -512,7 +527,7 @@ if (oldGalleryStart !== -1 && oldGalleryEnd !== -1) {
       src: '/images/shreyas-nair-AA3QOukE92w-unsplash.webp', cat: 'historical', w: 1200, h: 900,
       title: isAr ? 'قدس أقداس معبد أبو سمبل' : 'Abu Simbel Inner Sanctuary',
       desc: isAr ? 'التماثيل الأربعة المنحوتة في صخر جبل النوبة.' : 'The four rock-cut statues inside Ramesses II’s sanctuary.',
-      transit: isAr ? 'أسوان • رحلة طيران داخلي ساعة واحدة لبحيرة ناصر' : 'Aswan • 1 hr domestic flight to Lake Nasser',
+      transit: isAr ? 'أسوان • رحلة طيران ~45 دقيقة من أسوان (أو ~1 ساعة و40 دقيقة مباشرة من القاهرة)' : 'Aswan • ~45 min domestic flight from Aswan (or ~1h 40m direct from Cairo)',
       fact: isAr ? 'تتعامد الشمس داخل قدس الأقداس مرتين سنوياً لتضيء ثلاثة تماثيل وتترك بتاح في الظل.' : 'Solar alignment illuminates three statues twice yearly while leaving Ptah in shadow.',
       bestTime: isAr ? 'الرحلة الصباحية المبكرة من أسوان بعد استقرار اللثة في الأسبوع الثاني.' : 'Morning excursion from Aswan during Week 2 recovery.',
       tip: isAr ? 'اصطحب معك وسادة رقبة طبية وقنينة ماء بارد خلال الرحلة الجوية القصيرة.' : 'Pack a travel neck pillow and chilled water for the short morning flight.'
@@ -521,7 +536,7 @@ if (oldGalleryStart !== -1 && oldGalleryEnd !== -1) {
       src: '/images/mo-gabrail-iuC3w8mLDcs-unsplash.webp', cat: 'historical', w: 1200, h: 900,
       title: isAr ? 'معبد حتحور في دندرة' : 'Temple of Hathor at Dendera',
       desc: isAr ? 'صالة الأعمدة وسقف الفلك الملون في قنا.' : 'Hypostyle hall reliefs and preserved astronomical ceiling.',
-      transit: isAr ? 'قنا • ساعة بالسيارة شمال الأقصر (طيران 60 دقيقة من القاهرة)' : 'Qena • 1 hr drive north of Luxor (60 min flight from Cairo)',
+      transit: isAr ? 'قنا • ساعة ونصف بالسيارة شمال الأقصر (طيران 60 دقيقة من القاهرة)' : 'Qena • ~1.5 hr drive north of Luxor (60 min flight from Cairo)',
       fact: isAr ? 'تحتفظ أسقفه بألوان اللازورد والذهب الأصلية التي تجسد الأبراج الفلكية المصرية القديمة.' : 'Its ceiling retains original lapis-blue pigments depicting ancient Egyptian zodiac constellations.',
       bestTime: isAr ? 'منتصف الصباح داخل القاعة المسقوفة المظللة بعيداً عن الشمس المباشرة.' : 'Mid-morning—its roofed sandstone halls provide natural shade.',
       tip: isAr ? 'أرضيات المعبد مستوية ومناسبة للمشي الهادئ دون إجهاد بدني.' : 'Flat stone walkways make this an effortless, low-impact cultural visit.'
@@ -593,7 +608,7 @@ if (oldGalleryStart !== -1 && oldGalleryEnd !== -1) {
       src: '/images/bahaa-mourad-EitGuBFJ7l0-unsplash.webp', cat: 'coast', w: 1200, h: 674,
       title: isAr ? 'شاطئ عجيبة — مرسى مطروح' : 'Agiba Beach, Marsa Matrouh',
       desc: isAr ? 'خلجان المتوسط الفيروزية والمنحدرات الصخرية البيضاء.' : 'Turquoise Mediterranean cove framed by sculpted white cliffs.',
-      transit: isAr ? 'الساحل الشمالي • ~3.5 ساعات بالسيارة أو رحلة طيران قصيرة' : 'Mediterranean Coast • ~3.5 hr scenic coastal drive or short flight',
+      transit: isAr ? 'الساحل الشمالي • ~4.5 إلى 5 ساعات بالسيارة من الشيخ زايد أو رحلة طيران قصيرة' : 'Mediterranean Coast • ~4.5–5 hr drive from Sheikh Zayed (or short flight)',
       fact: isAr ? 'تشتهر مياهها بتدرجات اللون الفيروزي النقية الناتجة عن القاع الرملي الكلسي الأبيض.' : 'Famed for brilliant turquoise gradients created by pale limestone sea beds.',
       bestTime: isAr ? 'من مايو إلى أكتوبر في الصباح الباكر لهدوء البحر.' : 'May–October mornings for calm sea breezes and quiet coves.',
       tip: isAr ? 'مثالي للاستجمام الهادئ على الشاطئ مع عائلتك بعد إتمام جلسات العلاج.' : 'Best suited for calm family beach relaxation after completing clinical sessions.'

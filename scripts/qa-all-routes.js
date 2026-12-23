@@ -86,7 +86,8 @@ function startServer() {
           const main = document.getElementById('main');
           const dock = document.getElementById('appleDock');
           const hRect = header ? header.getBoundingClientRect() : null;
-          const mRect = main ? main.getBoundingClientRect() : null;
+          const bannerTitle = document.querySelector('.route-hero-banner h1');
+          const mRect = bannerTitle ? bannerTitle.getBoundingClientRect() : (main ? main.getBoundingClientRect() : null);
           const dockVisible = dock ? getComputedStyle(dock).display !== 'none' : false;
           const headerNavVisible = document.querySelector('.header-nav')
             ? getComputedStyle(document.querySelector('.header-nav')).display !== 'none'
