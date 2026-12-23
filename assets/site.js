@@ -258,46 +258,251 @@ try {
     });
   });
 
-  // File upload — REMOVED (fake upload was misleading; patient sends via WhatsApp)
-  // To re-enable real upload: connect to Formspree/Basin/Cloudflare Worker endpoint
+  // Real X-ray / CBCT upload (activates when data-worker-url is set on Step 3; falls back smoothly to WhatsApp)
+  var isAr = (document.documentElement.getAttribute('dir') === 'rtl') || (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
+  var step3El = form.querySelector('.form-step[data-step="3"]');
+  var workerUrl = step3El ? (step3El.getAttribute('data-worker-url') || '').trim().replace(/\/+$/, '') : '';
+  var turnstileSiteKey = step3El ? (step3El.getAttribute('data-turnstile-sitekey') || '').trim() : '';
+  var dropzone = document.getElementById('xrayDropzone');
+  var fileInput = document.getElementById('formXrayFiles');
+  var fileListEl = document.getElementById('xrayFileList');
+  var statusEl = document.getElementById('xrayStatus');
+  var turnstileMount = document.getElementById('turnstileMount');
+  var selectedFiles = [];
+  var turnstileToken = '';
+  var turnstileWidgetId = null;
+  var turnstileLoading = false;
+
+  var MAX_FILES = 3;
+  var MAX_SINGLE_BYTES = 20 * 1024 * 1024;
+  var MAX_TOTAL_BYTES = 25 * 1024 * 1024;
+  var ALLOWED_EXT = /\.(jpe?g|png|webp|pdf|dcm|zip)$/i;
+
+  function setStatus(text, isErr){
+    if(!statusEl) return;
+    if(!text){ statusEl.hidden = true; statusEl.textContent = ''; statusEl.classList.remove('is-error'); return; }
+    statusEl.hidden = false;
+    statusEl.textContent = text;
+    statusEl.classList.toggle('is-error', !!isErr);
+  }
+
+  function formatBytes(n){
+    if(n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + ' MB';
+    return Math.max(1, Math.round(n / 1024)) + ' KB';
+  }
+
+  function renderFiles(){
+    if(!fileListEl) return;
+    fileListEl.innerHTML = '';
+    if(!selectedFiles.length){ fileListEl.hidden = true; return; }
+    fileListEl.hidden = false;
+    selectedFiles.forEach(function(f, idx){
+      var li = document.createElement('li');
+      li.className = 'xray-file-item';
+      var meta = document.createElement('span');
+      meta.className = 'xray-file-meta';
+      meta.textContent = f.name;
+      var sz = document.createElement('span');
+      sz.className = 'xray-file-size';
+      sz.textContent = '(' + formatBytes(f.size) + ')';
+      meta.appendChild(sz);
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'xray-file-remove';
+      rm.setAttribute('aria-label', isAr ? 'حذف الملف' : 'Remove file');
+      rm.textContent = '×';
+      rm.addEventListener('click', function(){
+        selectedFiles.splice(idx, 1);
+        renderFiles();
+        setStatus('');
+      });
+      li.appendChild(meta);
+      li.appendChild(rm);
+      fileListEl.appendChild(li);
+    });
+  }
+
+  function addFiles(fileList){
+    var incoming = Array.prototype.slice.call(fileList || []);
+    if(!incoming.length) return;
+    setStatus('');
+    for(var i = 0; i < incoming.length; i++){
+      var f = incoming[i];
+      if(selectedFiles.length >= MAX_FILES){
+        setStatus(isAr ? 'الحد الأقصى 3 ملفات في كل طلب.' : 'Maximum 3 files per submission.', true);
+        break;
+      }
+      if(!ALLOWED_EXT.test(f.name || '')){
+        setStatus(isAr ? 'صيغة غير مدعومة. المسموح: JPG, PNG, WEBP, PDF, DCM, ZIP.' : 'Unsupported file type. Allowed: JPG, PNG, WEBP, PDF, DCM, ZIP.', true);
+        continue;
+      }
+      if(f.size > MAX_SINGLE_BYTES){
+        setStatus(isAr ? 'حجم كل ملف يجب ألا يتجاوز 20 ميجابايت — يمكنك إرسال الملفات الأكبر عبر واتساب.' : 'Each file must be 20 MB or smaller — please share larger CBCT files via WhatsApp.', true);
+        continue;
+      }
+      var currentTotal = selectedFiles.reduce(function(acc, it){ return acc + it.size; }, 0);
+      if(currentTotal + f.size > MAX_TOTAL_BYTES){
+        setStatus(isAr ? 'إجمالي حجم الملفات يجب ألا يتجاوز 25 ميجابايت.' : 'Combined file size must be 25 MB or smaller.', true);
+        continue;
+      }
+      selectedFiles.push(f);
+    }
+    renderFiles();
+  }
+
+  if(dropzone && fileInput){
+    dropzone.addEventListener('click', function(){ fileInput.click(); });
+    dropzone.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fileInput.click(); }
+    });
+    fileInput.addEventListener('change', function(){ addFiles(fileInput.files); fileInput.value = ''; });
+    ['dragenter', 'dragover'].forEach(function(ev){
+      dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('is-dragover'); });
+    });
+    ['dragleave', 'drop'].forEach(function(ev){
+      dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.remove('is-dragover'); });
+    });
+    dropzone.addEventListener('drop', function(e){
+      if(e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+    });
+  }
+
+  function mountTurnstileIfReady(){
+    if(!workerUrl || !turnstileSiteKey || !turnstileMount) return;
+    if(turnstileWidgetId !== null) return;
+    turnstileMount.hidden = false;
+    var renderWidget = function(){
+      if(!window.turnstile || turnstileWidgetId !== null) return;
+      turnstileWidgetId = window.turnstile.render(turnstileMount, {
+        sitekey: turnstileSiteKey,
+        theme: 'dark',
+        callback: function(token){ turnstileToken = token || ''; setStatus(''); },
+        'expired-callback': function(){ turnstileToken = ''; },
+        'error-callback': function(){ turnstileToken = ''; }
+      });
+    };
+    if(window.turnstile){ renderWidget(); return; }
+    if(turnstileLoading) return;
+    turnstileLoading = true;
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true; s.defer = true;
+    s.onload = renderWidget;
+    s.onerror = function(){ turnstileLoading = false; };
+    document.head.appendChild(s);
+  }
+
+  if(step3El && typeof MutationObserver !== 'undefined'){
+    var obs = new MutationObserver(function(){
+      if(step3El.style.display !== 'none') mountTurnstileIfReady();
+    });
+    obs.observe(step3El, { attributes: true, attributeFilter: ['style', 'class'] });
+  }
 
   // Submit
-  form.addEventListener('submit', function(e){
+  form.addEventListener('submit', async function(e){
     e.preventDefault();
     if(form.dataset.submitting === '1') return;
     form.dataset.submitting = '1';
+    setStatus('');
 
-    // ✅ Loading state — المريض يشوف حاجة بتحصل
     var submitBtn = form.querySelector('button[type="submit"]');
     var originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+    var resetBtn = function(){
+      form.dataset.submitting = '';
+      if(submitBtn){ submitBtn.disabled = false; submitBtn.innerHTML = originalBtnHTML; }
+      form.classList.remove('form-loading');
+    };
+
     if(submitBtn){
       submitBtn.disabled = true;
-      submitBtn.innerHTML = '⏳ Sending…';
+      submitBtn.innerHTML = selectedFiles.length && workerUrl
+        ? (isAr ? '⏳ جارٍ رفع الأشعة…' : '⏳ Uploading scan…')
+        : (isAr ? '⏳ جارٍ الإرسال…' : '⏳ Sending…');
     }
     form.classList.add('form-loading');
 
     var country = (document.getElementById('formCountry')||{}).value || '';
     var treatment = (document.getElementById('formTreatment')||{}).value || '';
-    var name = (document.getElementById('formName')||{}).value || '';
-    var email = (document.getElementById('formEmail')||{}).value || '';
-    var phone = (document.getElementById('formPhone')||{}).value || '';
+    var name = ((document.getElementById('formName')||{}).value || '').trim();
+    var email = ((document.getElementById('formEmail')||{}).value || '').trim();
+    var phoneCode = (document.getElementById('formPhoneCode')||{}).value || '';
+    var phoneRaw = ((document.getElementById('formPhone')||{}).value || '').trim();
+    var phone = (phoneCode ? phoneCode + ' ' : '') + phoneRaw;
 
-    // Email validation — يمنع الفورم إنه يعلق في حالة Loading
     if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-      form.dataset.submitting = '';
-      if(submitBtn){ submitBtn.disabled = false; submitBtn.innerHTML = originalBtnHTML; }
-      form.classList.remove('form-loading');
+      setStatus(isAr ? 'يرجى إدخال بريد إلكتروني صحيح.' : 'Please enter a valid email address.', true);
+      resetBtn();
       return;
     }
 
-    var msg = 'Hi Nile Smile, I would like a free X-ray review.\n\nName: ' + name + '\nCountry: ' + country + '\nTreatment: ' + treatment + '\nEmail: ' + email + '\nPhone: ' + phone;
+    var caseRef = '';
+    var uploadedCount = 0;
+
+    if(workerUrl){
+      if(turnstileSiteKey && !turnstileToken){
+        setStatus(isAr ? 'يرجى إتمام التحقق الأمني أولاً.' : 'Please complete the security check before submitting.', true);
+        mountTurnstileIfReady();
+        resetBtn();
+        return;
+      }
+      try {
+        var fd = new FormData();
+        fd.append('name', name);
+        fd.append('email', email);
+        fd.append('phone', phone);
+        fd.append('country', country);
+        fd.append('treatment', treatment);
+        fd.append('lang', isAr ? 'ar' : 'en');
+        if(turnstileToken) fd.append('cf-turnstile-response', turnstileToken);
+        selectedFiles.forEach(function(f){ fd.append('files', f, f.name); });
+
+        var resp = await fetch(workerUrl + '/api/case-upload', { method: 'POST', body: fd });
+        var data = await resp.json().catch(function(){ return {}; });
+        if(!resp.ok || !data.ok){
+          if(window.turnstile && turnstileWidgetId !== null){
+            window.turnstile.reset(turnstileWidgetId);
+            turnstileToken = '';
+          }
+          setStatus(data.error || (isAr ? 'تعذّر رفع الملفات الآن — يمكنك إرسالها عبر واتساب.' : 'Upload failed — please try again or send via WhatsApp.'), true);
+          resetBtn();
+          return;
+        }
+        caseRef = data.caseRef || '';
+        uploadedCount = data.filesReceived || 0;
+      } catch(err){
+        if(window.turnstile && turnstileWidgetId !== null){
+          window.turnstile.reset(turnstileWidgetId);
+          turnstileToken = '';
+        }
+        setStatus(isAr ? 'تعذّر الاتصال بخادم الرفع — يمكنك الإرسال عبر واتساب مباشرة.' : 'Could not reach upload server — please try again or send via WhatsApp.', true);
+        resetBtn();
+        return;
+      }
+    }
+
+    var msgLines = [
+      isAr ? 'مرحباً نايل سمايل، أرغب في تقييم مجاني لحالتي.' : 'Hi Nile Smile, I would like a free X-ray review.',
+      ''
+    ];
+    if(caseRef) msgLines.push('Case Ref: ' + caseRef);
+    msgLines.push('Name: ' + name);
+    msgLines.push('Country: ' + country);
+    msgLines.push('Treatment: ' + treatment);
+    msgLines.push('Email: ' + email);
+    msgLines.push('Phone: ' + phone);
+    if(uploadedCount > 0){
+      msgLines.push('Files uploaded securely: ' + uploadedCount);
+    } else if(selectedFiles.length > 0 && !workerUrl){
+      msgLines.push('Note: I have ' + selectedFiles.length + ' X-ray/CBCT file(s) ready to attach here.');
+    }
+    var msg = msgLines.join('\n');
 
     try {
       var leads = JSON.parse(localStorage.getItem('nile_leads') || '[]');
-      // إزالة كل lead أقدم من 30 يوم (GDPR retention)
       var THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
       leads = leads.filter(function(l){ return Date.now() - l.timestamp < THIRTY_DAYS; });
-      leads.push({ name:name, email:email, phone:phone, country:country, treatment:treatment, timestamp: Date.now(), source:'consult_form_v2' });
+      leads.push({ name:name, email:email, phone:phone, country:country, treatment:treatment, caseRef:caseRef, filesCount:uploadedCount, timestamp: Date.now(), source:'consult_form_v3' });
       localStorage.setItem('nile_leads', JSON.stringify(leads));
     } catch(err) {}
 
@@ -308,14 +513,19 @@ try {
     setTimeout(function(){ document.body.removeChild(wa); }, 100);
 
     if(typeof gtag === 'function'){
-      gtag('event', 'lead_form_submit_v2', { country: country, treatment: treatment });
+      gtag('event', 'lead_form_submit_v3', { country: country, treatment: treatment, files_uploaded: uploadedCount });
     }
 
-    // Success state — تسجيل النجاح
     form.classList.remove('form-loading');
     var successTpl = document.getElementById('formSuccessTemplate');
     if(successTpl){
       form.replaceChildren(successTpl.content.cloneNode(true));
+      if(caseRef){
+        var badge = document.createElement('div');
+        badge.className = 'xray-ref-badge';
+        badge.textContent = (isAr ? 'رقم ملف الحالة: ' : 'Case Ref: ') + caseRef;
+        form.appendChild(badge);
+      }
     }
   });
 })();

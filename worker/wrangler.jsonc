@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "nile-smile-case-upload",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  "vars": {
+    "STORAGE_MODE": "telegram",
+    "ALLOWED_ORIGINS": "https://nilesmileconcierge.com,https://www.nilesmileconcierge.com",
+    "TURNSTILE_TEST_MODE": "false"
+  }
+  // Option A (R2 Private): uncomment below after adding a payment method & running:
+  //   npx wrangler r2 bucket create nile-smile-cases-private
+  // and change STORAGE_MODE above to "r2".
+  // , "r2_buckets": [
+  //   { "binding": "CASES_BUCKET", "bucket_name": "nile-smile-cases-private" }
+  // ]
+}
