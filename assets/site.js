@@ -498,111 +498,219 @@ try {
 try {
 /* ═══════════ DISCOVER EGYPT — Dynamic Gallery ═══════════ */
 (function(){
-  const galleryData = [
-    // Historical
-    { src:'images/spencer-davis-ONVA6s03hg8-unsplash.webp', title:'Pyramids of Giza', desc:'The only surviving Ancient Wonder of the World.', cat:'historical', w:1600, h:1067 },
-    { src:'images/rosario-janza-69qT-N3L5sc-unsplash.webp', title:'Pyramids of Giza', desc:'Majestic view of the ancient pyramids.', cat:'historical', w:800, h:1200 },
-    { src:'images/marco-d-abramo-aWx7N6qpZbM-unsplash.webp', title:'Pyramids of Giza', desc:'Timeless wonders under the Egyptian sun.', cat:'historical', w:960, h:1200 },
-    { src:'images/shreyas-nair-AA3QOukE92w-unsplash.webp', title:'Abu Simbel Temple', desc:'The magnificent rock-cut temples of Abu Simbel.', cat:'historical', w:1200, h:900 },
-    { src:'images/mo-gabrail-iuC3w8mLDcs-unsplash.webp', title:'Dendera Temple', desc:'An ancient Egyptian temple with stunning carvings.', cat:'historical', w:1200, h:900 },
-    { src:'images/ahmed-shabana-ADa9bb3tqR4-unsplash.webp', title:'Pharaonic Temple', desc:'Ancient carvings and seated statues of gods.', cat:'historical', w:676, h:1200 },
-    { src:'images/abdullah-helwa-xcSzpi6zbW0-unsplash.webp', title:'Aswan Feluccas', desc:'Traditional feluccas sailing on the Nile.', cat:'historical', w:1200, h:800 },
-    { src:'images/michael-starkie-I7WdqSaNLII-unsplash.webp', title:'Aswan Feluccas', desc:'A serene sunset on the Nile river.', cat:'historical', w:800, h:1200 },
-    { src:'images/gijs-jakobs-LmqBEnyBOTM-unsplash.webp', title:'Aswan Feluccas', desc:'Sailing on the legendary Nile river.', cat:'historical', w:1200, h:800 },
-    { src:'images/martijn-vonk-jaqKMULkw2M-unsplash.webp', title:'Philae Temple', desc:'The majestic temple on the Nile in Aswan.', cat:'historical', w:1200, h:800 },
-    { src:'images/nathalie-lays-k1XjZELq3No-unsplash.webp', title:'Hot Air Balloon, Luxor', desc:'Sunrise balloon ride over the Valley of the Kings.', cat:'historical', w:1200, h:800 },
-    // Cairo & Nile
-    { src:'images/jayde-keroi-lpWl7cc5ag4-unsplash.webp', title:'Nile River, Cairo', desc:'Breathtaking views of the Nile in Cairo.', cat:'cairo', w:800, h:1200 },
-    { src:'images/hatem-ramadan-59RY-ykUIAg-unsplash.webp', title:'Nile River, Cairo', desc:'The heart of Cairo flowing with history.', cat:'cairo', w:676, h:1200 },
-    { src:'images/thales-botelho-de-sousa-MB2eoqiNKiw-unsplash.webp', title:'Khan el-Khalili', desc:"Cairo's most famous historic bazaar.", cat:'cairo', w:1200, h:723 },
-
-    { src:'images/johannes-hubner-Ck8sEhD2K4o-unsplash.webp', title:'Alexandria Coast', desc:'Mediterranean shoreline with palm trees.', cat:'coast', w:960, h:1200 },
-    { src:'images/mohamed-ahmed-hXVQFxodBuY-unsplash.webp', title:'Cairo Cityscape', desc:'View from Cairo Tower.', cat:'cairo', w:900, h:1200 },
-    { src:'images/dmitrii-zhodzishskii-5aEHOQrb2Qk-unsplash.webp', title:'Islamic Cairo', desc:'Interior of a historic mosque in Islamic Cairo.', cat:'cairo', w:1200, h:800 },
-    // Red Sea
-    { src:'images/kristina-loburets-KIlwh5F4eY4-unsplash.webp', title:'Red Sea Diving', desc:'Diving with dolphins and vibrant marine life.', cat:'redsea', w:900, h:1200 },
-    { src:'images/nils-lr0qXcaJFik-unsplash.webp', title:'Red Sea Beach', desc:'Pristine beaches and turquoise waters.', cat:'redsea', w:900, h:1200 },
-    { src:'images/pascal-van-de-vendel-wPdbmBwyuEI-unsplash.webp', title:'Red Sea Coral Reef', desc:'Vibrant coral reefs in Hurghada & Sharm.', cat:'redsea', w:1200, h:800 },
-    { src:'images/pascal-van-de-vendel-CNdMGaVEozQ-unsplash.webp', title:'Red Sea Coral Reef', desc:'Rich underwater ecosystems.', cat:'redsea', w:800, h:1200 },
-    { src:'images/jean-baptiste-d-FF8JX8lZnTc-unsplash.webp', title:'Red Sea Beach', desc:'Relaxing by the Red Sea.', cat:'redsea', w:1200, h:800 },
-    { src:'images/geoff-trodd-qCkX-fMGziE-unsplash.webp', title:'Red Sea Coral Reef', desc:'World-class diving spots.', cat:'redsea', w:1200, h:800 },
-    { src:'images/geoff-trodd-ovRUj2lZi2I-unsplash.webp', title:'Red Sea Sea Turtle', desc:'Swimming with sea turtles.', cat:'redsea', w:1200, h:675 },
-    { src:'images/geoff-trodd-7lsPi2Znk_M-unsplash.webp', title:'Ras Mohammed Reef', desc:'Vibrant coral reef at Ras Mohammed.', cat:'redsea', w:1200, h:675 },
-    // Coast
-    { src:'images/dmitrii-zhodzishskii-4rXHE9XeW_A-unsplash.webp', title:'Citadel of Qaitbay', desc:'A 15th-century fortress in Alexandria.', cat:'coast', w:1200, h:800 },
-    { src:'images/bogdan-kupriets-5_cDMmfONWs-unsplash.webp', title:'Alexandria Harbor', desc:"Beautiful views of Alexandria's historic harbor.", cat:'coast', w:900, h:1200 },
-    { src:'images/flo-p-zpmvpEXM_Qc-unsplash.webp', title:'Alexandria Harbor', desc:'The historic harbor of Alexandria.', cat:'coast', w:1200, h:900 },
-    { src:'images/bahaa-mourad-EitGuBFJ7l0-unsplash.webp', title:'Agiba Beach', desc:'Stunning aerial view in Marsa Matrouh.', cat:'coast', w:1200, h:674 },
-    { src:'images/youhana-nassif-9BZVf-jEDwU-unsplash.webp', title:'Agiba Beach', desc:'Crystal clear waters and stunning cliffs.', cat:'coast', w:1200, h:888 }
+  var isAr = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
+  var galleryData = [
+    {
+      src: '/images/spencer-davis-ONVA6s03hg8-unsplash.webp', cat: 'historical', w: 1600, h: 1067,
+      title: isAr ? 'أهرامات الجيزة وأبو الهول' : 'Great Sphinx & Giza Plateau',
+      desc: isAr ? 'الهرم الأكبر وتمثال أبو الهول في الجيزة.' : 'The Great Pyramid of Khufu and the Great Sphinx.',
+      transit: isAr ? 'الجيزة • ~25 دقيقة بالسيارة من الشيخ زايد' : 'Giza Plateau • ~25 min drive from Sheikh Zayed',
+      fact: isAr ? 'نُحت تمثال أبو الهول من كتلة صخرية جيرية واحدة بطول 73 متراً في عهد الملك خفرع.' : 'Carved from a single limestone ridge 73m long during Pharaoh Khafre’s reign.',
+      bestTime: isAr ? 'الصباح الباكر (7:30–9:30 صباحاً) لتجنب الشمس وحرارة الظهيرة.' : 'Early morning (7:30–9:30 AM) for cool air and soft light.',
+      tip: isAr ? 'جولة بسيارة خاصة مكيفة مع توقفات مريحة دون مشي طويل بعد الجراحة.' : 'Private air-conditioned vehicle with seated panoramic stops—zero strenuous walking.'
+    },
+    {
+      src: '/images/shreyas-nair-AA3QOukE92w-unsplash.webp', cat: 'historical', w: 1200, h: 900,
+      title: isAr ? 'قدس أقداس معبد أبو سمبل' : 'Abu Simbel Inner Sanctuary',
+      desc: isAr ? 'التماثيل الأربعة المنحوتة في صخر جبل النوبة.' : 'The four rock-cut statues inside Ramesses II’s sanctuary.',
+      transit: isAr ? 'أسوان • رحلة طيران ~45 دقيقة من أسوان (أو ~1 ساعة و40 دقيقة مباشرة من القاهرة)' : 'Aswan • ~45 min domestic flight from Aswan (or ~1h 40m direct from Cairo)',
+      fact: isAr ? 'تتعامد الشمس داخل قدس الأقداس مرتين سنوياً لتضيء ثلاثة تماثيل وتترك بتاح في الظل.' : 'Solar alignment illuminates three statues twice yearly while leaving Ptah in shadow.',
+      bestTime: isAr ? 'الرحلة الصباحية المبكرة من أسوان بعد استقرار اللثة في الأسبوع الثاني.' : 'Morning excursion from Aswan during Week 2 recovery.',
+      tip: isAr ? 'اصطحب معك وسادة رقبة طبية وقنينة ماء بارد خلال الرحلة الجوية القصيرة.' : 'Pack a travel neck pillow and chilled water for the short morning flight.'
+    },
+    {
+      src: '/images/mo-gabrail-iuC3w8mLDcs-unsplash.webp', cat: 'historical', w: 1200, h: 900,
+      title: isAr ? 'معبد حتحور في دندرة' : 'Temple of Hathor at Dendera',
+      desc: isAr ? 'صالة الأعمدة وسقف الفلك الملون في قنا.' : 'Hypostyle hall reliefs and preserved astronomical ceiling.',
+      transit: isAr ? 'قنا • ساعة ونصف بالسيارة شمال الأقصر (طيران 60 دقيقة من القاهرة)' : 'Qena • ~1.5 hr drive north of Luxor (60 min flight from Cairo)',
+      fact: isAr ? 'تحتفظ أسقفه بألوان اللازورد والذهب الأصلية التي تجسد الأبراج الفلكية المصرية القديمة.' : 'Its ceiling retains original lapis-blue pigments depicting ancient Egyptian zodiac constellations.',
+      bestTime: isAr ? 'منتصف الصباح داخل القاعة المسقوفة المظللة بعيداً عن الشمس المباشرة.' : 'Mid-morning—its roofed sandstone halls provide natural shade.',
+      tip: isAr ? 'أرضيات المعبد مستوية ومناسبة للمشي الهادئ دون إجهاد بدني.' : 'Flat stone walkways make this an effortless, low-impact cultural visit.'
+    },
+    {
+      src: '/images/ahmed-shabana-ADa9bb3tqR4-unsplash.webp', cat: 'historical', w: 676, h: 1200,
+      title: isAr ? 'صرح معبد الأقصر وتمثال رمسيس' : 'Luxor Temple Pylon & Ramesses II',
+      desc: isAr ? 'واجهة المعبد المهيبة وتماثيل رمسيس الثاني الجرانيتية.' : 'Monumental sandstone pylon flanked by seated granite colossi.',
+      transit: isAr ? 'قلب الأقصر • 15 دقيقة من مطار الأقصر الدولي' : 'Central Luxor • 15 min drive from Luxor Airport',
+      fact: isAr ? 'استُخدم المعبد لتتويج الملوك وشهد إضافات معمارية متواصلة من أمنحتب الثالث حتى رمسيس الثاني.' : 'Dedicated to royal rejuvenation with monumental additions from Amenhotep III to Ramesses II.',
+      bestTime: isAr ? 'قبيل الغروب (5:00–7:00 مساءً) مع الإضاءة الليلية المعتدلة الحرارة.' : 'Sunset (5:00–7:00 PM) when evening floodlights illuminate the colonnade.',
+      tip: isAr ? 'يقع مباشرة على كورنيش النيل ويمكن دمجه مع عشاء خفيف للأطعمة اللينة.' : 'Located directly on the Nile Corniche—easy return to your hotel for soft-diet dining.'
+    },
+    {
+      src: '/images/martijn-vonk-jaqKMULkw2M-unsplash.webp', cat: 'historical', w: 1200, h: 800,
+      title: isAr ? 'معبد فيلة (جزيرة أجيليكا)' : 'Philae Temple (Agilkia Island)',
+      desc: isAr ? 'معبد إيزيس العائم على مياه النيل في أسوان.' : 'The Island Temple of Isis rising above the Nile in Aswan.',
+      transit: isAr ? 'أسوان • 20 دقيقة من المدينة + قارب نهري هادئ 10 دقائق' : 'Aswan • 20 min drive + 10 min calm motorboat crossing',
+      fact: isAr ? 'فُكك المعبد بالكامل ونُقل حجراً بحجر إلى جزيرة أجيليكا في حملة اليونسكو لإنقاذ آثار النوبة.' : 'Dismantled into 40,000 blocks and relocated to Agilkia Island during UNESCO’s Nubia campaign.',
+      bestTime: isAr ? 'الثامنة صباحاً قبل وصول المجموعات السياحية ومع نسيم النيل اللطيف.' : '8:00 AM for quiet courtyards and cool Nile breezes.',
+      tip: isAr ? 'تتوفر مقاعد مظللة على الجزيرة ومسارات مريحة بعد القارب النهري الهادئ.' : 'Shaded stone benches along the colonnade allow frequent rest breaks.'
+    },
+    {
+      src: '/images/dmitrii-zhodzishskii-4rXHE9XeW_A-unsplash.webp', cat: 'historical', w: 1200, h: 800,
+      title: isAr ? 'كشك تراجان — معبد فيلة' : "Trajan's Kiosk at Philae",
+      desc: isAr ? 'الجناح الروماني ذو الأعمدة النباتية المطلة على النيل.' : 'Open-air sandstone pavilion with floral capitals overlooking the Nile.',
+      transit: isAr ? 'جزيرة أجيليكا، أسوان • رحلة نيلية هادئة من مرسى فيلة' : 'Agilkia Island, Aswan • Calm Nile boat ride from Shellal pier',
+      fact: isAr ? 'شُيد كمحطة احتفالية للمراكب المقدسة ويتميز بأعمدة ذات تيجان مركبة بدون سقف حجري.' : 'Built as a ceremonial pavilion featuring 14 columns with intricately carved floral capitals.',
+      bestTime: isAr ? 'الصباح أو قبيل الغروب للاستمتاع بانعكاس الأعمدة الذهبية على النيل.' : 'Late afternoon for golden reflections across the Nile water.',
+      tip: isAr ? 'مثالي لالتقاط صور تذكارية هادئة دون صعود سلالم أو مجهود.' : 'Level waterfront terrace—ideal for relaxed sightseeing and photography.'
+    },
+    {
+      src: '/images/dmitrii-zhodzishskii-5aEHOQrb2Qk-unsplash.webp', cat: 'historical', w: 1200, h: 800,
+      title: isAr ? 'مقبرة رمسيس الخامس والسادس (KV9)' : 'Tomb of Ramesses V & VI (KV9)',
+      desc: isAr ? 'الرسوم الجدارية الملونة في وادي الملوك بالأقصر.' : 'Vividly preserved royal funerary reliefs in the Valley of the Kings.',
+      transit: isAr ? 'البر الغربي، الأقصر • 30 دقيقة من الفنادق النيلية' : 'West Bank, Luxor • 30 min drive from East Bank hotels',
+      fact: isAr ? 'تُعد من أكثر مقابر وادي الملوك اكتمالاً بألوان السقف الفلكي التي لم تبهت منذ 3,000 عام.' : 'One of the best-preserved royal tombs, showcasing 3,000-year-old astronomical ceiling murals.',
+      bestTime: isAr ? 'السابعة صباحاً فور فتح الوادي لتفادي حرارة الصخور.' : '7:00 AM at opening for cool desert air.',
+      tip: isAr ? 'ممر خشبي مائل مريح ومضاء بالكامل دون درجات سلم حادة.' : 'Gentle wooden ramp walkway inside—no steep stair climbing required.'
+    },
+    {
+      src: '/images/thales-botelho-de-sousa-MB2eoqiNKiw-unsplash.webp', cat: 'cairo', w: 1200, h: 723,
+      title: isAr ? 'خان الخليلي — القاهرة التاريخية' : 'Khan el-Khalili Historic Bazaar',
+      desc: isAr ? 'أزقة النحاس والفوانيس والمقاهي التراثية في قلب القاهرة.' : '14th-century Mamluk bazaar famed for brass lanterns and cafes.',
+      transit: isAr ? 'وسط القاهرة التاريخية • ~45 دقيقة من الشيخ زايد' : 'Islamic Cairo • ~45 min drive from Sheikh Zayed',
+      fact: isAr ? 'تأسس سوق خان الخليلي عام 1382م في العصر المملوكي ولا يزال مركزاً حياً للحرف اليدوية.' : 'Established in 1382 CE during the Mamluk era and still home to traditional coppersmiths.',
+      bestTime: isAr ? 'بعد العصر حتى السابعة مساءً حيث تضاء الفوانيس ويعتدل الجو.' : 'Late afternoon into dusk when handmade brass lanterns illuminate the arches.',
+      tip: isAr ? 'اطلب شاي النعناع الدافئ (غير المغلي) في مقهى الفيشاوي أثناء جلوسك للراحة.' : 'Pause at a shaded heritage cafe for lukewarm mint tea and gentle rest.'
+    },
+    {
+      src: '/images/mohamed-ahmed-hXVQFxodBuY-unsplash.webp', cat: 'cairo', w: 900, h: 1200,
+      title: isAr ? 'جزيرة الزمالك وإطلالة برج القاهرة' : 'Zamalek Island & Nile Skyline',
+      desc: isAr ? 'إطلالة بانورامية على دار الأوبرا وجسور النيل في القاهرة.' : 'Panoramic view over Cairo Opera House and the Nile bridges.',
+      transit: isAr ? 'الزمالك، وسط القاهرة • ~35 دقيقة من الشيخ زايد' : 'Zamalek, Central Cairo • ~35 min drive from Sheikh Zayed',
+      fact: isAr ? 'ترتفع قمة برج القاهرة 187 متراً على شكل زهرة اللوتس الفرعونية وتطل على النيل والجيزة.' : 'Cairo Tower rises 187m in a lotus-lattice design overlooking the Nile and Giza.',
+      bestTime: isAr ? 'وقت الغروب للاستمتاع بصفاء الأفق قبل العشاء.' : 'Golden hour before sunset for clear views toward the Giza horizon.',
+      tip: isAr ? 'صعود مريح بالمصعد دون أي مجهود بدني، مع خيارات مطاعم هادئة قريبة.' : 'Direct elevator access to the observation deck—zero walking strain.'
+    },
+    {
+      src: '/images/geoff-trodd-7lsPi2Znk_M-unsplash.webp', cat: 'redsea', w: 1200, h: 675,
+      title: isAr ? 'شعاب محمية رأس محمد — البحر الأحمر' : 'Ras Mohammed Reef, Red Sea',
+      desc: isAr ? 'مياه فيروزية وشعاب مرجانية عالمية في جنوب سيناء.' : 'Crystal-clear turquoise waters and protected coral reefs.',
+      transit: isAr ? 'شرم الشيخ • رحلة طيران ساعة واحدة من مطار القاهرة' : 'Sharm El Sheikh • 1 hr domestic flight from Cairo',
+      fact: isAr ? 'تلتقي عندها تيارات خليج السويس وخليج العقبة لتشكل واحدة من أغنى البيئات المرجانية.' : 'Where the Gulfs of Suez and Aqaba meet, nurturing over 200 coral species.',
+      bestTime: isAr ? 'فترة النقاهة بعد تثبيت التركيبة النهائية أو خلال الأسبوع الثاني.' : 'Ideal for final recovery days after prosthetic fitting.',
+      tip: isAr ? 'استمتع بالسباحة الهادئة أو القوارب الزجاجية وتجنب الغوص العميق قبل موافقة الجراح.' : 'Stick to relaxing beachfront lounging or glass-bottom boats until cleared for diving.'
+    },
+    {
+      src: '/images/bahaa-mourad-EitGuBFJ7l0-unsplash.webp', cat: 'coast', w: 1200, h: 674,
+      title: isAr ? 'شاطئ عجيبة — مرسى مطروح' : 'Agiba Beach, Marsa Matrouh',
+      desc: isAr ? 'خلجان المتوسط الفيروزية والمنحدرات الصخرية البيضاء.' : 'Turquoise Mediterranean cove framed by sculpted white cliffs.',
+      transit: isAr ? 'الساحل الشمالي • ~4.5 إلى 5 ساعات بالسيارة من الشيخ زايد أو رحلة طيران قصيرة' : 'Mediterranean Coast • ~4.5–5 hr drive from Sheikh Zayed (or short flight)',
+      fact: isAr ? 'تشتهر مياهها بتدرجات اللون الفيروزي النقية الناتجة عن القاع الرملي الكلسي الأبيض.' : 'Famed for brilliant turquoise gradients created by pale limestone sea beds.',
+      bestTime: isAr ? 'من مايو إلى أكتوبر في الصباح الباكر لهدوء البحر.' : 'May–October mornings for calm sea breezes and quiet coves.',
+      tip: isAr ? 'مثالي للاستجمام الهادئ على الشاطئ مع عائلتك بعد إتمام جلسات العلاج.' : 'Best suited for calm family beach relaxation after completing clinical sessions.'
+    },
+    {
+      src: '/images/bogdan-kupriets-5_cDMmfONWs-unsplash.webp', cat: 'coast', w: 900, h: 1200,
+      title: isAr ? 'كورنيش وميناء الإسكندرية' : 'Alexandria Corniche & Harbor',
+      desc: isAr ? 'إطلالة البحر المتوسط التاريخية ونسيم الإسكندرية العليل.' : 'Historic Mediterranean crescent promenade and seafront harbor.',
+      transit: isAr ? 'الإسكندرية • ~2.5 ساعة من الشيخ زايد عبر الطريق الصحراوي' : 'Alexandria • ~2.5 hr highway drive from Sheikh Zayed',
+      fact: isAr ? 'تحتضن الميناء الشرقي الذي كان يضم فنار الإسكندرية القديم ومكتبتها العريقة.' : 'Curves around the ancient Eastern Harbor, historic site of the Pharos Lighthouse.',
+      bestTime: isAr ? 'بعد الظهيرة على طول الكورنيش في أجواء متوسطية معتدلة.' : 'Afternoon coastal strolls with refreshing Mediterranean sea air.',
+      tip: isAr ? 'استمتع بوجبات الأسماك الطرية والمشروبات الباردة في مطاعم الميناء الهادئة.' : 'Enjoy soft grilled seafood and fresh juices at seafront restaurants.'
+    }
   ];
 
-  const track = document.getElementById('galleryTrack');
-  const tabs = document.querySelectorAll('.gallery-tab');
-  const lightbox = document.getElementById('galleryLightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-  const lightboxTitle = document.getElementById('lightboxTitle');
-  const lightboxDesc = document.getElementById('lightboxDesc');
+  var track = document.getElementById('galleryTrack');
+  var tabs = document.querySelectorAll('.gallery-tab');
+  var lightbox = document.getElementById('galleryLightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxTitle = document.getElementById('lightboxTitle');
+  var lightboxDesc = document.getElementById('lightboxDesc');
 
-  if(!track) return;
+  if (!track) return;
 
-  function render(category){
-    const items = category === 'all' ? galleryData : galleryData.filter(i => i.cat === category);
-    const frag = document.createDocumentFragment();
-    items.forEach(item => {
-      const src = typeof item.src === 'string' && /^\/?images\/[A-Za-z0-9._\/-]+\.webp$/.test(item.src) ? item.src : '';
-      if(!src) return;
-      const card = document.createElement('div');
-      card.className = 'gallery-card';
+  var labels = isAr ? {
+    flipBtn: 'تفاصيل المعلم ←',
+    backBtn: 'العودة للصورة →',
+    transit: 'الموقع ومدة الوصول',
+    fact: 'معلومة تاريخية',
+    bestTime: 'أفضل وقت للزيارة',
+    tip: 'نصيحة لراحتك'
+  } : {
+    flipBtn: 'Landmark Guide →',
+    backBtn: '← Back to Photo',
+    transit: 'Location & Transit',
+    fact: 'Heritage Note',
+    bestTime: 'Best Recovery Window',
+    tip: 'Patient Comfort Tip'
+  };
 
-      const img = document.createElement('img');
-      img.setAttribute('src', src);
-      img.setAttribute('loading', 'lazy');
-      img.setAttribute('decoding', 'async');
-      img.setAttribute('width', String(item.w));
-      img.setAttribute('height', String(item.h));
-      img.setAttribute('alt', item.title + ' — ' + item.desc);
-      card.appendChild(img);
+  function createSvgCorners() {
+    return '<span class="pharaonic-corner tl" aria-hidden="true"></span>' +
+           '<span class="pharaonic-corner tr" aria-hidden="true"></span>' +
+           '<span class="pharaonic-corner bl" aria-hidden="true"></span>' +
+           '<span class="pharaonic-corner br" aria-hidden="true"></span>';
+  }
 
-      const overlay = document.createElement('div');
-      overlay.className = 'gallery-card-overlay';
-      card.appendChild(overlay);
+  function render(category) {
+    var items = category === 'all' ? galleryData : galleryData.filter(function(i){ return i.cat === category; });
+    var frag = document.createDocumentFragment();
 
-      const text = document.createElement('div');
-      text.className = 'gallery-card-text';
-      const h3 = document.createElement('h3');
-      h3.textContent = item.title;
-      const p = document.createElement('p');
-      p.textContent = item.desc;
-      text.appendChild(h3);
-      text.appendChild(p);
-      card.appendChild(text);
+    items.forEach(function(item) {
+      var card = document.createElement('article');
+      card.className = 'pharaonic-flip-card gallery-card';
+      card.innerHTML =
+        '<div class="pharaonic-flip-inner">' +
+          '<div class="pharaonic-face pharaonic-front">' +
+            createSvgCorners() +
+            '<img src="' + item.src + '" loading="lazy" decoding="async" width="' + item.w + '" height="' + item.h + '" alt="' + item.title + ' — ' + item.desc + '">' +
+            '<div class="gallery-card-overlay"></div>' +
+            '<div class="gallery-card-text">' +
+              '<h3>' + item.title + '</h3>' +
+              '<p>' + item.desc + '</p>' +
+              '<button type="button" class="pharaonic-flip-btn" aria-expanded="false">' + labels.flipBtn + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="pharaonic-face pharaonic-back">' +
+            createSvgCorners() +
+            '<div class="pharaonic-back-head"><span class="pharaonic-cartouche">' + item.title + '</span></div>' +
+            '<dl class="pharaonic-facts">' +
+              '<div><dt>' + labels.transit + '</dt><dd>' + item.transit + '</dd></div>' +
+              '<div><dt>' + labels.fact + '</dt><dd>' + item.fact + '</dd></div>' +
+              '<div><dt>' + labels.bestTime + '</dt><dd>' + item.bestTime + '</dd></div>' +
+              '<div><dt>' + labels.tip + '</dt><dd>' + item.tip + '</dd></div>' +
+            '</dl>' +
+            '<button type="button" class="pharaonic-flip-btn pharaonic-flip-back" aria-expanded="true">' + labels.backBtn + '</button>' +
+          '</div>' +
+        '</div>';
       frag.appendChild(card);
     });
+
     track.replaceChildren(frag);
     track.scrollLeft = 0;
 
-    // اربط onerror كـ listener (بدون inline)
-    track.querySelectorAll('.gallery-card img').forEach(img => {
-      img.addEventListener('error', function(){
-        this.parentElement.style.display = 'none';
+    track.querySelectorAll('.pharaonic-flip-card img').forEach(function(img) {
+      img.addEventListener('error', function() {
+        var card = this.closest('.pharaonic-flip-card');
+        if (card) card.style.display = 'none';
       }, { once: true });
     });
   }
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      tabs.forEach(function(t) { t.classList.remove('active'); });
       tab.classList.add('active');
       render(tab.dataset.cat);
     });
   });
 
-  track.addEventListener('click', (e) => {
-    const card = e.target.closest('.gallery-card');
-    if(!card) return;
-    const img = card.querySelector('img');
-    if(!img || !img.src) return;
-    const title = card.querySelector('h3').textContent;
+  track.addEventListener('click', function(e) {
+    var flipBtn = e.target.closest('.pharaonic-flip-btn');
+    var card = e.target.closest('.pharaonic-flip-card');
+    if (!card) return;
+    if (flipBtn) {
+      e.stopPropagation();
+      var flipped = card.classList.toggle('is-flipped');
+      card.querySelectorAll('.pharaonic-flip-btn').forEach(function(btn) {
+        btn.setAttribute('aria-expanded', flipped ? 'true' : 'false');
+      });
+      return;
+    }
+    if (card.classList.contains('is-flipped')) return;
+    var img = card.querySelector('img');
+    if (!img || !img.src) return;
+    var title = card.querySelector('h3').textContent;
     const desc = card.querySelector('p').textContent;
     lightboxImg.src = img.src;
     lightboxImg.alt = title + ' — ' + desc;
@@ -618,8 +726,9 @@ try {
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
-  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
+  var lbClose = document.getElementById('lightboxClose');
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lightbox) lightbox.addEventListener('click', (e) => { if(e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeLightbox(); });
 
   const prev = document.getElementById('galleryPrev');
@@ -2048,3 +2157,46 @@ try {
   } catch (e) {}
 })();
 } catch (e) { console.warn('[NSC:dynamicOfferDate]', e); }
+/* [faqFilterAndSearch] */
+try {
+(function(){
+  var input = document.getElementById('faqSearch');
+  var pills = document.querySelectorAll('.faq-cat-pill');
+  var items = document.querySelectorAll('#faq details');
+  if (!input && !pills.length) return;
+  var activeCat = 'all';
+  function applyFaqFilter(){
+    var q = (input ? input.value : '').trim().toLowerCase();
+    items.forEach(function(d){
+      var txt = (d.textContent || '').toLowerCase();
+      var cat = d.getAttribute('data-faq-cat') || 'all';
+      var matchCat = (activeCat === 'all' || cat === activeCat);
+      var matchQ = (!q || txt.indexOf(q) !== -1);
+      d.style.display = (matchCat && matchQ) ? '' : 'none';
+    });
+  }
+  if (input) input.addEventListener('input', applyFaqFilter);
+  pills.forEach(function(p){
+    p.addEventListener('click', function(){
+      pills.forEach(function(b){ b.classList.remove('active'); });
+      p.classList.add('active');
+      activeCat = p.getAttribute('data-cat') || 'all';
+      applyFaqFilter();
+    });
+  });
+})();
+} catch (e) { console.warn('[NSC:faqFilter]', e); }
+
+/* [searchTriggerGuard] */
+try {
+(function(){
+  var t = document.getElementById('searchTrigger');
+  var m = document.getElementById('searchModal');
+  if (t && m) {
+    t.addEventListener('click', function(){
+      m.classList.add('open');
+      m.setAttribute('aria-hidden', 'false');
+    });
+  }
+})();
+} catch (e) {}

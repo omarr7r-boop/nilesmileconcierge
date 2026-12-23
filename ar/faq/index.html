@@ -574,14 +574,14 @@ section.bg-nile-blue-dark h3 {
             viewport units, touch-action, dead rules
      ═══════════════════════════════════════════════════════════ -->
 
-<link rel="stylesheet" href="/header.css?v=20261223-3">
-<link rel="stylesheet" href="/assets/site.css?v=20261223-2">
+<link rel="stylesheet" href="/header.css?v=20261223-4">
+<link rel="stylesheet" href="/assets/site.css?v=20261223-3">
 
 
 
 </head>
 
-<body>
+<body class="is-subpage">
   <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N68QQVKV"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -597,6 +597,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </a>
 
+    
+    <nav class="header-nav" aria-label="التنقل الرئيسي"><a href="/ar/" class="header-nav-link">الرئيسية</a><a href="/ar/packages/" class="header-nav-link">الباقات</a><a href="/ar/results/" class="header-nav-link">النتائج</a><a href="/ar/science/" class="header-nav-link">العلم</a><a href="/ar/journey/" class="header-nav-link">الرحلة</a><a href="/ar/faq/" class="header-nav-link" aria-current="page">الأسئلة</a></nav>
     <div class="header-actions">
       <!-- زر تغيير اللغة -->
 <a href="/faq/" class="icon-btn lang-btn" aria-label="Switch to English">
@@ -646,17 +648,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ═══════════════════ /HEADER ═══════════════════ -->
 
 
-<nav aria-label="تصفح الأقسام" class="border-b border-nile-gold/20 bg-nile-beige/60 py-3 px-4">
-    <div class="container flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-      <a href="/ar/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">الرئيسية</a>
-      <a href="/ar/packages/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">الباقات والأسعار</a>
-      <a href="/ar/results/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">النتائج والقصص</a>
-      <a href="/ar/science/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">العلم والضمان</a>
-      <a href="/ar/journey/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">رحلة المريض</a>
-      <a href="/ar/faq/" class="text-xs sm:text-sm whitespace-nowrap transition font-bold text-nile-gold underline underline-offset-4">الأسئلة الشائعة</a>
-    </div>
-  </nav>
+
 <main id="main">
+<section class="route-hero-banner"><div class="container"><p class="eyebrow eyebrow-light">إجابات واضحة ومباشرة</p><h1>الأسئلة الشائعة حول العلاج في القاهرة</h1><p>ابحث أو صفّ الإجابات حول الأمان الطبي، الزرعات، المدة الزمنية، الضمان، وطرق الدفع.</p></div></section>
+
 <section id="faq" class="section bg-white reveal">
   <div class="container-narrow">
     <div class="text-center mb-12">
@@ -664,52 +659,57 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="text-nile-blue mb-4" style="font-size:clamp(1.75rem,4vw,2.5rem)">إجابات شفافة على كافة استفساراتك</h2>
     </div>
 
-    <details>
+
+<div class="faq-toolbar">
+    <input type="search" id="faqSearch" class="faq-search-input" placeholder="ابحث في الأسئلة الشائعة (مثل: الضمان، الأشعة، الدفع)..." aria-label="ابحث في الأسئلة الشائعة (مثل: الضمان، الأشعة، الدفع)...">
+    <div class="faq-cat-pills"><button type="button" class="faq-cat-pill active" data-cat="all">الكل</button><button type="button" class="faq-cat-pill" data-cat="safety">الأمان والزراعة</button><button type="button" class="faq-cat-pill" data-cat="pricing">الأسعار والدفع</button><button type="button" class="faq-cat-pill" data-cat="travel">السفر والنقاهة</button></div>
+  </div>
+    <details data-faq-cat="safety">
       <summary>هل مصر آمنة للسياحة العلاجية؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">نعم وبكل تأكيد. مصر تعد من أبرز الوجهات السياحية في العالم، حيث استقبلت أكثر من 15 مليون زائر سنوياً مع استمرار النمو القياسي. مراكزنا الشريكة تقع في أرقى وأكثر أحياء القاهرة أماناً ورُقياً (الشيخ زايد، التجمع الخامس، الزمالك). كما نوفر لك خدمات النقل الخاص VIP بسيارة وسائق طوال فترة إقامتك، ويرافقك منسق خاص في كل زياراتك للعيادة.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>هل أحتاج إلى تأشيرة لدخول مصر؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">مواطنو دول مجلس التعاون الخليجي (السعودية، الإمارات، الكويت، قطر، البحرين، عمان) لا يحتاجون إلى تأشيرة مسبقة أو يحصلون على تأشيرة دخول فورية ميسرة عند الوصول. كما يمكن لحاملي جوازات السفر الأمريكية والبريطانية والأوروبية والأسترالية الحصول على التأشيرة إلكترونياً أو عند الوصول مقابل حوالي 95 ريالاً (25 دولاراً). ونزودك بكافة الوثائق الرسمية وخطاب الدعوة وتأكيد الموعد الطبي لدعم إجراءات سفرك بسهولة.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>هل أطباؤكم معتمدون ومرخصون رسمياً؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">نعم. جميع الأطباء المعالجين استشاريون مرخصون من نقابة أطباء الأسنان المصرية، ويحملون درجات الماجستير والدكتوراه والزمالات الدولية من أرقى الجامعات (القاهرة، عين شمس، الإسكندرية، والزمالات البريطانية والأمريكية). نشارك معك السيرة الذاتية والشهادات الكاملة لجراحك قبل تأكيد الحجز.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>ماذا يحدث في حال واجهت أي مشكلة بعد عودتي إلى بلدي؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">تغادر ومعك بروتوكول مكتوب ودقيق للرعاية اللاحقة، ومواعيد مجدولة للمتابعة الافتراضية عبر الفيديو (بعد أسبوع، وشهر، و3 أشهر)، بالإضافة إلى ضمان ثنائي المستويات على الزرعات. وإذا دعت الحاجة، ننسق مباشرة مع طبيب أسنان معتمد وموثوق في منطقتك بدول الخليج لمتابعة حالتك.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>هل يمكنني الجمع بين العلاج وقضاء عطلة عائلية؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">بكل تأكيد. يسافر العديد من مرضانا بصحبة عائلاتهم. فبينما تكون في جلسات العلاج أو فترات الراحة، يمكن لعائلتك الاستمتاع بجولات سياحية راقية لزيارة الأهرامات، والمتحف المصري الكبير، والرحلات النيلية، أو الاستجمام في منتجعات البحر الأحمر. كما نرتب لكم خيارات إقامة فندقية فاخرة تناسب العائلات.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>هل يغطي التأمين الطبي تكاليف العلاج في مصر؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">في معظم الحالات، لا تغطي وثائق التأمين الطبي العادية في الخليج أو الدول الغربية إجراءات زراعة الأسنان في الخارج إلا إذا كانت تشتمل على تغطية دولية إضافية. لذلك يُعامل العلاج عادةً كدفع مباشر (Self-pay). مع ذلك، نزودك بفواتير تفصيلية وتقارير طبية معتمدة باللغتين العربية والإنجليزية لتقديمها لشركة التأمين الخاصة بك للمطالبة بالتعويض إن وُجد.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>ما هي المخاطر والمضاعفات المحتملة لزراعة الأسنان؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">تتجاوز معدلات نجاح زراعة الأسنان 94.6% إلى 98% في الدراسات السريرية المعتمدة عالمياً. وأبرز المضاعفات المحتملة على المدى الطويل هو التهاب الأنسجة المحيطة بالزرعة (Peri-implantitis) بنسبة تقارب 9.6%. يشمل بروتوكولنا الوقائي التخطيط الجراحي الرقمي ثلاثي الأبعاد CBCT، واستخدام زرعات تيتانيوم سويسرية وألمانية بأحدث المعالجات السطحية، مع المتابعة الدورية كل 6 أشهر. ونقدم لك إفصاحاً كتابياً كاملاً بكافة المخاطر قبل البدء.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>هل يتوفر خيار الدفع بالتقسيط؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">نعتمد نظام دفع مرن ومرحلي على دفعات مرتبطة بمراحل الإنجاز (عربون تثبيت الحجز، دفعة الضمان المحمية، والمتبقي يُسدد في العيادة بالقاهرة). ولا نشترط سداد المبلغ كاملاً مقدماً.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>ما هي اللغات التي يتحدث بها فريقكم؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">يتحدث كامل فريق الكونسيرج، والمنسقين الطبيين، وأطباء الأسنان الاستشاريين اللغتين العربية والإنجليزية بطلاقة تامة، مع إدراك كامل لخصوصية واحتياجات المريض الخليجي. كما يمكن توفير خدمات الترجمة للغات أخرى (كالفرنسية والألمانية) عند الطلب.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>ما هي خيارات التخدير المتاحة أثناء الجراحة؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">نوفر ثلاثة مستويات من التخدير المعتمد، يتم اختيار الأنسب منها بناءً على درجة تعقيد الحالة وتفضيلك الشخصي:</p>
@@ -720,7 +720,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>ما هي أنواع وأنظمة زرعات الأسنان التي تقدمونها؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">نعمل حصراً مع أرقى أنظمة الزراعة الرائدة والمصنفة عالمياً. إليك مقارنة تفصيلية بينها:</p>
@@ -742,7 +742,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>من هو المرشح المثالي لزراعة الأسنان؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">المرشحون المثاليون لزراعة الأسنان هم بوجه عام من تنطبق عليهم المعايير التالية:</p>
@@ -759,7 +759,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>ما هي الأدوية التي سأحتاجها بعد العملية الجراحية؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">سيصف لك جراحك خطة دوائية مخصصة لحالتك. تشمل البروتوكولات المعتادة عموماً:</p>
@@ -771,7 +771,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>ماذا يتضمن بروتوكول الرعاية اللاحقة بعد العملية؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">تتسلم بروتوكولاً مكتوباً وشاملاً لمرحلة التعافي قبل مغادرتك، يوضح بالتفصيل:</p>
@@ -783,7 +783,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>هل يمكنني الجمع بين العلاج والسياحة في مصر؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">نعم — ولكن بإشراف وتوجيه طبي دقيق. نقدم جولات سياحية اختيارية مصممة خصيصاً لأبرز معالم مصر، تُجدول بعناية حول فترات تعافيك وبالتنسيق التام مع طبيبك الجراح.</p>
@@ -793,7 +793,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>أين سأقيم أثناء فترة العلاج في القاهرة؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">تتضمن كافة باقاتنا <strong>إقامة فندقية فاخرة 4 نجوم</strong> في أرقى مناطق القاهرة (الشيخ زايد، الزمالك، أو التجمع الخامس) — تبعد من 15 إلى 25 دقيقة فقط عن المراكز الشريكة، بالإضافة إلى خدمة الاستقبال والتوصيل من وإلى المطار بسيارة وسائق خاص ومنسق ثنائي اللغة.</p>
@@ -802,7 +802,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>ماذا يحدث في حال واجهت أي حالة طارئة أثناء تواجدي في مصر؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">يتوفر لديك اتصال مباشر على مدار الساعة 24/7 بمنسقك الطبي الخاص، والذي يمتلك صلاحية التواصل الفوري المباشر مع جراحك المعالج خلال 15 دقيقة.</p>
@@ -814,7 +814,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>ما هي سياسة الإلغاء واسترداد الأموال المتبعة لديكم؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">نلتزم بسياسة استرداد واضحة، شفافة، ومكتوبة مسبقاً:</p>
@@ -828,7 +828,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>كم عدد الزيارات التي سأحتاجها لإتمام العلاج؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">يعتمد عدد الزيارات على نوع الإجراء وخطة العلاج المقررة:</p>
@@ -841,7 +841,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>كم يستغرق الوقت الإجمالي من التواصل الأول حتى الابتسامة النهائية؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">تبدو الرحلة العلاجية الكاملة المعتادة على النحو التالي:</p>
@@ -856,7 +856,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>هل يمكنني إنهاء كافة مراحل العلاج في زيارة واحدة فقط؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3"><strong>بالنسبة للتيجان والعدسات فقط: نعم.</strong> يمكن إتمام باقة تيجان وعدسات الزيركون في زيارة واحدة تستغرق 7–8 أيام لعدم وجود زراعة في عظم الفك — حيث يتم التحضير والتركيب على الأسنان الطبيعية بدقة متناهية.</p>
@@ -865,7 +865,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>ماذا يحدث في حال تطلبت خطتي العلاجية زيارة ثانية؟<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">إذا كان علاجك يتطلب زيارتين، إليك خط سير الإجراءات بوضوح:</p>
@@ -879,12 +879,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="text-xs italic text-nile-muted">ملاحظة هامة: الزيارة الثانية <strong>ليست خياراً ثانوياً</strong> — بل هي خطوة طبية حتمية لتركيب الأسنان النهائية بعد ثبات العظم، ولا يمكن تحقيق النتائج النهائية الدائمة لحالات الزراعة في زيارة واحدة.</p>
       </div>
     </details>
-    <details>
+    <details data-faq-cat="safety">
   <summary>هل يمكنني التحدث مع مريض سابق قبل اتخاذ قرار الحجز؟<span class="acc-icon">+</span></summary>
   <div class="acc-body">نعم — حسب توافر المرضى وموافقتهم، يمكننا توصيلك مباشرة بأحد المرضى السابقين (من بلدك أو دول الخليج عند التوافر) عبر مكالمة فيديو واتساب أو زووم. المكالمة خاصة تماماً ومن مريض لمريض بدون تواجد أي منسق. لا يتقاضون أي مقابل ويمكنهم التحدث بحرية مطلقة ومشاركة تجربتهم بكل صدق — حتى وإن كانت لديهم أي ملاحظات. للانضمام لقائمة التحدث مع مريض سابق، راسلنا عبر الواتساب.</div>
 </details>
 
-<details>
+<details data-faq-cat="safety">
   <summary>هل سأحصل على أسناني الدائمة في نفس يوم الجراحة؟<span class="acc-icon">+</span></summary>
   <div class="acc-body">
     <p class="mb-3"><strong class="text-nile-blue">لا — ولا يمكن لأي مركز طبي يحترم معايير الأمانة أن يَعِد بذلك.</strong> مصطلح «أسنان في نفس اليوم» يشير علمياً إلى جسر <em>مؤقت</em> ثابت يُركب خلال 48–72 ساعة من الجراحة لتتمكن من الابتسام والأكل الخفيف، وهو بروتوكول التحميل الفوري المعترف به عالمياً.</p>
@@ -893,7 +893,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </details>
 
-<details>
+<details data-faq-cat="safety">
   <summary>هل ستتغير عضة أسناني بعد الجراحة — وهل هذا أمر طبيعي؟<span class="acc-icon">+</span></summary>
   <div class="acc-body">
     <p class="mb-3"><strong class="text-nile-blue">نعم — وهذا أمر طبيعي ومتوقع 100%.</strong> خلال مرحلة الشفاء الممتدة من 3 إلى 6 أشهر، تحدث ثلاث تغيرات متزامنة: (1) زوال الانتفاخ وتراجع تورم اللثة، (2) تكيف عضلات الفك والمفصل مع التركيبة الجديدة، و(3) استقرار وتصلب نقطة الالتقاء بين الزرعة والعظم.</p>
@@ -903,7 +903,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </details>
 
-<details>
+<details data-faq-cat="safety">
   <summary>هل زراعة العظم ورفع الجيب الأنفي مشمولة في سعر الباقة الأساسي؟<span class="acc-icon">+</span></summary>
   <div class="acc-body">
     <p class="mb-3"><strong class="text-nile-blue">لا — لا تُشمل تلقائياً.</strong> إجراءات التطعيم العظمي (Bone Grafting) ورفع الجيب الفكي الأنفي (Sinus Lift) <strong>ليست مشمولة</strong> في السعر الأساسي لباقات <span dir="ltr" class="inline-block">All-on-4</span> و <span dir="ltr" class="inline-block">All-on-6</span> — والسبب بسيط: هذه الإجراءات تعتمد كلياً على قياسات الأشعة المقطعية ثلاثية الأبعاد CBCT، ولا يمكن لأي عيادة صادقة تحديد حاجتك إليها بدقة قبل فحص الأشعة المقطعية الخاصة بك.</p>
@@ -1670,7 +1670,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <template id="formSuccessTemplate">
-  <div style="background:rgba(174,145,100,.1);border:1px solid rgba(174,145,100,.4);padding:2rem;border-radius:4px;text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="color:#E8C88A;font-family:Playfair Display,serif;font-size:1.5rem;margin-bottom:.75rem">شكراً لتواصلك معنا</h3><p style="color:#F6F3EE;font-size:.95rem;line-height:1.7">سيقوم استشاري زراعة الأسنان بدراسة أشعتك وإعداد خطتك المكتوبة خلال <strong style="color:#E8C88A">48 ساعة عمل من استلام الأشعة</strong>.</p><p style="color:#8FA1B2;font-size:.8rem;margin-top:1rem">تم فتح محادثة الواتساب لك تلقائياً — وإذا لم تفتح، يرجى مراسلتنا على: <a href="https://wa.me/201503308333" target="_blank" style="color:#C9A96E;text-decoration:underline">+20 150 330 8333</a>.</p></div>
+  <div style="background:rgba(174,145,100,.1);border:1px solid rgba(174,145,100,.4);padding:2rem;border-radius:16px;text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="color:#E8C88A;font-family:Playfair Display,serif;font-size:1.5rem;margin-bottom:.75rem">شكراً لتواصلك معنا</h3><p style="color:#F6F3EE;font-size:.95rem;line-height:1.7">سيقوم استشاري زراعة الأسنان بدراسة أشعتك وإعداد خطتك المكتوبة خلال <strong style="color:#E8C88A">48 ساعة عمل من استلام الأشعة</strong>.</p><p style="color:#8FA1B2;font-size:.8rem;margin-top:1rem">تم فتح محادثة الواتساب لك تلقائياً — وإذا لم تفتح، يرجى مراسلتنا على: <a href="https://wa.me/201503308333" target="_blank" style="color:#C9A96E;text-decoration:underline">+20 150 330 8333</a>.</p></div>
 </template>
 <template id="exitSuccessTemplate">
   <div class="exit-popup-success">
@@ -1683,6 +1683,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </template>
 
-<script src="/assets/site.js?v=20261223-1" defer></script>
+<script src="/assets/site.js?v=20261223-3" defer></script>
 </body>
 </html>

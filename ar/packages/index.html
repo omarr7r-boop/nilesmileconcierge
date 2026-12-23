@@ -574,14 +574,14 @@ section.bg-nile-blue-dark h3 {
             viewport units, touch-action, dead rules
      ═══════════════════════════════════════════════════════════ -->
 
-<link rel="stylesheet" href="/header.css?v=20261223-3">
-<link rel="stylesheet" href="/assets/site.css?v=20261223-2">
+<link rel="stylesheet" href="/header.css?v=20261223-4">
+<link rel="stylesheet" href="/assets/site.css?v=20261223-3">
 
 
 
 </head>
 
-<body>
+<body class="is-subpage">
   <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N68QQVKV"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -597,6 +597,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </a>
 
+    
+    <nav class="header-nav" aria-label="التنقل الرئيسي"><a href="/ar/" class="header-nav-link">الرئيسية</a><a href="/ar/packages/" class="header-nav-link" aria-current="page">الباقات</a><a href="/ar/results/" class="header-nav-link">النتائج</a><a href="/ar/science/" class="header-nav-link">العلم</a><a href="/ar/journey/" class="header-nav-link">الرحلة</a><a href="/ar/faq/" class="header-nav-link">الأسئلة</a></nav>
     <div class="header-actions">
       <!-- زر تغيير اللغة -->
 <a href="/packages/" class="icon-btn lang-btn" aria-label="Switch to English">
@@ -646,17 +648,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ═══════════════════ /HEADER ═══════════════════ -->
 
 
-<nav aria-label="تصفح الأقسام" class="border-b border-nile-gold/20 bg-nile-beige/60 py-3 px-4">
-    <div class="container flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-      <a href="/ar/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">الرئيسية</a>
-      <a href="/ar/packages/" class="text-xs sm:text-sm whitespace-nowrap transition font-bold text-nile-gold underline underline-offset-4">الباقات والأسعار</a>
-      <a href="/ar/results/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">النتائج والقصص</a>
-      <a href="/ar/science/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">العلم والضمان</a>
-      <a href="/ar/journey/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">رحلة المريض</a>
-      <a href="/ar/faq/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">الأسئلة الشائعة</a>
-    </div>
-  </nav>
+
 <main id="main">
+<section class="route-hero-banner"><div class="container"><p class="eyebrow eyebrow-light">الأسعار والباقات وحاسبة التوفير</p><h1>باقات زراعة الأسنان والأسعار الشفافة</h1><p>ثلاثة مستويات علاجية واضحة بضمان مكتوب وجواز زراعة دولي وبدون أي رسوم خفية.</p></div></section>
+
 <section id="packages" class="section bg-nile-beige reveal">
   <div class="container">
     <div class="text-center max-w-3xl mx-auto mb-10">
@@ -1440,7 +1435,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <!-- Symptoms -->
-    <div style="background:rgba(200,90,90,.08);border:1px solid rgba(200,90,90,.3);border-left:4px solid #C85A5A;border-radius:4px;padding:1.5rem 1.75rem;max-width:56rem;margin:0 auto 2rem">
+    <div style="background:rgba(200,90,90,.08);border:1px solid rgba(200,90,90,.3);border-left:4px solid #C85A5A;border-radius:16px;padding:1.5rem 1.75rem;max-width:56rem;margin:0 auto 2rem">
       <p style="font-family:'Montserrat',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#E8938C;margin-bottom:.75rem">أبرز المشاكل والأعراض اللي نعالجها ونصححها</p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-2" style="font-size:.88rem;color:#F6F3EE;line-height:1.7">
         <div>• حركة في الزرعات، طقطقة، أو ألم مستمر</div>
@@ -1617,7 +1612,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- 1. Country -->
       <div class="mb-6">
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">1. محطة الإقلاع (تذاكر الطيران ذهاب وعودة)</label>
-        <select id="estCountry" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+        <select id="estCountry" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="0">— اختر مدينة الإقلاع —</option>
           <option value="1050">الرياض / جدة / الدمام (رحلة مباشرة) — تبدأ من 1,050 ريال</option>
           <option value="1125">دبي / أبوظبي / الشارقة (رحلة مباشرة) — تبدأ من 1,125 ريال</option>
@@ -1634,7 +1629,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- 2. Treatment -->
       <div class="mb-6">
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">2. نوع العلاج المطلوب</label>
-        <select id="estTreatment" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+        <select id="estTreatment" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="0|0">— اختر الإجراء الطبي —</option>
           <optgroup label="الباقة الذكية (Essential — زرعات كورية معتمدة)">
             <option value="2250|1">زرعة سن مفردة أساسية — 2,250 ريال</option>
@@ -1663,7 +1658,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- 3. Hotel -->
       <div class="mb-6">
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">3. مستوى الفندق والإقامة (اختياري)</label>
-        <select id="estHotel" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+        <select id="estHotel" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="0">— بدون فندق (علاج سريري فقط) —</option>
           <option value="2600">فندق 3 نجوم (10 ليالٍ) — 2,600 ريال</option>
           <option value="4500">فندق 4 نجوم (10 ليالٍ) — 4,500 ريال</option>
@@ -1675,7 +1670,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- 4. Add-On -->
       <div class="mb-6">
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">4. خدمات الكونسيرج والرعاية (اختياري)</label>
-        <select id="estAddon" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+        <select id="estAddon" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="0">— بدون خدمات إضافية —</option>
           <option value="7900">باقة العناية والتعافي الفائقة (+7,900 ريال)</option>
           <option value="6400">الكونسيرج المتميز بريميوم (+6,400 ريال)</option>
@@ -1684,7 +1679,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <!-- Result -->
-      <div id="estResult" class="bg-nile-gold/10 border border-nile-gold/40 p-6 text-center" style="border-radius:2px">
+      <div id="estResult" class="bg-nile-gold/10 border border-nile-gold/40 p-6 text-center" style="border-radius:12px">
         <p class="text-nile-gold-bright text-xs uppercase tracking-widest mb-3">إجمالي التكلفة التقديرية</p>
         <p id="estPrice" class="font-serif text-nile-beige mb-2" style="font-size:2rem">—</p>
         <div id="estBreakdown" class="text-xs text-gray-300 mt-3 space-y-1"></div>
@@ -1725,7 +1720,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Country -->
       <div class="mb-6">
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">الدولة أو المنطقة</label>
-        <select id="savCountry" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+        <select id="savCountry" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="SA">المملكة العربية السعودية (متوسط العيادات الخاصة)</option>
           <option value="AE">الإمارات العربية المتحدة (دبي / أبوظبي)</option>
           <option value="KW">دولة الكويت</option>
@@ -1738,7 +1733,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Treatment -->
       <div class="mb-6">
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">نوع العلاج</label>
-        <select id="savTreatment" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+        <select id="savTreatment" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="single">زرعة سن مفردة + تاج تجميلي</option>
           <option value="overdenture">طقم تثبيت زراعي (أوفر دنتشر 2–4 زرعات)</option>
           <option value="allon4" selected>زراعة فك كامل <span dir="ltr" class="inline-block">All-on-4</span> (فك واحد)</option>
@@ -1751,7 +1746,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Hotel -->
       <div class="mb-6">
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">باقة الفندق (اختيارية)</label>
-        <select id="savHotel" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+        <select id="savHotel" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="0">علاج سريري فقط (بدون فندق)</option>
           <option value="2600">فندق 3 نجوم (10 ليالٍ) — 2,600 ريال</option>
           <option value="4500">فندق 4 نجوم (10 ليالٍ) — 4,500 ريال</option>
@@ -1761,7 +1756,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <!-- Savings Display -->
-      <div id="savResult" class="bg-nile-gold/10 border border-nile-gold/40 p-6 text-center" style="border-radius:2px">
+      <div id="savResult" class="bg-nile-gold/10 border border-nile-gold/40 p-6 text-center" style="border-radius:12px">
         <p class="text-nile-gold-bright text-xs uppercase tracking-widest mb-4">وفرك التقديري الصافي</p>
         
         <div class="grid grid-cols-2 gap-4 mb-6">
@@ -2568,7 +2563,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <template id="formSuccessTemplate">
-  <div style="background:rgba(174,145,100,.1);border:1px solid rgba(174,145,100,.4);padding:2rem;border-radius:4px;text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="color:#E8C88A;font-family:Playfair Display,serif;font-size:1.5rem;margin-bottom:.75rem">شكراً لتواصلك معنا</h3><p style="color:#F6F3EE;font-size:.95rem;line-height:1.7">سيقوم استشاري زراعة الأسنان بدراسة أشعتك وإعداد خطتك المكتوبة خلال <strong style="color:#E8C88A">48 ساعة عمل من استلام الأشعة</strong>.</p><p style="color:#8FA1B2;font-size:.8rem;margin-top:1rem">تم فتح محادثة الواتساب لك تلقائياً — وإذا لم تفتح، يرجى مراسلتنا على: <a href="https://wa.me/201503308333" target="_blank" style="color:#C9A96E;text-decoration:underline">+20 150 330 8333</a>.</p></div>
+  <div style="background:rgba(174,145,100,.1);border:1px solid rgba(174,145,100,.4);padding:2rem;border-radius:16px;text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="color:#E8C88A;font-family:Playfair Display,serif;font-size:1.5rem;margin-bottom:.75rem">شكراً لتواصلك معنا</h3><p style="color:#F6F3EE;font-size:.95rem;line-height:1.7">سيقوم استشاري زراعة الأسنان بدراسة أشعتك وإعداد خطتك المكتوبة خلال <strong style="color:#E8C88A">48 ساعة عمل من استلام الأشعة</strong>.</p><p style="color:#8FA1B2;font-size:.8rem;margin-top:1rem">تم فتح محادثة الواتساب لك تلقائياً — وإذا لم تفتح، يرجى مراسلتنا على: <a href="https://wa.me/201503308333" target="_blank" style="color:#C9A96E;text-decoration:underline">+20 150 330 8333</a>.</p></div>
 </template>
 <template id="exitSuccessTemplate">
   <div class="exit-popup-success">
@@ -2581,6 +2576,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </template>
 
-<script src="/assets/site.js?v=20261223-1" defer></script>
+<script src="/assets/site.js?v=20261223-3" defer></script>
 </body>
 </html>
