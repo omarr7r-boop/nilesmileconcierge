@@ -4757,6 +4757,33 @@ body { padding-bottom: 90px !important; }
     color: #F6F3EE !important;
     border-color: #E8C88A !important;
   }
+
+  /* Fix #comfort .btn-outline-dark inside @layer legacy so Light hover never turns white-on-pale */
+  #comfort .btn-outline-dark {
+    color: #1F2A36 !important;
+    border: 1.5px solid rgba(31, 42, 54, 0.35) !important;
+    background: #FFFFFF !important;
+  }
+  #comfort .btn-outline-dark span { color: #1F2A36 !important; }
+  #comfort .btn-outline-dark:hover {
+    background: #1F2A36 !important;
+    border-color: #1F2A36 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px) !important;
+  }
+  #comfort .btn-outline-dark:hover span { color: #FFFFFF !important; }
+  html.dark-mode #comfort .btn-outline-dark {
+    color: #E8C88A !important;
+    border-color: rgba(232, 200, 138, 0.55) !important;
+    background: transparent !important;
+  }
+  html.dark-mode #comfort .btn-outline-dark span { color: #E8C88A !important; }
+  html.dark-mode #comfort .btn-outline-dark:hover {
+    background: rgba(232, 200, 138, 0.12) !important;
+    border-color: #E8C88A !important;
+    color: #F6F3EE !important;
+  }
+  html.dark-mode #comfort .btn-outline-dark:hover span { color: #F6F3EE !important; }
 }
 
 /* ═══ MODERN 2026 LAYER (unlayered so it cleanly overrides legacy & styles.css) ═══ */
