@@ -53,15 +53,15 @@ html, body {
 }
 
 /* 3. إصلاح لون الخط في الأقسام الداكنة (مثل قسم المؤسس) */
-section.bg-nile-blue-dark p, 
-section.bg-nile-blue-dark li,
-section.bg-nile-blue p,
-section.bg-nile-blue li {
-    color: #D1D5DB !important; /* لون رمادي فاتح مقروء */
+section.bg-nile-blue-dark > .container p:not(.card p):not(.bg-white p),
+section.bg-nile-blue-dark > .container li:not(.card li):not(.bg-white li),
+section.bg-nile-blue > .container p:not(.card p):not(.bg-white p),
+section.bg-nile-blue > .container li:not(.card li):not(.bg-white li) {
+    color: #D1D5DB;
 }
-section.bg-nile-blue-dark h2, 
+section.bg-nile-blue-dark h2,
 section.bg-nile-blue-dark h3 {
-    color: #E8C88A !important; /* لون ذهبي للعناوين */
+    color: #E8C88A;
 }
 
 /* 4. إصلاح أيقونة الواتساب العائمة في الموبايل (لتكون على اليسار في العربي) */
@@ -3321,6 +3321,7 @@ body { padding-bottom: 90px !important; }
   }
 </style>
 <link rel="stylesheet" href="/header.css?v=20261223-3">
+<link rel="stylesheet" href="/assets/site.css?v=20261223-1">
 <style id="xbt-styles">
 #xray-before-travel{background:linear-gradient(180deg,#fbfaf7,#f6f3ee 55%,#efe8dc)!important;color:#1f2a36!important;content-visibility:visible!important;contain-intrinsic-size:auto!important}
 #xray-before-travel .xbt-head{max-width:46rem;margin:0 auto 2.2rem;text-align:center!important}
@@ -7251,150 +7252,171 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       تعتمد نتائج الحالات على العوامل التشريحية الفردية ومدى التزام المريض. قد تختلف النتائج من شخص لآخر. وتتم مراجعة التوثيق السريري الكامل مع كل مريض خلال الاستشارة المجانية.
     </p>
 
+    <!-- EDITORIAL RULE: Never pair or label a clinical intraoral photo with an unverified or mismatched patient identity. Clinical cases and named patient testimonials must remain decoupled. -->
+    <div class="proof-hub-cases grid grid-cols-1 md:grid-cols-3 gap-8 mb-16 stagger">
+      <article class="proof-card card overflow-hidden">
+        <div class="ba-slider-wrap">
+          <div class="ba-slider" data-ba-slider style="--pos:50%">
+            <img class="ba-img ba-after" loading="lazy" decoding="async" src="/images/after1_9_2026-09-27_00-36-40.webp" alt="بعد — إعادة تأهيل الفك الكامل بتركيبة ثابتة مدعومة بالزرعات، حالة سريرية" width="1200" height="800">
+            <img class="ba-img ba-before" loading="lazy" decoding="async" src="/images/before1_8_2026-09-27_00-36-40.webp" alt="قبل — فقدان شامل للأسنان وانهيار الإطباق، حالة سريرية" width="1200" height="816">
+            <div class="ba-divider" aria-hidden="true"></div>
+            <div class="ba-handle" aria-hidden="true">
+              <div class="ba-handle-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 6 3 12 9 18"></polyline>
+                  <polyline points="15 6 21 12 15 18"></polyline>
+                </svg>
+              </div>
+            </div>
+            <span class="ba-label ba-label-before">قبل</span>
+            <span class="ba-label ba-label-after">بعد</span>
+            <input class="ba-range" type="range" min="0" max="100" value="50" step="1" autocomplete="off" aria-label="شريط مقارنة قبل وبعد" aria-valuetext="50% قبل، 50% بعد">
+          </div>
+        </div>
+        <div class="clinical-case-meta">
+          <span class="clinical-case-badge">حالة سريرية 01 · بروتوكول All-on-4</span>
+          <h3 class="font-serif text-lg text-nile-blue">إعادة تأهيل الفك الكامل بالزرعات</h3>
+          <p class="clinical-case-detail"><strong>التشخيص السريري:</strong> فقدان شامل للأسنان وانهيار الإطباق.</p>
+          <p class="clinical-case-detail"><strong>الإجراء الطبي:</strong> إعادة تأهيل الفك الكامل بتركيبة ثابتة مدعومة بالزرعات (بروتوكول <span dir="ltr" class="inline-block">All-on-4</span>).</p>
+          <p class="clinical-case-note">حالة سريرية موثقة من ممارسة الفريق الجراحي بموافقة المريض.</p>
+        </div>
+      </article>
+
+      <article class="proof-card card overflow-hidden">
+        <div class="ba-slider-wrap">
+          <div class="ba-slider" data-ba-slider style="--pos:50%">
+            <img class="ba-img ba-after" loading="lazy" decoding="async" src="/images/after2_5_2026-09-27_00-36-40.webp" alt="بعد — تأهيل تجميلي ووظيفي بتيجان الزيركون عالية الشفافية، حالة سريرية" width="1200" height="766">
+            <img class="ba-img ba-before" loading="lazy" decoding="async" src="/images/before2_4_2026-09-27_00-36-40.webp" alt="قبل — تآكل وتصبغ عام بالأسنان الأمامية وفقدان بنيوي للمينا، حالة سريرية" width="1200" height="800">
+            <div class="ba-divider" aria-hidden="true"></div>
+            <div class="ba-handle" aria-hidden="true">
+              <div class="ba-handle-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 6 3 12 9 18"></polyline>
+                  <polyline points="15 6 21 12 15 18"></polyline>
+                </svg>
+              </div>
+            </div>
+            <span class="ba-label ba-label-before">قبل</span>
+            <span class="ba-label ba-label-after">بعد</span>
+            <input class="ba-range" type="range" min="0" max="100" value="50" step="1" autocomplete="off" aria-label="شريط مقارنة قبل وبعد" aria-valuetext="50% قبل، 50% بعد">
+          </div>
+        </div>
+        <div class="clinical-case-meta">
+          <span class="clinical-case-badge">حالة سريرية 02 · تركيبات الزيركون</span>
+          <h3 class="font-serif text-lg text-nile-blue">تأهيل الأسنان بتيجان الزيركون</h3>
+          <p class="clinical-case-detail"><strong>التشخيص السريري:</strong> تآكل وتصبغ عام بالأسنان الأمامية وفقدان بنيوي للمينا.</p>
+          <p class="clinical-case-detail"><strong>الإجراء الطبي:</strong> تأهيل تجميلي ووظيفي بتيجان الزيركون عالية الشفافية.</p>
+          <p class="clinical-case-note">صورة سريرية مجهولة الهوية منفصلة عن قصص المرضى أدناه.</p>
+        </div>
+      </article>
+
+      <article class="proof-card card overflow-hidden">
+        <div class="ba-slider-wrap">
+          <div class="ba-slider" data-ba-slider style="--pos:50%">
+            <img class="ba-img ba-after" loading="lazy" decoding="async" src="/images/after3_6_2026-09-27_00-36-40.webp" alt="بعد — ترميم جراحي وتعويض ثابت مدعوم بالزرعات، حالة سريرية" width="1200" height="653">
+            <img class="ba-img ba-before" loading="lazy" decoding="async" src="/images/before3_7_2026-09-27_00-36-40.webp" alt="قبل — فقدان سني موضعي يتطلب تعويضاً ثابتاً، حالة سريرية" width="1200" height="734">
+            <div class="ba-divider" aria-hidden="true"></div>
+            <div class="ba-handle" aria-hidden="true">
+              <div class="ba-handle-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 6 3 12 9 18"></polyline>
+                  <polyline points="15 6 21 12 15 18"></polyline>
+                </svg>
+              </div>
+            </div>
+            <span class="ba-label ba-label-before">قبل</span>
+            <span class="ba-label ba-label-after">بعد</span>
+            <input class="ba-range" type="range" min="0" max="100" value="50" step="1" autocomplete="off" aria-label="شريط مقارنة قبل وبعد" aria-valuetext="50% قبل، 50% بعد">
+          </div>
+        </div>
+        <div class="clinical-case-meta">
+          <span class="clinical-case-badge">حالة سريرية 03 · تعويض مدعوم بالزرعات</span>
+          <h3 class="font-serif text-lg text-nile-blue">ترميم جراحي وتعويض ثابت</h3>
+          <p class="clinical-case-detail"><strong>التشخيص السريري:</strong> فقدان سني موضعي يتطلب تعويضاً ثابتاً.</p>
+          <p class="clinical-case-detail"><strong>الإجراء الطبي:</strong> ترميم جراحي وتعويض ثابت مدعوم بالزرعات.</p>
+          <p class="clinical-case-note">حالة سريرية موثقة من ممارسة الفريق الجراحي بموافقة المريض.</p>
+        </div>
+      </article>
+    </div>
+
     <div id="patient-stories" class="proof-hub-reviews mb-16">
       <div class="text-center max-w-3xl mx-auto mb-12">
-            <p class="eyebrow mb-4">قصص نجاح حقيقية</p>
-            <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.5rem)">ماذا يقول مرضانا من الخليج؟</h2>
-            <p class="text-nile-muted">تجارب حقيقية لأشخاص واجهوا نفس التحديات، ووجدوا في نايل سمايل الحل الآمن الذي استعادوا به ثقتهم وابتسامتهم.</p>
-          </div>
-      <div class="proof-hub-cases grid grid-cols-1 md:grid-cols-3 gap-8 stagger">
-      <article class="proof-card card overflow-hidden">
-        <div class="ba-slider-wrap">
-                  <div class="ba-slider" data-ba-slider style="--pos:50%">
-                    <img class="ba-img ba-after" loading="lazy" decoding="async" src="/images/after1_9_2026-09-27_00-36-40.webp" alt="بعد — ترميم الفك الكامل، حالة سريرية" width="1200" height="800">
-                    <img class="ba-img ba-before" loading="lazy" decoding="async" src="/images/before1_8_2026-09-27_00-36-40.webp" alt="قبل — ترميم الفك الكامل، حالة سريرية" width="1200" height="816">
-                    <div class="ba-divider" aria-hidden="true"></div>
-                    <div class="ba-handle" aria-hidden="true">
-                      <div class="ba-handle-circle">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                          <polyline points="9 6 3 12 9 18"></polyline>
-                          <polyline points="15 6 21 12 15 18"></polyline>
-                        </svg>
-                      </div>
-                    </div>
-                    <span class="ba-label ba-label-before">قبل</span>
-                    <span class="ba-label ba-label-after">بعد</span>
-                    <input class="ba-range" type="range" min="0" max="100" value="50" step="1" autocomplete="off" aria-label="شريط مقارنة قبل وبعد" aria-valuetext="50% قبل، 50% بعد">
-                  </div>
-                </div>
-        <div class="p-6 text-center border-t border-nile-gold/20">
-          <p class="text-xs text-nile-muted mb-2 uppercase tracking-wide">ترميم الفك الكامل بتقنية <span dir="ltr" class="inline-block">All-on-4</span> • حالة إكلينيكية</p>
-          <p class="font-serif text-lg text-nile-blue">إعادة تأهيل وترميم كامل للفكين</p>
-        </div>
-        <div class="proof-review">
-          <div class="proof-review-top">
-            <span class="proof-stars" aria-hidden="true">★★★★★</span>
-            <span class="sr-only">تقييم 5 من 5 نجوم</span>
-            <span class="proof-disclosure">تجربة مريض · نفس البروتوكول</span>
-          </div>
-          <div class="proof-person">
-            <div class="proof-avatar" aria-hidden="true">أ.م</div>
-            <div>
-              <p class="proof-name">أحمد المطيري</p>
-              <p class="proof-city">الرياض، السعودية</p>
+        <p class="eyebrow mb-4">قصص نجاح حقيقية</p>
+        <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.5rem)">ماذا يقول مرضانا من الخليج؟</h2>
+        <p class="text-nile-muted">تجارب حقيقية لأشخاص واجهوا نفس التحديات، ووجدوا في نايل سمايل الحل الآمن الذي استعادوا به ثقتهم وابتسامتهم. شهادات المرضى أدناه مستقلة عن الصور السريرية أعلاه.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 stagger">
+        <article class="proof-card card overflow-hidden">
+          <div class="proof-review">
+            <div class="proof-review-top">
+              <span class="proof-stars" aria-hidden="true">★★★★★</span>
+              <span class="sr-only">تقييم 5 من 5 نجوم</span>
+              <span class="proof-disclosure">تجربة مريض · موثقة</span>
+            </div>
+            <div class="proof-person">
+              <div class="proof-avatar" aria-hidden="true">أ.م</div>
+              <div>
+                <p class="proof-name">أحمد المطيري</p>
+                <p class="proof-city">الرياض، السعودية</p>
+              </div>
+            </div>
+            <div class="proof-story-wrap">
+              <details class="proof-story-more">
+                <summary>اقرأ القصة كاملة</summary>
+                <blockquote class="proof-quote">"عانيت من تآكل في عظام الفك ورفضت أكتر من عيادة في الرياض بسبب التكلفة العالية جداً (فوق 90 ألف ريال). في نايل سمايل، سويت زراعة لـ 6 أسنان (All-on-6) بمواد سويسرية أصلية بثمن يوفر أكتر من 60%. الفريق كان محترف، والمنسق كان معايا خطوة بخطوة من المطار لحد ما سافرت. تجربة تستاهل كل ريال."</blockquote>
+              </details>
+              <p class="proof-hook" aria-hidden="true">"عانيت من تآكل في عظام الفك ورفضت أكتر من عيادة في الرياض بسبب التكلفة العالية جداً (فوق 90 ألف ريال)."</p>
             </div>
           </div>
-          <div class="proof-story-wrap">
-            <details class="proof-story-more">
-              <summary>اقرأ القصة كاملة</summary>
-              <blockquote class="proof-quote">"عانيت من تآكل في عظام الفك ورفضت أكتر من عيادة في الرياض بسبب التكلفة العالية جداً (فوق 90 ألف ريال). في نايل سمايل، سويت زراعة لـ 6 أسنان (All-on-6) بمواد سويسرية أصلية بثمن يوفر أكتر من 60%. الفريق كان محترف، والمنسق كان معايا خطوة بخطوة من المطار لحد ما سافرت. تجربة تستاهل كل ريال."</blockquote>
-            </details>
-            <p class="proof-hook" aria-hidden="true">"عانيت من تآكل في عظام الفك ورفضت أكتر من عيادة في الرياض بسبب التكلفة العالية جداً (فوق 90 ألف ريال)."</p>
-          </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="proof-card card overflow-hidden">
-        <div class="ba-slider-wrap">
-                  <div class="ba-slider" data-ba-slider style="--pos:50%">
-                    <img class="ba-img ba-after" loading="lazy" decoding="async" src="/images/after2_5_2026-09-27_00-36-40.webp" alt="بعد — تصميم ابتسامة بالزيركون، حالة سريرية" width="1200" height="766">
-                    <img class="ba-img ba-before" loading="lazy" decoding="async" src="/images/before2_4_2026-09-27_00-36-40.webp" alt="قبل — تصميم ابتسامة بالزيركون، حالة سريرية" width="1200" height="800">
-                    <div class="ba-divider" aria-hidden="true"></div>
-                    <div class="ba-handle" aria-hidden="true">
-                      <div class="ba-handle-circle">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                          <polyline points="9 6 3 12 9 18"></polyline>
-                          <polyline points="15 6 21 12 15 18"></polyline>
-                        </svg>
-                      </div>
-                    </div>
-                    <span class="ba-label ba-label-before">قبل</span>
-                    <span class="ba-label ba-label-after">بعد</span>
-                    <input class="ba-range" type="range" min="0" max="100" value="50" step="1" autocomplete="off" aria-label="شريط مقارنة قبل وبعد" aria-valuetext="50% قبل، 50% بعد">
-                  </div>
-                </div>
-        <div class="p-6 text-center border-t border-nile-gold/20">
-          <p class="text-xs text-nile-muted mb-2 uppercase tracking-wide">تيجان وعدسات زيركون فائقة النقاء • حالة إكلينيكية</p>
-          <p class="font-serif text-lg text-nile-blue">تصميم وابتسامة هوليوود المتكاملة</p>
-        </div>
-        <div class="proof-review">
-          <div class="proof-review-top">
-            <span class="proof-stars" aria-hidden="true">★★★★★</span>
-            <span class="sr-only">تقييم 5 من 5 نجوم</span>
-            <span class="proof-disclosure">تجربة مريض · نفس البروتوكول</span>
-          </div>
-          <div class="proof-person">
-            <div class="proof-avatar" aria-hidden="true">م.ع</div>
-            <div>
-              <p class="proof-name">مريم العلي</p>
-              <p class="proof-city">دبي، الإمارات</p>
+        <article class="proof-card card overflow-hidden">
+          <div class="proof-review">
+            <div class="proof-review-top">
+              <span class="proof-stars" aria-hidden="true">★★★★★</span>
+              <span class="sr-only">تقييم 5 من 5 نجوم</span>
+              <span class="proof-disclosure">تجربة مريضة · موثقة</span>
+            </div>
+            <div class="proof-person">
+              <div class="proof-avatar" aria-hidden="true">م.ع</div>
+              <div>
+                <p class="proof-name">مريم العلي</p>
+                <p class="proof-city">دبي، الإمارات</p>
+              </div>
+            </div>
+            <div class="proof-story-wrap">
+              <details class="proof-story-more">
+                <summary>اقرأ القصة كاملة</summary>
+                <blockquote class="proof-quote">"كان عندي رهبة شديدة من أطباء الأسنان، والموضوع زاد لما احتجت زراعة فك كامل. دكتور عمر فتحي شرحلي كل تفصيلة من الأشعة، والفريق هناك استخدم التهدئة الوريدية (IV Sedation) كأني نمت وصحيت وكل حاجة خلصت. رجعت دبي وأنا حاسة إني إنسانة جديدة، وبدأت آكل بشكل طبيعي من غير ألم."</blockquote>
+              </details>
+              <p class="proof-hook" aria-hidden="true">"كان عندي رهبة شديدة من أطباء الأسنان، والموضوع زاد لما احتجت زراعة فك كامل."</p>
             </div>
           </div>
-          <div class="proof-story-wrap">
-            <details class="proof-story-more">
-              <summary>اقرأ القصة كاملة</summary>
-              <blockquote class="proof-quote">"كان عندي رهبة شديدة من أطباء الأسنان، والموضوع زاد لما احتجت زراعة فك كامل. دكتور عمر فتحي شرحلي كل تفصيلة من الأشعة، والفريق هناك استخدم التهدئة الوريدية (IV Sedation) كأني نمت وصحيت وكل حاجة خلصت. رجعت دبي وأنا حاسس إني إنسان جديد، ونفسي بدأت آكل بشكل طبيعي من غير ألم."</blockquote>
-            </details>
-            <p class="proof-hook" aria-hidden="true">"كان عندي رهبة شديدة من أطباء الأسنان، والموضوع زاد لما احتجت زراعة فك كامل."</p>
-          </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="proof-card card overflow-hidden">
-        <div class="ba-slider-wrap">
-                  <div class="ba-slider" data-ba-slider style="--pos:50%">
-                    <img class="ba-img ba-after" loading="lazy" decoding="async" src="/images/after3_6_2026-09-27_00-36-40.webp" alt="بعد — زراعة مدعومة بتركيبة، حالة سريرية" width="1200" height="653">
-                    <img class="ba-img ba-before" loading="lazy" decoding="async" src="/images/before3_7_2026-09-27_00-36-40.webp" alt="قبل — زراعة مدعومة بتركيبة، حالة سريرية" width="1200" height="734">
-                    <div class="ba-divider" aria-hidden="true"></div>
-                    <div class="ba-handle" aria-hidden="true">
-                      <div class="ba-handle-circle">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                          <polyline points="9 6 3 12 9 18"></polyline>
-                          <polyline points="15 6 21 12 15 18"></polyline>
-                        </svg>
-                      </div>
-                    </div>
-                    <span class="ba-label ba-label-before">قبل</span>
-                    <span class="ba-label ba-label-after">بعد</span>
-                    <input class="ba-range" type="range" min="0" max="100" value="50" step="1" autocomplete="off" aria-label="شريط مقارنة قبل وبعد" aria-valuetext="50% قبل، 50% بعد">
-                  </div>
-                </div>
-        <div class="p-6 text-center border-t border-nile-gold/20">
-          <p class="text-xs text-nile-muted mb-2 uppercase tracking-wide">تعويض سن مفقود بزراعة مدعومة • حالة إكلينيكية</p>
-          <p class="font-serif text-lg text-nile-blue">ترميم جراحي وزراعة فورية</p>
-        </div>
-        <div class="proof-review">
-          <div class="proof-review-top">
-            <span class="proof-stars" aria-hidden="true">★★★★★</span>
-            <span class="sr-only">تقييم 5 من 5 نجوم</span>
-            <span class="proof-disclosure">تجربة مريض · نفس البروتوكول</span>
-          </div>
-          <div class="proof-person">
-            <div class="proof-avatar" aria-hidden="true">ي.ع</div>
-            <div>
-              <p class="proof-name">يوسف العنزي</p>
-              <p class="proof-city">مدينة الكويت، الكويت</p>
+        <article class="proof-card card overflow-hidden">
+          <div class="proof-review">
+            <div class="proof-review-top">
+              <span class="proof-stars" aria-hidden="true">★★★★★</span>
+              <span class="sr-only">تقييم 5 من 5 نجوم</span>
+              <span class="proof-disclosure">تجربة مريض · موثقة</span>
+            </div>
+            <div class="proof-person">
+              <div class="proof-avatar" aria-hidden="true">ي.ع</div>
+              <div>
+                <p class="proof-name">يوسف العنزي</p>
+                <p class="proof-city">مدينة الكويت، الكويت</p>
+              </div>
+            </div>
+            <div class="proof-story-wrap">
+              <details class="proof-story-more">
+                <summary>اقرأ القصة كاملة</summary>
+                <blockquote class="proof-quote">"سويت زراعة في تركيا قبل كده وباظت بعد سنة، وكنت محتاج تصحيح (Implant Rescue). نايل سمايل كانوا الوحيدين اللي طلبوا مني الأشعة المقطعية (CBCT) قبل ما يعطوني أي سعر. صلحوا اللي العيادات التانية خربته، وعطوني (جواز زراعة) فيه أرقام التشغيلة والضمان المكتوب. الحمد لله دلوقتي أسناني ثابتة."</blockquote>
+              </details>
+              <p class="proof-hook" aria-hidden="true">"سويت زراعة في تركيا قبل كده وباظت بعد سنة، وكنت محتاج تصحيح (Implant Rescue)."</p>
             </div>
           </div>
-          <div class="proof-story-wrap">
-            <details class="proof-story-more">
-              <summary>اقرأ القصة كاملة</summary>
-              <blockquote class="proof-quote">"سويت زراعة في تركيا قبل كده وباظت بعد سنة، وكنت محتاج تصحيح (Implant Rescue). نايل سمايل كانوا الوحيدين اللي طلبوا مني الأشعة المقطعية (CBCT) قبل ما يعطوني أي سعر. صلحوا اللي العيادات التانية خربته، وعطوني (جواز زراعة) فيه أرقام التشغيلة والضمان المكتوب. الحمد لله دلوقتي أسناني ثابتة."</blockquote>
-            </details>
-            <p class="proof-hook" aria-hidden="true">"سويت زراعة في تركيا قبل كده وباظت بعد سنة، وكنت محتاج تصحيح (Implant Rescue)."</p>
-          </div>
-        </div>
-      </article>
+        </article>
       </div>
     </div>
 

@@ -1,0 +1,263 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   NILE SMILE CONCIERGE — 2026 DESIGN TOKENS & MODERN UI LAYER
+   Layered cleanly after styles.css & header.css (never overwrite styles.css).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --nsc-radius-card: 16px;
+  --nsc-radius-inner: 12px;
+  --nsc-radius-table: 14px;
+  --nsc-radius-details: 14px;
+  --nsc-radius-pill: 9999px;
+
+  --nsc-surface-light: #FFFFFF;
+  --nsc-surface-soft: #FBFAF7;
+  --nsc-surface-beige: #F6F3EE;
+  --nsc-border-light: rgba(174, 145, 100, 0.22);
+  --nsc-border-strong: rgba(174, 145, 100, 0.38);
+  --nsc-shadow-card: 0 10px 30px rgba(31, 42, 54, 0.06);
+  --nsc-shadow-card-hover: 0 20px 44px rgba(31, 42, 54, 0.12);
+
+  --nsc-ink-primary: #1F2A36;
+  --nsc-ink-secondary: #374151;
+  --nsc-ink-muted: #4B5563;
+
+  --nsc-table-head-bg: #1F2A36;
+  --nsc-table-head-ink: #F6F3EE;
+  --nsc-table-zebra: rgba(246, 243, 238, 0.55);
+  --nsc-table-hover: rgba(174, 145, 100, 0.08);
+  --nsc-table-divider: rgba(174, 145, 100, 0.16);
+}
+
+html.dark-mode {
+  --nsc-surface-light: #141920;
+  --nsc-surface-soft: #181E26;
+  --nsc-surface-beige: #1C232D;
+  --nsc-border-light: rgba(232, 200, 138, 0.20);
+  --nsc-border-strong: rgba(232, 200, 138, 0.38);
+  --nsc-shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --nsc-shadow-card-hover: 0 22px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(232, 200, 138, 0.12);
+
+  --nsc-ink-primary: #F6F3EE;
+  --nsc-ink-secondary: #E2E8F0;
+  --nsc-ink-muted: #B8C5D1;
+
+  --nsc-table-head-bg: #0E1318;
+  --nsc-table-head-ink: #E8C88A;
+  --nsc-table-zebra: rgba(255, 255, 255, 0.028);
+  --nsc-table-hover: rgba(232, 200, 138, 0.07);
+  --nsc-table-divider: rgba(232, 200, 138, 0.14);
+}
+
+/* ═══ MODERN CARDS & SURFACES ═══ */
+.card,
+.proof-card {
+  border-radius: var(--nsc-radius-card);
+  border: 1px solid var(--nsc-border-light);
+  box-shadow: var(--nsc-shadow-card);
+}
+
+.card:hover,
+.proof-card:hover {
+  border-color: var(--nsc-border-strong);
+  box-shadow: var(--nsc-shadow-card-hover);
+}
+
+.ba-slider {
+  border-radius: var(--nsc-radius-card) var(--nsc-radius-card) 0 0;
+}
+
+.proof-card .proof-review {
+  border-top: none;
+}
+
+.bg-nile-beige.border-t-4,
+.founder-card,
+.protocol-card,
+.timeline-card {
+  border-radius: var(--nsc-radius-card);
+}
+
+/* ═══ ACCORDIONS & MODALS ═══ */
+details,
+details.science-accordion {
+  border-radius: var(--nsc-radius-details);
+  border: 1px solid var(--nsc-border-light);
+}
+
+.modal-content,
+.search-modal-box {
+  border-radius: var(--nsc-radius-card);
+}
+
+.modal-content .card,
+.search-modal-input-wrap {
+  border-radius: var(--nsc-radius-inner);
+}
+
+/* ═══ MODERN RESPONSIVE TABLES ═══ */
+.table-wrap {
+  border-radius: var(--nsc-radius-table);
+  border: 1px solid var(--nsc-border-light);
+  border-top: 4px solid #AE9164;
+  background: var(--nsc-surface-light);
+  box-shadow: var(--nsc-shadow-card);
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-wrap table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 640px;
+}
+
+.table-wrap thead tr {
+  background: var(--nsc-table-head-bg);
+  color: var(--nsc-table-head-ink);
+}
+
+.table-wrap thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--nsc-table-head-bg);
+  color: var(--nsc-table-head-ink);
+  font-weight: 600;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--nsc-border-strong);
+}
+
+[dir="rtl"] .table-wrap th,
+[dir="rtl"] .table-wrap td {
+  text-align: right;
+}
+
+.table-wrap th.center,
+.table-wrap td.center {
+  text-align: center;
+}
+
+.table-wrap tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table-wrap tbody tr:nth-child(even) {
+  background: var(--nsc-table-zebra);
+}
+
+.table-wrap tbody tr:hover {
+  background: var(--nsc-table-hover);
+}
+
+.table-wrap td {
+  padding: 0.95rem 1.15rem;
+  color: var(--nsc-ink-secondary);
+  border-bottom: 1px solid var(--nsc-table-divider);
+  vertical-align: top;
+}
+
+.table-wrap tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table-wrap .td-label {
+  color: var(--nsc-ink-primary);
+  font-weight: 600;
+}
+
+html.dark-mode .table-wrap {
+  background: var(--nsc-surface-light);
+  border-color: var(--nsc-border-light);
+  border-top-color: #E8C88A;
+}
+
+html.dark-mode .table-wrap td {
+  color: var(--nsc-ink-secondary);
+}
+
+html.dark-mode .table-wrap .td-label {
+  color: #F6F3EE;
+}
+
+/* ═══ LIGHT-SURFACE CARDS INSIDE DARK SECTIONS (LIGHT MODE CONTRAST GUARD) ═══ */
+html:not(.dark-mode) section.bg-nile-blue .card,
+html:not(.dark-mode) section.bg-nile-blue-dark .card,
+html:not(.dark-mode) section.bg-nile-blue .bg-white,
+html:not(.dark-mode) section.bg-nile-blue-dark .bg-white,
+html:not(.dark-mode) section.bg-nile-blue .table-wrap,
+html:not(.dark-mode) section.bg-nile-blue-dark .table-wrap {
+  color: var(--nsc-ink-primary);
+}
+
+html:not(.dark-mode) section.bg-nile-blue .card p,
+html:not(.dark-mode) section.bg-nile-blue .card li,
+html:not(.dark-mode) section.bg-nile-blue-dark .card p,
+html:not(.dark-mode) section.bg-nile-blue-dark .card li,
+html:not(.dark-mode) section.bg-nile-blue .bg-white p,
+html:not(.dark-mode) section.bg-nile-blue .bg-white li,
+html:not(.dark-mode) section.bg-nile-blue-dark .bg-white p,
+html:not(.dark-mode) section.bg-nile-blue-dark .bg-white li {
+  color: var(--nsc-ink-secondary);
+}
+
+html:not(.dark-mode) section.bg-nile-blue .card .text-nile-muted,
+html:not(.dark-mode) section.bg-nile-blue-dark .card .text-nile-muted,
+html:not(.dark-mode) section.bg-nile-blue .bg-white .text-nile-muted,
+html:not(.dark-mode) section.bg-nile-blue-dark .bg-white .text-nile-muted {
+  color: var(--nsc-ink-muted);
+}
+
+/* ═══ DECOUPLED CLINICAL CASE META ═══ */
+.clinical-case-meta {
+  padding: 1.35rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--nsc-border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.clinical-case-badge {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--nsc-radius-pill);
+  background: rgba(174, 145, 100, 0.14);
+  color: #6B542A;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .clinical-case-badge {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.74rem;
+}
+
+html.dark-mode .clinical-case-badge {
+  background: rgba(232, 200, 138, 0.16);
+  color: #E8C88A;
+}
+
+.clinical-case-detail {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--nsc-ink-secondary);
+  margin: 0;
+}
+
+.clinical-case-note {
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--nsc-ink-muted);
+  font-style: italic;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--nsc-border-light);
+}
