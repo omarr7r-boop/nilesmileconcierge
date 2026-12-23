@@ -42,6 +42,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="https://nilesmileconcierge.com/">
+<link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/">
+<link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/">
+<link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/">
 
 <!-- Open Graph -->
 <meta property="og:title" content="Nile Smile Concierge | All-on-4 from $4,490 in Cairo">
@@ -76,14 +79,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- (محذوف — مش محتاجين preconnect للـ CDN بعد الآن) -->
 
 <!-- Tailwind build output — preload for fastest paint -->
-<link rel="preload" href="styles.css" as="style">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="styles.css?v=20261223-5" as="style">
+<link rel="stylesheet" href="styles.css?v=20261223-5">
 
 <!-- Fonts: minimal weights -->
 <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
 <!-- Hero image preload — First Contentful Paint faster -->
-<link rel="preload" as="image" href="images/spencer-davis-ONVA6s03hg8-unsplash.webp" fetchpriority="high">
+<link rel="preload" as="image" href="images/spencer-davis-ONVA6s03hg8-unsplash.webp">
 
 <!-- ═══════════════════ ANALYTICS ═══════════════════ -->
 <!-- Google Analytics 4 — Consent-gated -->
@@ -939,7 +942,7 @@ img{
   .td-label{font-weight:600;color:#4F6070}
   .td-center{text-align:center}
   .td-highlight{background:rgba(246,243,238,.6);font-weight:600;color:#4F6070;text-align:center}
-  .td-gold{font-weight:700;color:#AE9164}
+  .td-gold{font-weight:700;color:#7D6337}
   .td-green{font-weight:600;color:#2F855A}
   .td-muted{color:#718096}
 
@@ -1125,6 +1128,7 @@ img{
 .gallery-lightbox.open{display:flex;animation:lightboxIn .35s ease}
 @keyframes lightboxIn{from{opacity:0}to{opacity:1}}
 .gallery-lightbox img{
+  width:auto;height:auto;
   max-width:90vw;max-height:78vh;object-fit:contain;
   border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6);
   border:1px solid rgba(201,169,110,.3);
@@ -2552,7 +2556,7 @@ details.science-accordion > summary:hover{
 .implant-badge{display:inline-block;padding:.2rem .7rem;border-radius:100px;font-family:'Montserrat',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .implant-badge.premium{background:linear-gradient(135deg,#AE9164,#E8C88A);color:#1F2A36}
 .implant-badge.mid{background:#8FA1B2;color:#1F2A36}
-.implant-badge.entry{background:#C85A5A;color:#fff}
+.implant-badge.entry{background:#A63A3A;color:#fff}
 .survival-bar{height:8px;border-radius:4px;background:#E8E8E8;overflow:hidden;margin-top:4px}
 .survival-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#AE9164,#E8C88A)}
 .survival-bar-fill.low{background:linear-gradient(90deg,#C85A5A,#E8938C)}
@@ -3127,7 +3131,7 @@ body { padding-bottom: 90px !important; }
     font-weight: 400 !important;
   }
 </style>
-<link rel="stylesheet" href="/header.css?v=20261222-2">
+<link rel="stylesheet" href="/header.css?v=20261223-3">
 <style id="xbt-styles">
 #xray-before-travel{background:linear-gradient(180deg,#fbfaf7,#f6f3ee 55%,#efe8dc)!important;color:#1f2a36!important;content-visibility:visible!important;contain-intrinsic-size:auto!important}
 #xray-before-travel .xbt-head{max-width:46rem;margin:0 auto 2.2rem;text-align:center!important}
@@ -3152,6 +3156,18 @@ html.dark-mode #xray-before-travel .xbt-note,html.dark-mode #xray-before-travel 
 html.dark-mode #xray-before-travel .xbt-step{background:#1f262e!important;border-color:hsla(40,67%,73%,.28)!important;box-shadow:none!important}
 html.dark-mode #xray-before-travel .xbt-num{background:#e8c88a!important;color:#14181d!important}
 </style>
+<style id="contentVisibilityOptimization">
+  /* Batch 3: skip layout/paint for heavy below-the-fold sections until near viewport */
+  #packages,
+  #science,
+  #comparison,
+  #faq,
+  #discover-egypt {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 800px;
+  }
+</style>
+
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -3219,7 +3235,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="hero">
   <div class="hero-bg">
 <img src="images/spencer-davis-ONVA6s03hg8-unsplash.webp"
-     width="1920" height="1080"
+     width="1600" height="1067"
      fetchpriority="high" loading="eager" decoding="async"
      alt="Giza Pyramids at golden hour" id="heroImg">    <div class="hero-overlay"></div>
   </div>
@@ -3243,7 +3259,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#turkey-rescue" class="btn btn-outline">Turkey Rescue — $250 →</a>
     </div>
     <p class="text-center mt-4" style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#E8C88A;font-weight:600">
-      Free 2-Hour Response · Written Quote · No Hidden Fees
+      Free WhatsApp Reply Within 2 Hours · Written Clinical Review Within 48 Business Hours · No Hidden Fees
     </p>
 
     <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-8 text-gray-300" style="font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500">
@@ -4070,7 +4086,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         
         <!-- Founder Photo -->
         <div style="position:relative;width:120px;height:120px;border-radius:50%;overflow:hidden;border:2px solid rgba(174,145,100,.5);box-shadow:0 0 0 4px rgba(174,145,100,.12),inset 0 0 24px rgba(174,145,100,.08);margin-bottom:6px;">
-          <img src="images/dr-omar.webp" width="400" height="400" alt="Dr. Omar Fathi, BDS — Founder and Clinical Coordinator at Nile Smile Concierge, Cairo" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <img src="images/dr-omar.webp" width="1200" height="1200" alt="Dr. Omar Fathi, BDS — Founder and Clinical Coordinator at Nile Smile Concierge, Cairo" style="width:100%;height:100%;object-fit:cover;display:block;">
         </div>
         
         <!-- Divider -->
@@ -6151,7 +6167,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
            target="_blank" rel="noopener"
            class="btn btn-gold shine-auto flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>Book Free WhatsApp Consultation</a>
       </div>
-      <p class="text-xs text-nile-muted italic mt-6">Response within 24–72 hours • No obligation • No pressure</p>
+      <p class="text-xs text-nile-muted italic mt-6">WhatsApp reply within 2 hours • No obligation • No pressure</p>
     </div>
 
     <!-- ═══ Reference to Hotel & Concierge Add-Ons ═══ -->
@@ -6176,7 +6192,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         Had Implants in Turkey? <span class="italic gold-text">Got a Problem?</span>
       </h2>
       <p class="text-gray-300 max-w-2xl mx-auto" style="font-size:1.05rem;line-height:1.7">
-        If your implants are failing, painful, or you were told "it's fine" — we will tell you exactly what happened. In writing. Within 48 hours. Then we'll tell you what it takes to fix it.
+        If your implants are failing, painful, or you were told "it's fine" — we will tell you exactly what happened. In writing. Within 48 business hours of receiving your X-rays. Then we'll tell you what it takes to fix it.
       </p>
     </div>
 
@@ -6186,7 +6202,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div style="background:rgba(255,255,255,.05);border:1px solid rgba(232,200,138,.3);border-radius:6px;padding:1.75rem;text-align:center">
         <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:#1F2A36;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700">1</div>
         <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:#F6F3EE;margin-bottom:.75rem">Second Opinion — $250</h3>
-        <p style="color:#8FA1B2;font-size:.85rem;line-height:1.6;margin-bottom:1rem">Send your X-rays. Get a written report within 48 hours: what went wrong, what can be salvaged, what it costs to fix.</p>
+        <p style="color:#8FA1B2;font-size:.85rem;line-height:1.6;margin-bottom:1rem">Send your X-rays. Get a written report within 48 business hours of receiving them: what went wrong, what can be salvaged, what it costs to fix.</p>
         <p style="color:#E8C88A;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Fastest path to clarity</p>
       </div>
 
@@ -6279,7 +6295,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <p class="text-center mt-6" style="color:#8FA1B2;font-size:.75rem;font-style:italic">
-      Written report in English · 48-hour turnaround · No obligation to continue
+      Written report in English · Within 48 business hours of X-ray receipt · No obligation to continue
     </p>
 
   </div>
@@ -6315,19 +6331,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <tr>
             <td class="td-label"><strong>Implant Brand</strong></td>
             <td class="td-green td-center" style="font-weight:600">✓ Named in writing<br><span style="font-size:.75rem;color:#5A6875">Straumann · Nobel · Bego</span></td>
-            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ "Swiss titanium"<br><span style="font-size:.75rem;color:#8FA1B2">unknown brand</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ "Swiss titanium"<br><span class="comparison-muted" style="font-size:.75rem">unknown brand</span></td>
             <td class="td-center">✓ Named<br><span style="font-size:.75rem;color:#5A6875">Same brands</span></td>
           </tr>
           <tr>
             <td class="td-label"><strong>Price Honesty</strong></td>
             <td class="td-green td-center" style="font-weight:600">✓ Written price lock<br><span style="font-size:.75rem;color:#5A6875">No surprise fees</span></td>
-            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ Bait &amp; switch<br><span style="font-size:.75rem;color:#8FA1B2">+50–100% on arrival</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ Bait &amp; switch<br><span class="comparison-muted" style="font-size:.75rem">+50–100% on arrival</span></td>
             <td class="td-center">✓ Transparent</td>
           </tr>
           <tr>
             <td class="td-label"><strong>Treatment Window</strong></td>
             <td class="td-green td-center" style="font-weight:600">✓ Minimum 7 days<br><span style="font-size:.75rem;color:#5A6875">Proper healing</span></td>
-            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ 3–5 day rush<br><span style="font-size:.75rem;color:#8FA1B2">Unethical</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ 3–5 day rush<br><span class="comparison-muted" style="font-size:.75rem">Unethical</span></td>
             <td class="td-center">✓ Proper protocol</td>
           </tr>
           <tr>
@@ -6339,7 +6355,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <tr>
             <td class="td-label"><strong>Written Warranty</strong></td>
             <td class="td-green td-center" style="font-weight:600">✓ Lifetime + 5-year<br><span style="font-size:.75rem;color:#5A6875">Enforceable</span></td>
-            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ Verbal promise<br><span style="font-size:.75rem;color:#8FA1B2">Unenforceable</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ Verbal promise<br><span class="comparison-muted" style="font-size:.75rem">Unenforceable</span></td>
             <td class="td-center">✓ Written</td>
           </tr>
           <tr>
@@ -6357,7 +6373,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <tr>
             <td class="td-label"><strong>Full Mouth — True Cost</strong></td>
             <td class="td-gold td-center" style="font-weight:700;font-size:1.05rem">$11,490 Premium<br><span style="font-size:.7rem;font-weight:400;color:#5A6875">Top Tier: on request</span></td>
-            <td class="td-center" style="color:#C85A5A;font-weight:600">$6,000 → $15,000<br><span style="font-size:.7rem;color:#8FA1B2">after "adjustments"</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">$6,000 → $15,000<br><span class="comparison-muted" style="font-size:.7rem">after "adjustments"</span></td>
             <td class="td-center" style="font-weight:600">$50,000 – $80,000</td>
           </tr>
           <tr>
@@ -6704,7 +6720,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     if(t === 0){
       out.textContent = '—';
-      if(brk) brk.innerHTML = '';
+      if(brk) brk.replaceChildren();
       return;
     }
 
@@ -6716,12 +6732,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     out.textContent = fmt(low) + ' – ' + fmt(high);
 
     if(brk){
-      let b = '';
-      b += '<div>Treatment (clinical only): ' + fmt(t) + '</div>';
-      if(h > 0) b += '<div>Hotel (10 nights): ' + fmt(h) + '</div>';
-      if(a > 0) b += '<div>Concierge add-on: ' + fmt(a) + '</div>';
-      if(flightCost > 0) b += '<div>Flights: ' + fmt(flightCost) + ' (' + (visits||1) + ' visit' + (visits>1?'s':'') + ')</div>';
-      brk.innerHTML = b;
+      const rows = ['Treatment (clinical only): ' + fmt(t)];
+      if(h > 0) rows.push('Hotel (10 nights): ' + fmt(h));
+      if(a > 0) rows.push('Concierge add-on: ' + fmt(a));
+      if(flightCost > 0) rows.push('Flights: ' + fmt(flightCost) + ' (' + (visits||1) + ' visit' + (visits>1?'s':'') + ')');
+      brk.replaceChildren();
+      rows.forEach(function(text){
+        const row = document.createElement('div');
+        row.textContent = text;
+        brk.appendChild(row);
+      });
     }
   }
 
@@ -7312,7 +7332,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                  alt="Before — Full mouth restoration, clinical case"
                  loading="lazy"
                  decoding="async"
-                 width="400" height="400"
+                 width="1200" height="816"
                  class="w-full h-48 md:h-64 object-cover">
             <span class="absolute top-3 left-3 bg-nile-gold text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">Before</span>
           </div>
@@ -7321,7 +7341,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                  alt="After — Full mouth restoration, clinical case"
                  loading="lazy"
                  decoding="async"
-                 width="400" height="400"
+                 width="1200" height="800"
                  class="w-full h-48 md:h-64 object-cover">
             <span class="absolute top-3 right-3 bg-green-600 text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">After</span>
           </div>
@@ -7340,7 +7360,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                  alt="Before — Zirconia smile makeover, clinical case"
                  loading="lazy"
                  decoding="async"
-                 width="400" height="400"
+                 width="1200" height="800"
                  class="w-full h-48 md:h-64 object-cover">
             <span class="absolute top-3 left-3 bg-nile-gold text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">Before</span>
           </div>
@@ -7349,7 +7369,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                  alt="After — Zirconia smile makeover, clinical case"
                  loading="lazy"
                  decoding="async"
-                 width="400" height="400"
+                 width="1200" height="766"
                  class="w-full h-48 md:h-64 object-cover">
             <span class="absolute top-3 right-3 bg-green-600 text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">After</span>
           </div>
@@ -7368,7 +7388,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                  alt="Before — Implant-supported restoration, clinical case"
                  loading="lazy"
                  decoding="async"
-                 width="400" height="400"
+                 width="1200" height="734"
                  class="w-full h-48 md:h-64 object-cover">
             <span class="absolute top-3 left-3 bg-nile-gold text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">Before</span>
           </div>
@@ -7377,7 +7397,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                  alt="After — Implant-supported restoration, clinical case"
                  loading="lazy"
                  decoding="async"
-                 width="400" height="400"
+                 width="1200" height="653"
                  class="w-full h-48 md:h-64 object-cover">
             <span class="absolute top-3 right-3 bg-green-600 text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1">After</span>
           </div>
@@ -7437,8 +7457,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="flex-1">
             <h3 class="font-serif text-nile-blue text-lg mb-2">Free Virtual Consultation & Treatment Plan</h3>
             <ul class="text-sm text-nile-muted space-y-1">
-              <li>• Upload your X-ray or CBCT scan through our secure portal</li>
-              <li>• A licensed partner dentist reviews within 24–72 hours</li>
+              <li>• Send your X-ray or CBCT scan directly on WhatsApp</li>
+              <li>• A licensed partner dentist sends a written clinical review within 48 business hours of receiving your X-ray</li>
               <li>• Written treatment plan with itemized pricing</li>
               <li>• Free Zoom consultation with your treating dentist</li>
             </ul>
@@ -7844,7 +7864,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="text-center">
       <a href="https://wa.me/201503308333?text=Hi%20Nile%20Smile%2C%20I%27d%20like%20to%20add%20a%20tour%20to%20my%20treatment%20package" 
          target="_blank" rel="noopener" class="btn btn-gold shine-auto flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>Request a Custom Tour</a>
-      <p class="text-xs text-nile-muted italic mt-4">Response within 24–72 hours • No obligation • No pressure</p>
+      <p class="text-xs text-nile-muted italic mt-4">WhatsApp reply within 2 hours • No obligation • No pressure</p>
     </div>
 
   </div>
@@ -7854,7 +7874,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- Lightbox Modal -->
 <div id="galleryLightbox" class="gallery-lightbox" aria-hidden="true">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
-  <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Gallery preview">
+  <img id="lightboxImg" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Gallery preview">
   <div class="lightbox-caption">
     <h4 id="lightboxTitle">&nbsp;</h4>
     <p id="lightboxDesc">&nbsp;</p>
@@ -7872,35 +7892,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- ═══ Clinic Photos — Desktop Grid ═══ -->
     <div class="clinic-desktop-grid">
       <div class="clinic-grid-item">
-        <img src="images/SHW-1.webp" width="600" height="400" alt="Reception area" loading="lazy">
+        <img src="images/SHW-1.webp" width="800" height="1200" alt="Reception area" loading="lazy">
         <div class="clinic-grid-caption">
           <p>Reception & Waiting Area</p>
           <span>Cairo Clinic</span>
         </div>
       </div>
       <div class="clinic-grid-item">
-        <img src="images/Shiny-White-23.webp" alt="Treatment room" loading="lazy">
+        <img src="images/Shiny-White-23.webp" width="1200" height="792" alt="Treatment room" loading="lazy">
         <div class="clinic-grid-caption">
           <p>Treatment Room</p>
           <span>International Standards</span>
         </div>
       </div>
       <div class="clinic-grid-item">
-        <img src="images/photo_1_2026-09-27_00-36-40.webp" alt="Modern equipment" loading="lazy">
+        <img src="images/photo_1_2026-09-27_00-36-40.webp" width="1200" height="800" alt="Modern equipment" loading="lazy">
         <div class="clinic-grid-caption">
           <p>Modern Equipment</p>
           <span>Advanced Technology</span>
         </div>
       </div>
       <div class="clinic-grid-item">
-        <img src="images/photo_2_2026-09-27_00-36-40.webp" alt="Clinic interior" loading="lazy">
+        <img src="images/photo_2_2026-09-27_00-36-40.webp" width="801" height="1200" alt="Clinic interior" loading="lazy">
         <div class="clinic-grid-caption">
           <p>Clinic Interior</p>
           <span>Premium Design</span>
         </div>
       </div>
       <div class="clinic-grid-item">
-        <img src="images/photo_3_2026-09-27_00-36-40.webp" alt="Full clinic view" loading="lazy">
+        <img src="images/photo_3_2026-09-27_00-36-40.webp" width="828" height="552" alt="Full clinic view" loading="lazy">
         <div class="clinic-grid-caption">
           <p>Full Clinic View</p>
           <span>Our Cairo Facility</span>
@@ -7915,6 +7935,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="clinic-carousel-card">
           <img src="images/SHW-1.webp" 
                alt="Reception area at our Cairo partner clinic" 
+               width="800" height="1200"
                loading="lazy">
           <div class="clinic-carousel-card-caption">
             <p>Reception & Waiting Area</p>
@@ -7925,6 +7946,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="clinic-carousel-card">
           <img src="images/Shiny-White-23.webp" 
                alt="Dental treatment room at our partner clinic" 
+               width="1200" height="792"
                loading="lazy">
           <div class="clinic-carousel-card-caption">
             <p>Treatment Room</p>
@@ -7935,6 +7957,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="clinic-carousel-card">
           <img src="images/photo_1_2026-09-27_00-36-40.webp" 
                alt="Modern dental equipment at our Cairo clinic" 
+               width="1200" height="800"
                loading="lazy">
           <div class="clinic-carousel-card-caption">
             <p>Modern Equipment</p>
@@ -7945,6 +7968,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="clinic-carousel-card">
           <img src="images/photo_2_2026-09-27_00-36-40.webp" 
                alt="Clinic interior view" 
+               width="801" height="1200"
                loading="lazy">
           <div class="clinic-carousel-card-caption">
             <p>Clinic Interior</p>
@@ -7955,6 +7979,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="clinic-carousel-card">
           <img src="images/photo_3_2026-09-27_00-36-40.webp" 
                alt="Full view of our Cairo partner clinic" 
+               width="828" height="552"
                loading="lazy">
           <div class="clinic-carousel-card-caption">
             <p>Full Clinic View</p>
@@ -7975,7 +8000,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="space-y-5 text-sm">
             <div><p class="text-nile-gold-bright font-bold mb-1">Address</p><p class="text-gray-300">Arkan Plaza Medical District<br>Sheikh Zayed City, Giza<br>Egypt</p></div>
             <div><p class="text-nile-gold-bright font-bold mb-1">Direct Line</p><p class="text-gray-300"><a href="tel:+201503308333" class="hover:text-nile-gold-bright transition">+20 150 330 8333</a></p></div>
-            <div><p class="text-nile-gold-bright font-bold mb-1">Response Time</p><p class="text-gray-300">24–72 hours for clinical reviews</p></div>
+            <div><p class="text-nile-gold-bright font-bold mb-1">Response Time</p><p class="text-gray-300">WhatsApp reply within 2 hours · Written clinical review within 48 business hours of X-ray receipt</p></div>
             <div><p class="text-nile-gold-bright font-bold mb-1">24/7 Support</p><p class="text-gray-300">WhatsApp & Emergency Line</p></div>
           </div>
         </div>        <a href="https://maps.google.com/?q=Arkan+Plaza+Sheikh+Zayed+Egypt" target="_blank" rel="noopener" class="mt-6 btn btn-gold shine-auto text-center">Open in Google Maps</a>
@@ -8553,7 +8578,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <li class="xbt-step">
 <span class="xbt-num">1</span>
 <h3>Send your X-ray</h3>
-<p>Upload a panoramic X-ray, CBCT scan, or clear photos through our secure form or WhatsApp. It takes about two minutes.</p>
+<p>Complete the short form, then attach a panoramic X-ray, CBCT scan, or clear photos directly on WhatsApp. It takes about two minutes.</p>
 </li>
 <li class="xbt-step">
 <span class="xbt-num">2</span>
@@ -8578,12 +8603,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container-narrow text-center">
     <p class="eyebrow eyebrow-light mb-4">Free Clinical Review</p>
     <h2 class="mb-4" style="font-size:clamp(1.75rem,4vw,2.5rem)">Not Ready to Book?<br><span class="italic font-normal gold-text">Get a Free Review of Your X-ray.</span></h2>
-    <p class="text-gray-300 mb-8 max-w-2xl mx-auto" style="font-size:1.05rem">A licensed dentist will personally review your records and respond within 48 hours. No obligation. No pressure.</p>
+    <p class="text-gray-300 mb-8 max-w-2xl mx-auto" style="font-size:1.05rem">WhatsApp reply within 2 hours. A licensed dentist will personally review your records and send a written clinical review within 48 business hours of receiving your X-rays. No obligation. No pressure.</p>
 
     <div class="bg-nile-gold/10 border border-nile-gold/30 p-5 max-w-sm mx-auto mb-8">
       <p class="text-nile-gold-bright text-xs uppercase tracking-widest mb-2">Free Clinical Review</p>
       <p class="text-nile-beige font-serif mb-3" style="font-size:1.15rem">Available for International Patients</p>
-      <p class="text-gray-400 text-xs">We review cases within 24–72 hours. No obligation. No pressure.</p>
+      <p class="text-gray-400 text-xs">WhatsApp reply within 2 hours. Written clinical review within 48 business hours of X-ray receipt. No obligation. No pressure.</p>
     </div>
 
     <form id="leadForm" class="max-w-xl mx-auto" novalidate>
@@ -8658,7 +8683,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p style="color:#E8C88A;font-size:.9rem;font-weight:600;margin-bottom:.5rem">Send your X-ray on WhatsApp</p>
           <p style="color:#8FA1B2;font-size:.8rem;line-height:1.6">After submitting the form, we'll open WhatsApp where you can attach your X-ray, CBCT scan, or any photos directly.</p>
         </div>
-        <input type="file" id="formXray" accept="image/*,.pdf" style="display:none">
         <div style="display:flex;gap:.5rem;margin-top:1rem">
           <button type="button" class="form-prev btn btn-outline-dark" style="flex:1">← Back</button>
           <button type="submit" class="btn btn-gold shine-auto" style="flex:2">Send My Free Review →</button>
@@ -8680,7 +8704,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var steps = form.querySelectorAll('.form-step');
   var dots = form.querySelectorAll('.form-step-dot');
   var current = 1;
-  var uploadedFile = null;
 
   function showStep(n){
     current = n;
@@ -8754,7 +8777,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // إزالة كل lead أقدم من 30 يوم (GDPR retention)
       var THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
       leads = leads.filter(function(l){ return Date.now() - l.timestamp < THIRTY_DAYS; });
-      leads.push({ name:name, email:email, phone:phone, country:country, treatment:treatment, hasXray: !!uploadedFile, timestamp: Date.now(), source:'consult_form_v2' });
+      leads.push({ name:name, email:email, phone:phone, country:country, treatment:treatment, timestamp: Date.now(), source:'consult_form_v2' });
       localStorage.setItem('nile_leads', JSON.stringify(leads));
     } catch(err) {}
 
@@ -8765,17 +8788,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     setTimeout(function(){ document.body.removeChild(wa); }, 100);
 
     if(typeof gtag === 'function'){
-      gtag('event', 'lead_form_submit_v2', { country: country, treatment: treatment, has_xray: !!uploadedFile });
+      gtag('event', 'lead_form_submit_v2', { country: country, treatment: treatment });
     }
 
     // Success state — تسجيل النجاح
     form.classList.remove('form-loading');
-    form.innerHTML = '<div style="background:rgba(174,145,100,.1);border:1px solid rgba(174,145,100,.4);padding:2rem;border-radius:4px;text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="color:#E8C88A;font-family:Playfair Display,serif;font-size:1.5rem;margin-bottom:.75rem">Thank You!</h3><p style="color:#F6F3EE;font-size:.95rem;line-height:1.7">A licensed dentist will review your case and respond within <strong style="color:#E8C88A">24–72 hours</strong>.</p><p style="color:#8FA1B2;font-size:.8rem;margin-top:1rem">WhatsApp opened for you — if not, message <a href="https://wa.me/201503308333" target="_blank" style="color:#C9A96E;text-decoration:underline">+20 150 330 8333</a>.</p></div>';
+    var successTpl = document.getElementById('formSuccessTemplate');
+    if(successTpl){
+      form.replaceChildren(successTpl.content.cloneNode(true));
+    }
   });
 })();
     </script>
     <p class="text-xs text-gray-400 mt-4">We respect your privacy. Your records are never shared.</p>
-<p class="text-xs text-nile-gold-bright mt-2">After submitting, we'll send you a secure link to upload your X-ray or CBCT scan.</p>
+<p class="text-xs text-nile-gold-bright mt-2">After submitting, we'll open WhatsApp where you can attach your X-ray, CBCT scan, or any photos directly.</p>
 
 <div id="whatsappFallback" class="hidden mt-4 text-sm text-nile-beige">
   <p class="mb-2">WhatsApp didn't open? No problem — send us an email instead:</p>
@@ -8804,6 +8830,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div>
         <div class="logo-script mb-1" style="color:#C9A96E">Nile Smile</div>
         <div class="logo-sans" style="color:#F6F3EE">Concierge</div>
+        <p class="text-nile-gold-bright text-xs font-semibold mt-2">Clinician-Led Dental Concierge</p>
         <p class="text-nile-gold-bright/70 italic text-xs mt-2">World-Class Smile • Timeless Journey</p>
         <p class="text-gray-400 text-sm mt-5 leading-relaxed">Elite dental restoration in Egypt for international patients. Clinician-reviewed. Documented in writing.</p>
       </div>
@@ -8910,7 +8937,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   
 
     <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
-      <p>&copy; 2026 <span class="text-nile-gold-bright">Nile Smile Concierge</span>. All rights reserved.</p>
+      <p>&copy; <span class="js-copyright-year">2026</span> <span class="text-nile-gold-bright">Nile Smile Concierge</span>. All rights reserved.</p>
       <p class="text-[10px] uppercase tracking-widest">Operated from Cairo, Egypt</p>
     </div>
   </div>
@@ -8931,7 +8958,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
     <p>We use cookies to improve your experience. By continuing, you agree to our <button type="button" onclick="openModal('privacyModal')" class="text-nile-gold-bright underline hover:text-white transition cursor-pointer">Privacy Policy</button>.</p>
     <div class="flex gap-2 flex-shrink-0">
-  <button type="button" onclick="document.getElementById('cookieBanner').classList.add('hidden'); document.body.classList.remove('has-cookie-banner'); localStorage.setItem('cookiesAccepted','rejected');" class="btn btn-outline-dark whitespace-nowrap" style="background:transparent;color:#F6F3EE;border-color:rgba(246,243,238,.3);cursor:pointer;position:relative;z-index:999999;pointer-events:auto;">Reject</button>
+  <button type="button" onclick="document.getElementById('cookieBanner').classList.add('hidden'); document.body.classList.remove('has-cookie-banner'); localStorage.setItem('cookiesAccepted','rejected');" class="btn btn-outline-dark whitespace-nowrap" id="cookieReject" style="background:transparent;color:#F6F3EE;border-color:rgba(246,243,238,.3);cursor:pointer;position:relative;z-index:999999;pointer-events:auto;">Reject</button>
   <button type="button" onclick="document.getElementById('cookieBanner').classList.add('hidden'); document.body.classList.remove('has-cookie-banner'); localStorage.setItem('cookiesAccepted','true'); if(window.loadAnalytics) window.loadAnalytics();" class="btn btn-gold shine-auto whitespace-nowrap" style="cursor:pointer;position:relative;z-index:999999;pointer-events:auto;">Accept</button>
 </div>
   </div>
@@ -9138,8 +9165,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="flex-1">
             <h4 class="font-serif text-nile-blue text-base mb-2">Free Virtual Consultation & Written Plan</h4>
             <ul class="text-nile-muted text-xs space-y-1">
-              <li>• Upload X-ray or CBCT scan to our secure portal</li>
-              <li>• Licensed dentist reviews within 24–72 hours</li>
+              <li>• Send your X-ray or CBCT scan directly on WhatsApp</li>
+              <li>• Licensed dentist sends a written clinical review within 48 business hours of X-ray receipt</li>
               <li>• Written treatment plan + itemized quote</li>
               <li>• Free Zoom consultation with your treating dentist</li>
             </ul>
@@ -9256,7 +9283,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           Request Free Review
         </a>
       </div>
-      <p class="text-[10px] text-nile-muted italic mt-4">Response within 24–72 hours • No obligation • No pressure</p>
+      <p class="text-[10px] text-nile-muted italic mt-4">WhatsApp reply within 2 hours • No obligation • No pressure</p>
     </div>
 
   </div>
@@ -9535,40 +9562,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 (function(){
   const galleryData = [
     // Historical
-    { src:'images/spencer-davis-ONVA6s03hg8-unsplash.webp', title:'Pyramids of Giza', desc:'The only surviving Ancient Wonder of the World.', cat:'historical' },
-    { src:'images/rosario-janza-69qT-N3L5sc-unsplash.webp', title:'Pyramids of Giza', desc:'Majestic view of the ancient pyramids.', cat:'historical' },
-    { src:'images/marco-d-abramo-aWx7N6qpZbM-unsplash.webp', title:'Pyramids of Giza', desc:'Timeless wonders under the Egyptian sun.', cat:'historical' },
-    { src:'images/shreyas-nair-AA3QOukE92w-unsplash.webp', title:'Abu Simbel Temple', desc:'The magnificent rock-cut temples of Abu Simbel.', cat:'historical' },
-    { src:'images/mo-gabrail-iuC3w8mLDcs-unsplash.webp', title:'Dendera Temple', desc:'An ancient Egyptian temple with stunning carvings.', cat:'historical' },
-    { src:'images/ahmed-shabana-ADa9bb3tqR4-unsplash.webp', title:'Pharaonic Temple', desc:'Ancient carvings and seated statues of gods.', cat:'historical' },
-    { src:'images/abdullah-helwa-xcSzpi6zbW0-unsplash.webp', title:'Aswan Feluccas', desc:'Traditional feluccas sailing on the Nile.', cat:'historical' },
-    { src:'images/michael-starkie-I7WdqSaNLII-unsplash.webp', title:'Aswan Feluccas', desc:'A serene sunset on the Nile river.', cat:'historical' },
-    { src:'images/gijs-jakobs-LmqBEnyBOTM-unsplash.webp', title:'Aswan Feluccas', desc:'Sailing on the legendary Nile river.', cat:'historical' },
-    { src:'images/martijn-vonk-jaqKMULkw2M-unsplash.webp', title:'Philae Temple', desc:'The majestic temple on the Nile in Aswan.', cat:'historical' },
-    { src:'images/nathalie-lays-k1XjZELq3No-unsplash.webp', title:'Hot Air Balloon, Luxor', desc:'Sunrise balloon ride over the Valley of the Kings.', cat:'historical' },
+    { src:'images/spencer-davis-ONVA6s03hg8-unsplash.webp', title:'Pyramids of Giza', desc:'The only surviving Ancient Wonder of the World.', cat:'historical', w:1600, h:1067 },
+    { src:'images/rosario-janza-69qT-N3L5sc-unsplash.webp', title:'Pyramids of Giza', desc:'Majestic view of the ancient pyramids.', cat:'historical', w:800, h:1200 },
+    { src:'images/marco-d-abramo-aWx7N6qpZbM-unsplash.webp', title:'Pyramids of Giza', desc:'Timeless wonders under the Egyptian sun.', cat:'historical', w:960, h:1200 },
+    { src:'images/shreyas-nair-AA3QOukE92w-unsplash.webp', title:'Abu Simbel Temple', desc:'The magnificent rock-cut temples of Abu Simbel.', cat:'historical', w:1200, h:900 },
+    { src:'images/mo-gabrail-iuC3w8mLDcs-unsplash.webp', title:'Dendera Temple', desc:'An ancient Egyptian temple with stunning carvings.', cat:'historical', w:1200, h:900 },
+    { src:'images/ahmed-shabana-ADa9bb3tqR4-unsplash.webp', title:'Pharaonic Temple', desc:'Ancient carvings and seated statues of gods.', cat:'historical', w:676, h:1200 },
+    { src:'images/abdullah-helwa-xcSzpi6zbW0-unsplash.webp', title:'Aswan Feluccas', desc:'Traditional feluccas sailing on the Nile.', cat:'historical', w:1200, h:800 },
+    { src:'images/michael-starkie-I7WdqSaNLII-unsplash.webp', title:'Aswan Feluccas', desc:'A serene sunset on the Nile river.', cat:'historical', w:800, h:1200 },
+    { src:'images/gijs-jakobs-LmqBEnyBOTM-unsplash.webp', title:'Aswan Feluccas', desc:'Sailing on the legendary Nile river.', cat:'historical', w:1200, h:800 },
+    { src:'images/martijn-vonk-jaqKMULkw2M-unsplash.webp', title:'Philae Temple', desc:'The majestic temple on the Nile in Aswan.', cat:'historical', w:1200, h:800 },
+    { src:'images/nathalie-lays-k1XjZELq3No-unsplash.webp', title:'Hot Air Balloon, Luxor', desc:'Sunrise balloon ride over the Valley of the Kings.', cat:'historical', w:1200, h:800 },
     // Cairo & Nile
-    { src:'images/jayde-keroi-lpWl7cc5ag4-unsplash.webp', title:'Nile River, Cairo', desc:'Breathtaking views of the Nile in Cairo.', cat:'cairo' },
-    { src:'images/hatem-ramadan-59RY-ykUIAg-unsplash.webp', title:'Nile River, Cairo', desc:'The heart of Cairo flowing with history.', cat:'cairo' },
-    { src:'images/thales-botelho-de-sousa-MB2eoqiNKiw-unsplash.webp', title:'Khan el-Khalili', desc:"Cairo's most famous historic bazaar.", cat:'cairo' },
+    { src:'images/jayde-keroi-lpWl7cc5ag4-unsplash.webp', title:'Nile River, Cairo', desc:'Breathtaking views of the Nile in Cairo.', cat:'cairo', w:800, h:1200 },
+    { src:'images/hatem-ramadan-59RY-ykUIAg-unsplash.webp', title:'Nile River, Cairo', desc:'The heart of Cairo flowing with history.', cat:'cairo', w:676, h:1200 },
+    { src:'images/thales-botelho-de-sousa-MB2eoqiNKiw-unsplash.webp', title:'Khan el-Khalili', desc:"Cairo's most famous historic bazaar.", cat:'cairo', w:1200, h:723 },
 
-    { src:'images/johannes-hubner-Ck8sEhD2K4o-unsplash.webp', title:'Alexandria Coast', desc:'Mediterranean shoreline with palm trees.', cat:'coast' },
-    { src:'images/mohamed-ahmed-hXVQFxodBuY-unsplash.webp', title:'Cairo Cityscape', desc:'View from Cairo Tower.', cat:'cairo' },
-    { src:'images/dmitrii-zhodzishskii-5aEHOQrb2Qk-unsplash.webp', title:'Islamic Cairo', desc:'Interior of a historic mosque in Islamic Cairo.', cat:'cairo' },
+    { src:'images/johannes-hubner-Ck8sEhD2K4o-unsplash.webp', title:'Alexandria Coast', desc:'Mediterranean shoreline with palm trees.', cat:'coast', w:960, h:1200 },
+    { src:'images/mohamed-ahmed-hXVQFxodBuY-unsplash.webp', title:'Cairo Cityscape', desc:'View from Cairo Tower.', cat:'cairo', w:900, h:1200 },
+    { src:'images/dmitrii-zhodzishskii-5aEHOQrb2Qk-unsplash.webp', title:'Islamic Cairo', desc:'Interior of a historic mosque in Islamic Cairo.', cat:'cairo', w:1200, h:800 },
     // Red Sea
-    { src:'images/kristina-loburets-KIlwh5F4eY4-unsplash.webp', title:'Red Sea Diving', desc:'Diving with dolphins and vibrant marine life.', cat:'redsea' },
-    { src:'images/nils-lr0qXcaJFik-unsplash.webp', title:'Red Sea Beach', desc:'Pristine beaches and turquoise waters.', cat:'redsea' },
-    { src:'images/pascal-van-de-vendel-wPdbmBwyuEI-unsplash.webp', title:'Red Sea Coral Reef', desc:'Vibrant coral reefs in Hurghada &amp; Sharm.', cat:'redsea' },
-    { src:'images/pascal-van-de-vendel-CNdMGaVEozQ-unsplash.webp', title:'Red Sea Coral Reef', desc:'Rich underwater ecosystems.', cat:'redsea' },
-    { src:'images/jean-baptiste-d-FF8JX8lZnTc-unsplash.webp', title:'Red Sea Beach', desc:'Relaxing by the Red Sea.', cat:'redsea' },
-    { src:'images/geoff-trodd-qCkX-fMGziE-unsplash.webp', title:'Red Sea Coral Reef', desc:'World-class diving spots.', cat:'redsea' },
-    { src:'images/geoff-trodd-ovRUj2lZi2I-unsplash.webp', title:'Red Sea Sea Turtle', desc:'Swimming with sea turtles.', cat:'redsea' },
-    { src:'images/geoff-trodd-7lsPi2Znk_M-unsplash.webp', title:'Ras Mohammed Reef', desc:'Vibrant coral reef at Ras Mohammed.', cat:'redsea' },
+    { src:'images/kristina-loburets-KIlwh5F4eY4-unsplash.webp', title:'Red Sea Diving', desc:'Diving with dolphins and vibrant marine life.', cat:'redsea', w:900, h:1200 },
+    { src:'images/nils-lr0qXcaJFik-unsplash.webp', title:'Red Sea Beach', desc:'Pristine beaches and turquoise waters.', cat:'redsea', w:900, h:1200 },
+    { src:'images/pascal-van-de-vendel-wPdbmBwyuEI-unsplash.webp', title:'Red Sea Coral Reef', desc:'Vibrant coral reefs in Hurghada & Sharm.', cat:'redsea', w:1200, h:800 },
+    { src:'images/pascal-van-de-vendel-CNdMGaVEozQ-unsplash.webp', title:'Red Sea Coral Reef', desc:'Rich underwater ecosystems.', cat:'redsea', w:800, h:1200 },
+    { src:'images/jean-baptiste-d-FF8JX8lZnTc-unsplash.webp', title:'Red Sea Beach', desc:'Relaxing by the Red Sea.', cat:'redsea', w:1200, h:800 },
+    { src:'images/geoff-trodd-qCkX-fMGziE-unsplash.webp', title:'Red Sea Coral Reef', desc:'World-class diving spots.', cat:'redsea', w:1200, h:800 },
+    { src:'images/geoff-trodd-ovRUj2lZi2I-unsplash.webp', title:'Red Sea Sea Turtle', desc:'Swimming with sea turtles.', cat:'redsea', w:1200, h:675 },
+    { src:'images/geoff-trodd-7lsPi2Znk_M-unsplash.webp', title:'Ras Mohammed Reef', desc:'Vibrant coral reef at Ras Mohammed.', cat:'redsea', w:1200, h:675 },
     // Coast
-    { src:'images/dmitrii-zhodzishskii-4rXHE9XeW_A-unsplash.webp', title:'Citadel of Qaitbay', desc:'A 15th-century fortress in Alexandria.', cat:'coast' },
-    { src:'images/bogdan-kupriets-5_cDMmfONWs-unsplash.webp', title:'Alexandria Harbor', desc:"Beautiful views of Alexandria's historic harbor.", cat:'coast' },
-    { src:'images/flo-p-zpmvpEXM_Qc-unsplash.webp', title:'Alexandria Harbor', desc:'The historic harbor of Alexandria.', cat:'coast' },
-    { src:'images/bahaa-mourad-EitGuBFJ7l0-unsplash.webp', title:'Agiba Beach', desc:'Stunning aerial view in Marsa Matrouh.', cat:'coast' },
-    { src:'images/youhana-nassif-9BZVf-jEDwU-unsplash.webp', title:'Agiba Beach', desc:'Crystal clear waters and stunning cliffs.', cat:'coast' }
+    { src:'images/dmitrii-zhodzishskii-4rXHE9XeW_A-unsplash.webp', title:'Citadel of Qaitbay', desc:'A 15th-century fortress in Alexandria.', cat:'coast', w:1200, h:800 },
+    { src:'images/bogdan-kupriets-5_cDMmfONWs-unsplash.webp', title:'Alexandria Harbor', desc:"Beautiful views of Alexandria's historic harbor.", cat:'coast', w:900, h:1200 },
+    { src:'images/flo-p-zpmvpEXM_Qc-unsplash.webp', title:'Alexandria Harbor', desc:'The historic harbor of Alexandria.', cat:'coast', w:1200, h:900 },
+    { src:'images/bahaa-mourad-EitGuBFJ7l0-unsplash.webp', title:'Agiba Beach', desc:'Stunning aerial view in Marsa Matrouh.', cat:'coast', w:1200, h:674 },
+    { src:'images/youhana-nassif-9BZVf-jEDwU-unsplash.webp', title:'Agiba Beach', desc:'Crystal clear waters and stunning cliffs.', cat:'coast', w:1200, h:888 }
   ];
 
   const track = document.getElementById('galleryTrack');
@@ -9582,16 +9609,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function render(category){
     const items = category === 'all' ? galleryData : galleryData.filter(i => i.cat === category);
-    track.innerHTML = items.map(item => `
-      <div class="gallery-card">
-        <img src="${item.src}" loading="lazy" decoding="async" alt="${item.title} — ${item.desc}">
-        <div class="gallery-card-overlay"></div>
-        <div class="gallery-card-text">
-          <h3>${item.title}</h3>
-          <p>${item.desc}</p>
-        </div>
-      </div>
-    `).join('');
+    const frag = document.createDocumentFragment();
+    items.forEach(item => {
+      const src = typeof item.src === 'string' && /^\/?images\/[A-Za-z0-9._\/-]+\.webp$/.test(item.src) ? item.src : '';
+      if(!src) return;
+      const card = document.createElement('div');
+      card.className = 'gallery-card';
+
+      const img = document.createElement('img');
+      img.setAttribute('src', src);
+      img.setAttribute('loading', 'lazy');
+      img.setAttribute('decoding', 'async');
+      img.setAttribute('width', String(item.w));
+      img.setAttribute('height', String(item.h));
+      img.setAttribute('alt', item.title + ' — ' + item.desc);
+      card.appendChild(img);
+
+      const overlay = document.createElement('div');
+      overlay.className = 'gallery-card-overlay';
+      card.appendChild(overlay);
+
+      const text = document.createElement('div');
+      text.className = 'gallery-card-text';
+      const h3 = document.createElement('h3');
+      h3.textContent = item.title;
+      const p = document.createElement('p');
+      p.textContent = item.desc;
+      text.appendChild(h3);
+      text.appendChild(p);
+      card.appendChild(text);
+      frag.appendChild(card);
+    });
+    track.replaceChildren(frag);
     track.scrollLeft = 0;
 
     // اربط onerror كـ listener (بدون inline)
@@ -9826,7 +9875,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="sticky-cta-text">
       <p class="sticky-cta-eyebrow">Free Clinical Review</p>
       <p class="sticky-cta-headline">Save up to 33% vs Standard — Ends <span class="js-offer-end-short">End of Month</span></p>
-      <p class="sticky-cta-sub">Reviewed by a licensed dentist — 24–72h response</p>
+      <p class="sticky-cta-sub">Written clinical review within 48 business hours of X-ray receipt</p>
     </div>
     <div class="sticky-cta-actions">
       <a href="#consult" class="sticky-cta-btn-primary">Get My Free Quote</a>
@@ -9855,7 +9904,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </h3>
 
     <p class="exit-popup-desc">
-      Upload your X-ray. A licensed dentist will review it and send you a <strong>personalized treatment plan</strong> within 24–72 hours. Free. Confidential. No pressure.
+      Send your X-ray on WhatsApp. A licensed dentist will review it and send you a <strong>personalized treatment plan</strong> within 48 business hours of receiving it. Free. Confidential. No pressure.
     </p>
 
     <ul class="exit-popup-benefits">
@@ -10423,21 +10472,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       // Show success state
       const box = exitPopup.querySelector('.exit-popup-box');
-      const successHTML = `
-        <div class="exit-popup-success">
-          <div class="exit-popup-success-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          </div>
-          <h3>Request Received</h3>
-          <p>We've opened WhatsApp for you. A licensed dentist will review your case and respond within <strong>24–72 hours</strong>.</p>
-          <p style="margin-top:1rem;font-size:.78rem;color:#AE9164;font-style:italic">If WhatsApp didn't open, message us at +20 150 330 8333.</p>
-        </div>
-      `;
-      // Keep close button, replace rest
-      const closeBtn = box.querySelector('.exit-popup-close');
-      box.innerHTML = '';
-      box.appendChild(closeBtn);
-      box.insertAdjacentHTML('beforeend', successHTML);
+      const successTpl = document.getElementById('exitSuccessTemplate');
+      if (box && successTpl) {
+        const closeBtn = box.querySelector('.exit-popup-close');
+        const frag = document.createDocumentFragment();
+        if (closeBtn) frag.appendChild(closeBtn);
+        frag.appendChild(successTpl.content.cloneNode(true));
+        box.replaceChildren(frag);
+      }
 
       // Auto-close after 6s
       setTimeout(() => closePopup(), 6000);
@@ -10459,7 +10501,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .ba-handle-circle::after{content:'';width:24px;height:24px;background:linear-gradient(135deg,transparent 46%,#1F2A36 46%,#1F2A36 54%,transparent 54%),linear-gradient(90deg,transparent 46%,#1F2A36 46%,#1F2A36 54%,transparent 54%);-webkit-mask:radial-gradient(circle,transparent 60%,#000 60%);mask:radial-gradient(circle,transparent 60%,#000 60%);display:none}
 @keyframes baPulse{0%,100%{transform:scale(1);box-shadow:0 8px 24px rgba(174,145,100,.6),0 0 0 3px rgba(255,255,255,.25)}50%{transform:scale(1.08);box-shadow:0 12px 32px rgba(174,145,100,.8),0 0 0 6px rgba(255,255,255,.15)}}
 .ba-label{position:absolute;top:1rem;font-family:'Montserrat',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.4rem .9rem;border-radius:2px;z-index:4;pointer-events:none}
-.ba-label-before{left:1rem;background:#AE9164;color:#fff}
+.ba-label-before{left:1rem;background:#7D6337;color:#fff}
 .ba-label-after{right:1rem;background:#2F855A;color:#fff}
 @media(max-width:640px){.ba-handle-circle{width:38px;height:38px}.ba-label{font-size:.55rem;padding:.3rem .7rem;top:.75rem}}
 </style>
@@ -10470,15 +10512,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function initBASliders(){
     const resultsSection = document.getElementById('results');
     if (!resultsSection) return;
-    const grid = resultsSection.querySelector('.grid.grid-cols-1.md\\:grid-cols-3');
-    if (!grid) return;
-
-    const cards = grid.querySelectorAll('.card.overflow-hidden');
+    const cards = resultsSection.querySelectorAll('.card.overflow-hidden');
     cards.forEach((card, idx) => {
       const imgs = card.querySelectorAll('img');
       if (imgs.length < 2) return;
       const beforeImg = imgs[0].src;
       const afterImg = imgs[1].src;
+      const beforeW = imgs[0].getAttribute('width') || '';
+      const beforeH = imgs[0].getAttribute('height') || '';
+      const afterW = imgs[1].getAttribute('width') || '';
+      const afterH = imgs[1].getAttribute('height') || '';
       const altB = imgs[0].alt || 'Before';
       const altA = imgs[1].alt || 'After';
 
@@ -10488,9 +10531,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const sliderHTML = `
         <div class="ba-slider-wrap">
           <div class="ba-slider">
-            <img class="ba-after" loading="lazy" decoding="async" src="${afterImg}" alt="${altA}">
+            <img class="ba-after" loading="lazy" decoding="async" src="${afterImg}" alt="${altA}" width="${afterW}" height="${afterH}">
             <div class="ba-before-layer">
-              <img class="ba-before" loading="lazy" decoding="async" src="${beforeImg}" alt="${altB}">
+              <img class="ba-before" loading="lazy" decoding="async" src="${beforeImg}" alt="${altB}" width="${beforeW}" height="${beforeH}">
             </div>
             <div class="ba-handle">
               <div class="ba-handle-circle">
@@ -10561,8 +10604,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 let start = null;
                 const keyframes = [{t:0,v:50},{t:500,v:20},{t:1100,v:80},{t:1700,v:50}];
                 function stepAnim(ts) {
+                  if (dragging) return;
                   if (!start) start = ts;
                   const elapsed = ts - start;
+                  if (elapsed >= keyframes[keyframes.length - 1].t) {
+                    setPercent(keyframes[keyframes.length - 1].v);
+                    return;
+                  }
                   let fromKf = keyframes[0], toKf = keyframes[1];
                   for (let i = 0; i < keyframes.length - 1; i++) {
                     if (elapsed >= keyframes[i].t && elapsed <= keyframes[i+1].t) {
@@ -11064,16 +11112,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return results.slice(0, 8);
   }
 
-  /* ───── Highlight matched text ───── */
-  function highlight(text, query){
-    if(!query) return text;
+  /* ───── Safe highlight helpers ───── */
+  function safeAnchor(anchor){
+    if(typeof anchor !== 'string') return '';
+    if(/^#[A-Za-z0-9_-]+$/.test(anchor)) return anchor;
+    if(/^\/(?!\/)[A-Za-z0-9_\-./]*$/.test(anchor)) return anchor;
+    return '';
+  }
+
+  function appendHighlighted(parent, text, query){
+    text = String(text == null ? '' : text);
+    if(!query){
+      parent.appendChild(document.createTextNode(text));
+      return;
+    }
     var terms = query.toLowerCase().split(/\s+/).filter(function(t){ return t.length > 1; });
-    var out = text;
-    terms.forEach(function(t){
-      var re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-      out = out.replace(re, '<mark>$1</mark>');
-    });
-    return out;
+    if(!terms.length){
+      parent.appendChild(document.createTextNode(text));
+      return;
+    }
+    var pattern = terms.map(function(t){
+      return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }).join('|');
+    var re = new RegExp('(' + pattern + ')', 'gi');
+    var last = 0;
+    var match;
+    while((match = re.exec(text)) !== null){
+      if(match.index > last) parent.appendChild(document.createTextNode(text.slice(last, match.index)));
+      var mark = document.createElement('mark');
+      mark.textContent = match[0];
+      parent.appendChild(mark);
+      last = match.index + match[0].length;
+      if(match[0].length === 0) re.lastIndex++;
+    }
+    if(last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
   }
 
   /* ───── Render results ───── */
@@ -11088,29 +11160,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     activeIndex = 0;
 
     if(!query || query.length < 2){
-      resultsEl.innerHTML = '<div class="search-empty">' +
-        '<strong>Start typing…</strong>' +
-        'Search: packages, prices, results, founder, warranty, FAQ, tours, location — anything.' +
-      '</div>';
+      resultsEl.replaceChildren();
+      var hint = document.createElement('div');
+      hint.className = 'search-empty';
+      var hintStrong = document.createElement('strong');
+      hintStrong.textContent = 'Start typing…';
+      hint.appendChild(hintStrong);
+      hint.appendChild(document.createTextNode('Search: packages, prices, results, founder, warranty, FAQ, tours, location — anything.'));
+      resultsEl.appendChild(hint);
       return;
     }
 
     if(currentResults.length === 0){
-      resultsEl.innerHTML = '<div class="search-empty">' +
-        '<strong>No results found</strong>' +
-        'Try: "packages", "prices", "founder", "warranty", "tours", "FAQ"' +
-      '</div>';
+      resultsEl.replaceChildren();
+      var empty = document.createElement('div');
+      empty.className = 'search-empty';
+      var emptyStrong = document.createElement('strong');
+      emptyStrong.textContent = 'No results found';
+      empty.appendChild(emptyStrong);
+      empty.appendChild(document.createTextNode('Try: "packages", "prices", "founder", "warranty", "tours", "FAQ"'));
+      resultsEl.appendChild(empty);
       return;
     }
 
-    resultsEl.innerHTML = currentResults.map(function(r, i){
-      return '<a href="' + r.item.anchor + '" class="search-result-item' +
-        (i === 0 ? ' active' : '') + '" data-index="' + i + '">' +
-        '<strong>' + highlight(r.item.title, query) + '</strong>' +
-        '<span>Jump to section →</span>' +
-      '</a>';
-    }).join('');
+    var frag = document.createDocumentFragment();
+    currentResults.forEach(function(r, i){
+      var href = safeAnchor(r.item && r.item.anchor);
+      if(!href) return;
+      var a = document.createElement('a');
+      a.setAttribute('href', href);
+      a.className = 'search-result-item' + (i === 0 ? ' active' : '');
+      a.setAttribute('data-index', String(i));
+      var strong = document.createElement('strong');
+      appendHighlighted(strong, r.item.title, query);
+      var span = document.createElement('span');
+      span.textContent = 'Jump to section →';
+      a.appendChild(strong);
+      a.appendChild(span);
+      frag.appendChild(a);
+    });
+    resultsEl.replaceChildren(frag);
   }
+
 
   function openSearch(){
     if(!modal) return;
@@ -11143,10 +11234,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function jumpToActive(){
     if(currentResults.length === 0) return;
-    var target = currentResults[activeIndex].item.anchor;
+    var target = safeAnchor(currentResults[activeIndex] && currentResults[activeIndex].item && currentResults[activeIndex].item.anchor);
+    if(!target) return;
     closeSearch();
     setTimeout(function(){
-      var el = document.querySelector(target);
+      if(target.charAt(0) !== '#'){
+        window.location.assign(target);
+        return;
+      }
+      var el = document.getElementById(target.slice(1));
       if(el){
         var headerH = (document.querySelector('.site-header') || {}).offsetHeight || 0;
         var y = el.getBoundingClientRect().top + window.pageYOffset - headerH - 20;
@@ -11154,6 +11250,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
     }, 150);
   }
+
 
   /* ───── Attach events ───── */
   var trigger = document.getElementById('searchTrigger');
@@ -11931,7 +12028,7 @@ summary:focus-visible {
           const newNum = Math.round(originalNum * rate);
           const formattedNewNum = newNum.toLocaleString('en-US');
           const newText = text.replace(match[0], formattedNewNum).replace('$', symbol);
-          el.innerHTML = newText;
+          el.textContent = newText;
         }
       }
     });
@@ -12519,8 +12616,23 @@ summary:focus-visible {
     document.querySelectorAll('.js-offer-end-short').forEach(function(el){ el.textContent = endShortTxt; });
     document.querySelectorAll('.js-offer-next').forEach(function(el){ el.textContent = nextTxt; });
     document.querySelectorAll('.js-offer-year').forEach(function(el){ el.textContent = String(end.getFullYear()); });
+    document.querySelectorAll('.js-copyright-year').forEach(function(el){ el.textContent = String(new Date().getFullYear()); });
   } catch (e) {}
 })();
 </script>
+<template id="formSuccessTemplate">
+  <div style="background:rgba(174,145,100,.1);border:1px solid rgba(174,145,100,.4);padding:2rem;border-radius:4px;text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="color:#E8C88A;font-family:Playfair Display,serif;font-size:1.5rem;margin-bottom:.75rem">Thank You!</h3><p style="color:#F6F3EE;font-size:.95rem;line-height:1.7">A licensed dentist will review your X-rays and send a written clinical review within <strong style="color:#E8C88A">48 business hours of receiving them</strong>.</p><p style="color:#8FA1B2;font-size:.8rem;margin-top:1rem">WhatsApp opened for you — if not, message <a href="https://wa.me/201503308333" target="_blank" style="color:#C9A96E;text-decoration:underline">+20 150 330 8333</a>.</p></div>
+</template>
+<template id="exitSuccessTemplate">
+  <div class="exit-popup-success">
+    <div class="exit-popup-success-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>Request Received</h3>
+    <p>We've opened WhatsApp for you. A licensed dentist will review your X-ray and send a written clinical review within <strong>48 business hours of receiving it</strong>.</p>
+    <p style="margin-top:1rem;font-size:.78rem;color:#AE9164;font-style:italic">If WhatsApp didn't open, message us at +20 150 330 8333.</p>
+  </div>
+</template>
+
 </body>
 </html>

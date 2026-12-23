@@ -18,3 +18,14 @@ node_modules/
 .env
 audit/
 .trae-html-share-packages/
+
+# Legacy draft / scratch files (kept locally, not tracked)
+/extracted-scripts.js
+/extracted-styles.css
+/gulf-landing.html
+/snippet_arabic_typography.html
+/snippet_critical_perf.html
+/snippet_hero_h1.html
+/verify.js
+
+scripts/diffs/

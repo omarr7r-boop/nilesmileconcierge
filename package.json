@@ -4,12 +4,14 @@
   "scripts": {
     "visual:baseline": "node scripts/visual-diff.js --save-baseline",
     "visual:check": "node scripts/visual-diff.js",
-    "lighthouse:ar": "node scripts/lighthouse-mobile.js ar"
+    "lighthouse:ar": "node scripts/lighthouse-mobile.js ar",
+    "build:css": "node node_modules/tailwindcss/lib/cli.js -i ./src/input.css -o ./styles.css --minify"
   },
   "devDependencies": {
     "pixelmatch": "^6.0.0",
     "pngjs": "^7.0.0",
     "puppeteer-core": "^23.0.0",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.19"
   }
 }

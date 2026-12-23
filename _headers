@@ -1,0 +1,41 @@
+# Cloudflare Pages headers for nilesmileconcierge.com
+# Inert while the site is still hosted on GitHub Pages; activates after migration.
+# CSP intentionally starts in Report-Only mode so inline scripts, GTM and
+# WhatsApp flows can be verified in production before switching to enforcement.
+
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), bluetooth=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), hid=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
+  X-Frame-Options: DENY
+  Content-Security-Policy-Report-Only: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://wa.me; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://flagcdn.com https://www.googletagmanager.com https://*.google-analytics.com https://www.facebook.com https://*.facebook.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://connect.facebook.net https://www.facebook.com https://*.facebook.com; frame-src https://www.googletagmanager.com https://maps.google.com; manifest-src 'self'
+
+# Static images: long-lived immutable cache. The *.webp block below detaches
+# and resets Cache-Control for webp files, including those under /images/*,
+# so Cloudflare never joins two conflicting Cache-Control values.
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/header.css
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# HTML must always revalidate so pricing, SLA and clinical copy updates appear.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ar
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ar/
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
