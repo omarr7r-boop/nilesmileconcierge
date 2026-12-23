@@ -2034,15 +2034,6 @@ details.science-accordion > summary:hover{
     letter-spacing: .22em !important;
     margin-top: 1px !important;
   }
-  
-  .site-header nav{
-    min-height: 60px !important;
-    padding-top: .5rem !important;
-    padding-bottom: .5rem !important;
-  }
-  .site-header.scrolled nav{
-    min-height: 50px !important;
-  }
 
   /* Hero — قلل الحشو */
   .hero{
@@ -2510,8 +2501,6 @@ html.dark-mode {
   --cream-50:#14181D; --cream-100:#1A1F24; --cream-200:#1F2A36; --cream-300:#2A3744;
 }
 html.dark-mode body { background:#16202A; color:#F6F3EE; }
-html.dark-mode .site-header { background:rgba(10,13,16,.98); border-bottom-color:rgba(232,200,138,.15); }
-html.dark-mode .site-header.scrolled { background:rgba(10,13,16,.98); }
 
 html.dark-mode .nav-link { color:#F6F3EE; }
 html.dark-mode .card { background:linear-gradient(180deg,#1A1F24,#14181D); border-color:rgba(232,200,138,.15); }
@@ -2601,49 +2590,6 @@ section.bg-nile-beige .limited-badge,
   --header-light-text: #4F6070;
   --header-dark-text: #F6F3EE;
 }
-.site-header {
-  position: fixed;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 94%;
-  max-width: 800px;
-  z-index: 9999;
-  border-radius: 50px;
-  transition: background-color 0.4s ease, border-color 0.4s ease;
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid transparent;
-}
-/* Light Theme (Default) */
-.site-header.theme-light {
-  background: var(--header-light-bg);
-  border-color: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 4px 20px rgba(31, 42, 54, 0.08);
-}
-.site-header.theme-light .logo-script { color: var(--header-light-text); }
-.site-header.theme-light .logo-tagline { color: #6B7D8E; }
-.site-header.theme-light .icon-btn { color: var(--header-light-text); }
-.site-header.theme-light .icon-btn:hover { background: rgba(174, 145, 100, 0.12); color: #AE9164; }
-
-/* Dark Theme */
-.site-header.theme-dark {
-  background: var(--header-dark-bg);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-}
-.site-header.theme-dark .logo-script { color: var(--header-dark-text); }
-.site-header.theme-dark .logo-tagline { color: #B8C5D1; }
-.site-header.theme-dark .icon-btn { color: var(--header-dark-text); }
-.site-header.theme-dark .icon-btn:hover { background: rgba(255, 255, 255, 0.15); color: #E8C88A; }
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 52px;
-  padding: 0 1rem;
-}
 
 /* --- LOGO LAYOUT (Slogan under Concierge) --- */
 .logo {
@@ -2697,22 +2643,11 @@ section.bg-nile-beige .limited-badge,
   cursor: pointer;
   transition: all 0.2s;
 }
-.header-cta {
-  display: none;
-  font-size: 0.65rem;
-  padding: 0.5rem 1rem;
-  white-space: nowrap;
-  border-radius: 50px;
-  font-weight: 700;
-  color: #1F2A36;
-}
 
 @media (min-width: 768px) {
-  .header-inner { padding: 0 1.25rem; }
   .logo { margin-left: 0; gap: 12px; }
   .logo-concierge { font-size: 0.75rem; }
   .logo-tagline { font-size: 0.6rem; }
-  .header-cta { display: inline-flex; }
 }
 .hero { padding-top: 7rem; }
 @media (max-width: 768px) { .hero { padding-top: 6rem; } }
@@ -2914,7 +2849,6 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
 
 
 /* Strict Z-Index Hierarchy to prevent overlapping bugs */
-.site-header { z-index: 1000 !important; }
 .apple-dock { z-index: 900 !important; }
 .modal { z-index: 9000 !important; }
 .search-modal { z-index: 9500 !important; }
@@ -2960,20 +2894,6 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
   }
 
   /* RTL Header & Navigation */
-  .site-header {
-    position: fixed !important; top: 12px !important; left: 50% !important;
-    transform: translateX(-50%) !important; width: 94% !important; max-width: 800px !important;
-    z-index: 1000 !important; border-radius: 50px !important;
-    -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-    backdrop-filter: blur(16px) saturate(180%) !important;
-    border: 1px solid transparent !important;
-    transition: background-color 0.4s ease, border-color 0.4s ease !important;
-  }
-  .site-header.theme-light { background: rgba(251, 250, 247, 0.85) !important; border-color: rgba(255, 255, 255, 0.9) !important; box-shadow: 0 4px 20px rgba(31, 42, 54, 0.08) !important; }
-  .site-header.theme-dark { background: rgba(10, 13, 16, 0.75) !important; border-color: rgba(255, 255, 255, 0.15) !important; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important; }
-  .header-inner { display: flex !important; align-items: center !important; justify-content: space-between !important; min-height: 60px !important; padding: 0 1.5rem !important; }
-  .logo-concierge { font-size: 0.75rem !important; }
-  .logo-tagline { font-size: 0.6rem !important; }
   .sticky-toc { right: auto !important; left: 1rem !important; }
 
   /* Hide World Map & Stats */
@@ -3117,12 +3037,6 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
     -webkit-touch-callout: default;
   }
 
-  /* ═══ 8. ضمان ثبات الهيدر — لا يهتز مع التمرير ═══ */
-  .site-header {
-    backface-visibility: hidden !important;
-    -webkit-backface-visibility: hidden !important;
-  }
-
   /* ═══ 9. منع أي عنصر من تجاوز عرض الشاشة ═══ */
   #main, section, footer, .container, .container-narrow {
     max-width: 100% !important;
@@ -3150,11 +3064,6 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
       transform: translateZ(0);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-    }
-    /* تقليل blur لتسريع الأداء على iOS القديم */
-    .site-header {
-      -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
-      backdrop-filter: blur(12px) saturate(160%) !important;
     }
   }
 
@@ -3194,16 +3103,7 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
 
   /* ═══ 4. تصغير الهيدر على الموبايل ═══ */
   @media (max-width: 767px) {
-    .site-header {
-      top: 8px !important;
-      width: 96% !important;
-      max-width: 96% !important;
-    }
-    .header-inner {
-      min-height: 46px !important;
-      padding: 0 0.75rem !important;
-    }
-    .logo {
+    .logo:not(#header .logo) {
       gap: 4px !important;
       margin-left: 0 !important;
     }
@@ -3214,15 +3114,11 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
     }
     /* إخفاء السطر الثالث نهائيًا */
     
-    .icon-btn {
+    .icon-btn:not(#header .icon-btn) {
       min-width: 44px !important;
       min-height: 44px !important;
       width: 44px !important;
       height: 44px !important;
-    }
-    .header-cta {
-      font-size: 0.6rem !important;
-      padding: 0.4rem 0.8rem !important;
     }
   }
 
@@ -3261,12 +3157,6 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
     }
   }
 
-  /* ═══ 6. إلغاء قاعدة nav الميتة (لا يوجد <nav>) ═══ */
-  .site-header nav,
-  .site-header.scrolled nav {
-    min-height: unset !important;
-  }
-
   /* ═══ 7. تصحيح موقع زر الواتساب في RTL ═══ */
   @media (max-width: 767px) {
     .float-wa { right: auto !important; left: 1.25rem !important; }
@@ -3303,9 +3193,6 @@ body { padding-bottom: max(var(--sticky-h), var(--cookie-h)) !important; }
 
 
   @media (min-width: 768px) {
-    .site-header { max-width: 720px !important; top: 12px !important; }
-    .header-inner { min-height: 56px !important; padding: 0 1.25rem !important; }
-    .header-cta { padding: 0.4rem 1.2rem !important; font-size: 0.7rem !important; min-height: 38px !important; }
     .hero { padding-top: 8rem !important; }
   }
 
@@ -4299,7 +4186,7 @@ summary:focus-visible {
 .quickDot,.trustFloat,.monogramGlow,.shine-auto::before{
   animation: none !important;
 }
-.site-header,.apple-dock,.card,.modal-content,.search-modal-overlay,
+.apple-dock,.card,.modal-content,.search-modal-overlay,
 .exit-popup-overlay,.sticky-mobile,.hero-content,
 .world-map-wrap{
   backdrop-filter: none !important;
@@ -4372,7 +4259,6 @@ summary:focus-visible {
   .btn-outline-dark, 
   .form-next, 
   .form-prev,
-  .header-cta,
   .tab-guarantees,
   .gallery-tab {
     border-radius: 100px !important; /* الشكل الكبسولة */
@@ -4464,15 +4350,12 @@ summary:focus-visible {
       animation-iteration-count: 1 !important;
       transition-duration: 0.2s !important;
     }
-    .site-header, .apple-dock, .card, .modal-content {
+    .apple-dock, .card, .modal-content {
       -webkit-backdrop-filter: none !important;
       backdrop-filter: none !important;
       }
-    .site-header, .apple-dock {
+    .apple-dock {
       background: #1F2A36 !important;
-    }
-    .site-header.theme-light {
-      background: #FBFAF7 !important;
     }
     /* إيقاف نبض الواتساب العائم */
     .sticky-mobile a {
@@ -4565,9 +4448,6 @@ section#surface-material .eyebrow, section#why-egypt .eyebrow { color: #7D6337 !
 
 /* === Phase 12b: WCAG AA Contrast Fixes (Light + Dark Mode) === */
 /* Header icon buttons: ensure high contrast on dark hero / scrolled light header */
-.site-header.theme-dark .icon-btn,
-.site-header:not(.theme-light):not(.scrolled) .icon-btn { color: #FFFFFF !important; }
-.site-header.theme-light .icon-btn { color: #1F2A36 !important; }
 
 /* Light mode: darken gold/outline button text & gold badges for >= 4.5:1 */
 html:not(.dark-mode) .btn-outline-dark,
@@ -5157,8 +5037,6 @@ html.dark-mode [class*="bg-nile-beige/"] { background-color: rgba(26, 31, 36, 0.
 html.dark-mode .eyebrow { color: #E8C88A !important; }
 html:not(.dark-mode) .eyebrow, html:not(.dark-mode) .bg-white .eyebrow, html:not(.dark-mode) .card .eyebrow { color: #7D6337 !important; }
 html:not(.dark-mode) [data-surface="dark"] .eyebrow, html:not(.dark-mode) .bg-nile-blue .eyebrow, html:not(.dark-mode) .bg-nile-blue-dark .eyebrow, html:not(.dark-mode) #price-anchor .eyebrow, html:not(.dark-mode) #top-tier .eyebrow, html:not(.dark-mode) .hero-content .eyebrow, html:not(.dark-mode) .eyebrow-light { color: #C9A96E !important; }
-html:not(.dark-mode) .site-header.theme-light .logo-concierge { color: #7D6337 !important; }
-html:not(.dark-mode) .site-header.theme-light .logo-tagline { color: #4F6070 !important; }
 html:not(.dark-mode) .td-muted { color: #4A5568 !important; }
 
 
@@ -5171,17 +5049,6 @@ html.dark-mode .card strong, html.dark-mode .bg-white strong, html.dark-mode det
 
 
 /* === P1-A11Y-3: final light/dark contrast pass === */
-html:not(.dark-mode) .site-header.surface-dark, html.dark-mode .site-header.surface-dark { background-color: rgba(31, 42, 54, 0.94) !important; color: #F6F3EE !important; }
-.site-header.surface-dark .logo-script { color: #FFFFFF !important; }
-.site-header.surface-dark .logo-concierge { color: #E8C88A !important; }
-.site-header.surface-dark .logo-tagline { color: #CBD5E1 !important; }
-.site-header.surface-dark .icon-btn, .site-header.surface-dark a:not(.btn) { color: #F6F3EE !important; }
-html:not(.dark-mode) .site-header.theme-light .logo-concierge { color: #7D6337 !important; }
-html.dark-mode .site-header.theme-light { background-color: rgba(20, 24, 29, 0.94) !important; color: #F6F3EE !important; }
-html.dark-mode .site-header.theme-light .logo-script { color: #FFFFFF !important; }
-html.dark-mode .site-header.theme-light .logo-concierge { color: #E8C88A !important; }
-html.dark-mode .site-header.theme-light .logo-tagline { color: #CBD5E1 !important; }
-html.dark-mode .site-header.theme-light .icon-btn { color: #F6F3EE !important; }
 html:not(.dark-mode) .bg-white .bg-nile-blue, html:not(.dark-mode) .bg-white .bg-nile-blue-dark, html:not(.dark-mode) .card .bg-nile-blue, html:not(.dark-mode) .card .bg-nile-blue-dark { color: #F6F3EE !important; }
 html:not(.dark-mode) .bg-white .bg-nile-blue p, html:not(.dark-mode) .bg-white .bg-nile-blue li, html:not(.dark-mode) .bg-white .bg-nile-blue span, html:not(.dark-mode) .bg-white .bg-nile-blue strong, html:not(.dark-mode) .bg-white .bg-nile-blue h1, html:not(.dark-mode) .bg-white .bg-nile-blue h2, html:not(.dark-mode) .bg-white .bg-nile-blue h3, html:not(.dark-mode) .bg-white .bg-nile-blue h4, html:not(.dark-mode) .bg-white .bg-nile-blue-dark p, html:not(.dark-mode) .bg-white .bg-nile-blue-dark li, html:not(.dark-mode) .bg-white .bg-nile-blue-dark span, html:not(.dark-mode) .bg-white .bg-nile-blue-dark strong, html:not(.dark-mode) .bg-white .bg-nile-blue-dark h1, html:not(.dark-mode) .bg-white .bg-nile-blue-dark h2, html:not(.dark-mode) .bg-white .bg-nile-blue-dark h3, html:not(.dark-mode) .bg-white .bg-nile-blue-dark h4, html:not(.dark-mode) .card .bg-nile-blue p, html:not(.dark-mode) .card .bg-nile-blue span, html:not(.dark-mode) .card .bg-nile-blue strong, html:not(.dark-mode) .card .bg-nile-blue-dark p, html:not(.dark-mode) .card .bg-nile-blue-dark span, html:not(.dark-mode) .card .bg-nile-blue-dark strong, html:not(.dark-mode) #savings .card p, html:not(.dark-mode) #savings .card span, html:not(.dark-mode) #savings .card strong, html:not(.dark-mode) #savings .card h1, html:not(.dark-mode) #savings .card h2, html:not(.dark-mode) #savings .card h3, html:not(.dark-mode) #savings .card h4, html:not(.dark-mode) #implant-passport .card p, html:not(.dark-mode) #implant-passport .card span, html:not(.dark-mode) #implant-passport .card strong, html:not(.dark-mode) #implant-passport .card h3, html:not(.dark-mode) #implant-passport .card h4 { color: #F6F3EE !important; }
 html:not(.dark-mode) .bg-white .bg-nile-blue .text-nile-gold-bright, html:not(.dark-mode) .bg-white .bg-nile-blue .text-nile-gold, html:not(.dark-mode) .bg-white .bg-nile-blue-dark .text-nile-gold-bright, html:not(.dark-mode) .bg-white .bg-nile-blue-dark .text-nile-gold { color: #F7E3B5 !important; }
@@ -5213,7 +5080,6 @@ html.dark-mode body .btn-gold, html.dark-mode body .btn-gold * { color: #1F2A36 
 
 
 /* === P1-A11Y-4: final cleanup === */
-html.dark-mode .site-header.theme-light { background-color: #14181D !important; }
 html.dark-mode #clinical-protocol .card, html.dark-mode #clinical-protocol .bg-white, html.dark-mode #clinical-protocol [class*="protocol-card"], html.dark-mode #verify-us .card, html.dark-mode #verify-us .bg-white { background: #14181D !important; background-image: none !important; color: #F6F3EE !important; }
 html.dark-mode #clinical-protocol p, html.dark-mode #clinical-protocol li, html.dark-mode #verify-us p, html.dark-mode #verify-us li, html.dark-mode #verify-us span.inline-block { color: #CBD5E1 !important; }
 html.dark-mode #clinical-protocol h3, html.dark-mode #clinical-protocol h4, html.dark-mode #verify-us h3, html.dark-mode #verify-us h4 { color: #F6F3EE !important; }
@@ -5228,10 +5094,6 @@ html:not(.dark-mode) #turkey-rescue .bg-white .text-nile-gold-bright, html:not(.
 
 
 /* === P1-A11Y-5: lock remaining contrast items === */
-html.dark-mode body header#header.site-header.theme-light, html.dark-mode body header#header.site-header { background: #14181D !important; background-color: #14181D !important; background-image: none !important; backdrop-filter: none !important; }
-html.dark-mode body header#header.site-header .logo-concierge { color: #E8C88A !important; }
-html.dark-mode body header#header.site-header .logo-tagline { color: #CBD5E1 !important; }
-html.dark-mode body header#header.site-header .icon-btn { color: #F6F3EE !important; }
 html.dark-mode body #verify-us .card, html.dark-mode body #verify-us .bg-white, html.dark-mode body #verify-us div[class*="bg-"] { background: #14181D !important; background-image: none !important; }
 html.dark-mode body #comparison span:not(.btn), html.dark-mode body #comparison .inline-block { color: #CBD5E1 !important; }
 html.dark-mode body #comparison td.td-center { color: #F68787 !important; }
@@ -5246,8 +5108,8 @@ html:not(.dark-mode) body #comparison td.td-center { color: #9B2C2C !important; 
 
 
 /* === P1-A11Y-6: micro-type & remaining contrast === */
-header#header .logo-tagline, footer .logo-sans { font-size: 12px !important; }
-header#header .btn-gold, #heroMainCta, .btn-outline, #price-anchor .btn-gold, #faq .btn-gold, footer .btn-gold, footer .btn-outline { font-size: 12px !important; }
+footer .logo-sans { font-size: 12px !important; }
+#heroMainCta, .btn-outline, #price-anchor .btn-gold, #faq .btn-gold, footer .btn-gold, footer .btn-outline { font-size: 12px !important; }
 .eyebrow.eyebrow-light, #faq p.eyebrow { font-size: 12px !important; }
 html.dark-mode #verify-us [class*="card"], html.dark-mode #verify-us [class*="bg-white"] { background-color: #14181D !important; color: #F6F3EE !important; }
 html.dark-mode #journey .btn-gold, html.dark-mode #curated-tours .btn-gold, html.dark-mode #packages .btn-gold { background-color: #E8C88A !important; color: #14181D !important; }
@@ -5278,8 +5140,6 @@ html.dark-mode #packages .toggle-text { color: #F6F3EE !important; }
 #travel-addons > span.limited-badge, #travel-addons > span.text-xs.px-3 { background-color: #5A4A2A !important; color: #FFFDF9 !important; border-color: #5A4A2A !important; }
 #travel-addons > span#staySavingsBadge { background-color: #047857 !important; color: #FFFFFF !important; }
 html.dark-mode #journey > button.btn.btn-gold { background-color: #E8C88A !important; color: #14181D !important; border-color: #E8C88A !important; }
-html[dir="rtl"] #header > span.logo-concierge, .is-ar #header > span.logo-concierge { color: #E8C88A !important; }
-html.dark-mode[dir="rtl"] #header > span.logo-tagline, html.dark-mode .is-ar #header > span.logo-tagline { color: #E8C88A !important; }
 
 
 /* ===== P0 CSS Block — affects AR + EN ===== */
@@ -5297,20 +5157,6 @@ main > section {
     font-size: clamp(1.4rem, 4vw, 2rem);
     line-height: 1;
     white-space: nowrap;
-  }
-  .logo-tagline { display: none; }
-  .logo-concierge { font-size: 0.62rem; }
-  .header-actions { gap: 0.35rem; }
-  .header-actions .icon-btn {
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    font-size: 0.65rem;
-  }
-  .header-cta {
-    font-size: 0.65rem;
-    padding: 0.55rem 0.75rem;
-    letter-spacing: 0;
   }
 }
 
@@ -5368,15 +5214,7 @@ main > section {
   background: linear-gradient(135deg, #C9A96E 0%, #E8C88A 100%);
 }
 
-/* P1-6: header logo-concierge (AR) */
-#header .logo-concierge {
-  color: #C9A96E;  /* lighter gold — 4.6:1 on dark header */
-}
 
-/* P1-7: header logo-tagline on dark mode */
-html.dark-mode #header .logo-tagline {
-  color: #E8C88A;
-}
 
 /* P1-10 & P1-11: minimum 12px font size */
 .text-\[9px\],

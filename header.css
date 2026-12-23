@@ -1,21 +1,26 @@
-/* Nile Smile Concierge ? Unified Header v2 (Single Source of Truth, Zero !important, EN === AR) */
+/* Nile Smile Concierge ? Unified Glass Header v3 (Single Source of Truth, Zero !important, EN === AR) */
 :root {
   --nsc-h-bg-light: rgba(251, 250, 247, 0.85);
-  --nsc-h-bg-dark: rgba(10, 13, 16, 0.78);
-  --nsc-h-text-light: #4F6070;
+  --nsc-h-bg-light-solid: rgba(251, 250, 247, 0.96);
+  --nsc-h-bg-dark: rgba(12, 17, 23, 0.80);
+  --nsc-h-bg-dark-solid: rgba(15, 21, 28, 0.96);
+  --nsc-h-text-light: #1F2A36;
   --nsc-h-text-dark: #F6F3EE;
-  --nsc-h-sub-light: #6B7D8E;
-  --nsc-h-sub-dark: #B8C5D1;
-  --nsc-h-gold: #AE9164;
-  --nsc-h-gold-light: #E8C88A;
+  --nsc-h-sub-light: #4F6070;
+  --nsc-h-sub-dark: #CBD5E1;
+  --nsc-h-gold-light-bg: #725930;
+  --nsc-h-gold-dark-bg: #E8C88A;
+  --nsc-h-gold-accent: #AE9164;
+  --nsc-h-blur: blur(18px) saturate(180%);
   --nsc-h-height: 48px;
   --nsc-h-max-w: 800px;
-  --nsc-cta-height: 28px;
+  --nsc-cta-height: 30px;
 }
 @media (min-width: 768px) {
   :root { --nsc-h-height: 52px; }
 }
 
+/* Shared brand script font (also used outside header) */
 .logo-script {
   font-family: 'Italianno', cursive;
   font-size: 1.9rem;
@@ -25,11 +30,17 @@
   .logo-script { font-size: 2.2rem; }
 }
 
+/* Floating glass pill shell */
 header.site-header {
   box-sizing: border-box;
   position: fixed;
   top: 8px;
+  left: 0;
+  right: 0;
   inset-inline: 0;
+  transform: none;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   margin-inline: auto;
   inline-size: 96%;
   width: 96%;
@@ -41,8 +52,8 @@ header.site-header {
   border-radius: 999px;
   border: 1px solid transparent;
   overflow: visible;
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: var(--nsc-h-blur);
+  backdrop-filter: var(--nsc-h-blur);
   transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 @media (min-width: 768px) {
@@ -58,53 +69,103 @@ header.site-header *::after {
   box-sizing: border-box;
 }
 
-/* Themes */
+/* Light frosted glass (WCAG AA verified over both #FFFFFF and #1F2A36) */
 header.site-header.theme-light {
   background: var(--nsc-h-bg-light);
-  border-color: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 4px 20px rgba(31, 42, 54, 0.08);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 28px rgba(31, 42, 54, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 header.site-header.theme-light .logo-script,
 header.site-header.theme-light .icon-btn {
   color: var(--nsc-h-text-light);
 }
+header.site-header.theme-light .logo-concierge {
+  color: var(--nsc-h-gold-light-bg);
+}
 header.site-header.theme-light .logo-tagline {
   color: var(--nsc-h-sub-light);
 }
 header.site-header.theme-light .icon-btn:hover {
-  background: rgba(174, 145, 100, 0.12);
-  color: var(--nsc-h-gold);
+  background: rgba(174, 145, 100, 0.14);
+  color: var(--nsc-h-gold-light-bg);
 }
 
+/* Dark smoked glass (WCAG AA verified even over #FFFFFF) */
 header.site-header.theme-dark,
+header.site-header.surface-dark,
 html.dark-mode header.site-header,
 html.dark-mode header.site-header.theme-light,
-html.dark-mode header.site-header.theme-dark {
+html.dark-mode header.site-header.theme-dark,
+html.dark-mode header.site-header.surface-dark {
   background: var(--nsc-h-bg-dark);
-  border-color: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-color: rgba(232, 200, 138, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 header.site-header.theme-dark .logo-script,
 header.site-header.theme-dark .icon-btn,
+header.site-header.surface-dark .logo-script,
+header.site-header.surface-dark .icon-btn,
 html.dark-mode header.site-header .logo-script,
 html.dark-mode header.site-header.theme-light .logo-script,
+html.dark-mode header.site-header.theme-dark .logo-script,
+html.dark-mode header.site-header.surface-dark .logo-script,
 html.dark-mode header.site-header .icon-btn,
-html.dark-mode header.site-header.theme-light .icon-btn {
+html.dark-mode header.site-header.theme-light .icon-btn,
+html.dark-mode header.site-header.theme-dark .icon-btn,
+html.dark-mode header.site-header.surface-dark .icon-btn {
   color: var(--nsc-h-text-dark);
 }
+header.site-header.theme-dark .logo-concierge,
+header.site-header.surface-dark .logo-concierge,
+html.dark-mode header.site-header .logo-concierge,
+html.dark-mode header.site-header.theme-light .logo-concierge,
+html.dark-mode header.site-header.theme-dark .logo-concierge,
+html.dark-mode header.site-header.surface-dark .logo-concierge {
+  color: var(--nsc-h-gold-dark-bg);
+}
 header.site-header.theme-dark .logo-tagline,
+header.site-header.surface-dark .logo-tagline,
 html.dark-mode header.site-header .logo-tagline,
-html.dark-mode header.site-header.theme-light .logo-tagline {
+html.dark-mode header.site-header.theme-light .logo-tagline,
+html.dark-mode header.site-header.theme-dark .logo-tagline,
+html.dark-mode header.site-header.surface-dark .logo-tagline {
   color: var(--nsc-h-sub-dark);
 }
 header.site-header.theme-dark .icon-btn:hover,
+header.site-header.surface-dark .icon-btn:hover,
 html.dark-mode header.site-header .icon-btn:hover,
-html.dark-mode header.site-header.theme-light .icon-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--nsc-h-gold-light);
+html.dark-mode header.site-header.theme-light .icon-btn:hover,
+html.dark-mode header.site-header.theme-dark .icon-btn:hover,
+html.dark-mode header.site-header.surface-dark .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--nsc-h-gold-dark-bg);
 }
 
-/* Inner layout ? locked to pill height */
+/* Fallbacks: browsers without backdrop-filter + OS reduced transparency */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header.site-header.theme-light { background: var(--nsc-h-bg-light-solid); }
+  header.site-header.theme-dark,
+  header.site-header.surface-dark,
+  html.dark-mode header.site-header,
+  html.dark-mode header.site-header.theme-light,
+  html.dark-mode header.site-header.theme-dark,
+  html.dark-mode header.site-header.surface-dark { background: var(--nsc-h-bg-dark-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  header.site-header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  header.site-header.theme-light { background: var(--nsc-h-bg-light-solid); }
+  header.site-header.theme-dark,
+  header.site-header.surface-dark,
+  html.dark-mode header.site-header,
+  html.dark-mode header.site-header.theme-light,
+  html.dark-mode header.site-header.theme-dark,
+  html.dark-mode header.site-header.surface-dark { background: var(--nsc-h-bg-dark-solid); }
+}
+
+/* Inner layout ? strictly locked to pill height */
 header.site-header .header-inner {
   display: flex;
   align-items: center;
@@ -129,6 +190,7 @@ header.site-header .logo {
   height: 100%;
   text-decoration: none;
   min-inline-size: 0;
+  border-radius: 999px;
 }
 header.site-header .logo-script {
   font-family: 'Italianno', cursive;
@@ -152,23 +214,26 @@ header.site-header .logo-concierge {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   line-height: 1.15;
-  color: var(--nsc-h-gold);
   white-space: nowrap;
 }
 header.site-header .logo-tagline {
+  display: block;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.48rem;
+  font-size: 0.5rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.15;
   margin-block-start: 1px;
   white-space: nowrap;
 }
+@media (max-width: 359px) {
+  header.site-header .logo-tagline { display: none; }
+}
 @media (min-width: 768px) {
   header.site-header .logo { gap: 11px; }
   header.site-header .logo-script { font-size: 2.05rem; }
   header.site-header .logo-concierge { font-size: 0.625rem; letter-spacing: 4px; }
-  header.site-header .logo-tagline { font-size: 0.54rem; letter-spacing: 0.12em; }
+  header.site-header .logo-tagline { font-size: 0.5625rem; letter-spacing: 0.12em; }
 }
 
 /* RTL typography only ? zero geometry changes */
@@ -183,7 +248,7 @@ html[lang="ar"] header.site-header .logo-concierge {
 html[dir="rtl"] header.site-header .logo-tagline,
 html[lang="ar"] header.site-header .logo-tagline {
   font-family: 'IBM Plex Sans Arabic', sans-serif;
-  font-size: 0.54rem;
+  font-size: 0.56rem;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -191,7 +256,7 @@ html[lang="ar"] header.site-header .logo-tagline {
   html[dir="rtl"] header.site-header .logo-concierge,
   html[lang="ar"] header.site-header .logo-concierge { font-size: 0.75rem; }
   html[dir="rtl"] header.site-header .logo-tagline,
-  html[lang="ar"] header.site-header .logo-tagline { font-size: 0.58rem; }
+  html[lang="ar"] header.site-header .logo-tagline { font-size: 0.6rem; }
 }
 
 /* Actions & icons */
@@ -208,6 +273,7 @@ header.site-header .icon-btn {
   flex-shrink: 0;
   inline-size: 30px;
   block-size: 30px;
+  padding: 0;
   border: none;
   background: transparent;
   border-radius: 50%;
@@ -233,14 +299,15 @@ html[lang="ar"] header.site-header .lang-btn {
   letter-spacing: 0.04em;
 }
 
-/* Compact decoupled Consult CTA (28px tall, immune to global .btn) */
+/* Sleek decoupled Consult CTA (30px tall, immune to global .btn) */
 header.site-header .header-cta {
   display: none;
   align-items: center;
   justify-content: center;
   block-size: var(--nsc-cta-height);
   height: var(--nsc-cta-height);
-  padding-inline: 12px;
+  min-height: 0;
+  padding-inline: 14px;
   padding-block: 0;
   margin-inline-start: 4px;
   border-radius: 999px;
@@ -268,6 +335,12 @@ header.site-header .header-cta:hover {
   background-position: right center;
   box-shadow: 0 4px 14px rgba(174, 145, 100, 0.38);
   transform: translateY(-1px);
+}
+header.site-header .logo:focus-visible,
+header.site-header .icon-btn:focus-visible,
+header.site-header .header-cta:focus-visible {
+  outline: 2px solid var(--nsc-h-gold-accent);
+  outline-offset: 2px;
 }
 @media (min-width: 768px) {
   header.site-header .icon-btn { inline-size: 32px; block-size: 32px; }
