@@ -552,14 +552,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             viewport units, touch-action, dead rules
      ═══════════════════════════════════════════════════════════ -->
 
-<link rel="stylesheet" href="/header.css?v=20261223-3">
-<link rel="stylesheet" href="/assets/site.css?v=20261223-2">
+<link rel="stylesheet" href="/header.css?v=20261223-4">
+<link rel="stylesheet" href="/assets/site.css?v=20261223-3">
 
 
 
 </head>
 
-<body>
+<body class="is-subpage">
   <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N68QQVKV"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -575,6 +575,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </a>
 
+    
+    <nav class="header-nav" aria-label="Primary navigation"><a href="/" class="header-nav-link">Home</a><a href="/packages/" class="header-nav-link">Packages</a><a href="/results/" class="header-nav-link">Results</a><a href="/science/" class="header-nav-link">Science</a><a href="/journey/" class="header-nav-link">Journey</a><a href="/faq/" class="header-nav-link" aria-current="page">FAQ</a></nav>
     <div class="header-actions">
   <!-- زر التحويل للنسخة العربية -->
 <a href="/ar/faq/" class="icon-btn lang-btn" aria-label="Switch to Arabic">
@@ -622,17 +624,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ═══════════════════ /HEADER ═══════════════════ -->
 
 
-<nav aria-label="Section navigation" class="border-b border-nile-gold/20 bg-nile-beige/60 py-3 px-4">
-    <div class="container flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-      <a href="/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">Home</a>
-      <a href="/packages/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">Packages</a>
-      <a href="/results/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">Results</a>
-      <a href="/science/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">Science</a>
-      <a href="/journey/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">Journey</a>
-      <a href="/faq/" class="text-xs sm:text-sm whitespace-nowrap transition font-bold text-nile-gold underline underline-offset-4">FAQ</a>
-    </div>
-  </nav>
+
 <main id="main">
+<section class="route-hero-banner"><div class="container"><p class="eyebrow eyebrow-light">Clear Answers</p><h1>Frequently Asked Questions</h1><p>Search or filter answers on clinical safety, implant brands, timelines, warranties, and payments.</p></div></section>
+
 <section id="faq" class="section bg-white reveal">
   <div class="container-narrow">
     <div class="text-center mb-12">
@@ -640,52 +635,57 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="text-nile-blue mb-4" style="font-size:clamp(1.75rem,4vw,2.5rem)">Your Questions, Answered</h2>
     </div>
 
-    <details>
+
+<div class="faq-toolbar">
+    <input type="search" id="faqSearch" class="faq-search-input" placeholder="Search FAQs (e.g., warranty, CBCT, sedation, payment)..." aria-label="Search FAQs (e.g., warranty, CBCT, sedation, payment)...">
+    <div class="faq-cat-pills"><button type="button" class="faq-cat-pill active" data-cat="all">All Topics</button><button type="button" class="faq-cat-pill" data-cat="safety">Safety & Implants</button><button type="button" class="faq-cat-pill" data-cat="pricing">Pricing & Payment</button><button type="button" class="faq-cat-pill" data-cat="travel">Travel & Recovery</button></div>
+  </div>
+    <details data-faq-cat="safety">
       <summary>Is Egypt safe for medical travel?<span class="acc-icon">+</span></summary>
       <div class="acc-body">Yes. Egypt is one of the world's top tourism destinations, welcoming over 15 million visitors annually and targeting continued growth. Our partner clinics are located in secure, upscale districts of Cairo. We provide private VIP transportation throughout your stay and a dedicated coordinator accompanies you to all clinic visits.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>Do I need a visa to enter Egypt?<span class="acc-icon">+</span></summary>
       <div class="acc-body">US, Canadian, UK, EU, Australian, and New Zealand passport holders can obtain a visa on arrival at Egyptian airports for $25 USD (valid 30 days). We provide full documentation to support your entry, including an invitation letter and treatment confirmation.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>Are your dentists licensed and certified?<span class="acc-icon">+</span></summary>
       <div class="acc-body">Yes. All treating dentists are licensed by the Egyptian Dental Syndicate and hold postgraduate qualifications from top institutions (Cairo, Alexandria, Ain Shams). Credentials are shared with you before booking.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>What happens if I have a problem after returning home?<span class="acc-icon">+</span></summary>
       <div class="acc-body">You receive a written aftercare protocol, scheduled telehealth follow-ups (1 week, 1 month, 3 months), and a documented 2-tier implant warranty. We coordinate with a licensed local dentist in your country when needed.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>Can I combine treatment with a family vacation?<span class="acc-icon">+</span></summary>
       <div class="acc-body">Absolutely. Many patients bring their families. While you are in treatment or recovery, your family can enjoy curated tours of the Pyramids, Nile cruises, Red Sea resorts, and the Egyptian Museum. We arrange family-friendly accommodation.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>Does my insurance cover treatment in Egypt?<span class="acc-icon">+</span></summary>
       <div class="acc-body">In most cases, US, Canadian, UK, and Australian dental insurance does not cover treatment abroad. Treat all pricing as self-pay unless you have written confirmation from your insurer. We provide itemized invoices for you to submit. <strong class="text-nile-blue">Note for Australian patients:</strong> some private health funds may reimburse a portion under "overseas dental" extras — check with your fund before traveling.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>What are the risks of dental implants?<span class="acc-icon">+</span></summary>
       <div class="acc-body">Implant success rates exceed 94.6% in systematic reviews. The most common complication is peri-implantitis (inflammation around the implant), affecting approximately 9.6% of implants. Our prevention protocol includes CBCT-guided planning, premium implant surfaces, and 6-month maintenance intervals. Full written disclosure of risks is provided before treatment.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>Can I pay in installments?<span class="acc-icon">+</span></summary>
       <div class="acc-body">We operate on a structured milestone payment system (Holding Deposit, Protected Retainer, Balance at Clinic). While we do not offer direct in-house financing, many of our North American patients utilize third-party medical loans to cover their care.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>What languages do you speak?<span class="acc-icon">+</span></summary>
       <div class="acc-body">Our entire concierge team, medical coordinators, and partner dentists are fully fluent in English and Arabic. Translation services for other languages (French, Spanish, German) can be arranged upon request prior to your arrival.</div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>What anesthesia options are available?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">We offer three levels of anesthesia, selected based on your procedure complexity and personal preference:</p>
@@ -696,7 +696,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>What implant systems and brands do you offer?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">We work with the world's leading implant systems. Here's a full comparison:</p>
@@ -718,7 +718,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>Who is a good candidate for dental implants?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">Good candidates for dental implants generally meet these criteria:</p>
@@ -735,7 +735,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>What medications will I need after surgery?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">Your dentist will prescribe a personalized medication plan. Typical protocols include:</p>
@@ -747,7 +747,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>What does the aftercare protocol include?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">You receive a complete written aftercare protocol before departure, covering:</p>
@@ -759,7 +759,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>Can I combine treatment with tourism in Egypt?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">Yes — but with medical guidance. We offer optional curated tours of Egypt's major destinations, scheduled around your recovery timeline and always coordinated with your treating dentist.</p>
@@ -769,7 +769,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>Where will I stay during treatment?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">Every package includes <strong>4★ accommodation</strong> in Sheikh Zayed, Zamalek, or New Cairo — 15–25 minutes from partner clinics, plus airport pickup and a bilingual coordinator.</p>
@@ -778,7 +778,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>What happens if I have an emergency while in Egypt?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">You have 24/7 access to our bilingual medical coordinator, who can reach your treating dentist within 15 minutes.</p>
@@ -790,7 +790,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>What is your cancellation and refund policy?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">We operate on a transparent, written refund policy:</p>
@@ -804,7 +804,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>How many visits will I need?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">It depends on the treatment:</p>
@@ -817,7 +817,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>What is the total time from first contact to final smile?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">A typical full journey looks like this:</p>
@@ -832,7 +832,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>Can I complete everything in one visit?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3"><strong>For crowns and veneers only: Yes.</strong> Zirconia Crowns — Premium can be completed in a single 7–8 day visit because there are no implants — just precision crowns on existing teeth.</p>
@@ -841,7 +841,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </details>
 
-    <details>
+    <details data-faq-cat="safety">
       <summary>What happens if I need a second visit?<span class="acc-icon">+</span></summary>
       <div class="acc-body">
         <p class="mb-3">If your treatment requires two visits, here is what happens:</p>
@@ -855,12 +855,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="text-xs italic text-nile-muted">Important: The second visit is <strong>not optional</strong> — it is required to place the final permanent prosthesis after healing. Final results cannot be achieved in a single visit for implant cases.</p>
       </div>
     </details>
-    <details>
+    <details data-faq-cat="safety">
   <summary>Can I speak to a past patient before booking?<span class="acc-icon">+</span></summary>
   <div class="acc-body">Yes — subject to patient availability and consent, we can connect you directly with a past patient (from your country or region when available) via WhatsApp video or Zoom. The call is private, patient-to-patient, with no coordinator present. They're never paid and can say whatever they want — including not recommending us. To join the waitlist for a patient call, message us on WhatsApp.</div>
 </details>
 
-<details>
+<details data-faq-cat="safety">
   <summary>Will I get my permanent teeth on the same day as surgery?<span class="acc-icon">+</span></summary>
   <div class="acc-body">
     <p class="mb-3"><strong class="text-nile-blue">No — and no ethical clinic anywhere in the world can promise that.</strong> "Same-day teeth" refers to a <em>temporary</em> fixed bridge delivered within 48–72 hours of surgery. This is legitimate and standard in immediate-loading protocols.</p>
@@ -869,7 +869,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </details>
 
-<details>
+<details data-faq-cat="safety">
   <summary>Will my bite change after surgery — and is that normal?<span class="acc-icon">+</span></summary>
   <div class="acc-body">
     <p class="mb-3"><strong class="text-nile-blue">Yes — and it's completely normal.</strong> During the 3–6 month healing phase, three things happen simultaneously: (1) swelling and inflammation subside, (2) jaw muscles adapt to the new prosthesis, and (3) the implant-bone interface stabilizes.</p>
@@ -879,7 +879,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </details>
 
-<details>
+<details data-faq-cat="safety">
   <summary>Are bone grafts and sinus lifts included in the package price?<span class="acc-icon">+</span></summary>
   <div class="acc-body">
     <p class="mb-3"><strong class="text-nile-blue">No — not automatically.</strong> Bone grafting and sinus lift are <strong>not</strong> included in the standard All-on-4 / All-on-6 package pricing — because they depend entirely on your CBCT findings, and no honest clinic can determine that before seeing your imaging.</p>
@@ -1634,7 +1634,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <template id="formSuccessTemplate">
-  <div style="background:rgba(174,145,100,.1);border:1px solid rgba(174,145,100,.4);padding:2rem;border-radius:4px;text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="color:#E8C88A;font-family:Playfair Display,serif;font-size:1.5rem;margin-bottom:.75rem">Thank You!</h3><p style="color:#F6F3EE;font-size:.95rem;line-height:1.7">A licensed dentist will review your X-rays and send a written clinical review within <strong style="color:#E8C88A">48 business hours of receiving them</strong>.</p><p style="color:#8FA1B2;font-size:.8rem;margin-top:1rem">WhatsApp opened for you — if not, message <a href="https://wa.me/201503308333" target="_blank" style="color:#C9A96E;text-decoration:underline">+20 150 330 8333</a>.</p></div>
+  <div style="background:rgba(174,145,100,.1);border:1px solid rgba(174,145,100,.4);padding:2rem;border-radius:16px;text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="color:#E8C88A;font-family:Playfair Display,serif;font-size:1.5rem;margin-bottom:.75rem">Thank You!</h3><p style="color:#F6F3EE;font-size:.95rem;line-height:1.7">A licensed dentist will review your X-rays and send a written clinical review within <strong style="color:#E8C88A">48 business hours of receiving them</strong>.</p><p style="color:#8FA1B2;font-size:.8rem;margin-top:1rem">WhatsApp opened for you — if not, message <a href="https://wa.me/201503308333" target="_blank" style="color:#C9A96E;text-decoration:underline">+20 150 330 8333</a>.</p></div>
 </template>
 <template id="exitSuccessTemplate">
   <div class="exit-popup-success">
@@ -1647,6 +1647,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </template>
 
-<script src="/assets/site.js?v=20261223-1" defer></script>
+<script src="/assets/site.js?v=20261223-3" defer></script>
 </body>
 </html>

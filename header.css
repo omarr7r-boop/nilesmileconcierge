@@ -347,3 +347,60 @@ header.site-header .header-cta:focus-visible {
   header.site-header .lang-btn { inline-size: auto; padding-inline: 8px; }
   header.site-header .header-cta { display: inline-flex; }
 }
+
+/* Desktop inline route navigation inside floating pill (>=1024px) */
+header.site-header .header-nav {
+  display: none;
+}
+@media (min-width: 1024px) {
+  :root { --nsc-h-max-w: 1120px; }
+  header.site-header .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    margin-inline: 0.5rem;
+  }
+  header.site-header .header-nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.34rem 0.68rem;
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--nsc-h-text-light);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  html[dir="rtl"] header.site-header .header-nav-link,
+  html[lang="ar"] header.site-header .header-nav-link {
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0;
+  }
+  header.site-header .header-nav-link:hover {
+    background: rgba(174, 145, 100, 0.14);
+    color: var(--nsc-h-gold-light-bg);
+  }
+  header.site-header .header-nav-link[aria-current="page"] {
+    background: rgba(174, 145, 100, 0.18);
+    color: var(--nsc-h-gold-light-bg);
+    font-weight: 700;
+  }
+  header.site-header.theme-dark .header-nav-link,
+  header.site-header.surface-dark .header-nav-link,
+  html.dark-mode header.site-header .header-nav-link {
+    color: var(--nsc-h-text-dark);
+  }
+  header.site-header.theme-dark .header-nav-link:hover,
+  header.site-header.surface-dark .header-nav-link:hover,
+  html.dark-mode header.site-header .header-nav-link:hover,
+  header.site-header.theme-dark .header-nav-link[aria-current="page"],
+  header.site-header.surface-dark .header-nav-link[aria-current="page"],
+  html.dark-mode header.site-header .header-nav-link[aria-current="page"] {
+    background: rgba(232, 200, 138, 0.16);
+    color: var(--nsc-h-gold-dark-bg);
+  }
+}
