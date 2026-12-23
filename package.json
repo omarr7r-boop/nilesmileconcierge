@@ -4,7 +4,7 @@
   "scripts": {
     "visual:baseline": "node scripts/visual-diff.js --save-baseline",
     "visual:check": "node scripts/visual-diff.js",
-    "lighthouse:ar": "node scripts/lighthouse-mobile.js ar",
+    "visual:dom": "node scripts/visual-diff.js --dom-only",
     "build:css": "node node_modules/tailwindcss/lib/cli.js -i ./src/input.css -o ./styles.css --minify"
   },
   "devDependencies": {
