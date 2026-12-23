@@ -3618,7 +3618,6 @@ html.dark-mode #results .text-nile-gold{color:#D8B77A}
 
   /* ═══ 7. الأزرار الأسطورية في الأقسام الثانوية → Outline صغير ═══ */
   #travel-addons .card a[href*="wa.me"],
-  #curated-tours .btn-gold,
   #results .btn-gold {
     background: transparent !important;
     border: 1px solid rgba(174,145,100,.4) !important;
@@ -3630,7 +3629,6 @@ html.dark-mode #results .text-nile-gold{color:#D8B77A}
     min-height: auto !important;
   }
   #travel-addons .card a[href*="wa.me"]:hover,
-  #curated-tours .btn-gold:hover,
   #results .btn-gold:hover {
     background: rgba(174,145,100,.1) !important;
     border-color: #AE9164 !important;
@@ -3774,7 +3772,6 @@ section.bg-white .text-nile-gold {
 #packages .card .btn-outline-dark,
 #travel-addons .card a[href*="wa.me"],
 #travel-addons .card a[href*="inline-flex"],
-#curated-tours .btn-gold,
 #results .btn-gold,
 #journey .btn-gold:not(#heroMainCta),
 #timeline .btn-gold,
@@ -3791,7 +3788,6 @@ section.bg-white .text-nile-gold {
   min-height: 40px !important;
 }
 #packages .card .btn-gold:hover,
-#curated-tours .btn-gold:hover,
 #results .btn-gold:hover {
   background: rgba(174,145,100,.08) !important;
   color: #4F6070 !important;
@@ -4435,30 +4431,60 @@ summary:focus-visible {
   }
 
 /* [en:founderAvatarFix] */
+#founder .founder-card {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 2.5rem 2rem !important;
+  border: 1px solid rgba(197, 160, 89, 0.38) !important;
+  border-radius: 14px !important;
+}
+#founder .founder-card > div:has(img[src*="dr-omar"]),
+#founder .founder-card > span:has(img[src*="dr-omar"]) {
+  position: relative !important;
+  width: 136px !important;
+  height: 136px !important;
+  min-width: 136px !important;
+  min-height: 136px !important;
+  max-width: 136px !important;
+  max-height: 136px !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  flex: 0 0 136px !important;
+  display: block !important;
+  margin: 0 auto 0.25rem !important;
+  padding: 0 !important;
+  background: #1B2430 !important;
+  border: 2px solid rgba(197, 160, 89, 0.78) !important;
+  box-shadow: 0 0 0 5px rgba(197, 160, 89, 0.14), 0 12px 28px rgba(0, 0, 0, 0.32) !important;
+}
 #founder .founder-card img,
-  #founder img[src*="dr-omar"] {
-    width: 175px !important;
-    height: auto !important;
-    min-width: 160px !important;
-    max-width: 190px !important;
-    aspect-ratio: 4 / 5 !important;
-    border-radius: 16px !important;
-    object-fit: cover !important;
-    object-position: top center !important;
-    display: block !important;
-  }
+#founder img[src*="dr-omar"] {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  object-position: 50% 18% !important;
+  display: block !important;
+}
+@media (max-width: 639px) {
   #founder .founder-card > div:has(img[src*="dr-omar"]),
   #founder .founder-card > span:has(img[src*="dr-omar"]) {
-    width: 175px !important;
-    height: auto !important;
-    min-width: 160px !important;
-    max-width: 190px !important;
-    aspect-ratio: 4 / 5 !important;
-    border-radius: 16px !important;
-    overflow: hidden !important;
-    display: block !important;
+    width: 116px !important;
+    height: 116px !important;
+    min-width: 116px !important;
+    min-height: 116px !important;
+    max-width: 116px !important;
+    max-height: 116px !important;
+    flex: 0 0 116px !important;
   }
-
+}
 /* [ar:PremiumGulfTypography] */
 /* ═══ RTL TYPOGRAPHY & ARABIC ADAPTATIONS ═══ */
   html[dir="rtl"], html[lang="ar"], html[dir="rtl"] body {
@@ -4597,9 +4623,51 @@ body { padding-bottom: 90px !important; }
   }
 
   /* ═══ 9. منع أي عنصر من تجاوز عرض الشاشة ═══ */
-  #main, section, footer, .container, .container-narrow {
+  #main, section, footer, .container:not(.founder-grid), .container-narrow {
     max-width: 100% !important;
     overflow-x: clip !important;
+  }
+  /* Fix #founder desktop centering & card polish (beats legacy !important) */
+  #founder .founder-grid {
+    max-width: 1040px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-inline: clamp(1.25rem, 4vw, 2rem) !important;
+    display: grid !important;
+    grid-template-columns: 330px minmax(0, 1fr) !important;
+    gap: clamp(2.5rem, 5vw, 4.5rem) !important;
+    align-items: center !important;
+    overflow: visible !important;
+  }
+  #founder .founder-identity {
+    width: 100% !important;
+    max-width: 330px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #founder .founder-identity > div[aria-hidden="true"],
+  #founder .founder-identity > .bg-nile-gold {
+    display: none !important;
+  }
+  #founder .founder-card {
+    background: linear-gradient(145deg, #2A3744 0%, #1B2430 100%) !important;
+    border: 1px solid rgba(197, 160, 89, 0.42) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 50px -16px rgba(15, 23, 34, 0.35), 0 4px 12px rgba(15, 23, 34, 0.12) !important;
+    margin: 0 !important;
+  }
+  @media (max-width: 899px) {
+    #founder .founder-grid {
+      grid-template-columns: 1fr !important;
+      gap: 2.25rem !important;
+    }
+    #founder .founder-identity {
+      max-width: 320px !important;
+    }
   }
   /* استثناء المناطق التي تحتاج سحب أفقي */
   .world-map-wrap,
@@ -4656,7 +4724,6 @@ body { padding-bottom: 90px !important; }
   html.dark-mode #packages .card .btn-outline-dark,
   html.dark-mode #travel-addons .card a[href*="wa.me"],
   html.dark-mode #travel-addons .card a[href*="inline-flex"],
-  html.dark-mode #curated-tours .btn-gold,
   html.dark-mode #results .btn-gold,
   html.dark-mode #journey .btn-gold:not(#heroMainCta),
   html.dark-mode #timeline .btn-gold,
@@ -4670,7 +4737,6 @@ body { padding-bottom: 90px !important; }
   html.dark-mode #packages .card .btn-outline-dark:hover,
   html.dark-mode #travel-addons .card a[href*="wa.me"]:hover,
   html.dark-mode #travel-addons .card a[href*="inline-flex"]:hover,
-  html.dark-mode #curated-tours .btn-gold:hover,
   html.dark-mode #results .btn-gold:hover,
   html.dark-mode #journey .btn-gold:not(#heroMainCta):hover,
   html.dark-mode #timeline .btn-gold:hover,
@@ -5324,3 +5390,176 @@ html.dark-mode input:focus, html.dark-mode select:focus, html.dark-mode textarea
   direction: ltr;
 }
 .pay-badge svg { height: 28px; display: block; }
+
+/* ══════════════════════════════════════════════════════════════════
+   ROUND-2 VISUAL AUDIT FIXES  (fix/visual-audit-round2)
+   Appended layer — EN + AR. styles.css is NOT touched.
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── ITEM 1: Dark footer .legal-strip — kill legacy white <summary> (all 12 routes) ── */
+.legal-strip { max-width: 100%; }
+.legal-strip details { background: transparent !important; border: 0 !important; }
+.legal-strip summary {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0.35rem 0 !important;
+  color: #E8C88A !important;
+  text-align: start;
+}
+.legal-strip summary:hover { color: #F0D9A0 !important; }
+
+/* ── ITEM 2: Footer bottom bar — centered, clear of floating chat button ── */
+footer > .container > div:last-child {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center;
+  gap: 0.35rem !important;
+  padding-inline: 3.5rem;
+}
+
+/* ── ITEM 3: Footer legal links + payment badges — centered / balanced ── */
+footer > .container > div:has(.pay-badges) {
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center;
+  gap: 1rem !important;
+  padding-inline: 3.5rem;
+}
+footer > .container > div:has(.pay-badges) > div:first-child {
+  justify-content: center !important;
+  gap: 1.5rem !important;
+}
+footer .pay-badges { justify-content: center !important; }
+
+/* ── ITEM 4: AR footer columns align to start (RTL) + LTR contact isolation ── */
+html[dir="rtl"] footer > .container > div.grid { text-align: start; }
+html[dir="rtl"] footer > .container > div.grid > div { text-align: start; }
+@media (max-width: 639px) {
+  html[dir="rtl"] footer > .container > div.grid > div { text-align: center; }
+}
+footer a[href^="tel:"],
+footer a[href^="mailto:"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* ── ITEM 5: #founder — locked grid (no drift) + refined portrait frame ── */
+#founder .founder-grid {
+  display: grid;
+  max-width: 1000px;
+  margin-inline: auto;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  grid-template-columns: minmax(0, 310px) minmax(0, 1.35fr);
+}
+@media (max-width: 899px) {
+  #founder .founder-grid { grid-template-columns: 1fr; }
+}
+/* portrait wrapper — remove white box / padding, add subtle gold hairline */
+#founder .founder-card > div:has(img[src*="dr-omar"]),
+#founder .founder-card > span:has(img[src*="dr-omar"]) {
+  background: transparent !important;
+  padding: 0 !important;
+  border: 1px solid rgba(197, 160, 89, 0.45) !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28) !important;
+}
+#founder .founder-card { border-color: rgba(197, 160, 89, 0.35) !important; }
+/* replace harsh solid gold offset block with a thin border + soft shadow */
+#founder .founder-identity > .bg-nile-gold {
+  background: transparent !important;
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.30);
+}
+/* AR founder card subtitle / pill readability */
+html[dir="rtl"] #founder .founder-card .text-nile-gold { color: #E8C88A !important; }
+html[dir="rtl"] #founder .founder-card .text-gray-300 { color: #DCE3EC !important; }
+html[dir="rtl"] #founder .founder-card .founder-signature,
+html[dir="rtl"] #founder .founder-card .founder-signature span { color: #E8C88A !important; }
+
+/* ── ITEM 6: #comfort outline button + eyebrow (light background) ── */
+#comfort .eyebrow {
+  color: #7A5E30 !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+}
+#comfort .btn-outline-dark {
+  color: #1F2A36 !important;
+  border: 1.5px solid rgba(31, 42, 54, 0.35) !important;
+  background: #FFFFFF !important;
+}
+#comfort .btn-outline-dark span { color: #1F2A36 !important; }
+#comfort .btn-outline-dark:hover {
+  background: #1F2A36 !important;
+  border-color: #1F2A36 !important;
+  color: #FFFFFF !important;
+}
+#comfort .btn-outline-dark:hover span { color: #FFFFFF !important; }
+html.dark-mode #comfort .btn-outline-dark {
+  color: #E8C88A !important;
+  border-color: rgba(232, 200, 138, 0.55) !important;
+  background: transparent !important;
+}
+html.dark-mode #comfort .btn-outline-dark span { color: #E8C88A !important; }
+html.dark-mode #comfort .eyebrow { color: #C9A96E !important; }
+
+/* ── ITEM 7: #curated-tours accordion + full-vibrancy WA button + caption ── */
+#curated-tours .section-expander > summary {
+  max-width: 720px;
+  margin-inline: auto;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  color: #1F2A36 !important;
+  border: 1px solid rgba(174, 145, 100, 0.45) !important;
+  border-radius: 12px !important;
+}
+#curated-tours .section-expander > summary:hover { color: #1F2A36 !important; }
+#curated-tours .btn-gold {
+  opacity: 1 !important;
+  background: linear-gradient(135deg, #AE9164 0%, #E8C88A 40%, #C9A96E 60%, #AE9164 100%) !important;
+  background-size: 220% auto !important;
+  color: #1F2A36 !important;
+  border: 1px solid rgba(174, 145, 100, 0.5) !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  letter-spacing: 0.12em !important;
+  min-height: 50px !important;
+  padding-inline: 2rem !important;
+  box-shadow: 0 10px 26px rgba(174, 145, 100, 0.30) !important;
+}
+#curated-tours .btn-gold:hover {
+  background-position: right center !important;
+  color: #1F2A36 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 32px rgba(174, 145, 100, 0.45) !important;
+}
+#curated-tours .btn-gold + p { margin-top: 0.9rem !important; }
+
+/* ── ITEM 8: 6th conversion card (explore-hub 3x2 grid) ── */
+.card-conversion {
+  background: #1F2A36 !important;
+  border: 1px solid rgba(197, 160, 89, 0.45) !important;
+  color: #E2E8F0 !important;
+}
+.card-conversion .eyebrow { color: #E8C88A !important; }
+.card-conversion h3 { color: #F6F3EE !important; }
+.card-conversion p { color: #CBD5E1 !important; }
+.card-conversion:hover { box-shadow: 0 14px 34px rgba(31, 42, 54, 0.28) !important; }
+
+/* ── ITEM 9: #location — eyebrow pill, dark-card contrast, map box ── */
+#location .eyebrow {
+  display: inline-block;
+  color: #7A5E30 !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  background: rgba(174, 145, 100, 0.10);
+  border: 1px solid rgba(174, 145, 100, 0.45);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+}
+#location .bg-nile-blue .text-gray-300 { color: #E2E8F0 !important; }
+#location iframe { display: block; width: 100%; min-height: 400px; }
+html.dark-mode #location .eyebrow { color: #E8C88A !important; background: rgba(232, 200, 138, 0.10); }
