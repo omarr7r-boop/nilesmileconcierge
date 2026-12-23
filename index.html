@@ -10604,8 +10604,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 let start = null;
                 const keyframes = [{t:0,v:50},{t:500,v:20},{t:1100,v:80},{t:1700,v:50}];
                 function stepAnim(ts) {
+                  if (dragging) return;
                   if (!start) start = ts;
                   const elapsed = ts - start;
+                  if (elapsed >= keyframes[keyframes.length - 1].t) {
+                    setPercent(keyframes[keyframes.length - 1].v);
+                    return;
+                  }
                   let fromKf = keyframes[0], toKf = keyframes[1];
                   for (let i = 0; i < keyframes.length - 1; i++) {
                     if (elapsed >= keyframes[i].t && elapsed <= keyframes[i+1].t) {

@@ -10490,7 +10490,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- ═══════════════════ BEFORE/AFTER SLIDER ═══════════════════ -->
 <style id="baSliderStyles">
 .ba-slider-wrap{position:relative;margin:0}
-.ba-slider{position:relative;overflow:hidden;border-radius:4px;cursor:ew-resize;user-select:none;-webkit-user-select:none;aspect-ratio:1/1;background:#1F2A36;touch-action:pan-y}
+.ba-slider{direction:ltr;position:relative;overflow:hidden;border-radius:4px;cursor:ew-resize;user-select:none;-webkit-user-select:none;aspect-ratio:1/1;background:#1F2A36;touch-action:pan-y}
 .ba-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .ba-before-layer{position:absolute;inset:0;width:50%;overflow:hidden;border-right:2px solid rgba(232,200,138,.9);will-change:width}
 .ba-before-layer img{width:100vw;max-width:none}
@@ -10501,7 +10501,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 @keyframes baPulse{0%,100%{transform:scale(1);box-shadow:0 8px 24px rgba(174,145,100,.6),0 0 0 3px rgba(255,255,255,.25)}50%{transform:scale(1.08);box-shadow:0 12px 32px rgba(174,145,100,.8),0 0 0 6px rgba(255,255,255,.15)}}
 .ba-label{position:absolute;top:1rem;font-family:'Montserrat',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.4rem .9rem;border-radius:2px;z-index:4;pointer-events:none}
 .ba-label-before{left:1rem;background:#7D6337;color:#fff}
-.ba-label-after{right:1rem;background:#2F855A;color:#fff}
+.ba-label-after{right:1rem;background:#2F855A;color:#fff}[dir="rtl"] .ba-label{letter-spacing:0;text-transform:none;font-family:inherit}
 @media(max-width:640px){.ba-handle-circle{width:38px;height:38px}.ba-label{font-size:.55rem;padding:.3rem .7rem;top:.75rem}}
 </style>
 
@@ -10544,8 +10544,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </svg>
               </div>
             </div>
-            <span class="ba-label ba-label-before">Before</span>
-            <span class="ba-label ba-label-after">After</span>
+            <span class="ba-label ba-label-before">???</span>
+            <span class="ba-label ba-label-after">???</span>
           </div>
         </div>
       `;
@@ -10603,8 +10603,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 let start = null;
                 const keyframes = [{t:0,v:50},{t:500,v:20},{t:1100,v:80},{t:1700,v:50}];
                 function stepAnim(ts) {
+                  if (dragging) return;
                   if (!start) start = ts;
                   const elapsed = ts - start;
+                  if (elapsed >= keyframes[keyframes.length - 1].t) {
+                    setPercent(keyframes[keyframes.length - 1].v);
+                    return;
+                  }
                   let fromKf = keyframes[0], toKf = keyframes[1];
                   for (let i = 0; i < keyframes.length - 1; i++) {
                     if (elapsed >= keyframes[i].t && elapsed <= keyframes[i+1].t) {
