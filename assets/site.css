@@ -2405,7 +2405,7 @@ body { padding-bottom: 90px !important; }
   color: #1F2A36 !important;
   border: none !important;
   box-shadow: 0 8px 24px rgba(174, 145, 100, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
-  flex: 1 !important; /* Takes up more space than secondary */
+  flex: 0 0 auto; /* Desktop fit-content; mobile stacked below 640px */
   position: relative !important;
   overflow: hidden !important;
 }
@@ -3937,8 +3937,8 @@ summary:focus-visible {
     width: 100% !important;
   }
   .hero-content .btn {
-    width: 100% !important;
-    margin-bottom: 0.5rem !important;
+    width: auto;
+    margin-bottom: 0;
   }
 
 /* [en:inline] */
@@ -4437,32 +4437,26 @@ summary:focus-visible {
 /* [en:founderAvatarFix] */
 #founder .founder-card img,
   #founder img[src*="dr-omar"] {
-    width: 120px !important;
-    height: 120px !important;
-    min-width: 120px !important;
-    min-height: 120px !important;
-    max-width: 120px !important;
-    max-height: 120px !important;
-    aspect-ratio: 1 / 1 !important;
-    border-radius: 9999px !important;
+    width: 175px !important;
+    height: auto !important;
+    min-width: 160px !important;
+    max-width: 190px !important;
+    aspect-ratio: 4 / 5 !important;
+    border-radius: 16px !important;
     object-fit: cover !important;
-    object-position: 50% 18% !important;
-    flex: 0 0 120px !important;
+    object-position: top center !important;
     display: block !important;
   }
   #founder .founder-card > div:has(img[src*="dr-omar"]),
   #founder .founder-card > span:has(img[src*="dr-omar"]) {
-    width: 124px !important;
-    height: 124px !important;
-    min-width: 124px !important;
-    min-height: 124px !important;
-    aspect-ratio: 1 / 1 !important;
-    border-radius: 9999px !important;
+    width: 175px !important;
+    height: auto !important;
+    min-width: 160px !important;
+    max-width: 190px !important;
+    aspect-ratio: 4 / 5 !important;
+    border-radius: 16px !important;
     overflow: hidden !important;
-    flex: 0 0 124px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    display: block !important;
   }
 
 /* [ar:PremiumGulfTypography] */
@@ -4773,13 +4767,20 @@ body { padding-bottom: 90px !important; }
 
   /* ═══ HERO SCRIM & NON-CRUSHING CTA GROUP ═══ */
   .hero-overlay {
-    background: linear-gradient(180deg, rgba(10, 13, 16, 0.74) 0%, rgba(15, 23, 34, 0.68) 55%, rgba(10, 13, 16, 0.88) 100%) !important;
+    background: linear-gradient(180deg, rgba(8, 11, 14, 0.80) 0%, rgba(12, 18, 26, 0.74) 55%, rgba(8, 11, 14, 0.92) 100%) !important;
+  }
+  .hero .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .hero h1 {
+    text-wrap: balance;
   }
 
   .hero-cta-group {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 1rem;
     justify-content: center;
     align-items: stretch;
     max-width: 44rem;
@@ -4795,11 +4796,16 @@ body { padding-bottom: 90px !important; }
       flex-direction: row;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
+      gap: 1rem; max-width: none;
     }
     .hero-cta-group .btn {
-      width: auto;
+      width: fit-content;
+      min-width: 220px;
+      padding-inline: 1.75rem;
       flex: 0 0 auto;
       white-space: nowrap;
+      text-align: center;
     }
   }
 
@@ -5164,3 +5170,157 @@ body { padding-bottom: 90px !important; }
   .pharaonic-flip-inner { transition: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   DAY 1–2 LUXURY POLISH — 2026
+   Items 4 (footer), 6 (privacy/arrows), 8 (type), 10 (founder/borders),
+   11 (dark inputs), 12 (legal strip + payment badges)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── ITEM 8: Typography — IBM Plex Sans / IBM Plex Sans Arabic ── */
+:root {
+  --nsc-font-sans: 'IBM Plex Sans', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nsc-font-arabic: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, sans-serif;
+}
+body { font-family: var(--nsc-font-sans); font-variant-numeric: tabular-nums; }
+html[dir="rtl"] body, html[lang="ar"] body { font-family: var(--nsc-font-arabic); }
+p, li, td, th { font-weight: 400; }
+.price, .price-value, .price-row, [data-price], .table-wrap td, .table-wrap th,
+.calculator, .calc-value, .savings-value, .tier-price, .stat-value {
+  font-variant-numeric: tabular-nums;
+}
+h1 { text-wrap: balance; }
+h1, h2 { font-weight: 600; }
+h3, h4 { font-weight: 600; }
+
+/* ── ITEM 4: Canonical footer grid & generous vertical rhythm (all 12 routes) ── */
+footer { padding-block: clamp(3.5rem, 6vw, 5.5rem) clamp(2.5rem, 4vw, 3.5rem) !important; }
+footer > .container > div:first-child { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+footer > .container > div.grid,
+footer .footer-grid {
+  max-width: 1200px;
+  margin-inline: auto;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+@media (max-width: 1023px) {
+  footer > .container > div.grid,
+  footer .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 639px) {
+  footer > .container > div.grid,
+  footer .footer-grid { grid-template-columns: 1fr; }
+}
+/* LTR isolation for phone & email inside RTL pages */
+footer a[href^="tel:"],
+footer a[href^="mailto:"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+.footer-contact { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+/* ── ITEM 6: Privacy note centering + wizard field/arrow scaffolding ── */
+.consult-privacy { margin-inline: auto; text-align: center; max-width: 560px; }
+.consult-privacy p { margin-inline: auto; }
+#leadForm .field-label {
+  display: block;
+  text-align: start;
+  margin: 0 0 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E8C88A;
+}
+#leadForm .phone-row { display: flex; gap: 0.5rem; }
+#leadForm .phone-row .country-code { flex: 0 0 8.5rem; }
+#leadForm .phone-row input { flex: 1 1 auto; min-width: 0; }
+#leadForm .form-arrows { display: flex; gap: 0.5rem; }
+#leadForm .field-error { color: #FCA5A5; font-size: 0.72rem; line-height: 1.4; margin: 0.3rem 0 0.6rem; text-align: start; }
+#leadForm [aria-invalid="true"] { border-color: #EF4444 !important; }
+
+/* ── ITEM 10: Founder layout (RTL-safe) + logical borders ── */
+.founder-grid {
+  display: grid;
+  max-width: 1080px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+@media (max-width: 899px) { .founder-grid { grid-template-columns: 1fr; } }
+#founder .border-l-2, #consult .border-l-2,
+#founder .border-l-4, #consult .border-l-4,
+#founder .pl-3, #consult .pl-3 {
+  border-left-width: 0 !important;
+  padding-left: 0 !important;
+  border-inline-start-width: 2px;
+  border-inline-start-style: solid;
+  border-inline-start-color: rgba(174, 145, 100, 0.4);
+  padding-inline-start: 0.75rem;
+}
+html.dark-mode #founder .text-gray-300,
+html.dark-mode #founder .text-nile-muted { color: #CBD5E1 !important; }
+html.dark-mode #founder .text-gray-300 strong,
+html.dark-mode #founder .text-nile-muted strong { color: #E2E8F0 !important; }
+
+/* ── ITEM 11: Dark-section & Dark-Mode inputs/selects ── */
+#consult input, #consult select, #consult textarea,
+html.dark-mode input[type="text"], html.dark-mode input[type="email"],
+html.dark-mode input[type="tel"], html.dark-mode select, html.dark-mode textarea {
+  background: #151B22 !important;
+  color: #F1F5F9 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 12px !important;
+}
+#consult input::placeholder { color: #94A3B8 !important; }
+#consult input:focus, #consult select:focus, #consult textarea:focus,
+html.dark-mode input:focus, html.dark-mode select:focus, html.dark-mode textarea:focus {
+  outline: none !important;
+  border-color: #C5A059 !important;
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.35) !important;
+}
+#consult select option, html.dark-mode select option { background: #151B22; color: #F1F5F9; }
+
+/* ── ITEM 12: Compact legal strip + payment badge helpers ── */
+.legal-strip {
+  max-width: 1200px;
+  margin-inline: auto;
+  margin-bottom: 2.5rem;
+  padding: 1.15rem 1.4rem;
+  border-radius: 14px;
+  border: 1px solid rgba(174, 145, 100, 0.30);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: #94A3B8;
+}
+.legal-strip-summary { margin: 0 0 0.5rem; }
+.legal-strip details { border: none !important; border-radius: 0 !important; }
+.legal-strip summary {
+  cursor: pointer;
+  color: #E8C88A;
+  font-weight: 600;
+  font-size: 0.78rem;
+  list-style: none;
+}
+.legal-strip summary::-webkit-details-marker { display: none; }
+.legal-strip summary::after { content: ' ▾'; }
+.legal-strip details[open] summary::after { content: ' ▴'; }
+.legal-strip details[open] { margin-top: 0.6rem; }
+.legal-strip p { margin: 0.5rem 0 0; }
+
+.pay-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.pay-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  color: #CBD5E1;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  direction: ltr;
+}
+.pay-badge svg { height: 28px; display: block; }

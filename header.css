@@ -1,8 +1,8 @@
 /* Nile Smile Concierge ? Unified Glass Header v3 (Single Source of Truth, Zero !important, EN === AR) */
 :root {
-  --nsc-h-bg-light: rgba(251, 250, 247, 0.85);
+  --nsc-h-bg-light: rgba(250, 248, 244, 0.90);
   --nsc-h-bg-light-solid: rgba(251, 250, 247, 0.96);
-  --nsc-h-bg-dark: rgba(12, 17, 23, 0.80);
+  --nsc-h-bg-dark: rgba(11, 18, 27, 0.92);
   --nsc-h-bg-dark-solid: rgba(15, 21, 28, 0.96);
   --nsc-h-text-light: #1F2A36;
   --nsc-h-text-dark: #F6F3EE;
@@ -11,7 +11,7 @@
   --nsc-h-gold-light-bg: #725930;
   --nsc-h-gold-dark-bg: #E8C88A;
   --nsc-h-gold-accent: #AE9164;
-  --nsc-h-blur: blur(18px) saturate(180%);
+  --nsc-h-blur: blur(16px);
   --nsc-h-height: 48px;
   --nsc-h-max-w: 800px;
   --nsc-cta-height: 30px;

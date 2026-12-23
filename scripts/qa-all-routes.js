@@ -176,6 +176,88 @@ function startServer() {
     });
     if (!faqWorked) failures.push('FAQ search input missing or non-functional');
 
+    // 3. Item 12: compact legal <details> present & collapsed on ALL 12 routes
+    for (const route of ROUTES) {
+      await page.goto(`http://${HOST}:${PORT}${route}`, { waitUntil: 'domcontentloaded' });
+      const legal = await page.evaluate(() => {
+        const d = document.querySelector('.legal-strip details');
+        if (!d) return null;
+        const sum = d.querySelector('summary');
+        return { open: d.hasAttribute('open'), summary: sum ? sum.textContent.trim() : '' };
+      });
+      if (!legal) { failures.push(`${route}: compact legal strip <details> missing`); continue; }
+      if (legal.open) failures.push(`${route}: legal <details> should be collapsed by default`);
+      const expect = route.indexOf('/ar/') === 0 ? 'اقرأ' : 'Read Full Medical';
+      if (legal.summary.indexOf(expect) === -1) failures.push(`${route}: legal summary text unexpected ("${legal.summary}")`);
+    }
+
+    // 4. Item 5/6: strict Step validation blocking + RTL/LTR arrows (EN & AR home)
+    async function checkWizard(route, isAr) {
+      await page.goto(`http://${HOST}:${PORT}${route}`, { waitUntil: 'load' });
+      await page.evaluate(() => new Promise((r) => setTimeout(r, 150)));
+
+      // Fill Step 1 (country + treatment) and advance
+      await page.evaluate(() => {
+        const c = document.getElementById('formCountry');
+        const t = document.getElementById('formTreatment');
+        if (c && !c.value) c.selectedIndex = 1;
+        if (t) { const o = t.querySelector('option:not([value=""])'); if (o) t.value = o.value; }
+        if (c) c.dispatchEvent(new Event('change', { bubbles: true }));
+        if (t) t.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      await page.click('.form-step[data-step="1"] .form-next');
+      const onStep2 = await page.evaluate(() => {
+        const s = document.querySelector('.form-step[data-step="2"]');
+        return !!s && getComputedStyle(s).display !== 'none';
+      });
+      if (!onStep2) failures.push(`${route}: wizard did not advance to Step 2 with valid Step 1`);
+
+      // Empty Step 3 fields must NOT advance + first invalid flagged
+      await page.click('.form-step[data-step="2"] .form-next');
+      const blocked = await page.evaluate(() => {
+        const s = document.querySelector('.form-step[data-step="2"]');
+        const stillOn2 = !!s && getComputedStyle(s).display !== 'none';
+        const bad = document.querySelector('#leadForm [aria-invalid="true"]');
+        return { stillOn2: stillOn2, hasInvalid: !!bad, firstIsName: !!bad && bad.id === 'formName' };
+      });
+      if (!blocked.stillOn2) failures.push(`${route}: Step 3 validation did NOT block advancing with empty fields`);
+      if (!blocked.hasInvalid) failures.push(`${route}: Step 3 validation did not set aria-invalid="true"`);
+      if (!blocked.firstIsName) failures.push(`${route}: first invalid field should be #formName`);
+
+      // Arrows direction per dir
+      const arrows = await page.evaluate(() => {
+        const s = document.querySelector('.form-step[data-step="2"] .form-arrows');
+        return s ? s.textContent.replace(/\s+/g, ' ').trim() : '';
+      });
+      if (isAr) {
+        if (arrows.indexOf('رجوع') === -1 || arrows.indexOf('→') === -1) failures.push(`${route}: AR Back arrow should be "رجوع →" (got "${arrows}")`);
+        if (arrows.indexOf('←') === -1) failures.push(`${route}: AR Next arrow should include "←" (got "${arrows}")`);
+      } else {
+        if (arrows.indexOf('Back') === -1 || arrows.indexOf('←') === -1) failures.push(`${route}: EN Back arrow should be "← Back" (got "${arrows}")`);
+        if (arrows.indexOf('→') === -1) failures.push(`${route}: EN Next arrow should include "→" (got "${arrows}")`);
+      }
+    }
+    await checkWizard('/', false);
+    await checkWizard('/ar/', true);
+
+    // 5. Item 9: desktop hero CTA must be fit-content (not stretched full-width)
+    await page.setViewport({ width: 1440, height: 900, isMobile: false, hasTouch: false });
+    for (const route of ['/', '/ar/']) {
+      await page.goto(`http://${HOST}:${PORT}${route}`, { waitUntil: 'load' });
+      await page.evaluate(() => new Promise((r) => setTimeout(r, 150)));
+      const cta = await page.evaluate(() => {
+        const g = document.querySelector('.hero-cta-group');
+        if (!g) return null;
+        const btn = g.querySelector('.btn');
+        if (!btn) return null;
+        const gw = g.getBoundingClientRect().width;
+        const bw = btn.getBoundingClientRect().width;
+        return { gw: Math.round(gw), bw: Math.round(bw), full: bw >= gw - 4 };
+      });
+      if (!cta) failures.push(`${route}: .hero-cta-group / .btn missing`);
+      else if (cta.full) failures.push(`${route}: desktop hero CTA is full-width (${cta.bw}/${cta.gw}) — expected fit-content`);
+    }
+
     // Output report
     console.log('=== MULTI-ROUTE QA SUMMARY ===');
     summary.forEach((s) => console.log(`${s.route.padEnd(16)} | DOM=${s.domCount}`));
