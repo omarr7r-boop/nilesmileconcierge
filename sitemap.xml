@@ -14,27 +14,63 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/"/>
   </url>
   <url>
-    <loc>https://nilesmileconcierge.com/ar/faq.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/faq.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ar/faq.html"/>
+    <loc>https://nilesmileconcierge.com/packages/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/packages/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/packages/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/packages/"/>
   </url>
   <url>
-    <loc>https://nilesmileconcierge.com/ar/comfort.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/comfort.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ar/comfort.html"/>
+    <loc>https://nilesmileconcierge.com/ar/packages/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/packages/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/packages/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/packages/"/>
   </url>
   <url>
-    <loc>https://nilesmileconcierge.com/ar/science.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/science.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ar/science.html"/>
+    <loc>https://nilesmileconcierge.com/results/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/results/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/results/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/results/"/>
   </url>
   <url>
-    <loc>https://nilesmileconcierge.com/ar/destination.html</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/destination.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ar/destination.html"/>
+    <loc>https://nilesmileconcierge.com/ar/results/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/results/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/results/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/results/"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/science/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/science/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/science/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/science/"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ar/science/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/science/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/science/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/science/"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/journey/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/journey/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/journey/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/journey/"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ar/journey/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/journey/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/journey/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/journey/"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/faq/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/faq/"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ar/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/faq/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/faq/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/faq/"/>
   </url>
 </urlset>

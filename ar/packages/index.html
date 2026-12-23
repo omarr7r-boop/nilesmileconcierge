@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N68QQVKV');</script>
+<!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <style id="viewTransitionsStyles">
+/* ═══ VIEW TRANSITIONS — SMOOTH SPATIAL NAVIGATION ═══ */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(root) {
+  animation-name: fade-out;
+}
+::view-transition-new(root) {
+  animation-name: fade-in;
+}
+@keyframes fade-out {
+  to { opacity: 0; transform: scale(0.98); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: scale(1.02); }
+}
+/* ═══════════════════════════════════════════════════════════
+   إصلاحات طارئة لنسخة الموبايل العربية (RTL Fixes)
+   ═══════════════════════════════════════════════════════════ */
+
+/* 1. إيقاف الاهتزاز الأفقي وإظهار الخلفية الكحلية */
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    position: relative;
+}
+
+/* 2. إصلاح تقطع الحروف العربية ومنع التباعد بينها */
+[dir="rtl"] * {
+    letter-spacing: 0 !important; /* إجبار إلغاء المسافات بين الحروف */
+    word-spacing: normal !important;
+}
+[dir="rtl"] body {
+    font-family: 'IBM Plex Sans Arabic', 'Almarai', sans-serif !important;
+}
+
+/* 3. إصلاح لون الخط في الأقسام الداكنة (مثل قسم المؤسس) */
+section.bg-nile-blue-dark > .container p:not(.card p):not(.bg-white p),
+section.bg-nile-blue-dark > .container li:not(.card li):not(.bg-white li),
+section.bg-nile-blue > .container p:not(.card p):not(.bg-white p),
+section.bg-nile-blue > .container li:not(.card li):not(.bg-white li) {
+    color: #D1D5DB;
+}
+section.bg-nile-blue-dark h2,
+section.bg-nile-blue-dark h3 {
+    color: #E8C88A;
+}
+
+/* 4. إصلاح أيقونة الواتساب العائمة في الموبايل (لتكون على اليسار في العربي) */
+@media(max-width: 767px) {
+    .float-wa {
+        right: auto !important;
+        left: 1.25rem !important;
+    }
+}
+  </style>
+
+<!-- ═══════════════════ SEO ═══════════════════ -->
+<title>الباقات والأسعار وحاسبة التوفير | نايل سمايل كونسيرج</title>
+<meta name="description" content="قارن باقات زراعة الأسنان والفك الكامل All-on-4 وتيجان الزيركون في القاهرة واحسب توفيرك مقارنة بأسعار الخليج وتركيا.">
+<meta name="keywords" content="زراعة اسنان في مصر, زراعة الاسنان للسعوديين, All-on-4 مصر, اسعار زراعة الاسنان في مصر, كونسيرج اسنان القاهرة, زراعة اسنان الرياض, زراعة اسنان دبي">
+<meta name="author" content="Nile Smile Concierge">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://nilesmileconcierge.com/ar/packages/">
+<link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ar/packages/">
+<link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/packages/">
+<link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/packages/">
+
+<!-- Open Graph -->
+<meta property="og:title" content="الباقات والأسعار وحاسبة التوفير | نايل سمايل كونسيرج">
+<meta property="og:description" content="قارن باقات زراعة الأسنان والفك الكامل All-on-4 وتيجان الزيركون في القاهرة واحسب توفيرك مقارنة بأسعار الخليج وتركيا.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:image" content="https://nilesmileconcierge.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="نايل سمايل كونسيرج — زراعة وتجميل الأسنان في القاهرة بزرعات شتراومان ونوبل">
+<meta property="og:url" content="https://nilesmileconcierge.com/ar/packages/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="نايل سمايل كونسيرج | زراعة الأسنان والفك الكامل All-on-4 في القاهرة — تبدأ من 2,250 ريال">
+<meta name="twitter:description" content="كونسيرج طبي معتمد لمرضى الخليج. زراعة الأسنان تبدأ من 2,250 ريال والفك الكامل من 16,800 ريال بزرعات Straumann و Nobel مع ضمان موثق مدى الحياة.">
+<meta name="twitter:image" content="https://nilesmileconcierge.com/og-image.jpg">
+
+<!-- Theme -->
+<meta name="theme-color" content="#4F6070">
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<!-- ═══════════════════ FAVICON ═══════════════════ -->
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Nile Smile">
+<link rel="manifest" href="/site.webmanifest">
+
+<!-- ═══════════════════ PERFORMANCE ═══════════════════ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- (لا يوجد CDN خارجي للصور — كل الصور من مجلد images/ المحلي) -->
+
+<!-- Tailwind build output — preload for fastest paint -->
+<link rel="preload" href="/styles.css?v=20261223-5" as="style">
+<link rel="stylesheet" href="/styles.css?v=20261223-5">
+
+<!-- Fonts: minimal weights + Arabic Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Italianno&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<!-- Hero image preload — First Contentful Paint faster -->
+<link rel="preload" as="image" href="/images/spencer-davis-ONVA6s03hg8-unsplash.webp">
+
+<!-- ═══════════════════ ANALYTICS ═══════════════════ -->
+<!-- Google Analytics 4 — Consent-gated -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+
+  // Only load after explicit consent
+  window.loadAnalytics = function(){
+    if (window.__analyticsLoaded) return;
+    window.__analyticsLoaded = true;
+
+    const ga = document.createElement('script');
+    ga.async = true;
+    ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-P1DMJ7E22B';
+    document.head.appendChild(ga);
+
+    gtag('js', new Date());
+    gtag('config', 'G-P1DMJ7E22B', { send_page_view: true });
+
+    // Meta Pixel — consent-gated
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2856593904741515');
+    fbq('track', 'PageView');
+    // To re-enable, add a dedicated opt-in toggle in the cookie banner.
+  };
+
+  // Load on return visit if already accepted
+  if (localStorage.getItem('cookiesAccepted') === 'true') {
+    window.loadAnalytics();
+  }
+</script>
+
+<!-- ═══════════════════ CRITICAL CSS ═══════════════════ -->
+
+
+
+
+
+
+<!-- ═══════════════════ SCHEMA.ORG ═══════════════════ -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"MedicalBusiness",
+  "@id":"https://nilesmileconcierge.com/#business",
+  "name":"نايل سمايل كونسيرج | Nile Smile Concierge",
+  "alternateName":"Nile Smile Dental Concierge",
+  "description":"خدمة كونسيرج فاخرة لطب وزراعة الأسنان في القاهرة مخصصة للمرضى من السعودية ودول الخليج العربي. باقات All-on-4 و All-on-6 بزرعات سويسرية Straumann وألمانية معتمدة، مع توفير يصل إلى 70% مقارنة بأسعار عيادات الرياض ودبي، وضمان ذهبي موثق مدى الحياة وجواز زراعة رسمي.",
+  "url":"https://nilesmileconcierge.com/ar/",
+  "logo":"https://nilesmileconcierge.com/logo.png",
+  "image":"https://nilesmileconcierge.com/og-image.jpg",
+  "telephone":"+201503308333",
+  "email":"contact@nilesmileconcierge.com",
+  "priceRange":"16,800 ريال - 75,000 ريال",
+  "currenciesAccepted":"SAR, AED, KWD, QAR, BHD, OMR, USD, EGP",
+  "paymentAccepted":"Cash, Credit Card, Bank Transfer, Mada, Apple Pay",
+  "areaServed":[
+    {"@type":"Country","name":"Saudi Arabia"},
+    {"@type":"Country","name":"United Arab Emirates"},
+    {"@type":"Country","name":"Kuwait"},
+    {"@type":"Country","name":"Qatar"},
+    {"@type":"Country","name":"Bahrain"},
+    {"@type":"Country","name":"Oman"}
+  ],
+  "availableService":[
+    {"@type":"MedicalProcedure","name":"زراعة الأسنان الفورية All-on-4"},
+    {"@type":"MedicalProcedure","name":"زراعة الأسنان All-on-6"},
+    {"@type":"MedicalProcedure","name":"الزرعات الوجنية Zygomatic Implants"},
+    {"@type":"MedicalProcedure","name":"الأطقم المثبتة بالزرعات Overdenture"},
+    {"@type":"MedicalProcedure","name":"زراعة السن الواحد"},
+    {"@type":"MedicalProcedure","name":"ترميم وتأهيل الفكين بالكامل"},
+    {"@type":"MedicalProcedure","name":"تيجان وجسور الزيركونيا الألمانية"},
+    {"@type":"MedicalProcedure","name":"تقويم الأسنان الشفاف"},
+    {"@type":"MedicalProcedure","name":"إنقاذ وتصحيح زراعة الأسنان الفاشلة"},
+    {"@type":"MedicalProcedure","name":"زراعة العظم ورفع الجيب الفكي"}
+  ],
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"المجمع الطبي بأركان بلازا، مدينة الشيخ زايد",
+    "addressLocality":"الجيزة",
+    "addressRegion":"محافظة الجيزة",
+    "postalCode":"12588",
+    "addressCountry":"EG"
+  },
+  "geo":{
+    "@type":"GeoCoordinates",
+    "latitude":"30.01998",
+    "longitude":"31.00504"
+  },
+  "openingHoursSpecification":[
+    {
+      "@type":"OpeningHoursSpecification",
+      "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens":"09:00",
+      "closes":"18:00"
+    }
+  ],
+  "contactPoint":[
+    {
+      "@type":"ContactPoint",
+      "telephone":"+201503308333",
+      "contactType":"خدمة عملاء ومرضى الخليج",
+      "availableLanguage":["Arabic","English"],
+      "areaServed":["SA","AE","KW","QA","BH","OM","EG"]
+    }
+  ],
+  "sameAs":[
+    "https://instagram.com/NileSmileConcierge",
+    "https://facebook.com/NileSmileConcierge",
+    "https://tiktok.com/@NileSmileConcierge",
+    "https://x.com/NileSmileC",
+    "https://youtube.com/@NileSmileConcierge"
+  ]
+}
+</script>
+
+<!-- ═══════════════════ FULL STYLES ═══════════════════ -->
+
+  
+
+
+<!-- Reveal fallback: لو JS فشل تماماً، اظهر كل حاجة -->
+<noscript>
+  
+</noscript>
+
+
+<!-- ═══════════ FINAL FIX — fallback لألوان العناوين ═══════════ -->
+
+
+<!-- ═══════════ END FINAL FIX ═══════════ -->
+<!-- ═══════════ MOBILE DECLUTTER ═══════════ -->
+
+<!-- ═══════════ END MOBILE DECLUTTER ═══════════ -->
+ <!-- ═══════════ GLOBAL MAP FIX — تنسيق أوضح للموبايل ═══════════ -->
+
+ 
+<!-- ═══════════════════ HIDE REDUNDANT + SCHEMA ADDITIONS — v2 ═══════════════════ -->
+
+
+<!-- ═══ Schema: BreadcrumbList ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "الرئيسية",
+      "item": "https://nilesmileconcierge.com/ar/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "باقات العلاج وزراعة الأسنان",
+      "item": "https://nilesmileconcierge.com/ar/#packages"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "زراعة الأسنان في مصر",
+      "item": "https://nilesmileconcierge.com/ar/#science"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "التقييم السريري المجاني",
+      "item": "https://nilesmileconcierge.com/ar/#consult"
+    }
+  ]
+}
+</script>
+
+<!-- ═══ Schema: AggregateRating — DISABLED until real reviews exist ═══
+     Uncomment & enable once 5+ verified patient reviews are published.
+     Until then, the schema below is intentionally omitted to avoid
+     Google Rich Results penalties for unverifiable ratings.
+-->
+<!--
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "@id": "https://nilesmileconcierge.com/#business",
+  "name": "Nile Smile Concierge",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": "5",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "author": { "@type": "Person", "name": "Founding Patient — Australia" },
+      "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+      "reviewBody": "Clinician-reviewed process from day one.",
+      "datePublished": "2026-01-15"
+    }
+  ]
+}
+</script>
+-->
+
+<!-- ═══ Schema: Service + Offer (للـPackages) ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Dental Tourism Concierge",
+  "provider": {
+    "@id": "https://nilesmileconcierge.com/#business"
+  },
+  "areaServed": [
+    {"@type": "Country", "name": "Saudi Arabia"},
+    {"@type": "Country", "name": "United Arab Emirates"},
+    {"@type": "Country", "name": "Kuwait"},
+    {"@type": "Country", "name": "Qatar"},
+    {"@type": "Country", "name": "Bahrain"},
+    {"@type": "Country", "name": "Oman"}
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "باقات زراعة وتجميل الأسنان لمرضى الخليج",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Single Implant — الأساسية",
+          "description": "زرعة Osstem كورية + تاج زيركونيا ألماني. الفئة الأساسية. سعر تفضيلي."
+        },
+        "price": "2250",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Overdenture — الأساسية",
+          "description": "2–4 زرعات Osstem + طقم مثبت فائق الثبات. الفئة الأساسية."
+        },
+        "price": "11200",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "All-on-4 — الأساسية",
+          "description": "4 زرعات Osstem + جسر أسنان ثابت. الفئة الأساسية. سعر تفضيلي."
+        },
+        "price": "16800",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "All-on-6 — الأساسية",
+          "description": "6 زرعات Osstem + جسر أسنان ثابت. الفئة الأساسية. سعر تفضيلي."
+        },
+        "price": "20800",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Zirconia Crowns — المتقدمة",
+          "description": "ابتسامة هوليوود للفك الواحد — 12–14 تاج زيركونيا ألماني مدمج فائق الجمالية."
+        },
+        "price": "18700",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Single Implant — المتقدمة السويسرية",
+          "description": "زرعة Straumann أو Nobel Biocare سويسرية + تاج زيركونيا مع ضمان مدى الحياة."
+        },
+        "price": "3370",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Overdenture — المتقدمة السويسرية",
+          "description": "2–4 زرعات Straumann/Nobel + طقم مثبت فاخر. ضمان مدى الحياة."
+        },
+        "price": "16800",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Full-Arch Restoration — المتقدمة",
+          "description": "ترميم الفك الواحد بالكامل — 4–6 زرعات Straumann/Nobel + 10–12 تاج زيركونيا."
+        },
+        "price": "24300",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "All-on-6 — المتقدمة السويسرية",
+          "description": "6 زرعات Straumann/Nobel + 12–14 تاج زيركونيا ألماني فاخر."
+        },
+        "price": "30000",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Full-Mouth Restoration — المتقدمة للفكين",
+          "description": "إعادة بناء كامل الفكين — 12 زرعة سويسرية/ألمانية مع خدمة كونسيرج متكاملة."
+        },
+        "price": "43000",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Implant Rescue — إنقاذ الزرعات",
+          "description": "بروتوكول علاجي متقدم لإصلاح وإنقاذ الزرعات الفاشلة وتصحيح زراعة تركيا."
+        },
+        "price": "30000",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Clear Aligners — التقويم الشفاف",
+          "description": "علاج تقويم الأسنان الشفاف المتكامل لكلا الفكين."
+        },
+        "price": "33400",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "All-on-4 — الملكية Signature",
+          "description": "4 زرعات Straumann Roxolid السويسرية + جسر زيركونيا فاخر + جناح فندقي 5★ + خدمة كونسيرج VIP."
+        },
+        "price": "31800",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "All-on-6 — الملكية Signature",
+          "description": "6 زرعات Straumann Roxolid السويسرية + جسر زيركونيا فاخر + إقامة 5★ + كونسيرج VIP خاص."
+        },
+        "price": "37500",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Zygomatic / Pterygoid — الزرعات الوجنية",
+          "description": "بروتوكول جراحي متقدم لحالات الذوبان الشديد في عظام الفك العلوي بدون تطعيم عظمي."
+        },
+        "price": "74600",
+        "priceCurrency": "SAR",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+}
+</script>
+<!-- ═══════════════════ END HIDE REDUNDANT + SCHEMA ═══════════════════ -->
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     FINAL MOBILE & ARABIC SAFETY FIX — v1.0
+     يُصلح: تصلب الأسنان العربية + اهتزاز أفقي على iOS + hover على اللمس
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     UNIVERSAL FIX — v1.0
+     Fixes: Header size, iOS zoom, font sizes, RTL issues,
+            viewport units, touch-action, dead rules
+     ═══════════════════════════════════════════════════════════ -->
+
+<link rel="stylesheet" href="/header.css?v=20261223-3">
+<link rel="stylesheet" href="/assets/site.css?v=20261223-2">
+
+
+
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N68QQVKV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="site-header theme-light" id="header">
+  <div class="header-inner">
+    <a href="/ar/" class="logo" aria-label="نايل سمايل كونسيرج">
+      <span class="logo-script">Nile Smile</span>
+      <div class="logo-text-group">
+        <span class="logo-concierge">كونسيرج</span>
+        <span class="logo-tagline">ابتسامة بمواصفات عالمية</span>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <!-- زر تغيير اللغة -->
+<a href="/packages/" class="icon-btn lang-btn" aria-label="Switch to English">
+  EN
+</a>
+
+      <button type="button" id="darkModeToggle" class="icon-btn" aria-label="تبديل الوضع الليلي">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <button type="button" id="searchTrigger" class="icon-btn" aria-label="بحث">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <a href="/ar/#consult" class="header-cta">استشارة مجانية</a>
+    </div>
+  </div>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Quick bar disabled — handled by fixesBundle CSS -->
+<!-- ═══════════════════ PROGRESS ═══════════════════ -->
+<div id="progress" aria-hidden="true"></div>
+
+<!-- ═══════════════════ SKIP LINK ═══════════════════ -->
+<a href="/ar/" class="skip-link">الانتقال إلى المحتوى الرئيسي</a>
+
+<!-- ═══════════════════ HEADER — MODERN 2026 ═══════════════════ -->
+
+
+
+
+
+<!-- ═══════════════════ /HEADER ═══════════════════ -->
+
+
+<nav aria-label="تصفح الأقسام" class="border-b border-nile-gold/20 bg-nile-beige/60 py-3 px-4">
+    <div class="container flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+      <a href="/ar/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">الرئيسية</a>
+      <a href="/ar/packages/" class="text-xs sm:text-sm whitespace-nowrap transition font-bold text-nile-gold underline underline-offset-4">الباقات والأسعار</a>
+      <a href="/ar/results/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">النتائج والقصص</a>
+      <a href="/ar/science/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">العلم والضمان</a>
+      <a href="/ar/journey/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">رحلة المريض</a>
+      <a href="/ar/faq/" class="text-xs sm:text-sm whitespace-nowrap transition text-nile-muted hover:text-nile-blue">الأسئلة الشائعة</a>
+    </div>
+  </nav>
+<main id="main">
+<section id="packages" class="section bg-nile-beige reveal">
+  <div class="container">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <p class="eyebrow mb-4">أسعار شفافة ومحددة — دون أي رسوم خفية</p>
+      <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.75rem)">باقات العلاج وزراعة الأسنان</h2>
+      <p class="text-nile-muted mb-4" style="font-size:1.05rem"><strong class="text-nile-blue">تسعير العلاج الطبي فقط.</strong> تتوفر خيارات الفنادق والتنقلات وخدمات الكونسيرج كإضافات اختيارية منفصلة — لتكون على دراية تامة بما تدفعه مقابل العلاج الطبي، وما تخصصه لراحتك وإقامتك.</p>
+      <div class="bg-nile-gold/10 border-2 border-nile-gold/40 p-5 max-w-3xl mx-auto mt-5 text-right">
+        <p class="text-sm text-nile-blue leading-relaxed font-semibold mb-3">
+          <strong>اختر المستوى المناسب لك — 3 خيارات للماركات، 3 مستويات للأسعار، و3 معايير للخدمة</strong>
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+          <div class="bg-white p-3 border-r-4 border-gray-400">
+            <p class="text-xs uppercase tracking-widest font-bold text-gray-600 mb-1">الباقة الاقتصادية الذكية (Smart Choice)</p>
+            <p class="text-sm font-semibold text-nile-blue">زرعات كورية معتمدة</p>
+            <p class="text-xs text-nile-muted mt-1"><span dir="ltr" class="inline-block">Osstem</span> / <span dir="ltr" class="inline-block">Dentium</span> — سعر اقتصادي مع الالتزام الكامل بالبروتوكول الطبي</p>
+          </div>
+          <div class="bg-white p-3 border-r-4 border-nile-gold">
+            <p class="text-xs uppercase tracking-widest font-bold text-nile-gold mb-1">الباقة المتميزة (Premium)</p>
+            <p class="text-sm font-semibold text-nile-blue">زرعات أوروبية</p>
+            <p class="text-xs text-nile-muted mt-1"><span dir="ltr" class="inline-block">Bego</span> / <span dir="ltr" class="inline-block">Camlog</span> / <span dir="ltr" class="inline-block">Anthogyr</span> — صناعة ألمانية وفرنسية معتمدة</p>
+          </div>
+          <div class="bg-white p-3 border-r-4 border-nile-blue">
+            <p class="text-xs uppercase tracking-widest font-bold text-nile-blue mb-1">باقة النخبة (VIP Signature)</p>
+            <p class="text-sm font-semibold text-nile-blue">زرعات سويسرية وأمريكية رائدة</p>
+            <p class="text-xs text-nile-muted mt-1"><span dir="ltr" class="inline-block">Straumann</span> / <span dir="ltr" class="inline-block">Nobel Biocare</span> / <span dir="ltr" class="inline-block">Zimmer</span> — القمة العالمية في زراعة الأسنان</p>
+          </div>
+        </div>
+        <p class="text-xs text-nile-muted leading-relaxed mb-3 pt-3 border-t border-nile-gold/30">
+          <strong class="text-nile-blue">ما الفرق بين هذه المستويات؟</strong> الفارق لا يقتصر على ماركة الزرعة فقط، بل يشمل <strong>أكثر من 15 معياراً علاجياً:</strong> نوع التصوير والأشعة (بانوراما مقابل CBCT ثلاثي الأبعاد ومسح رقمي)، الأدلة الجراحية، نوع التخدير (موضعي، مهدئ، أو وريدي IV)، مادة التيجان، التركيبات المؤقتة، شمولية ترقيع العظام، مدة الضمان، الواقي الليلي، وتبييض الأسنان وغيرها. يمكنك الاطلاع على جدول المقارنة الشامل أدناه.
+        </p>
+        <p class="text-xs text-nile-muted leading-relaxed mb-3">
+          <strong class="text-nile-blue">تنويه هام — يُرجى القراءة:</strong> جميع الأسعار المعروضة هي <strong>تقديرات استرشادية بالريال السعودي (SAR)</strong> للحالات النمطية (بحساب سعر الصرف الثابت 1 دولار = 3.75 ريال). يتم تحديد السعر النهائي بدقة بناءً على دراسة صور الأشعة المقطعية ثلاثية الأبعاد CBCT وكثافة عظمك وتاريخك الصحي، ويتم تأكيد السعر كتابياً بشكل نهائي قبل سفرك دون أي مليم إضافي خفي.
+        </p>
+        <p class="text-xs text-nile-muted leading-relaxed">
+          <strong class="text-nile-blue">أسعار الفنادق الموسمية:</strong> تختلف أسعار الفنادق حسب مواسم السفر. <strong>موسم الذروة (نوفمبر – مارس):</strong> زيادة 30–50%. <strong>الموسم المنخفض (مايو – سبتمبر):</strong> أسعار مخفضة. يتم تأكيد عروض أسعار الإقامة الفندقية بدقة بعد مراجعة حالتك واختيار مواعيدك.
+        </p>
+        <p class="text-xs text-nile-muted leading-relaxed mt-3 pt-3 border-t border-nile-gold/20">
+          <strong class="text-nile-blue">الإجراءات التكميلية (في حال دعت الحاجة الطبية):</strong> إجراءات مثل ترقيع العظام، ورفع الجيوب الأنفية (Sinus Lift)، والخلع الجراحي الإضافي <strong>غير مشمولة</strong> في الباقات القياسية — حيث يعتمد تحديدها على نتائج الأشعة المقطعية CBCT. وفي حال تطلبت حالتك أياً منها، يتم تسعيرها وتوضيحها كتابياً بشكل مسبق بعد الدراسة السريرية المجانية. <strong>النطاق التقديري المعتاد: 2,250 إلى 9,400 ريال للموضع الواحد.</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══ Visit Duration Table ═══ -->
+    <div class="bg-white p-8 border-t-4 border-nile-gold mb-12">
+      <div class="text-center mb-8">
+        <p class="eyebrow mb-3">الجدول الزمني والزيارات</p>
+        <h3 class="font-serif text-nile-blue text-2xl md:text-3xl mb-3">كم زيارة علاجية تحتاج إلى القاهرة؟</h3>
+        <p class="text-nile-muted max-w-2xl mx-auto text-sm">بعض العلاجات تُنجز بالكامل خلال زيارة واحدة قصيرة. بينما تتطلب زراعة الأسنان الكاملة فترة التئام عظمي (Osseointegration) تقضيها براحة في منزلك قبل تركيب الأسنان الدائمة — أي رحلتين قصيرتين ومريحتين بدلاً من إقامة واحدة طويلة ومكلفة.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الباقة العلاجية</th>
+              <th class="center">عدد الزيارات</th>
+              <th class="center">الزيارة الأولى</th>
+              <th class="center">فترة الالتئام (في بلدك)</th>
+              <th class="center">الزيارة الثانية</th>
+              <th class="center gold">المدة الإجمالية</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Essential Tier -->
+            <tr style="background:rgba(143,161,178,.08)"><td class="td-label" colspan="6" style="font-weight:700;color:#4F6070;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase">المستوى الأساسي (Essential)</td></tr>
+            <tr><td class="td-label">زرعة مفردة — المستوى الأساسي</td><td class="td-center">1</td><td class="td-center">5–7 أيام</td><td class="td-muted td-center">—</td><td class="td-muted td-center">—</td><td class="td-gold td-center">5–7 أيام</td></tr>
+            <tr><td class="td-label">طقم مثبت على زرعات — الأساسي</td><td class="td-center">1–2</td><td class="td-center">7–8 أيام</td><td class="td-center">3–4 أشهر</td><td class="td-center">4–5 أيام</td><td class="td-gold td-center">3–4 أشهر</td></tr>
+            <tr><td class="td-label">زراعة الفك الكامل <span dir="ltr" class="inline-block">All-on-4</span> — الأساسي</td><td class="td-center">2</td><td class="td-center">7–8 أيام</td><td class="td-center">3–6 أشهر</td><td class="td-center">5–7 أيام</td><td class="td-gold td-center">5–7 أشهر</td></tr>
+            <tr><td class="td-label">زراعة الفك الكامل <span dir="ltr" class="inline-block">All-on-6</span> — الأساسي</td><td class="td-center">2</td><td class="td-center">7–10 أيام</td><td class="td-center">3–6 أشهر</td><td class="td-center">5–7 أيام</td><td class="td-gold td-center">5–7 أشهر</td></tr>
+            <!-- Premium Tier -->
+            <tr style="background:rgba(174,145,100,.08)"><td class="td-label" colspan="6" style="font-weight:700;color:#AE9164;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase">المستوى المميز (Premium)</td></tr>
+            <tr><td class="td-label">تيجان الزيركون الكاملة — المستوى المميز</td><td class="td-center">1</td><td class="td-center">7–8 أيام</td><td class="td-muted td-center">—</td><td class="td-muted td-center">—</td><td class="td-gold td-center">7–8 أيام</td></tr>
+            <tr><td class="td-label">زرعة مفردة — المستوى المميز</td><td class="td-center">1</td><td class="td-center">5–7 أيام</td><td class="td-muted td-center">—</td><td class="td-muted td-center">—</td><td class="td-gold td-center">5–7 أيام</td></tr>
+            <tr><td class="td-label">طقم مثبت على زرعات — المستوى المميز</td><td class="td-center">1–2</td><td class="td-center">7–8 أيام</td><td class="td-center">3–4 أشهر</td><td class="td-center">4–5 أيام</td><td class="td-gold td-center">3–4 أشهر</td></tr>
+            <tr><td class="td-label">ترميم فك كامل — المستوى المميز</td><td class="td-center">2</td><td class="td-center">7–8 أيام</td><td class="td-center">3–6 أشهر</td><td class="td-center">5–7 أيام</td><td class="td-gold td-center">5–7 أشهر</td></tr>
+            <tr><td class="td-label">زراعة الفك الكامل <span dir="ltr" class="inline-block">All-on-6</span> — المميز</td><td class="td-center">2</td><td class="td-center">7–10 أيام</td><td class="td-center">3–6 أشهر</td><td class="td-center">5–7 أيام</td><td class="td-gold td-center">5–7 أشهر</td></tr>
+            <tr><td class="td-label">إعادة تأهيل الفكين بالكامل — المميز</td><td class="td-center">2</td><td class="td-center">7–10 أيام</td><td class="td-center">3–6 أشهر</td><td class="td-center">5–7 أيام</td><td class="td-gold td-center">5–7 أشهر</td></tr>
+            <tr><td class="td-label">إنقاذ وتصحيح الزرعات الفاشلة — المميز</td><td class="td-center">2–3</td><td class="td-center">7–14 يوماً</td><td class="td-center">4–6 أشهر</td><td class="td-center">5–7 أيام</td><td class="td-gold td-center">6–9 أشهر</td></tr>
+            <tr><td class="td-label">التقويم الشفاف — المستوى المميز</td><td class="td-center">2</td><td class="td-center">3–5 أيام</td><td class="td-center">6–12 شهراً</td><td class="td-center">3–5 أيام</td><td class="td-gold td-center">6–12 شهراً</td></tr>
+            <!-- Signature Tier -->
+            <tr style="background:rgba(232,200,138,.1)"><td class="td-label" colspan="6" style="font-weight:700;color:#AE9164;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase">مستوى سيجنتشر (Signature / Top Tier)</td></tr>
+            <tr><td class="td-label">زراعة الفك <span dir="ltr" class="inline-block">All-on-4</span> — سيجنتشر</td><td class="td-center">2</td><td class="td-center">7–8 أيام</td><td class="td-center">3–6 أشهر</td><td class="td-center">5–7 أيام</td><td class="td-gold td-center">5–7 أشهر</td></tr>
+            <tr><td class="td-label">زراعة الفك <span dir="ltr" class="inline-block">All-on-6</span> — سيجنتشر</td><td class="td-center">2</td><td class="td-center">7–10 أيام</td><td class="td-center">3–6 أشهر</td><td class="td-center">5–7 أيام</td><td class="td-gold td-center">5–7 أشهر</td></tr>
+            <tr><td class="td-label">زرعات وجنية ووجنية خلفية (Zygomatic / Pterygoid)</td><td class="td-center">2–3</td><td class="td-center">7–14 يوماً</td><td class="td-center">4–6 أشهر</td><td class="td-center">5–7 أيام</td><td class="td-gold td-center">6–9 أشهر</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="text-xs text-nile-muted italic text-center mt-6 max-w-3xl mx-auto">
+        <strong class="text-nile-blue">ملاحظة هامة:</strong> تقضي "فترة الالتئام" براحة تامة في بيتك وبلدك — <strong>وليس في مصر</strong>. خلال هذه الشهور يحدث الالتحام العظمي الطبيعي بين الزرعات وفكك. تمارس حياتك وعملك بصورة طبيعية مع متابعتنا الطبية المستمرة عن بُعد، وتعود في الزيارة الثانية لتركيب الأسنان النهائية الدائمة.
+      </p>
+    </div>
+
+    <!-- ═══ Package Cards Grid — 3 Tiers ═══ -->
+
+    <!-- ─── ESSENTIAL TIER ─── -->
+    <details class="tier-section" id="tier-essential">
+      <summary class="tier-header">
+        <div class="tier-header-left">
+          <span class="tier-badge essential">الأساسي</span>
+          <div>
+            <h3 class="tier-title">المستوى الأساسي — الخيار الاقتصادي الذكي</h3>
+            <p class="tier-sub">زرعات <span dir="ltr" class="inline-block">Osstem</span> كورية · أشعة بانوراما · تخدير موضعي · ضمان كتابي 5 سنوات · التزام بالبروتوكول الكامل</p>
+          </div>
+        </div>
+        <span class="tier-toggle">
+  <span class="toggle-text">عرض الباقات</span>
+  <svg class="toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</span>
+      </summary>
+      <div class="tier-content">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+          <!-- Essential Card 1: Single Implant -->
+          <div class="card card-top-gold overflow-hidden flex flex-col">
+            <div class="bg-nile-blue text-white p-7 text-center">
+              <p class="eyebrow eyebrow-light mb-2">الأساسي 01</p>
+              <h3 class="font-serif mb-2" style="font-size:1.5rem">زرعة مفردة — المستوى الأساسي</h3>
+              <p class="text-gray-300 text-sm italic">تعويض سن مفقود واحد بجودة مضمونة. بدون تكاليف إضافية غير ضرورية، ودون أي تهاون في معايير السلامة.</p>
+            </div>
+            <div class="p-7 flex-1 flex flex-col">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">2,250 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 3,370 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 1,120 ريال</span></p>
+              </div>
+              <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+              <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>زرعة كورية واحدة <span dir="ltr" class="inline-block">Osstem</span></strong> (معتمدة من هيئة الغذاء والدواء الأمريكية FDA والأوروبية CE)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تاج زيركون واحد عالي الصلابة مثبت على الزرعة</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تخطيط جراحي رقمي موجه بالأشعة المقطعية CBCT</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان رسمي موثق على الزرعة</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>بروتوكول مكتوب لتعليمات العناية والمتابعة اللاحقة</li>
+              </ul>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الذين فقدوا <strong>سناً واحداً</strong> ويبحثون عن علاج آمن وموثق بأفضل تكلفة مدروسة.
+              </div>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">المدة الزمنية:</strong> زيارة واحدة فقط — 5 إلى 7 أيام.
+              </div>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A9%20%D8%A7%D9%84%D9%85%D9%81%D8%B1%D8%AF%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(2%D8%8C250%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+            </div>
+          </div>
+
+          <!-- Essential Card 2: Overdenture -->
+          <div class="card card-top-gold overflow-hidden flex flex-col">
+            <div class="bg-nile-blue text-white p-7 text-center">
+              <p class="eyebrow eyebrow-light mb-2">الأساسي 02</p>
+              <h3 class="font-serif mb-2" style="font-size:1.5rem">طقم مثبت على زرعات — المستوى الأساسي</h3>
+              <p class="text-gray-300 text-sm italic">طقم أسنان متحرك مثبت بإحكام على 2 إلى 4 زرعات — ثبات فائق واستقرار يفوق الأطقم التقليدية بمراحل.</p>
+            </div>
+            <div class="p-7 flex-1 flex flex-col">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">11,200 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 15,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 3,800 ريال</span></p>
+              </div>
+              <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+              <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>2 إلى 4 زرعات كورية <span dir="ltr" class="inline-block">Osstem</span></strong> (لفك واحد)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>طقم أسنان مفصل بتقنية <span dir="ltr" class="inline-block">Locator</span> للثبات المحكم</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تخطيط جراحي دقيق بالأشعة المقطعية CBCT</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>الفندق والتنقلات متوفرة كإضافة اختيارية (تبدأ من 2,600 ريال)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان رسمي موثق</li>
+              </ul>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">الأنسب لـ:</strong> كبار السن أو المرضى الراغبين في <strong>ثبات ممتاز للأسنان وتناول الطعام براحة دون تكلفة الزراعة الثابتة الكاملة</strong>.
+              </div>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">المدة الزمنية:</strong> زيارة إلى زيارتين (فترة التئام 3 إلى 4 أشهر بينهما).
+              </div>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B7%D9%82%D9%85%20%D8%A7%D9%84%D9%85%D8%AB%D8%A8%D8%AA%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(11%D8%8C200%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+            </div>
+          </div>
+
+          <!-- Essential Card 3: All-on-4 Essential -->
+          <div class="card card-top-gold overflow-hidden flex flex-col lg:col-span-2 lg:max-w-2xl lg:mx-auto w-full">
+            <div class="bg-nile-blue text-white p-7 text-center">
+              <p class="eyebrow eyebrow-light mb-2">الأساسي 03</p>
+              <h3 class="font-serif mb-2" style="font-size:1.5rem">زراعة الفك الكامل <span dir="ltr" class="inline-block">All-on-4</span> — الأساسي</h3>
+              <p class="text-gray-300 text-sm italic">4 زرعات <span dir="ltr" class="inline-block">Osstem</span> كورية + جسر أسنان قياسي — الخيار الاقتصادي الأفضل لتعويض فك كامل.</p>
+            </div>
+            <div class="p-7 flex-1 flex flex-col">
+              <div class="text-center pb-6 mb-6 border-nile-gold/20 border-b">
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">16,800 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 22,500 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 5,700 ريال</span></p>
+              </div>
+              <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+              <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>4 زرعات كورية <span dir="ltr" class="inline-block">Osstem</span></strong> (لفك واحد) + جسر أكريليك / PMMA قياسي</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تخطيط جراحي رقمي موجه بالأشعة المقطعية CBCT</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>الفندق والتنقلات متوفرة كإضافة اختيارية (تبدأ من 2,600 ريال)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان رسمي موثق</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>بروتوكول عناية مكتوب + جلسة متابعة سريرية عن بعد</li>
+              </ul>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الباحثين عن تعويض ثابت لفك كامل بأمان وتوثيق طبي وسعر منافس جداً. <em>مع إمكانية الترقية إلى باقة Premium قبل بدء العلاج.</em>
+              </div>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان — 7–8 أيام ثم 5–7 أيام، وبينهما 3–6 أشهر التئام.
+              </div>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-4%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(16%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+            </div>
+          </div>
+
+          <!-- ═══ Essential Card 4: All-on-6 Essential ═══ -->
+          <div class="card card-top-gold overflow-hidden flex flex-col lg:col-span-2 lg:max-w-2xl lg:mx-auto w-full">
+            <div class="bg-nile-blue text-white p-7 text-center">
+              <p class="eyebrow eyebrow-light mb-2">الأساسي 04</p>
+              <h3 class="font-serif mb-2" style="font-size:1.5rem">زراعة الفك الكامل <span dir="ltr" class="inline-block">All-on-6</span> — الأساسي</h3>
+              <p class="text-gray-300 text-sm italic">6 زرعات كورية <span dir="ltr" class="inline-block">Osstem</span> + جسر قياسي — دعم وثبات أقوى من <span dir="ltr" class="inline-block">All-on-4</span> وبسعر تأسيسي مدروس.</p>
+            </div>
+            <div class="p-7 flex-1 flex flex-col">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">سعر تأسيسي محدود — دفعة <span class="js-offer-year">الحالي</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">20,800 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 28,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 7,200 ريال</span></p>
+              </div>
+              <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+              <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>6 زرعات كورية <span dir="ltr" class="inline-block">Osstem</span></strong> (لفك واحد) + جسر أكريليك / PMMA قياسي</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تخطيط جراحي رقمي موجه بالأشعة المقطعية CBCT</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>توزيع أفضل لقوى المضغ مقارنة بـ <span dir="ltr" class="inline-block">All-on-4</span> — مثالي لأصحاب العضات القوية</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان رسمي موثق على الزرعات</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>بروتوكول رعاية مكتوب + متابعة إكلينيكية عن بعد</li>
+              </ul>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الذين يمتلكون كثافة عظمية كافية في الفك الخلفي ويرغبون في <strong>دعم مضاعف وثبات أقصى</strong> بسعر اقتصادي. إمكانية الترقية متاحة.
+              </div>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان — 7–10 أيام ثم 5–7 أيام، وبينهما 3–6 أشهر التئام.
+              </div>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-6%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20(20%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </details>
+
+    <!-- ─── PREMIUM TIER (existing + new) ─── -->
+    <details class="tier-section" id="tier-premium" open>
+      <summary class="tier-header">
+        <div class="tier-header-left">
+          <span class="tier-badge">المميز — المعيار الأوروبي</span>
+          <div>
+            <h3 class="tier-title">المستوى المميز — المعيار الأوروبي المعتمد</h3>
+            <p class="tier-sub">زرعات <span dir="ltr" class="inline-block">Bego</span> و <span dir="ltr" class="inline-block">Camlog</span> و <span dir="ltr" class="inline-block">Anthogyr</span> (ألمانية وفرنسية) · أشعة مقطعية CBCT · دليل جراحي رقمي · ضمان مكتوب 10 سنوات</p>
+          </div>
+        </div>
+        <span class="tier-toggle">
+  <span class="toggle-text">عرض الباقات</span>
+  <svg class="toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</span>
+      </summary>
+      <div class="tier-content">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- Package 1 -->
+      <div class="card card-top-gold overflow-hidden flex flex-col">
+        <div class="bg-nile-blue text-white p-7 text-center">
+          <p class="eyebrow eyebrow-light mb-2">الباقة 01</p>
+          <h3 class="font-serif mb-2" style="font-size:1.6rem">تيجان الزيركون الكاملة — المستوى المميز</h3>
+          <p class="text-gray-300 text-sm italic">تجميل كامل لابتسامة فك واحد — 12 إلى 14 تاج زيركون متجانس عالي الشفافية، بدون زراعة</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span> فقط</p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">18,700 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 35,600 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 16,900 ريال</span></p>
+            <p class="text-xs text-nile-gold italic mt-2">تسعير الإجراء الطبي فقط. الفندق والتنقلات إضافة اختيارية — تبدأ من 2,600 ريال.</p>
+          </div>
+          <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+          <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>12 إلى 14 تاج زيركون متجانس (Monolithic Zirconia)</strong> للفك الواحد</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تصميم رقمي كامل للابتسامة (DSD) لمعاينة النتيجة مسبقاً</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>إعادة تشكيل وتنسيق اللثة بالليزر التجميلي حسب الحاجة</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>علاج جذور الأسنان المغطاة بالتيجان في حال تطلبت الحالة طبياً</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضبط وتطابق الإطباق بدقة متناهية عبر تقنية CAD/CAM الرقمية</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان رسمي موثق لمدة 5 سنوات على التيجان</li>
+          </ul>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الذين يحتفظون بأسنانهم الطبيعية ويرغبون في ابتسامة هوليوود تجميلية متكاملة — <strong>دون الحاجة لزراعة</strong>.
+          </div>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">المدة الزمنية:</strong> 7 إلى 8 أيام في <strong>زيارة واحدة فقط</strong> — تشكيل اللثة ← التحضير ← تهيئة الأنسجة ← التجربة والمطابقة ← التركيب النهائي الدائم
+          </div>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D9%8A%D8%AC%D8%A7%D9%86%20%D8%A7%D9%84%D8%B2%D9%8A%D8%B1%D9%83%D9%88%D9%86%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(18%D8%8C700%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+        </div>
+      </div>
+
+      <!-- Package 2 -->
+      <div class="card card-top-gold overflow-hidden flex flex-col">
+        <div class="bg-nile-blue text-white p-7 text-center">
+          <p class="eyebrow eyebrow-light mb-2">الباقة 02</p>
+          <h3 class="font-serif mb-2" style="font-size:1.6rem">ترميم فك كامل — المستوى المميز</h3>
+          <p class="text-gray-300 text-sm italic">إعادة بناء كاملة لفك واحد — 4 إلى 6 زرعات سويسرية/أوروبية + 10 إلى 12 تاج زيركون</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span> فقط</p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">24,300 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 33,700 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 9,400 ريال</span></p>
+            <p class="text-xs text-nile-gold italic mt-2">تسعير الإجراء الطبي فقط. الفندق والتنقلات إضافة اختيارية — تبدأ من 2,600 ريال.</p>
+          </div>
+          <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+          <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>4 إلى 6 زرعات <span dir="ltr" class="inline-block">Straumann</span> أو <span dir="ltr" class="inline-block">Nobel Biocare</span> الأصلية</strong> (لفك واحد)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>10 إلى 12 تاج زيركون عالي الشفافية</strong> (قطعة واحدة متراصة)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تخطيط كامل بالأشعة المقطعية CBCT مع قوالب جراحية مطبوعة 3D</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>بروتوكول التحميل الفوري (أسنان في نفس اليوم) إذا سمحت الحالة السريرية</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تركيبة مؤقتة ثابتة طوال فترة الالتئام العظمي</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>فحص نهائي وتنسيق للثة بعد 3 إلى 4 أشهر</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان ثنائي رسمي موثق (مصنعي مدى الحياة + سريري)</li>
+          </ul>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الذين فقدوا معظم أو جميع أسنان <strong>فك واحد</strong>، ويبحثون عن أسنان ثابتة بأعلى ماركات الزرعات السويسرية.
+          </div>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">المدة الزمنية:</strong> إنجاز 80% من العمل في الأسبوع الأول. تركيب الأسنان المؤقتة الثابتة خلال 48–72 ساعة. تسليم الأسنان النهائية الدائمة بعد 3–6 أشهر من الالتئام (الزيارة 2). المجموع: 5–7 أشهر عبر رحلتين.
+          </div>
+          <div class="bg-nile-gold/10 border border-nile-gold/30 p-3 mb-5 text-[11px] text-nile-muted">
+            <p class="font-semibold text-nile-blue mb-1.5">حسبة التكلفة الواقعية التقديرية</p>
+            <div class="flex justify-between"><span>الباقة الطبية السريرية — السعر التأسيسي:</span><span class="font-semibold">24,300 ريال</span></div>
+            <div class="flex justify-between"><span>تذاكر الطيران ذهاب وعودة لرحلتين (تقديري):</span><span>حوالي 3,500 ريال</span></div>
+            <div class="flex justify-between"><span>جولات سياحية وترفيهية (اختياري):</span><span>حوالي 2,800 ريال</span></div>
+            <div class="flex justify-between border-t border-nile-gold/30 pt-1 mt-1"><span class="font-semibold text-nile-blue">الإجمالي التقريبي:</span><span class="font-semibold text-nile-blue">حوالي 30,600 ريال</span></div>
+            <p class="mt-2 italic text-[10px]">قارن مع السعر في عيادات الخليج للفك الواحد: 70,000 إلى 110,000 ريال</p>
+          </div>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%AA%D8%B1%D9%85%D9%8A%D9%85%20%D9%81%D9%83%20%D9%83%D8%A7%D9%85%D9%84%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(24%D8%8C300%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+        </div>
+      </div>
+
+      <!-- Package 3 -->
+      <div class="card card-top-gold overflow-hidden flex flex-col">
+        <div class="bg-nile-blue text-white p-7 text-center">
+          <p class="eyebrow eyebrow-light mb-2">الباقة 03</p>
+          <h3 class="font-serif mb-2" style="font-size:1.6rem">إعادة تأهيل الفكين بالكامل — المستوى المميز</h3>
+          <p class="text-gray-300 text-sm italic">ترميم شامل وشديد الدقة لكلا الفكين — 12 زرعة مميزة + تركيبة كاملة من 22 سناً</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span> فقط</p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">43,000 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 60,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 17,000 ريال</span></p>
+            <p class="text-xs text-nile-gold italic mt-2">تسعير الإجراء الطبي فقط. الفندق والتنقلات إضافة اختيارية — تبدأ من 2,600 ريال.</p>
+          </div>
+          <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+          <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>12 زرعة سويسرية/أوروبية ممتازة</strong> (6 زرعات لكل فك بجراحة رقمية موجهة)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>تركيبة زيركون كاملة للفكين — 22 سناً</strong> (11 سناً لكل فك)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تخطيط دقيق بالأشعة ثلاثية الأبعاد CBCT مع أدلة جراحية مطبوعة 3D</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>هيكل <span dir="ltr" class="inline-block">BioHPP</span> خفيف الوزن ومرن لامتصاص الصدمات وحماية عظم الفك</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>إمكانية الترقية لهيكل تيتانيوم صلب (عرض سعر عند الطلب)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان ثنائي مكتوب وموثق (مدى الحياة مصنعي + سريري)</li>
+          </ul>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الذين يعانون من <strong>فقدان كامل للأسنان في كلا الفكين</strong> — وهو الحل الأكثر شمولية واستقراراً على الإطلاق.
+          </div>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">المدة الزمنية:</strong> غرس الزرعات (اليوم 1–2) ← أسنان مؤقتة ثابتة (الأسبوع 1) ← تسليم التركيبة الدائمة الـ 22 سناً (الشهر 5–6). المجموع: 5–7 أشهر عبر زيارتين.
+          </div>
+          <div class="bg-nile-gold/10 border border-nile-gold/30 p-3 mb-5 text-[11px] text-nile-muted">
+            <p class="font-semibold text-nile-blue mb-1.5">حسبة التكلفة الواقعية التقديرية</p>
+            <div class="flex justify-between"><span>الباقة الطبية السريرية — السعر التأسيسي:</span><span class="font-semibold">43,000 ريال</span></div>
+            <div class="flex justify-between"><span>تذاكر الطيران ذهاب وعودة لرحلتين (تقديري):</span><span>حوالي 3,500 ريال</span></div>
+            <div class="flex justify-between"><span>جولات سياحية وترفيهية (اختياري):</span><span>حوالي 4,500 ريال</span></div>
+            <div class="flex justify-between border-t border-nile-gold/30 pt-1 mt-1"><span class="font-semibold text-nile-blue">الإجمالي التقريبي:</span><span class="font-semibold text-nile-blue">حوالي 51,000 ريال</span></div>
+            <p class="mt-2 italic text-[10px]">قارن مع السعر في عيادات الخليج للفكين: 190,000 إلى 300,000+ ريال</p>
+          </div>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%AA%D8%A3%D9%87%D9%8A%D9%84%20%D8%A7%D9%84%D9%81%D9%83%D9%8A%D9%86%20%D8%A8%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%20(43%D8%8C000%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+        </div>
+      </div>
+
+      <!-- Package 4 -->
+      <div class="card card-top-gold overflow-hidden flex flex-col">
+        <div class="bg-nile-blue text-white p-7 text-center">
+          <p class="eyebrow eyebrow-light mb-2">الباقة 04</p>
+          <h3 class="font-serif mb-2" style="font-size:1.6rem">إنقاذ وتصحيح الزرعات الفاشلة — المستوى المميز</h3>
+          <p class="text-gray-300 text-sm italic">بروتوكول تصحيحي متكامل لـ 1 إلى 4 زرعات سابقة فاشلة — إزالة دقيقة، ترقيع عظمي، وزراعة جديدة</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span> فقط</p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">30,000 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 41,200 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 11,200 ريال</span></p>
+            <p class="text-xs text-nile-gold italic mt-2">تسعير الإجراء الطبي فقط. الفندق والتنقلات إضافة اختيارية — تبدأ من 2,600 ريال.</p>
+          </div>
+          <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+          <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تقييم تشخيصي شامل بالأشعة المقطعية CBCT لـ <strong>1 إلى 4 زرعات فاشلة</strong></li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>إزالة جراحية دقيقة وغير رضية للزرعات التالفة دون إيذاء العظم المحيط</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ترقيع عظمي والحفاظ على بنية الفك حسب المتطلبات الطبية</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>1 إلى 4 زرعات جديدة ممتازة</strong> (<span dir="ltr" class="inline-block">Straumann</span> أو <span dir="ltr" class="inline-block">Nobel Biocare</span> أو <span dir="ltr" class="inline-block">Osstem</span>)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تاج/تيجان زيركون جديدة على الزرعات المستبدلة</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان ثنائي رسمي موثق</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>إمكانية الترقية لهيكل تيتانيوم في حال التحويل إلى فك كامل <em class="text-nile-gold-bright">(عرض سعر عند الطلب)</em></li>
+          </ul>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الذين عانوا من فشل أو التهاب زرعات سابقة (أجريت في أي مكان بالعالم) ويحتاجون تدخلاً جراحياً خبيراً لتصحيحها وإعادة زراعتها بنجاح.
+          </div>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">المدة الزمنية:</strong> بروتوكول مرحلي: التقييم والإزالة في 7–14 يوماً. في حال الحاجة لترقيع عظمي، تترك 4–6 أشهر للالتئام قبل وضع الزرعات الجديدة. المجموع: 6–9 أشهر عبر زيارتين إلى ثلاث زيارات.
+          </div>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D9%88%D8%AA%D8%B5%D8%AD%D9%8A%D8%AD%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%B4%D9%84%D8%A9%20(30%D8%8C000%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+        </div>
+      </div>
+
+      <!-- Package 5 -->
+      <div class="card card-top-gold overflow-hidden flex flex-col lg:col-span-2 lg:max-w-2xl lg:mx-auto w-full">
+        <div class="bg-nile-blue text-white p-7 text-center">
+          <p class="eyebrow eyebrow-light mb-2">الباقة 05</p>
+          <h3 class="font-serif mb-2" style="font-size:1.6rem">التقويم الشفاف — المستوى المميز</h3>
+          <p class="text-gray-300 text-sm italic">خطة علاج تقويمي شفاف متكاملة — من أول مسح رقمي ثلاثي الأبعاد وحتى المثبت النهائي لكلا الفكين</p>
+        </div>
+        <div class="p-7">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span> فقط</p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">33,400 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+            <p class="text-xs mt-1" style="color:#AE9164;font-style:italic">سعر مثبت ومضمون لدفعة <span class="js-offer-year">الحالي</span></p>
+            <p class="text-xs text-nile-gold italic mt-2">تسعير الإجراء الطبي فقط. الفندق والتنقلات إضافة اختيارية — تبدأ من 2,600 ريال.</p>
+          </div>
+          <h4 class="font-serif text-nile-blue mb-3">ما تشمله الخطة العلاجية الكاملة</h4>
+          <ul class="space-y-2 text-sm text-nile-muted mb-6">
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>مسح رقمي ثلاثي الأبعاد + محاكاة بالذكاء الاصطناعي</strong> (شاهد ابتسامتك النهائية قبل البدء)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>كافة قوالب التقويم الشفاف المخصصة</strong> — علاج كامل حتى الوصول للنتيجة المنشودة</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>متابعة ذكية عن بعد</strong> عبر إرسال صور التقدم بين الزيارات</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>زيارتان مباشرتان للقاهرة</strong> (بدء الخطة وتثبيت القوالب + المراجعة النهائية)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>مثبتات أسنان ثابتة ومتحركة</strong> عند إتمام العلاج للحفاظ على النتيجة</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>جلسة تبييض أسنان احترافية</strong> في الزيارة الختامية</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>منسق تقويم متخصص متاح عبر الواتساب على مدار الساعة</li>
+          </ul>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الذين يعانون من اعوجاج الأسنان، أو الفراغات، أو مشاكل الإطباق، ويفضلون تقويماً غير مرئي وعصرياً بدلاً من التقويم المعدني التقليدي.
+          </div>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">المدة الزمنية:</strong> 6 إلى 12 شهراً إجمالاً. متابعة دورية عن بعد. النتيجة النهائية مضمونة ومحددة وفق خطة المحاكاة الرقمية.
+          </div>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%AA%D9%82%D9%88%D9%8A%D9%85%20%D8%A7%D9%84%D8%B4%D9%81%D8%A7%D9%81%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(33%D8%8C400%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+        </div>
+      </div>
+
+      <!-- ═══ NEW: Single Implant Premium ═══ -->
+      <div class="card card-top-gold overflow-hidden flex flex-col">
+        <div class="bg-nile-blue text-white p-7 text-center">
+          <p class="eyebrow eyebrow-light mb-2">المميز — جديد</p>
+          <h3 class="font-serif mb-2" style="font-size:1.5rem">زرعة مفردة — المستوى المميز</h3>
+          <p class="text-gray-300 text-sm italic">تعويض سن واحد مفقود — بزرعات <span dir="ltr" class="inline-block">Straumann</span> أو <span dir="ltr" class="inline-block">Nobel</span> السويسرية مع كامل الضمانات والكونسيرج.</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">3,370 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 4,870 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 1,500 ريال</span></p>
+          </div>
+          <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+          <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>زرعة سويسرية واحدة <span dir="ltr" class="inline-block">Straumann</span> أو <span dir="ltr" class="inline-block">Nobel Biocare</span></strong></li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تاج زيركون عالي الجودة من مختبر معتمد</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>أشعة مقطعية CBCT + مسح رقمي + تخطيط جراحي 3D</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان ثنائي مكتوب وموثق</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>3 جلسات متابعة عن بعد (أسبوع 1 / شهر 1 / شهر 3)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>منسق خاص متحدث بالعربية ومتاح عبر الواتساب 24/7</li>
+          </ul>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">الأنسب لـ:</strong> فقدان سن واحد مع رغبة المريض في أفضل ماركة زرعات عالمية وتوثيق رسمي كامل.
+          </div>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">المدة الزمنية:</strong> زيارة واحدة — 5 إلى 7 أيام.
+          </div>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A9%20%D8%A7%D9%84%D9%85%D9%81%D8%B1%D8%AF%D8%A9%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(3%D8%8C370%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+        </div>
+      </div>
+
+      <!-- ═══ NEW: Overdenture Premium ═══ -->
+      <div class="card card-top-gold overflow-hidden flex flex-col">
+        <div class="bg-nile-blue text-white p-7 text-center">
+          <p class="eyebrow eyebrow-light mb-2">المميز — جديد</p>
+          <h3 class="font-serif mb-2" style="font-size:1.5rem">طقم مثبت على زرعات — المستوى المميز</h3>
+          <p class="text-gray-300 text-sm italic">2 إلى 4 زرعات سويسرية/أوروبية + طقم عالي الجودة. الخيار العملي ذو الاعتمادية القصوى.</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">16,800 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 22,500 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 5,700 ريال</span></p>
+          </div>
+          <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+          <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>2 إلى 4 زرعات <span dir="ltr" class="inline-block">Straumann</span> أو <span dir="ltr" class="inline-block">Nobel Biocare</span></strong></li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>طقم أسنان مخصص بمثبتات <span dir="ltr" class="inline-block">Locator</span> فائقة الثبات من مختبر نخبوي</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>أشعة مقطعية ثلاثية الأبعاد CBCT وتخطيط رقمي</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>الفندق والتنقلات متوفرة كإضافة — باقة بريميوم (تبدأ من 2,600 ريال)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان ثنائي رسمي موثق</li>
+          </ul>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الراغبين في زرعات سويسرية عالمية دون الحاجة لتركيب جسر ثابت كامل.
+          </div>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">المدة الزمنية:</strong> زيارة إلى زيارتين — 7–8 أيام ثم 4–5 أيام، وبينهما 3–4 أشهر التئام.
+          </div>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20%D8%A7%D9%84%D8%B7%D9%82%D9%85%20%D8%A7%D9%84%D9%85%D8%AB%D8%A8%D8%AA%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(16%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+        </div>
+      </div>
+
+      <!-- ═══ NEW: All-on-6 Premium ═══ -->
+      <div class="card card-top-gold overflow-hidden flex flex-col lg:col-span-2 lg:max-w-2xl lg:mx-auto w-full">
+        <div class="bg-nile-blue text-white p-7 text-center">
+          <p class="eyebrow eyebrow-light mb-2">المميز — جديد</p>
+          <h3 class="font-serif mb-2" style="font-size:1.6rem">زراعة الفك الكامل <span dir="ltr" class="inline-block">All-on-6</span> — المستوى المميز</h3>
+          <p class="text-gray-300 text-sm italic">6 زرعات سويسرية ممتازة — توزيع مثالي للضغط، عمر افتراضي أطول، وانعدام للمضاعفات الميكانيكية.</p>
+        </div>
+        <div class="p-7 flex-1 flex flex-col">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+            <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">30,000 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 43,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 13,000 ريال</span></p>
+          </div>
+          <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+          <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>6 زرعات سويسرية <span dir="ltr" class="inline-block">Straumann</span> أو <span dir="ltr" class="inline-block">Nobel Biocare</span></strong> (لفك واحد)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>10 إلى 12 تاج زيركون متين وعالي الجمالية</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>أشعة مقطعية CBCT + جراحة رقمية موجهة بقوالب مطبوعة 3D</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تحميل فوري وتثبيت أسنان بنفس اليوم عند توفر الشروط الطبية</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>الفندق والتنقلات متوفرة كإضافة — مستوى بريميوم (تبدأ من 2,600 ريال)</li>
+            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان ثنائي موثق + 3 جلسات متابعة سريرية عن بعد</li>
+          </ul>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الذين يمتلكون عظاماً كافية بالفك الخلفي، أو أصحاب العضة القوية وصرير الأسنان، أو الراغبين في أقصى درجات الاستقرار؛ فتوزيع العبء على 6 نقاط يقلل الإجهاد على كل زرعة.
+          </div>
+          <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+            <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان — 7–10 أيام ثم 5–7 أيام، وبينهما 3–6 أشهر التئام.
+          </div>
+          <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-6%20%D8%A8%D8%B1%D9%8A%D9%85%D9%8A%D9%88%D9%85%20(30%D8%8C000%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+        </div>
+      </div>
+
+        </div>
+      </div>
+    </details>
+
+    <!-- ─── SIGNATURE TIER ─── -->
+    <details class="tier-section" id="tier-signature">
+      <summary class="tier-header" style="background:linear-gradient(135deg,#1F2A36 0%,#2A3744 40%,#AE9164 100%)">
+        <div class="tier-header-left">
+          <span class="tier-badge signature" style="display:inline-flex;align-items:center;gap:.4rem">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+  المستوى الأول (TOP TIER) — الحصري عالمياً
+</span>
+          <div>
+            <h3 class="tier-title">المستوى الأول (Top Tier) — البروتوكول الطبي الوحيد من نوعه بالعالم</h3>
+            <p class="tier-sub">زرعات <span dir="ltr" class="inline-block">Straumann</span> السويسرية · <span dir="ltr" class="inline-block">Nobel Biocare</span> · 12 قاعدة صارمة · دليل 3D · تخدير وريدي IV · ضمان مدى الحياة</p>
+          </div>
+        </div>
+        <span class="tier-toggle">
+          <span class="toggle-text">عرض الباقات</span>
+          <svg class="toggle-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+      </summary>
+      <div class="tier-content">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+          <!-- Signature Card 1: All-on-4 Signature -->
+          <div class="card card-top-gold overflow-hidden flex flex-col">
+            <div class="bg-nile-blue text-white p-7 text-center">
+              <p class="eyebrow eyebrow-light mb-2" style="color:#E8C88A;display:inline-flex;align-items:center;gap:.4rem"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> المستوى الأول 01</p>
+              <h3 class="font-serif mb-2" style="font-size:1.5rem">زراعة الفك <span dir="ltr" class="inline-block">All-on-4</span> — سيجنتشر</h3>
+              <p class="text-gray-300 text-sm italic">4 زرعات <span dir="ltr" class="inline-block">Straumann</span>/<span dir="ltr" class="inline-block">Nobel</span> + جسر زيركون كامل + جناح 5 نجوم + كونسيرج VIP خاص.</p>
+            </div>
+            <div class="p-7 flex-1 flex flex-col">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">31,800 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 37,500 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 5,700 ريال</span></p>
+              </div>
+              <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+              <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>4 زرعات <span dir="ltr" class="inline-block">Straumann</span> أو <span dir="ltr" class="inline-block">Nobel Biocare</span> الأصلية</strong> + جسر زيركون كامل متكامل (10–12 وحدة)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>جناح فندقي فاخر 5 نجوم متاح كإضافة Signature VIP (اختياري)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>سائق خاص وسيارة فاخرة ومساعد شخصي — إضافة VIP (اختياري)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>جولة خاصة في الأهرامات وعشاء على يخت نيلي خاص — إضافة VIP (اختياري)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان ثنائي ممتد + أولوية خدمة ومتابعة مدى الحياة</li>
+              </ul>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الراغبين في أرقى المواد الطبية السويسرية عالمياً — مع خيار تجربة كونسيرج VIP متكاملة.
+              </div>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان — 7–8 أيام ثم 5–7 أيام، وبينهما 3–6 أشهر التئام.
+              </div>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-4%20%D8%B3%D9%8A%D8%AC%D9%86%D8%AA%D8%B4%D8%B1%20(31%D8%8C800%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+            </div>
+          </div>
+
+          <!-- Signature Card 2: All-on-6 Signature -->
+          <div class="card card-top-gold overflow-hidden flex flex-col">
+            <div class="bg-nile-blue text-white p-7 text-center">
+              <p class="eyebrow eyebrow-light mb-2" style="color:#E8C88A;display:inline-flex;align-items:center;gap:.4rem"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> المستوى الأول 02</p>
+              <h3 class="font-serif mb-2" style="font-size:1.5rem">زراعة الفك <span dir="ltr" class="inline-block">All-on-6</span> — سيجنتشر</h3>
+              <p class="text-gray-300 text-sm italic">6 زرعات سويسرية + زيركون كامل + جناح 5 نجوم + كونسيرج VIP — أقصى دعم، وأعلى درجات الرفاهية.</p>
+            </div>
+            <div class="p-7 flex-1 flex flex-col">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">37,500 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 45,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 7,500 ريال</span></p>
+              </div>
+              <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+              <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>6 زرعات <span dir="ltr" class="inline-block">Straumann</span> أو <span dir="ltr" class="inline-block">Nobel Biocare</span> سويسرية</strong> + جسر زيركون كامل (12–14 وحدة)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>جناح فندقي فاخر 5 نجوم متاح كإضافة Signature VIP (اختياري)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>سائق خاص وسيارة فارهة ومساعد شخصي — إضافة VIP (اختياري)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>جولة خاصة بالأهرامات ويخت نيلي ورحلة الأقصر — إضافة VIP (اختياري)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان ثنائي ممتد + أولوية خدمة طبية مدى الحياة</li>
+              </ul>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الباحثين عن أقوى بنية زراعة فك كامل عالمياً — مع خيار تجربة VIP الفاخرة.
+              </div>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان — 7–10 أيام ثم 5–7 أيام، وبينهما 3–6 أشهر التئام.
+              </div>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%A8%D8%A7%D9%82%D8%A9%20All-on-6%20%D8%B3%D9%8A%D8%AC%D9%86%D8%AA%D8%B4%D8%B1%20(37%D8%8C500%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+            </div>
+          </div>
+
+          <!-- Signature Card 3: Zygomatic -->
+          <div class="card card-top-gold overflow-hidden flex flex-col lg:col-span-2 lg:max-w-2xl lg:mx-auto w-full">
+            <div class="bg-nile-blue text-white p-7 text-center">
+              <p class="eyebrow eyebrow-light mb-2" style="color:#E8C88A;display:inline-flex;align-items:center;gap:.4rem"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> المستوى الأول 03 — جراحة متقدمة</p>
+              <h3 class="font-serif mb-2" style="font-size:1.5rem">زرعات وجنية ووجنية خلفية (Zygomatic / Pterygoid)</h3>
+              <p class="text-gray-300 text-sm italic">مخصصة لحالات الضمور الشديد في عظم الفك العلوي حيث يتعذر إجراء <span dir="ltr" class="inline-block">All-on-4</span>. بروتوكول جراحي متقدم وتخصصي.</p>
+            </div>
+            <div class="p-7 flex-1 flex flex-col">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+                <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">السعر التأسيسي — دفعة <span class="js-offer-year">الحالي</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">74,600 <span class="text-base font-sans font-normal text-nile-muted">ريال</span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">السعر المعتاد: 100,000 ريال</span> <span style="color:#AE9164;font-style:italic">— وفر 25,400 ريال</span></p>
+              </div>
+              <h4 class="font-serif text-nile-blue mb-3">ما تشمله الباقة</h4>
+              <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>زرعات وجنية + وجنية خلفية</strong> (2–4 زرعات وجنية + 2–4 زرعات تقليدية للفك)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>تركيبة زيركون كاملة للفك العلوي</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>بإشراف بروفيسور واستشاري أول معتمد دولياً في الجراحات الوجنية المتقدمة</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>جناح 5 نجوم وسائق خاص — متاح كإضافة Signature VIP (اختياري)</li>
+                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>ضمان ممتد يشمل المتابعة السريرية الدقيقة بعد الجراحة</li>
+              </ul>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">الأنسب لـ:</strong> المرضى الذين يعانون من <strong>ضمور وذوبان شديد في عظام الفك العلوي</strong> حيث فشل ترقيع العظام أو أصبح غير مجدٍ. <em>يتطلب أشعة مقطعية CBCT واستشارة جراحية متخصصة.</em>
+              </div>
+              <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
+                <strong class="text-nile-blue">المدة الزمنية:</strong> زيارتان إلى 3 زيارات — 7–14 يوماً ثم 5–7 أيام، وبينهما 4–6 أشهر التئام.
+              </div>
+              <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D9%85%D9%87%D8%AA%D9%85%20%D8%A8%D8%AC%D8%B1%D8%A7%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B2%D8%B1%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D9%88%D8%AC%D9%86%D9%8A%D8%A9%20(74%D8%8C600%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">احجز الآن — احتفظ بسعر <span class="js-offer-year">العام</span> ←</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </details>
+    <!-- ═══ /Package Cards Grid ═══ -->
+
+    <!-- ═══ Quick Comparison — Which Package? (بعد الكروت) ═══ -->
+    <div class="bg-white p-6 md:p-8 border-t-4 border-nile-gold mb-12 max-w-5xl mx-auto">
+      <div class="text-center mb-6">
+        <p class="eyebrow mb-2">مقارنة سريعة</p>
+        <h3 class="font-serif text-nile-blue text-xl md:text-2xl mb-2">أي باقة علاجية هي الأنسب لحالتك؟</h3>
+        <p class="text-nile-muted text-sm max-w-2xl mx-auto">جدول مقارنة مباشر وموجز لمحتويات كل باقة وتكلفتها بالريال السعودي — لسهولة الاختيار.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الباقة</th>
+              <th class="center">عدد الفكوك</th>
+              <th class="center">عدد الزرعات</th>
+              <th class="center">التيجان / الوحدات</th>
+              <th class="center gold">تبدأ من (ريال سعودي)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:rgba(143,161,178,.08)"><td class="td-label" colspan="5" style="font-weight:700;color:#4F6070;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase">المستوى الأساسي (Essential)</td></tr>
+            <tr><td class="td-label">زرعة مفردة — المستوى الأساسي</td><td class="td-center">جزئي</td><td class="td-center">1</td><td class="td-center">1</td><td class="td-gold td-center">2,250 ريال</td></tr>
+            <tr><td class="td-label">طقم مثبت على زرعات — الأساسي</td><td class="td-center">فك واحد</td><td class="td-center">2–4</td><td class="td-muted td-center">طقم مثبت</td><td class="td-gold td-center">11,200 ريال</td></tr>
+            <tr><td class="td-label">زراعة الفك الكامل <span dir="ltr" class="inline-block">All-on-4</span> — الأساسي</td><td class="td-center">فك واحد</td><td class="td-center">4</td><td class="td-center">10–12</td><td class="td-gold td-center">16,800 ريال</td></tr>
+            <tr><td class="td-label">زراعة الفك الكامل <span dir="ltr" class="inline-block">All-on-6</span> — الأساسي</td><td class="td-center">فك واحد</td><td class="td-center">6</td><td class="td-center">12–14</td><td class="td-gold td-center">20,800 ريال</td></tr>
+            <tr style="background:rgba(174,145,100,.08)"><td class="td-label" colspan="5" style="font-weight:700;color:#AE9164;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase">المستوى المميز (Premium)</td></tr>
+            <tr><td class="td-label">تيجان الزيركون الكاملة — المستوى المميز</td><td class="td-center">فك واحد</td><td class="td-muted td-center">— تيجان فقط</td><td class="td-center">12–14</td><td class="td-gold td-center">18,700 ريال</td></tr>
+            <tr><td class="td-label">زرعة مفردة — المستوى المميز</td><td class="td-center">جزئي</td><td class="td-center">1</td><td class="td-center">1</td><td class="td-gold td-center">3,370 ريال</td></tr>
+            <tr><td class="td-label">طقم مثبت على زرعات — المستوى المميز</td><td class="td-center">فك واحد</td><td class="td-center">2–4</td><td class="td-muted td-center">طقم مثبت</td><td class="td-gold td-center">16,800 ريال</td></tr>
+            <tr><td class="td-label">ترميم فك كامل — المستوى المميز</td><td class="td-center">فك واحد</td><td class="td-center">4–6</td><td class="td-center">10–12</td><td class="td-gold td-center">24,300 ريال</td></tr>
+            <tr><td class="td-label">زراعة الفك الكامل <span dir="ltr" class="inline-block">All-on-6</span> — المميز</td><td class="td-center">فك واحد</td><td class="td-center">6</td><td class="td-center">12–14</td><td class="td-gold td-center">30,000 ريال</td></tr>
+            <tr><td class="td-label">إعادة تأهيل الفكين بالكامل — المميز</td><td class="td-center">كلا الفكين</td><td class="td-center">12</td><td class="td-center">22</td><td class="td-gold td-center">43,000 ريال</td></tr>
+            <tr><td class="td-label">إنقاذ وتصحيح الزرعات الفاشلة — المميز</td><td class="td-center">جزئي</td><td class="td-center">1–4 (استبدال)</td><td class="td-center">1–4</td><td class="td-gold td-center">30,000 ريال</td></tr>
+            <tr><td class="td-label">التقويم الشفاف — المستوى المميز</td><td class="td-center">كلا الفكين</td><td class="td-muted td-center">— قوالب شفافة</td><td class="td-muted td-center">— قوالب شفافة</td><td class="td-gold td-center">33,400 ريال</td></tr>
+            <tr style="background:rgba(232,200,138,.1)"><td class="td-label" colspan="5" style="font-weight:700;color:#AE9164;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase">مستوى سيجنتشر (Signature / Top Tier)</td></tr>
+            <tr><td class="td-label">زراعة الفك <span dir="ltr" class="inline-block">All-on-4</span> — سيجنتشر</td><td class="td-center">فك واحد</td><td class="td-center">4</td><td class="td-center">10–12</td><td class="td-gold td-center">31,800 ريال</td></tr>
+            <tr><td class="td-label">زراعة الفك <span dir="ltr" class="inline-block">All-on-6</span> — سيجنتشر</td><td class="td-center">فك واحد</td><td class="td-center">6</td><td class="td-center">12–14</td><td class="td-gold td-center">37,500 ريال</td></tr>
+            <tr><td class="td-label">زرعات وجنية ووجنية خلفية (Zygomatic / Pterygoid)</td><td class="td-center">الفك العلوي</td><td class="td-center">4–8 (شاملة الوجنية)</td><td class="td-center">10–12</td><td class="td-gold td-center">74,600 ريال</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-nile-muted italic text-center mt-4 max-w-3xl mx-auto">
+        <strong class="text-nile-blue">الأسعار التأسيسية — خاصة بدفعة <span class="js-offer-year">الحالي</span> فقط.</strong> تعود الأسعار المعتادة لاحقاً — باقات الأساسي: 3,370 / 15,000 / 22,500 / 28,000 ريال. باقات بريميوم: 4,870 / 22,500 / 33,700 / 35,600 / 41,200 / 43,000 / 60,000 / 33,400 ريال. المستوى الأول: 37,500 / 45,000 / 100,000 ريال.
+      </p>
+    </div>
+
+    <div class="bg-white p-7 border border-nile-gold/25 text-center">
+      <p class="text-nile-muted mb-3"><strong class="text-nile-blue">لست متأكداً أي باقة تناسب حالتك بدقة؟</strong> أرسل تقريرك الطبي أو الأشعة البانورامية / المقطعية CBCT للحصول على دراسة سريرية مجانية — حيث سيقوم استشاريونا بدراسة حالتك وتقديم الخطة العلاجية المثلى دون أي التزام.</p>
+      <p class="text-xs text-nile-muted italic mb-4">جميع الأسعار استرشادية بالريال السعودي. عروض الأسعار الكتابية سارية لمدة 30 يوماً من تاريخ إصدارها. قد تختلف الأسعار وفقاً لدرجة التعقيد السريري، ونوع المواد المختارة، وتوفر الحجوزات الموسمية. يتم تأكيد السعر النهائي المكتوب قبل دفع أي مبالغ.</p>
+      <div class="flex justify-center max-w-lg mx-auto">
+        <a href="/ar/#consult" class="btn btn-gold shine-auto">احصل على خطتك العلاجية المجانية</a>
+      </div>
+    </div>
+
+    <!-- ═══ CTA — WhatsApp + Email ═══ -->
+    <div class="mt-16 text-center">
+      <p class="eyebrow mb-4">ابدأ رحلة استعادة ابتسامتك</p>
+      <h3 class="font-serif text-nile-blue mb-8" style="font-size:clamp(1.5rem,3.5vw,2.25rem)">
+        وش تنتظر؟ ابتسامتك وصحتك <span class="italic gold-text">تستاهل الأفضل!</span>
+      </h3>
+      <div class="flex justify-center max-w-xl mx-auto">
+        <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D8%B7%D8%A8%D9%8A%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9"
+           target="_blank" rel="noopener"
+           class="btn btn-gold shine-auto flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>احجز استشارة مجانية عبر الواتساب</a>
+      </div>
+      <p class="text-xs text-nile-muted italic mt-6">رد أولي عبر واتساب خلال ساعتين • دون أي التزام • دون أي ضغوط بيعية</p>
+    </div>
+
+    <!-- ═══ Reference to Hotel & Concierge Add-Ons ═══ -->
+    <p class="text-center mt-10 text-sm text-nile-muted">
+      <strong class="text-nile-blue">تنويه:</strong> جميع الباقات الموضحة أعلاه <strong class="text-nile-gold">خاصة بالعلاج الطبي السريري فقط</strong> — الفندق، والتنقلات من وإلى المطار، والكونسيرج هي <strong>خدمات إضافية اختيارية منفصلة</strong> لتختار منها ما تحتاجه فقط. <strong>لا تشمل الباقات:</strong> تذاكر الطيران، الجولات السياحية، والتأمين. للاطلاع على التفاصيل:
+      <a href="/ar/journey/#travel-addons" class="text-nile-gold underline font-semibold">خيارات الفنادق والكونسيرج ←</a>
+    </p>
+  </div>
+</section>
+
+<section id="turkey-rescue" class="section reveal" style="background:linear-gradient(135deg,#0A0D10 0%,#1F2A36 50%,#2A3744 100%);color:#fff;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#E8C88A,transparent)" aria-hidden="true"></div>
+  <div class="container" style="max-width:72rem;margin:0 auto">
+
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <p class="eyebrow eyebrow-light mb-4" style="color:#E8938C;display:inline-flex;align-items:center;gap:.5rem">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  برنامج تصحيح وإنقاذ زراعة الأسنان
+</p>
+      <h2 class="mb-5" style="font-family:'Playfair Display',serif;font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.15;color:#F6F3EE">
+        سويت زراعة أسنان في تركيا وتورطت؟ <span class="italic gold-text">حاس بألم أو مشاكل؟</span>
+      </h2>
+      <p class="text-gray-300 max-w-2xl mx-auto" style="font-size:1.05rem;line-height:1.7">
+        إذا زرعاتك بدأت تتحرك، أو ألمها ما وقف، أو قالوا لك "عادي طبيعي" وما ارتحت — نكشف لك الحقيقة كاملة. تقرير طبي مكتوب وموثق يوصلك خلال 48 ساعة عمل من استلام الأشعة يشرح وش المشكلة بالضبط وخطة تصحيحها بأمانة.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10" style="max-width:64rem;margin:0 auto 2.5rem">
+
+      <!-- Step 1 -->
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(232,200,138,.3);border-radius:6px;padding:1.75rem;text-align:center">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:#1F2A36;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700">1</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:#F6F3EE;margin-bottom:.75rem">رأي طبي ثانٍ موثق — 950 ريال</h3>
+        <p style="color:#8FA1B2;font-size:.85rem;line-height:1.6;margin-bottom:1rem">أرسل أشعتك وفحوصاتك السابقة. نوصلك بتقرير طبي مكتوب ومفصل خلال 48 ساعة عمل من استلام الأشعة: وش اللي صار غلط، وش اللي نقدر ننقذه، وتكلفة التصحيح بالضبط.</p>
+        <p style="color:#E8C88A;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase">أسرع طريق لراحة بالك ومعرفة الحقيقة</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div style="background:rgba(232,200,138,.08);border:2px solid rgba(232,200,138,.5);border-radius:6px;padding:1.75rem;text-align:center;position:relative">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#AE9164,#E8C88A);color:#1F2A36;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.35rem 1rem;border-radius:100px">الأكثر طلباً</div>
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:#1F2A36;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700">2</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:#F6F3EE;margin-bottom:.75rem">استشارة فيديو مباشرة — 370 ريال</h3>
+        <p style="color:#8FA1B2;font-size:.85rem;line-height:1.6;margin-bottom:1rem">جلسة خاصة مدتها 30 دقيقة عبر مكالمة فيديو مع استشاري مرخص. ناقش حالتك خطوة بخطوة، واعرف خياراتك، واسأل عن كل التفاصيل دون أي ضغوط.</p>
+        <p style="color:#E8C88A;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase">تحدث مباشرة مع استشاري أسنان متمرس</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(232,200,138,.3);border-radius:6px;padding:1.75rem;text-align:center">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:#1F2A36;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700">3</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:#F6F3EE;margin-bottom:.75rem">برنامج الإنقاذ والتصحيح الشامل — يبدأ من 18,700 ريال</h3>
+        <p style="color:#8FA1B2;font-size:.85rem;line-height:1.6;margin-bottom:1rem">إعادة تأهيل سريرية متكاملة: إزالة الزرعات الفاشلة برفق، زراعة عظم متطورة (عند الحاجة)، تركيب زرعات سويسرية فاخرة جديدة، وتيجان زيركون تجميلية بضمان مكتوب.</p>
+        <p style="color:#E8C88A;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase">حل جذري ونهائي لابتسامتك</p>
+      </div>
+
+    </div>
+
+    <!-- Symptoms -->
+    <div style="background:rgba(200,90,90,.08);border:1px solid rgba(200,90,90,.3);border-left:4px solid #C85A5A;border-radius:4px;padding:1.5rem 1.75rem;max-width:56rem;margin:0 auto 2rem">
+      <p style="font-family:'Montserrat',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#E8938C;margin-bottom:.75rem">أبرز المشاكل والأعراض اللي نعالجها ونصححها</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2" style="font-size:.88rem;color:#F6F3EE;line-height:1.7">
+        <div>• حركة في الزرعات، طقطقة، أو ألم مستمر</div>
+        <div>• سقوط أو تخلخل التيجان والتركيبات</div>
+        <div>• التهابات اللثة الشديدة والنزيف حول الزرعات</div>
+        <div>• قيل لك "تيتانيوم سويسري" بدون كرت أو اسم براند رسمي</div>
+        <div>• عدم تسليم جواز الزرعة (Implant Passport) أو رقم التشغيلة Lot No</div>
+        <div>• عدم تطابق في العضة وصعوبة بالمضغ بعد زراعة الفك</div>
+        <div>• صعوبة ومشاكل في مخارج الحروف والنطق بسبب بروز التركيبة</div>
+        <div>• العيادة ما عاد ترد عليك وتجاهلوك بعد رجوعك لبلدك</div>
+      </div>
+    </div>
+
+    
+    <!-- PRICE BREAKDOWN -->
+    <div class="mt-10 max-w-3xl mx-auto">
+      <details class="bg-white/5 border border-nile-gold/30 rounded-lg p-5 cursor-pointer group">
+        <summary class="font-serif text-nile-gold-bright text-lg flex justify-between items-center list-none">
+          <span>وش يشمل برنامج التصحيح الكامل بقيمة 18,700 ريال؟ (اضغط للتفاصيل)</span>
+          <span class="text-2xl group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <div class="mt-6 space-y-3 text-sm text-gray-300">
+          <div class="flex justify-between border-b border-white/10 pb-2">
+            <span>إزالة الزرعات التالفة بأجهزة دقيقة دون جراحة عنيفة</span>
+            <span class="font-bold text-white">1,875 ريال</span>
+          </div>
+          <div class="flex justify-between border-b border-white/10 pb-2">
+            <span>زراعة عظم تعويضي / ترميم محجر السن (عند الحاجة)</span>
+            <span class="font-bold text-white">2,250 – 5,600 ريال</span>
+          </div>
+          <div class="flex justify-between border-b border-white/10 pb-2">
+            <span>زرعة سويسرية فاخرة جديدة (<span dir="ltr" class="inline-block">Straumann</span> / <span dir="ltr" class="inline-block">Nobel Biocare</span>)</span>
+            <span class="font-bold text-white">4,500 ريال</span>
+          </div>
+          <div class="flex justify-between border-b border-white/10 pb-2">
+            <span>تاج زيركونيا عالي النقاء مصمم رقمياً بالكمبيوتر</span>
+            <span class="font-bold text-white">3,000 ريال</span>
+          </div>
+          <div class="flex justify-between border-b border-white/10 pb-2">
+            <span>أشعة مقطعية ثلاثية الأبعاد CBCT + دليل جراحي رقمي</span>
+            <span class="font-bold text-white">750 ريال</span>
+          </div>
+          <div class="flex justify-between border-b border-white/10 pb-2">
+            <span>أتعاب الفريق السريري والمتابعات الدورية الممتدة</span>
+            <span class="font-bold text-white">1,875 ريال</span>
+          </div>
+          <div class="flex justify-between pt-2 text-nile-gold-bright text-lg font-bold">
+            <span>إجمالي القيمة التقديرية للخدمات</span>
+            <span>14,250 – 17,600+ ريال</span>
+          </div>
+          <p class="text-xs text-gray-400 italic mt-4">
+            * تكلفة الـ 18,700 ريال هي رسوم مقطوعة تغطي إنقاذ وتصحيح سن واحد بالكامل (الإزالة + ترميم العظم + زرعة بريميوم جديدة + التاج الزيركوني). حالات الفك الكامل المعقدة يتم تسعيرها بعد مراجعة الأشعة ثلاثية الأبعاد. وتُخصم هذه الرسوم بالكامل من باقتك العلاجية النهائية في حال قررت إكمال العلاج معنا.
+          </p>
+        </div>
+      </details>
+    </div>
+    
+<!-- CTA -->
+    <div class="text-center" style="display:flex;flex-direction:column;gap:.75rem;max-width:32rem;margin:0 auto">
+      <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%B1%D8%A3%D9%8A%20%D8%B7%D8%A8%D9%8A%20%D8%AB%D8%A7%D9%86%D9%8D%20%D9%84%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9%20%D8%B3%D8%A7%D8%A8%D9%82%D8%A9%20(950%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-gold shine-auto" style="justify-content:center">
+        احصل على رأي طبي ثانٍ موثق — 950 ريال
+      </a>
+      <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%85%D8%A8%D8%A7%D8%B4%D8%B1%D8%A9%20(370%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener" class="btn btn-outline" style="justify-content:center">
+        احجز استشارة فيديو مباشرة — 370 ريال
+      </a>
+    </div>
+
+    <p class="text-center mt-6" style="color:#8FA1B2;font-size:.75rem;font-style:italic">
+      تقرير طبي موثق ومفصل · تسليم خلال 48 ساعة عمل من استلام الأشعة · دون أي التزام مسبق
+    </p>
+
+  </div>
+</section>
+
+<section id="comparison" class="section reveal" style="background:linear-gradient(180deg,#FBFAF7 0%,#F6F3EE 100%)">
+  <div class="container">
+    <div class="text-center mb-12 max-w-3xl mx-auto">
+      <p class="eyebrow mb-4">المقارنة الصريحة والشفافة</p>
+      <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.4rem,3vw,1.8rem);font-weight:800;color:#1F2A36">اختر الاستثمار الآمن لصحتك. <span class="italic gold-text">قارن بنفسك.</span></h2>
+      <p class="text-nile-muted max-w-2xl mx-auto">تركيا رخيصة لسبب واضح (التنازل عن معايير الجودة)، والعيادات الخاصة في أمريكا والخليج باهظة التكلفة بسبب التشغيل. نحن نقدم المعادلة الذهبية: نفس المعايير السريرية السويسرية والأمريكية، بتكلفة عادلة لا تستطيع العيادات التجارية منافستها بأمانة.</p>
+    </div>
+
+    <div class="table-wrap mb-8">
+      <table>
+        <thead>
+          <tr>
+            <th>المعيار الطبي</th>
+            <th class="center gold" style="background:linear-gradient(135deg,#1F2A36,#3A4855);color:#E8C88A">
+  <span style="display:inline-flex;align-items:center;gap:.35rem;justify-content:center">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    نايل سمايل — المستوى الأول (Top Tier)
+  </span>
+  <span style="display:block;font-size:.65rem;font-weight:400;opacity:.8;margin-top:.2rem">سعر تأسيسي محدود</span>
+</th>
+            <th class="center">تركيا — الخيار التجاري "الرخيص"</th>
+            <th class="center">أمريكا / أوروبا / العيادات الخاصة بالخليج</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-label"><strong>ماركة وجودة الزرعة</strong></td>
+            <td class="td-green td-center" style="font-weight:600">✓ محددة كتابياً بالعقد<br><span style="font-size:.75rem;color:#5A6875"><span dir="ltr" class="inline-block">Straumann</span> · <span dir="ltr" class="inline-block">Nobel</span> · <span dir="ltr" class="inline-block">Bego</span></span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ "تيتانيوم سويسري"<br><span class="comparison-muted" style="font-size:.75rem">ماركة مجهولة ومقلدة</span></td>
+            <td class="td-center">✓ محددة ومعتمدة<br><span style="font-size:.75rem;color:#5A6875">نفس الماركات السويسرية</span></td>
+          </tr>
+          <tr>
+            <td class="td-label"><strong>شفافية وثبات السعر</strong></td>
+            <td class="td-green td-center" style="font-weight:600">✓ تثبيت نهائي للسعر كتابياً<br><span style="font-size:.75rem;color:#5A6875">دون أي رسوم خفية أو مفاجآت</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ استدراج إعلاني مضلل<br><span class="comparison-muted" style="font-size:.75rem">زيادة 50–100% فور الوصول</span></td>
+            <td class="td-center">✓ شفاف ومحدد مسبقاً</td>
+          </tr>
+          <tr>
+            <td class="td-label"><strong>مدة ونافذة العلاج</strong></td>
+            <td class="td-green td-center" style="font-weight:600">✓ 7 أيام كحد أدنى<br><span style="font-size:.75rem;color:#5A6875">التئام سليم دون استعجال</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ استعجال تجاري خطير (3–5 أيام)<br><span class="comparison-muted" style="font-size:.75rem">مخالف للمعايير الطبية</span></td>
+            <td class="td-center">✓ بروتوكول زمني مدروس</td>
+          </tr>
+          <tr>
+            <td class="td-label"><strong>جواز الزراعة الدولي</strong></td>
+            <td class="td-green td-center" style="font-weight:600">✓ برقم التشغيلة الرسمي Lot Number + QR</td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ نادراً ما يُسلَّم للمريض</td>
+            <td class="td-center">✓ إجراء قياسي معتمد</td>
+          </tr>
+          <tr>
+            <td class="td-label"><strong>الضمان المكتوب</strong></td>
+            <td class="td-green td-center" style="font-weight:600">✓ مدى الحياة مصنعي + 5 سنوات سريري<br><span style="font-size:.75rem;color:#5A6875">موثق ومعترف به قانونياً</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ وعود شفهية فقط<br><span class="comparison-muted" style="font-size:.75rem">لا سند قانوني لها</span></td>
+            <td class="td-center">✓ ضمان رسمي مكتوب</td>
+          </tr>
+          <tr>
+            <td class="td-label"><strong>المتابعة بعد العودة لبلدك</strong></td>
+            <td class="td-green td-center" style="font-weight:600">✓ 3 جلسات سريرية عن بعد + منسق خاص</td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ انقطاع تام للتواصل</td>
+            <td class="td-center">✓ مراجعة مباشرة في العيادة</td>
+          </tr>
+          <tr>
+            <td class="td-label"><strong>دراسة الخطة العلاجية</strong></td>
+            <td class="td-green td-center" style="font-weight:600">✓ استشاري جراحة معتمد حصراً</td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">✕ موظف مبيعات وتنسيق تجاري</td>
+            <td class="td-center">✓ طبيب أسنان مرخص</td>
+          </tr>
+          <tr>
+            <td class="td-label"><strong>التكلفة الحقيقية لترميم الفكين بالكامل</strong></td>
+            <td class="td-gold td-center" style="font-weight:700;font-size:1.05rem">43,000 ريال (باقة بريميوم شاملة)<br><span style="font-size:.7rem;font-weight:400;color:#5A6875">المستوى الأول سيجنتشر: عند الطلب</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">22,500 ريال تصبح 56,000 ريال<br><span class="comparison-muted" style="font-size:.7rem">بعد "التعديلات والرسوم المفاجئة"</span></td>
+            <td class="td-center" style="font-weight:600">190,000 إلى 300,000 ريال</td>
+          </tr>
+          <tr>
+            <td class="td-label"><strong>ما ستحصل عليه فعلياً</strong></td>
+            <td class="td-green td-center" style="font-weight:600">معايير أمريكية وأوروبية دقيقة<br>+ تكلفة مصرية عادلة ومدروسة</td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600">رخيص في البداية<br>+ باهظ ومؤلم لاحقاً</td>
+            <td class="td-center">أعلى المعايير الطبية<br>+ أعلى تكلفة مالية</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-xs text-nile-muted text-center mt-6 max-w-4xl mx-auto leading-relaxed">
+      <strong class="text-nile-blue">الخلاصة الصادقة في سطر واحد:</strong> تركيا تبيعك "سعراً إعلانياً رخيصاً"، بينما العيادات في أمريكا والخليج تبيعك "إجراءً بتكلفة مبالغ فيها". أما نحن، <strong class="text-nile-gold">فنقدم لك معياراً طبياً موثقاً — بضمان كتابي رسمي، ورقم تشغيلة دولي، واستشاري جراحة مرخص يجيب على اتصالاتك ويتابعك بعد عودتك لبلدك.</strong> نحن نؤمن أن صحة فمك تستحق استثماراً ذكياً وليس مجازفة. إذا كنت تبحث عن "الأرخص" فهناك خيارات كثيرة. أما إذا كنت تبحث عن "الأفضل" بأمان وضمان موثق، فقد وصلت إلى المكان الصحيح.
+    </p>
+  </div>
+</section>
+
+<section id="estimator" class="section bg-nile-blue text-white reveal">
+  <div class="container-narrow">
+    <div class="text-center mb-10">
+      <p class="eyebrow eyebrow-light mb-4">حاسبة التكلفة الفورية</p>
+      <h2 class="mb-4" style="font-size:clamp(1.75rem,4vw,2.5rem)">احسب تكلفة رحلتك العلاجية <span class="italic gold-text">في 30 ثانية</span></h2>
+      <p class="text-gray-300 text-sm max-w-2xl mx-auto">حدد مدينتك، ونوع العلاج المطلوب، ومستوى الفندق والخدمات — وشف التكلفة التقديرية الشاملة بالريال السعودي.</p>
+    </div>
+
+    <div class="bg-white/5 border border-nile-gold/30 p-6 md:p-10 max-w-2xl mx-auto">
+
+      <!-- 1. Country -->
+      <div class="mb-6">
+        <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">1. محطة الإقلاع (تذاكر الطيران ذهاب وعودة)</label>
+        <select id="estCountry" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+          <option value="0">— اختر مدينة الإقلاع —</option>
+          <option value="1050">الرياض / جدة / الدمام (رحلة مباشرة) — تبدأ من 1,050 ريال</option>
+          <option value="1125">دبي / أبوظبي / الشارقة (رحلة مباشرة) — تبدأ من 1,125 ريال</option>
+          <option value="1200">الكويت (رحلة مباشرة) — تبدأ من 1,200 ريال</option>
+          <option value="1300">الدوحة — قطر (رحلة مباشرة) — تبدأ من 1,300 ريال</option>
+          <option value="1250">المنامة — البحرين — تبدأ من 1,250 ريال</option>
+          <option value="1400">مسقط — سلطنة عُمان — تبدأ من 1,400 ريال</option>
+          <option value="1800">لندن / مدن أوروبا — تبدأ من 1,800 ريال</option>
+          <option value="3400">أمريكا / كندا — تبدأ من 3,400 ريال</option>
+          <option value="5100">أستراليا / نيوزيلندا — تبدأ من 5,100 ريال</option>
+        </select>
+      </div>
+
+      <!-- 2. Treatment -->
+      <div class="mb-6">
+        <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">2. نوع العلاج المطلوب</label>
+        <select id="estTreatment" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+          <option value="0|0">— اختر الإجراء الطبي —</option>
+          <optgroup label="الباقة الذكية (Essential — زرعات كورية معتمدة)">
+            <option value="2250|1">زرعة سن مفردة أساسية — 2,250 ريال</option>
+            <option value="11200|1">طقم تثبيت زراعي (أوفر دنتشر) — 11,200 ريال</option>
+            <option value="16800|2">زراعة الفك <span dir="ltr" class="inline-block">All-on-4</span> الأساسية — 16,800 ريال</option>
+            <option value="20800|2">زراعة الفك <span dir="ltr" class="inline-block">All-on-6</span> الأساسية — 20,800 ريال</option>
+          </optgroup>
+          <optgroup label="الباقة المتميزة (Premium — معايير أوروبية ألمانية)">
+            <option value="3370|1">زرعة سن مفردة بريميوم — 3,370 ريال</option>
+            <option value="16800|1">طقم تثبيت زراعي بريميوم — 16,800 ريال</option>
+            <option value="24300|2">زراعة فك كامل بريميوم (Full-Arch) — 24,300 ريال</option>
+            <option value="30000|2">زراعة الفك <span dir="ltr" class="inline-block">All-on-6</span> بريميوم — 30,000 ريال</option>
+            <option value="43000|2">ترميم كامل الفكين بريميوم (Full-Mouth) — 43,000 ريال</option>
+            <option value="18700|1">تيجان زيركونيا تجميلية (فوق الزرعات) — 18,700 ريال</option>
+            <option value="30000|2">برنامج إنقاذ وتصحيح الزرعات الفاشلة — 30,000 ريال</option>
+            <option value="33400|2">تقويم الأسنان الشفاف بريميوم — 33,400 ريال</option>
+          </optgroup>
+          <optgroup label="⭐ النخبة سيجنتشر (Top Tier — زرعات سويسرية Straumann / Nobel)">
+            <option value="31800|2">زراعة <span dir="ltr" class="inline-block">All-on-4</span> سيجنتشر سويسرية — 31,800 ريال</option>
+            <option value="37500|2">زراعة <span dir="ltr" class="inline-block">All-on-6</span> سيجنتشر سويسرية — 37,500 ريال</option>
+            <option value="74600|2">زراعة العظم الوجني المعقدة (Zygomatic) — 74,600 ريال</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- 3. Hotel -->
+      <div class="mb-6">
+        <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">3. مستوى الفندق والإقامة (اختياري)</label>
+        <select id="estHotel" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+          <option value="0">— بدون فندق (علاج سريري فقط) —</option>
+          <option value="2600">فندق 3 نجوم (10 ليالٍ) — 2,600 ريال</option>
+          <option value="4500">فندق 4 نجوم (10 ليالٍ) — 4,500 ريال</option>
+          <option value="9400">فندق 5 نجوم (10 ليالٍ) — 9,400 ريال</option>
+          <option value="16900">جناح رئاسي فاخر 5 نجوم VIP (10 ليالٍ) — 16,900 ريال</option>
+        </select>
+      </div>
+
+      <!-- 4. Add-On -->
+      <div class="mb-6">
+        <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">4. خدمات الكونسيرج والرعاية (اختياري)</label>
+        <select id="estAddon" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+          <option value="0">— بدون خدمات إضافية —</option>
+          <option value="7900">باقة العناية والتعافي الفائقة (+7,900 ريال)</option>
+          <option value="6400">الكونسيرج المتميز بريميوم (+6,400 ريال)</option>
+          <option value="11250">تجربة كبار الشخصيات الحصرية VIP (+11,250 ريال)</option>
+        </select>
+      </div>
+
+      <!-- Result -->
+      <div id="estResult" class="bg-nile-gold/10 border border-nile-gold/40 p-6 text-center" style="border-radius:2px">
+        <p class="text-nile-gold-bright text-xs uppercase tracking-widest mb-3">إجمالي التكلفة التقديرية</p>
+        <p id="estPrice" class="font-serif text-nile-beige mb-2" style="font-size:2rem">—</p>
+        <div id="estBreakdown" class="text-xs text-gray-300 mt-3 space-y-1"></div>
+        <div class="limited-badge" style="justify-content:center;margin:.75rem auto .5rem">
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+  عرض تأسيسي محدود — ينتهي <span class="js-offer-end">نهاية الشهر الحالي</span>
+</div>
+<p class="text-gray-400 text-xs italic mt-2">تقدير استرشادي. موسم الذروة قد يؤثر على أسعار الفنادق بنسبة 20–40%. يُحدد عرض السعر الرسمي النهائي المكتوب بعد دراسة الأشعة بواسطة الاستشاري.</p>
+      </div>
+
+      <div class="mt-6 text-center">
+        <a href="/ar/#consult" class="btn btn-gold shine-auto">احصل على خطة علاجية وعرض سعر رسمي مجاناً ←</a>
+      </div>
+
+    </div>
+
+    <p class="text-center text-xs text-gray-500 italic mt-6 max-w-xl mx-auto">
+      توفر هذه الحاسبة تقديراً مبدئياً للميزانية. وتعتمد التكلفة النهائية على التقييم السريري المباشر والأشعة ثلاثية الأبعاد.
+    </p>
+  </div>
+</section>
+
+<section id="savings" class="section bg-nile-blue-dark text-white reveal">
+  <div class="container-narrow">
+    <div class="text-center mb-10">
+      <p class="eyebrow eyebrow-light mb-4">وفر ميزانيتك بذكاء</p>
+      <h2 class="mb-4" style="font-size:clamp(1.75rem,4vw,2.5rem)">كم توفر فعلياً <span class="italic gold-text">مقارنة بأسعار العيادات بالخليج؟</span></h2>
+      <p class="text-gray-300 text-sm max-w-2xl mx-auto">اختر دولتك ونوع الإجراء المطلوب — وشوف الفرق الحقيقي والأرقام بالأمانة جنباً إلى جنب.</p>
+      <div class="limited-badge" style="justify-content:center;margin:.75rem auto .5rem">
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+  عرض تأسيسي محدود — ينتهي <span class="js-offer-end">نهاية الشهر الحالي</span>
+</div>
+<p class="text-nile-gold-bright text-xs italic mt-2 max-w-xl mx-auto">أسعار نايل سمايل تعكس <strong>عرض التدشين المحدود لعام <span class="js-offer-year">الحالي</span></strong> مع خيارات الإقامة والتنقلات والكونسيرج.</p>
+    </div>
+
+    <div class="bg-white/5 border border-nile-gold/30 p-6 md:p-10 max-w-2xl mx-auto">
+
+      <!-- Country -->
+      <div class="mb-6">
+        <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">الدولة أو المنطقة</label>
+        <select id="savCountry" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+          <option value="SA">المملكة العربية السعودية (متوسط العيادات الخاصة)</option>
+          <option value="AE">الإمارات العربية المتحدة (دبي / أبوظبي)</option>
+          <option value="KW">دولة الكويت</option>
+          <option value="QA">دولة قطر</option>
+          <option value="OM_BH">عُمان / البحرين</option>
+          <option value="US_UK">أمريكا / بريطانيا / أوروبا</option>
+        </select>
+      </div>
+
+      <!-- Treatment -->
+      <div class="mb-6">
+        <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">نوع العلاج</label>
+        <select id="savTreatment" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+          <option value="single">زرعة سن مفردة + تاج تجميلي</option>
+          <option value="overdenture">طقم تثبيت زراعي (أوفر دنتشر 2–4 زرعات)</option>
+          <option value="allon4" selected>زراعة فك كامل <span dir="ltr" class="inline-block">All-on-4</span> (فك واحد)</option>
+          <option value="allon6">زراعة فك كامل <span dir="ltr" class="inline-block">All-on-6</span> (فك واحد)</option>
+          <option value="fullmouth">ترميم كامل الفكين (العلوي والسفلي معاً)</option>
+          <option value="zygomatic">زراعة عظم وجني متقدمة (Zygomatic)</option>
+        </select>
+      </div>
+
+      <!-- Hotel -->
+      <div class="mb-6">
+        <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">باقة الفندق (اختيارية)</label>
+        <select id="savHotel" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:2px">
+          <option value="0">علاج سريري فقط (بدون فندق)</option>
+          <option value="2600">فندق 3 نجوم (10 ليالٍ) — 2,600 ريال</option>
+          <option value="4500">فندق 4 نجوم (10 ليالٍ) — 4,500 ريال</option>
+          <option value="9400">فندق 5 نجوم (10 ليالٍ) — 9,400 ريال</option>
+          <option value="16900">جناح 5 نجوم VIP فاخر (10 ليالٍ) — 16,900 ريال</option>
+        </select>
+      </div>
+
+      <!-- Savings Display -->
+      <div id="savResult" class="bg-nile-gold/10 border border-nile-gold/40 p-6 text-center" style="border-radius:2px">
+        <p class="text-nile-gold-bright text-xs uppercase tracking-widest mb-4">وفرك التقديري الصافي</p>
+        
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="text-center">
+            <p class="text-gray-400 text-[10px] uppercase tracking-widest mb-2">متوسط العيادات في بلدك</p>
+            <p id="savHome" class="font-serif text-nile-beige" style="font-size:1.75rem">—</p>
+          </div>
+          <div class="text-center">
+            <p class="text-gray-400 text-[10px] uppercase tracking-widest mb-2">نايل سمايل (القاهرة)</p>
+            <p id="savNile" class="font-serif text-nile-gold-bright" style="font-size:1.75rem">—</p>
+          </div>
+        </div>
+
+        <div class="border-t border-nile-gold/30 pt-4">
+          <p class="text-gray-400 text-xs uppercase tracking-widest mb-1">المبلغ اللي توفره في جيبك</p>
+          <p id="savDiff" class="font-serif text-nile-gold-bright" style="font-size:2.5rem;line-height:1">—</p>
+          <p id="savPct" class="text-nile-gold text-xs italic mt-2">—</p>
+        </div>
+
+        <p class="text-gray-400 text-xs italic mt-6">تقديرات استرشادية مبنية على متوسط أسعار السوق لعام 2026. السعر النهائي يُحدد بعد الفحص السريري المباشر.</p>
+      </div>
+
+      <div class="mt-6 text-center">
+        <a href="/ar/#consult" class="btn btn-gold shine-auto">احصل على خطة علاجية مخصصة مجاناً ←</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="payment" class="section bg-nile-beige reveal">
+  <div class="container-narrow">
+    <div class="text-center mb-12">
+      <p class="eyebrow mb-4">الأمان المالي وحماية أموالك</p>
+      <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.4rem,3vw,1.8rem);font-weight:800;color:#1F2A36">ما تدفع كامل المبلغ أبداً مقدماً</h2>
+      <p class="text-nile-muted">دفعات مرحلية مشروطة، محمية وموثقة بعقد رسمي يحفظ كامل حقوقك.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card card-top-gold p-7 text-center">
+        <div class="font-serif text-nile-gold mb-3" style="font-size:1.75rem">01</div>
+        <h3 class="font-serif text-nile-blue text-base mb-3">عربون تأكيد الموعد</h3>
+        <p class="text-nile-muted text-xs mb-3">مبلغ رمزي، مسترد بالكامل 100% وفق سياسة الاسترداد المكتوبة إذا تعذر العلاج. يُدفع لنايل سمايل وليس للعيادة مباشرة.</p>
+        <p class="text-nile-gold text-[10px] uppercase tracking-widest font-semibold">مسترد بالكامل 100%</p>
+      </div>
+      <div class="card card-top-gold p-7 text-center">
+        <div class="font-serif text-nile-gold mb-3" style="font-size:1.75rem">02</div>
+        <h3 class="font-serif text-nile-blue text-base mb-3">دفعة المرحلة الأولى 20%</h3>
+        <p class="text-nile-muted text-xs mb-3">تُحفظ في حساب دفع إلكتروني معتمد ومرخص. ولا تُحوّل للعيادة إلا بعد جلسة الكشف السريري المباشر واعتمادك للخطة.</p>
+        <p class="text-nile-gold text-[10px] uppercase tracking-widest font-semibold">محفوظة ومشروطة برضاك</p>
+      </div>
+      <div class="card card-top-gold p-7 text-center">
+        <div class="font-serif text-nile-gold mb-3" style="font-size:1.75rem">03</div>
+        <h3 class="font-serif text-nile-blue text-base mb-3">المتبقي في العيادة</h3>
+        <p class="text-nile-muted text-xs mb-3">يُسدد مباشرة في العيادة يوم بدء العلاج الفعلي — بعد موافقتك واطمئنانك التام للخطة النهائية.</p>
+        <p class="text-nile-gold text-[10px] uppercase tracking-widest font-semibold">الدفع بعد الاطمئنان</p>
+      </div>
+    </div>
+
+       <p class="text-center mt-10 text-sm text-nile-muted italic max-w-2xl mx-auto">
+      شروط الدفع كاملة تُسلم لك مكتوبة قبل أي التزام مالي. ندعم بطاقات مدى (Mada)، فيزا، ماستركارد، والتحويل البنكي بالريال السعودي. وإذا تبيّن بعد الكشف السريري تعذر العلاج بأمان، يُسترد عربونك بالكامل 100%.
+    </p>
+  </div>
+</section>
+</main>
+
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="bg-nile-blue-dark text-white pt-20 pb-8 border-t border-nile-gold/30">
+  <div class="container px-5">
+    <div class="text-center mb-14 pb-14 border-b border-white/10">
+      <h2 class="font-serif text-white mb-8" style="font-size:clamp(1.75rem,4vw,2.75rem)">هل أنت مستعد <span class="italic gold-text">لاستعادة ابتسامتك وثقتك؟</span></h2>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-lg mx-auto">
+        <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D8%B9%D8%A8%D8%B1%20%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full sm:w-auto">احجز استشارتك المجانية عبر الواتساب</a>
+        <a href="mailto:contact@nilesmileconcierge.com" class="btn btn-outline w-full sm:w-auto">تواصل معنا عبر البريد الإلكتروني</a>
+      </div>
+      <p class="text-nile-gold-bright/60 italic text-sm mt-6">ابتسامة بمعايير عالمية • رحلة لا تُنسى</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
+      <div>
+        <div class="logo-script mb-1" style="color:#C9A96E">Nile Smile</div>
+        <div class="logo-sans" style="color:#F6F3EE">Concierge</div>
+        <p class="text-nile-gold-bright text-xs font-semibold mt-2">كونسيرج أسنان بقيادة أطباء</p>
+        <p class="text-nile-gold-bright/70 italic text-xs mt-2">ابتسامة بمعايير عالمية • رحلة لا تُنسى</p>
+        <p class="text-gray-400 text-sm mt-5 leading-relaxed">رعاية وزراعة أسنان نخبوية في مصر لمرضانا من دول الخليج. بإشراف ومراجعة استشاريين مرخصين. موثقة كتابياً بالكامل.</p>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-nile-beige text-lg mb-5">الخدمات والباقات</h3>
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li><a href="#packages" class="hover:text-nile-gold-bright transition">زراعة الفك الكامل <span dir="ltr" class="inline-block">All-on-4</span></a></li>
+          <li><a href="#packages" class="hover:text-nile-gold-bright transition">ترميم وتأهيل كامل الفكين</a></li>
+          <li><a href="#packages" class="hover:text-nile-gold-bright transition">تيجان وعدسات الزيركون الفاخرة</a></li>
+          <li><a href="#packages" class="hover:text-nile-gold-bright transition">التقويم الشفاف — بريميوم</a></li>
+          <li><a href="#packages" class="hover:text-nile-gold-bright transition">إنقاذ وتصحيح الزرعات السابقة</a></li>
+          <li><a href="/ar/science/#guarantees" class="hover:text-nile-gold-bright transition">الضمانات وحقوق المريض</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-nile-beige text-lg mb-5">روابط ومعلومات</h3>
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li><a href="/ar/#founder" class="hover:text-nile-gold-bright transition">عن المؤسس ورؤيتنا</a></li>
+          <li><a href="/ar/#team" class="hover:text-nile-gold-bright transition">نخبة الأطباء والاستشاريين</a></li>
+          <li><a href="/ar/science/#science" class="hover:text-nile-gold-bright transition">التميز الإكلينيكي والتقنيات</a></li>
+          <li><a href="/ar/results/#reviews" class="hover:text-nile-gold-bright transition">برنامج المرضى الأوائل</a></li>
+<li><a href="/ar/faq/#faq" class="hover:text-nile-gold-bright transition">الأسئلة الشائعة</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-nile-beige text-lg mb-5">تواصل معنا</h3>
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li><a href="tel:+201503308333" class="hover:text-nile-gold-bright transition"><span dir="ltr" class="inline-block">+20 150 330 8333</span></a></li>
+          <li><a href="https://wa.me/201503308333" target="_blank" rel="noopener" class="hover:text-nile-gold-bright transition">واتساب 24/7</a></li>
+          <li><a href="mailto:contact@nilesmileconcierge.com" class="hover:text-nile-gold-bright transition break-all">contact@nilesmileconcierge.com</a></li>
+          <li class="leading-relaxed">القاهرة، جمهورية مصر العربية</li>
+        </ul>
+
+      </div>
+    </div>
+
+    <div class="py-6 border-t border-white/10 flex flex-wrap justify-center md:justify-between gap-4 text-xs text-gray-400">
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
+        <button onclick="openModal('termsModal')" class="hover:text-nile-gold-bright transition uppercase tracking-widest">الشروط والأحكام</button>
+        <button onclick="openModal('privacyModal')" class="hover:text-nile-gold-bright transition uppercase tracking-widest">سياسة الخصوصية</button>
+        <button onclick="openModal('warrantyModal')" class="hover:text-nile-gold-bright transition uppercase tracking-widest">الضمان</button>
+        <button onclick="openModal('refundModal')" class="hover:text-nile-gold-bright transition uppercase tracking-widest">سياسة الاسترداد</button>
+      </div>
+      <div class="flex flex-wrap gap-2 text-[10px] text-gray-400">
+        <span class="border border-white/20 px-3 py-1.5">Visa</span>
+        <span class="border border-white/20 px-3 py-1.5">Mastercard</span>
+        <span class="border border-white/20 px-3 py-1.5">Amex</span>
+        <span class="border border-white/20 px-3 py-1.5">SWIFT</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ MEDICAL DISCLAIMER ═══════════════════ -->
+    <div class="bg-white/5 p-6 mb-8 border border-nile-gold/30 text-xs text-gray-400 leading-relaxed">
+      <h4 class="text-nile-beige font-serif text-base mb-3">إخلاء مسؤولية طبي</h4>
+      <p class="mb-3">
+        المعلومات الواردة في هذا الموقع مخصصة فقط لأغراض إعلامية وتثقيفية عامة، ولا تُشكل بأي حال مشورة طبية أو سنية متخصصة أو تشخيصاً أو خطة علاجية ملزمة. يُنصح ضيوفنا الكرام دائماً باستشارة طبيب أسنان مرخص ومختص لأي مخاوف صحية أو قرارات علاجية.
+      </p>
+      <p class="mb-3">
+        نايل سمايل كونسيرج هي <strong class="text-nile-gold-bright">خدمة كونسيرج لطب الأسنان</strong> وليست منشأة علاجية أو عيادة مباشرة. نحن ننسق ونسهل الإجراءات اللوجستية والطبية لمرضانا الكرام مع نخبة من الشركاء والمراكز الطبية المعتمدة في القاهرة، مصر. تُجرى كافة الإجراءات الإكلينيكية — بما فيها التشخيص والعلاج والجراحة — حصرياً من قِبل استشاريين مرخصين داخل منشآت شركائنا المعتمدة.
+      </p>
+      <p>
+        <strong>لا تنشأ أي علاقة طبيب بمريض</strong> بمجرد تصفح هذا الموقع أو طلب خدمات الكونسيرج. تتأسس هذه العلاقة العلاجية فقط عند إجراء الاستشارة المباشرة والفحص مع الطبيب المعالج داخل المركز المعتمد.
+      </p>
+    </div>
+
+    <div class="bg-white/5 p-6 mb-8 border border-white/10 text-xs text-gray-400 leading-relaxed">
+      <h4 class="text-nile-beige font-serif text-base mb-3">إشعار طبي وقانوني هام</h4>
+      <p class="mb-3">نايل سمايل كونسيرج هي <strong>خدمة كونسيرج متخصصة في طب الأسنان</strong> أسسها طبيب أسنان مرخص. نربط مرضانا الدوليين والخليجيين بأفضل المراكز المعتمدة في القاهرة — وتخضع كل خطة علاجية لمراجعة إكلينيكية دقيقة من قبل الاستشاري المختص قبل تقديمها للمريض.</p>
+      <p class="mb-3">تُنفذ كافة الإجراءات الإكلينيكية — بما في ذلك التشخيص والعلاج والجراحة — في منشآت شركائنا المعتمدة من قِبل استشاريين مرخصين ومسجلين بنقابة أطباء الأسنان المصرية.</p>
+      <p>أهلية العلاج النهائية والجدول الزمني والتكلفة النهائية تخضع للتقييم الإكلينيكي المباشر وقد تختلف بناءً على الحالة الصحية الفردية لكل مريض. الإحصائيات والبيانات المذكورة مستندة إلى أبحاث ومجلات علمية محكّمة ومعروضة لأغراض التثقيف والمعرفة.</p>
+    </div>
+    <!-- Social Media Icons -->
+    <div class="flex flex-wrap justify-center gap-3 mb-8 pt-8 border-t border-white/10">
+      <!-- Instagram -->
+      <a href="https://instagram.com/NileSmileConcierge" target="_blank" rel="noopener" aria-label="Instagram" class="group w-11 h-11 rounded-full bg-nile-gold/10 border border-nile-gold/30 flex items-center justify-center hover:bg-nile-gold transition-all duration-300">
+        <svg class="w-5 h-5 text-nile-gold-bright group-hover:text-nile-blue-dark transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <!-- Facebook -->
+      <a href="https://facebook.com/NileSmileConcierge" target="_blank" rel="noopener" aria-label="Facebook" class="group w-11 h-11 rounded-full bg-nile-gold/10 border border-nile-gold/30 flex items-center justify-center hover:bg-nile-gold transition-all duration-300">
+        <svg class="w-5 h-5 text-nile-gold-bright group-hover:text-nile-blue-dark transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/></svg>
+      </a>
+      <!-- TikTok -->
+      <a href="https://tiktok.com/@NileSmileConcierge" target="_blank" rel="noopener" aria-label="TikTok" class="group w-11 h-11 rounded-full bg-nile-gold/10 border border-nile-gold/30 flex items-center justify-center hover:bg-nile-gold transition-all duration-300">
+        <svg class="w-5 h-5 text-nile-gold-bright group-hover:text-nile-blue-dark transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor"><path d="M19.321 5.562a5.124 5.124 0 0 1-3.376-1.21V15a6.5 6.5 0 1 1-6.5-6.5c.34 0 .67.03 1 .08v3.69a2.94 2.94 0 1 0 2 2.77V0h3.32a5.125 5.125 0 0 0 5.125 5.125h.001v3.35a8.42 8.42 0 0 1-1.57-.14Z"/></svg>
+      </a>
+      <!-- X -->
+      <a href="https://x.com/NileSmileC" target="_blank" rel="noopener" aria-label="X" class="group w-11 h-11 rounded-full bg-nile-gold/10 border border-nile-gold/30 flex items-center justify-center hover:bg-nile-gold transition-all duration-300">
+        <svg class="w-5 h-5 text-nile-gold-bright group-hover:text-nile-blue-dark transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <!-- Reddit Removed -->
+      <!-- YouTube -->
+      <a href="https://youtube.com/@NileSmileConcierge" target="_blank" rel="noopener" aria-label="YouTube" class="group w-11 h-11 rounded-full bg-nile-gold/10 border border-nile-gold/30 flex items-center justify-center hover:bg-nile-gold transition-all duration-300">
+        <svg class="w-5 h-5 text-nile-gold-bright group-hover:text-nile-blue-dark transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <!-- Google Maps -->
+      <a href="https://maps.google.com/?q=Arkan+Plaza+Sheikh+Zayed+Egypt" target="_blank" rel="noopener" aria-label="Google Maps" class="group w-11 h-11 rounded-full bg-nile-gold/10 border border-nile-gold/30 flex items-center justify-center hover:bg-nile-gold transition-all duration-300">
+        <svg class="w-5 h-5 text-nile-gold-bright group-hover:text-nile-blue-dark transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      </a>
+    </div>
+
+  
+
+    <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+      <p>&copy; <span class="js-copyright-year">2026</span> <span class="text-nile-gold-bright">نايل سمايل كونسيرج</span>. جميع الحقوق محفوظة.</p>
+      <p class="text-[10px] uppercase tracking-widest">تُدار العمليات من القاهرة، جمهورية مصر العربية</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════ FLOATING WHATSAPP ═══════════════════ -->
+<a href="https://wa.me/201503308333" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب" class="float-wa">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<!-- ═══════════════════ STICKY MOBILE CTA ═══════════════════ -->
+<div class="sticky-mobile">
+  <a href="https://wa.me/201503308333" target="_blank" rel="noopener" class="btn-gold flex items-center justify-center gap-2" style="border-radius: 4px; font-weight: bold; letter-spacing: 0.05em;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>محادثة فورية واتساب</a>
+  <a href="tel:+201503308333" class="flex items-center justify-center gap-2" style="background:rgba(174,145,100,.15);color:#C9A96E;border:1px solid rgba(174,145,100,.4); border-radius: 4px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>اتصال هاتفي</a>
+</div>
+<!-- ═══════════════════ COOKIE BANNER ═══════════════════ -->
+<div id="cookieBanner" class="fixed left-0 right-0 bg-nile-blue text-white p-4 hidden shadow-[0_-10px_30px_rgba(0,0,0,0.2)]" style="z-index: 99999 !important; bottom: 85px !important;">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-sm">
+    <p>نستخدم ملفات تعريف الارتباط لتحسين تجربتك وتخصيص خدماتنا. بمواصلة التصفح، فإنك توافق على <button type="button" onclick="openModal('privacyModal')" class="text-nile-gold-bright underline hover:text-white transition cursor-pointer">سياسة الخصوصية</button> الخاصة بنا.</p>
+    <div class="flex gap-2 flex-shrink-0">
+  <button type="button" onclick="document.getElementById('cookieBanner').classList.add('hidden'); document.body.classList.remove('has-cookie-banner'); localStorage.setItem('cookiesAccepted','rejected');" class="btn btn-outline-dark whitespace-nowrap" id="cookieReject" style="background:transparent;color:#F6F3EE;border-color:rgba(246,243,238,.3);cursor:pointer;position:relative;z-index:999999;pointer-events:auto;">رفض</button>
+  <button type="button" onclick="document.getElementById('cookieBanner').classList.add('hidden'); document.body.classList.remove('has-cookie-banner'); localStorage.setItem('cookiesAccepted','true'); if(window.loadAnalytics) window.loadAnalytics();" class="btn btn-gold shine-auto whitespace-nowrap" style="cursor:pointer;position:relative;z-index:999999;pointer-events:auto;">موافق</button>
+</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODALS ═══════════════════ -->
+<div id="warrantyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="warrantyTitle">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('warrantyModal')" aria-label="Close">×</button>
+    <h3 id="warrantyTitle" class="font-serif text-nile-blue mb-5 pr-10" style="font-size:1.75rem">ضمان زراعة الأسنان — الشروط والأحكام الكاملة</h3>
+    <div class="space-y-4 text-nile-muted text-sm leading-relaxed">
+      <p><strong class="text-nile-blue">هيكلية التغطية:</strong> تحمل زرعات الأسنان ضماناً ثنائياً موثقاً:</p>
+      
+      <div class="bg-nile-beige p-4 border-l-4 border-nile-gold">
+        <p class="font-semibold text-nile-blue mb-2">المستوى 1 — ضمان الشركة المصنعة (مدى الحياة)</p>
+        <p class="text-xs">جسم الزرعة السنية (<span dir="ltr" class="inline-block">Straumann</span> أو <span dir="ltr" class="inline-block">Nobel Biocare</span> أو <span dir="ltr" class="inline-block">Osstem</span>) مشمول بضمان الشركة المصنعة مدى الحياة ضد الكسر أو الخلل الهيكلي. في حالة حدوث أي كسر بالزرعة، تستبدل الشركة المصنعة الزرعة مجاناً دون أي تكلفة مادية.</p>
+      </div>
+
+      <div class="bg-nile-beige p-4 border-l-4 border-nile-gold">
+        <p class="font-semibold text-nile-blue mb-2">المستوى 2 — ضمان الخدمة الإكلينيكية (5 سنوات)</p>
+        <p class="text-xs">يغطي مركزنا الشريك المعتمد كافة أتعاب إعادة العلاج الإكلينيكي لمدة 5 سنوات من تاريخ الزراعة، بما يشمل إزالة الزرعة المتضررة وإعادة زراعتها دون أي أتعاب إكلينيكية إضافية — شريطة الالتزام بالمتابعة السنوية (حضورياً أو عبر الاستشارة عن بُعد) والحفاظ على صحة ونظافة الفم.</p>
+      </div>
+
+      <p><strong class="text-nile-blue">مكان تقديم خدمات الضمان:</strong> تُجرى كافة إجراءات إعادة العلاج الإكلينيكي حصرياً داخل مركز شركائنا المعتمد في القاهرة. لا نتحمل تكاليف أي إجراءات يقوم بها أطباء خارج شبكتنا المعتمدة.</p>
+
+      <p><strong class="text-nile-blue">المتابعة المحلية في بلدك:</strong> للفحوصات الروتينية والمتابعات الدورية، ننسق مع أطباء أسنان مرخصين في دول الخليج ومقر إقامتكم ونزودهم بملفكم الطبي وسجل العلاج الكامل. <em>تكاليف الرعاية السنية المحلية يتحملها المريض.</em></p>
+
+      <p><strong class="text-nile-blue">ما يشمله الضمان:</strong></p>
+      <ul class="text-xs space-y-1 pl-4">
+        <li>• كسر جسم الزرعة السنية — يستبدل مجاناً من الشركة المصنعة</li>
+        <li>• الأتعاب الإكلينيكية للإزالة وإعادة الزراعة (خلال 5 سنوات)</li>
+        <li>• عيوب تصنيع التيجان والتركيبات التعويضية (خلال 5 سنوات)</li>
+      </ul>
+
+      <p><strong class="text-nile-blue">ما لا يشمله الضمان:</strong></p>
+      <ul class="text-xs space-y-1 pl-4">
+        <li>• التهاب الأنسجة حول الزرعة (Peri-implantitis) الناتج عن إهمال نظافة الفم أو التدخين (أي تدخين يُلغي تغطية التهاب الأنسجة حول الزرعة)</li>
+        <li>• الأضرار الناتجة عن الحوادث، الرضوض الجسدية، أو صرير الأسنان اللاإرادي (الجز على الأسنان)</li>
+        <li>• تكاليف السفر، الإقامة الفندقية، والإجازات الشخصية للعودة إلى القاهرة</li>
+        <li>• التعديلات أو التدخلات العلاجية المنفذة من قِبل أطباء خارج شبكتنا</li>
+        <li>• الحالات التي لم يتم فيها الالتزام بالفحص الدوري السنوي</li>
+      </ul>
+
+      <p><strong class="text-nile-blue">شروط الحفاظ على سريان الضمان:</strong></p>
+      <ul class="text-xs space-y-1 pl-4">
+        <li>• الالتزام بالفحص السنوي (في القاهرة أو مع طبيب معتمد بالتنسيق في بلدك)</li>
+        <li>• الحفاظ التام على نظافة وصحة الفم (تفريش الأسنان، الخيط المائي أو الطبي)</li>
+        <li>• عدم تجاوز 10 سجائر يومياً</li>
+        <li>• اتباع تعليمات ما بعد الجراحة والرعاية طويلة الأمد بدقة</li>
+      </ul>
+
+      <p class="italic text-xs text-nile-muted/80 mt-6 pt-4 border-t border-nile-gold/20">
+        هذا الملخص معروض لأغراض إعلامية وتوضيحية. شروط الضمان الكاملة — بما فيها كافة الاستثناءات وإجراءات المطالبة — تُسلّم مكتوبة وموقعة رسمياً قبل بدء العلاج. يصدر الضمان مباشرة من المركز الطبي المعالج وليس من نايل سمايل كونسيرج.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div id="refundModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="refundTitle">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('refundModal')" aria-label="Close">×</button>
+    <h3 id="refundTitle" class="font-serif text-nile-blue mb-5 pr-10" style="font-size:1.75rem">سياسة الاسترداد والإلغاء</h3>
+    <div class="space-y-4 text-nile-muted text-sm leading-relaxed">
+      <p><strong class="text-nile-blue">استرداد العربون بنسبة 100%:</strong> إذا تبيّن بعد التقييم الإكلينيكي المباشر للأشعة المقطعية CBCT من قِبل الطبيب المختص أن الحالة لا يمكن علاجها بأمان خلال فترة إقامتكم، يتم استرداد العربون كاملاً بنسبة 100% خلال 14 يوم عمل.</p>
+      <p><strong class="text-nile-blue">استرداد بنسبة 90%:</strong> في حال الإلغاء قبل 30 يوماً أو أكثر من موعد الوصول المحدد (تُخصم 10% رسوم إدارية).</p>
+      <p><strong class="text-nile-blue">استرداد بنسبة 50%:</strong> في حال الإلغاء قبل 15 إلى 29 يوماً من موعد الوصول المحدد.</p>
+      <p><strong class="text-nile-blue">عدم الاسترداد:</strong> في حال الإلغاء خلال 14 يوماً أو أقل من موعد الوصول، أو بمجرد بدء الإجراءات الإكلينيكية.</p>
+      <p><strong class="text-nile-blue">الظروف القاهرة:</strong> في حالات الطوارئ الطبية الموثقة، الكوارث الطبيعية، أو قيود السفر الرسمية، نتعامل مع كل حالة بمرونة وتفهم كاملين.</p>
+    </div>
+  </div>
+</div>
+
+<div id="termsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('termsModal')" aria-label="Close">×</button>
+    <h3 id="termsTitle" class="font-serif text-nile-blue mb-5 pr-10" style="font-size:1.75rem">الشروط والأحكام</h3>
+    <div class="space-y-4 text-nile-muted text-sm leading-relaxed">
+      <p>بالتعامل مع نايل سمايل كونسيرج، يقر العميل بعلم وموافقة تامة بأننا <strong class="text-nile-blue">خدمة كونسيرج لطب الأسنان</strong>. التشخيص النهائي وكافة الإجراءات الإكلينيكية والجراحية تُنفذ حصرياً داخل منشآت شركائنا المعتمدة وعلى يد استشاريين مرخصين ومستقلين — وليس من قِبل نايل سمايل كونسيرج بشكل مباشر.</p>
+      <p>تُقدم جميع الخدمات الطبية بواسطة ممارسين مستقلين ومرخصين قانونياً. يتمثل دورنا في التنسيق اللوجستي، المتابعة الإدارية، وتسهيل التواصل والرعاية الراقية.</p>
+      <p>تخضع الأسعار، المواعيد، والخطط العلاجية للتقييم الإكلينيكي المباشر في العيادة، وتُعتمد عروض الأسعار النهائية كتابياً.</p>
+      <p><strong class="text-nile-blue">صلاحية الأسعار:</strong> عروض الأسعار المكتوبة سارية لمدة 30 يوماً من تاريخ إصدارها. بعد انقضاء هذه المدة، قد تُعدل الأسعار وفقاً لتغيرات السوق، أسعار الصرف، أو التحديثات الإكلينيكية المستجدة.</p>
+      <p><strong class="text-nile-blue">القوة القاهرة:</strong> لا يتحمل أي من الطرفين مسؤولية التأخير أو الإلغاء الناتج عن أسباب خارجة عن الإرادة المعقولة — بما يشمل الكوارث الطبيعية، القرارات الحكومية، الأوبئة، اضطرابات الطيران، أو تعرض الطبيب المعالج لظرف صحي طارئ. في هذه الحالات، يُعاد جدولة المواعيد دون أي أتعاب إضافية، أو يُسترد العربون وفق سياسة الاسترداد.</p>
+      <p><strong class="text-nile-blue">المسؤولية الطبية:</strong> جميع القرارات الإكلينيكية والتشخيص والعلاجات تقع تحت المسؤولية المهنية الحصرية للطبيب المعالج المرخص في المركز المعتمد. تقدم نايل سمايل كونسيرج خدمات التنسيق والمراجعة الطبية كخدمة تنظيمية وتيسيرية.</p>
+      <p>تخضع أي نزاعات أو مطالبات للقوانين السارية في جمهورية مصر العربية.</p>
+    </div>
+  </div>
+</div>
+
+<div id="privacyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('privacyModal')" aria-label="Close">×</button>
+    <h3 id="privacyTitle" class="font-serif text-nile-blue mb-5 pr-10" style="font-size:1.75rem">سياسة الخصوصية وحماية البيانات</h3>
+    <div class="space-y-5 text-nile-muted text-sm leading-relaxed">
+
+      <!-- Data Controller -->
+      <div>
+        <p><strong class="text-nile-blue">الجهة المسؤولة عن معالجة البيانات:</strong> نايل سمايل كونسيرج، المجمع الطبي بأركان بلازا، مدينة الشيخ زايد، الجيزة، مصر. للتواصل: <a href="mailto:contact@nilesmileconcierge.com" class="text-nile-gold underline">contact@nilesmileconcierge.com</a></p>
+      </div>
+
+      <!-- What We Collect -->
+      <div>
+        <p><strong class="text-nile-blue">البيانات التي نجمعها:</strong> نجمع فقط البيانات والمعلومات الضرورية لتنسيق وتيسير رحلتك العلاجية:</p>
+        <ul class="list-disc pl-5 mt-2 space-y-1 text-xs">
+          <li><strong>البيانات الشخصية:</strong> الاسم الكامل، البريد الإلكتروني، رقم الهاتف، بلد الإقامة.</li>
+          <li><strong>البيانات الصحية (فئة خاصة):</strong> صور الأشعة السينية، المسح المقطعي ثلاثي الأبعاد CBCT، التاريخ الطبي، الأدوية الحالية، الحساسية، وتفضيلات الخطة العلاجية.</li>
+          <li><strong>البيانات التقنية:</strong> عنوان IP، نوع المتصفح، الصفحات التي تمت زيارتها، ومدة التصفح (عبر Google Analytics و Contentsquare).</li>
+        </ul>
+      </div>
+
+      <!-- Legal Basis for Processing (GDPR Article 6 & 9) -->
+      <div>
+        <p><strong class="text-nile-blue">الأساس القانوني للمعالجة (المادتان 6 و 9 من اللائحة العامة لحماية البيانات GDPR):</strong></p>
+        <ul class="list-disc pl-5 mt-2 space-y-1 text-xs">
+          <li><strong>الموافقة الصريحة (المادتان 6(1)(a) و 9(2)(a)):</strong> لمعالجة بياناتكم الصحية. يحق لكم سحب الموافقة في أي وقت.</li>
+          <li><strong>تنفيذ الالتزام التعاقدي (المادة 6(1)(b)):</strong> لتنسيق الخطة العلاجية وإدارة حجزك وترتيباتك.</li>
+          <li><strong>المصلحة المشروعة (المادة 6(1)(f)):</strong> لإجراء التحليلات الإحصائية وتحسين تجربة الموقع والخدمة.</li>
+          <li><strong>الالتزام القانوني (المادة 6(1)(c)):</strong> للامتثال للقوانين واللوائح الطبية المصرية لحفظ السجلات الصحية.</li>
+        </ul>
+      </div>
+
+      <!-- Health Data (Special Category) — GDPR Article 9 -->
+      <div>
+        <p><strong class="text-nile-blue">البيانات الصحية — حماية الفئات الخاصة (المادة 9 من GDPR):</strong> تُعامل سجلاتكم الطبية كبيانات ذات خصوصية فائقة وتحظى بأعلى معايير الحماية والتشفير. لا نعالج البيانات الصحية إلا بـ <strong>موافقتكم الكتابية الصريحة</strong>. لا تتم مشاركة هذه البيانات إلا مع الطبيب المعالج والفريق الطبي المرخص في المركز المعتمد والمشارك مباشرة في رعايتكم. نحن <strong>لا نقوم مطلقاً</strong> ببيع أو تأجير أو مشاركة بياناتكم الصحية مع أي طرف ثالث لأغراض تسويقية أو تجارية.</p>
+      </div>
+
+      <!-- How Long We Keep Your Data -->
+      <div>
+        <p><strong class="text-nile-blue">مدة الاحتفاظ بالبيانات:</strong> نحتفظ بسجلاتكم الطبية لمدة <strong>7 سنوات</strong> من تاريخ آخر إجراء علاجي، امتثالاً للقوانين واللوائح الطبية المصرية. يتم الاحتفاظ بالبيانات التقنية (الإحصائيات) لمدة أقصاها 26 شهراً. وبعد انقضاء هذه المدد، يتم حذف البيانات بأمان تام أو إخفاء الهوية كلياً.</p>
+      </div>
+
+      <!-- Your Rights (GDPR Articles 15–22) -->
+      <div>
+        <p><strong class="text-nile-blue">حقوقكم القانونية تحت مظلة حماية البيانات:</strong></p>
+        <ul class="list-disc pl-5 mt-2 space-y-1 text-xs">
+          <li><strong>حق الوصول (المادة 15):</strong> طلب نسخة من كافة البيانات الشخصية المخزنة لدينا.</li>
+          <li><strong>حق التصحيح (المادة 16):</strong> تعديل أو تصحيح أي بيانات غير دقيقة أو غير مكتملة.</li>
+          <li><strong>حق المحو وإلغاء البيانات (المادة 17):</strong> طلب مسح بياناتكم، مع مراعاة الالتزامات القانونية بحفظ السجلات الطبية.</li>
+          <li><strong>حق تقييد المعالجة (المادة 18):</strong> تحديد وتضييق نطاق استخدام بياناتكم.</li>
+          <li><strong>حق نقل البيانات (المادة 20):</strong> الحصول على بياناتكم بتنسيق رقمي منظم وقابل للقراءة إلكترونياً.</li>
+          <li><strong>حق الاعتراض (المادة 21):</strong> الاعتراض على أي معالجة مستندة إلى المصلحة المشروعة.</li>
+          <li><strong>حق سحب الموافقة:</strong> سحب موافقتكم في أي وقت دون المساس بشرعية المعالجة السابقة للسحب.</li>
+          <li><strong>حق تقديم شكوى:</strong> رفع شكوى للجهات الرقابية المختصة بحماية البيانات في بلد إقامتكم.</li>
+        </ul>
+        <p class="mt-2 text-xs">لممارسة أي من هذه الحقوق، يرجى مراسلتنا عبر البريد الإلكتروني <a href="mailto:contact@nilesmileconcierge.com" class="text-nile-gold underline">contact@nilesmileconcierge.com</a>، وسيتم الرد خلال 30 يوماً كحد أقصى.</p>
+      </div>
+
+      <!-- Cookies -->
+      <div>
+        <p><strong class="text-nile-blue">ملفات تعريف الارتباط والتتبع:</strong> نستخدم تقنيات التتبع وملفات تعريف الارتباط التالية:</p>
+        <ul class="list-disc pl-5 mt-2 space-y-1 text-xs">
+          <li><strong>ملفات تعريف الارتباط الضرورية:</strong> مطلوبة لتشغيل وظائف الموقع الأساسية (إدارة الجلسات والأمان).</li>
+          <li><strong>ملفات تعريف الارتباط التحليلية:</strong> Google Analytics 4 (G-P1DMJ7E22B) و Contentsquare — لفهم كيفية تفاعل الزوار مع صفحات الموقع وجمع بيانات مجهولة الهوية.</li>
+          <li><strong>ملفات تعريف الارتباط التسويقية:</strong> لقياس مدى فاعلية الحملات الترويجية والوصول للمهتمين.</li>
+        </ul>
+        <p class="mt-2 text-xs">يمكنكم ضبط وتعديل تفضيلات ملفات تعريف الارتباط عبر إعدادات متصفحكم. تعطيل الملفات التحليلية لن يؤثر إطلاقاً على تصفحكم للموقع.</p>
+      </div>
+
+      <!-- Data Transfers -->
+      <div>
+        <p><strong class="text-nile-blue">النقل الدولي للبيانات (الفصل الخامس من GDPR):</strong> قد تُنقل بياناتكم إلى مراكزنا الشريكة في مصر لغرض تنسيق علاجكم الطبي. يتم إجراء كافة عمليات نقل البيانات وفق <strong>البنود التعاقدية القياسية (SCCs)</strong> المعتمدة أو بموافقتكم الصريحة، وتلتزم كافة المراكز الشريكة باتفاقيات سرية صارمة.</p>
+      </div>
+
+      <!-- Data Breach Notification -->
+      <div>
+        <p><strong class="text-nile-blue">الإخطار بانتهاك البيانات (المادة 33 من GDPR):</strong> في حال حدوث أي اختراق يمس أمان البيانات ويشكل خطراً على حقوقكم، نلتزم بإخطار الجهات التنظيمية المختصة خلال <strong>72 ساعة</strong> من علمنا بالواقعة، كما سنخطركم فوراً دون تأخير غير مبرر في حال وجود مخاطر عالية تمس حقوقكم.</p>
+      </div>
+
+      <!-- Complaints -->
+      <div>
+        <p><strong class="text-nile-blue">الشكاوى:</strong> إذا كنتم تعتقدون أن حقوق حماية البيانات الخاصة بكم قد انتُهكت، يحق لكم التقدم بشكوى رسمية لدى الهيئة المعنية بحماية البيانات في بلد إقامتكم.</p>
+      </div>
+
+      <!-- Last Updated -->
+      <div class="border-t border-nile-gold/20 pt-4 mt-4">
+        <p class="text-xs text-nile-muted/80"><strong>آخر تحديث:</strong> ديسمبر 2026 • <strong>الإصدار:</strong> 2.0</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ JOURNEY MODAL ═══════════════════ -->
+<div id="journeyModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="journeyTitle">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal('journeyModal')" aria-label="Close">×</button>
+
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <p class="eyebrow mb-3">رحلتك العلاجية خطوة بخطوة</p>
+      <h3 id="journeyTitle" class="font-serif text-nile-blue mb-4" style="font-size:clamp(1.5rem,4vw,2rem)">من لحظة هبوطك في القاهرة<br>وحتى <span class="italic gold-text">ابتسامتك الجديدة المشرقة</span></h3>
+      <p class="text-nile-muted text-sm max-w-xl mx-auto">إليك تفاصيل رحلتك معنا بدقة وشفافية — خطوة بخطوة، بلا مفاجآت وبلا أي تكاليف خفية.</p>
+    </div>
+
+    <!-- Timeline — 5 Essential Steps -->
+    <div class="space-y-3">
+
+      <!-- Step 1: Before Travel -->
+      <div class="bg-white p-5 border-l-4 border-nile-gold">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 text-center" style="min-width:70px">
+            <div class="text-nile-gold font-serif text-xl">الخطوة 1</div>
+            <div class="text-nile-muted text-[10px] uppercase tracking-widest mt-1">قبل السفر</div>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-serif text-nile-blue text-base mb-2">استشارة افتراضية مجانية وخطة علاج مكتوبة</h4>
+            <ul class="text-nile-muted text-xs space-y-1">
+              <li>• إرسال الأشعة السينية أو المقطعية مباشرة عبر الواتساب</li>
+              <li>• مراجعة إكلينيكية مكتوبة من استشاري متخصص خلال 48 ساعة عمل من استلام الأشعة</li>
+              <li>• استلام خطة علاجية تفصيلية ومكتوبة مع بيان التكلفة بدقة</li>
+              <li>• جلسة استشارة مرئية مباشرة مجانية عبر Zoom مع طبيبك المعالج</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Arrival & Diagnostics -->
+      <div class="bg-white p-5 border-l-4 border-nile-gold">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 text-center" style="min-width:70px">
+            <div class="text-nile-gold font-serif text-xl">الخطوة 2</div>
+            <div class="text-nile-muted text-[10px] uppercase tracking-widest mt-1">اليوم 1–2</div>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-serif text-nile-blue text-base mb-2">الوصول، الفحص التشخيصي واعتماد الخطة</h4>
+            <ul class="text-nile-muted text-xs space-y-1">
+              <li>• استقبال شخصي من منسقك الطبي الخاص بالمطار فور وصولك</li>
+              <li>• <strong>عند اختيار باقة السفر:</strong> سيارة خاصة بسائق والانتقال السلس للفندق</li>
+              <li>• إجراء الأشعة المقطعية ثلاثية الأبعاد CBCT والمسح الرقمي للفكين</li>
+              <li>• جلسة فحص إكلينيكي وجهاً لوجه مع طبيبك المعالج واعتماد الخطة النهائية</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Surgery -->
+      <div class="bg-nile-blue text-white p-5 border-l-4 border-nile-gold-bright">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 text-center" style="min-width:70px">
+            <div class="text-nile-gold-bright font-serif text-xl">الخطوة 3</div>
+            <div class="text-gray-400 text-[10px] uppercase tracking-widest mt-1">اليوم 3</div>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-serif text-nile-beige text-base mb-2">يوم الإجراء الجراحي</h4>
+            <ul class="text-gray-300 text-xs space-y-1">
+              <li>• جراحة موجهة بدقة رقمية متناهية باستخدام دلائل جراحية ثلاثية الأبعاد</li>
+              <li>• تخدير موضعي مريح مع إمكانية التخدير الوريدي الواعي (Sedation)</li>
+              <li>• تحميل فوري وتركيب الأسنان المؤقتة وفق المؤشرات الإكلينيكية</li>
+              <li>• مدة الإجراء: ساعتان إلى 3 ساعات لكل فك</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Recovery & Fitting -->
+      <div class="bg-white p-5 border-l-4 border-nile-gold">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 text-center" style="min-width:70px">
+            <div class="text-nile-gold font-serif text-xl">الخطوة 4</div>
+            <div class="text-nile-muted text-[10px] uppercase tracking-widest mt-1">اليوم 4–7</div>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-serif text-nile-blue text-base mb-2">فترة التعافي، القياسات الرقمية والتركيب</h4>
+            <ul class="text-nile-muted text-xs space-y-1">
+              <li>• متابعة إكلينيكية بعد الجراحة وفحص التئام اللثة والأنسجة</li>
+              <li>• أخذ القياسات الرقمية الدقيقة لتصنيع التركيبات المؤقتة الثابتة</li>
+              <li>• تركيب وتثبيت الجسر المؤقت فائق الدقة والجمالية</li>
+              <li>• ضبط الإطباق التام واختبار مخارج الحروف والراحة التامة للفكين</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 5: Departure & Aftercare -->
+      <div class="bg-nile-beige p-5 border-l-4 border-nile-gold-bright">
+        <div class="flex items-start gap-4">
+          <div class="flex-shrink-0 text-center" style="min-width:70px">
+            <div class="text-nile-gold font-serif text-xl">الخطوة 5</div>
+            <div class="text-nile-muted text-[10px] uppercase tracking-widest mt-1">اليوم 8–10+</div>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-serif text-nile-blue text-base mb-2">المغادرة والرعاية والمتابعة المستمرة مدى الحياة</h4>
+            <ul class="text-nile-muted text-xs space-y-1">
+              <li>• تقييم نهائي لالتئام اللثة وصحة الفم قبل السفر</li>
+              <li>• تسليم بروتوكول الرعاية المنزلية المكتوب وجواز سفر الزرعات السويسرية</li>
+              <li>• جلسات متابعة عن بُعد: بعد أسبوع / شهر / 3 أشهر</li>
+              <li>• تفعيل الضمان المكتوب مدى الحياة وقناة واتساب مخصصة 24/7</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Journey timeline is 5 steps above — old Day blocks removed -->
+
+    <!-- Inclusions -->
+    <div class="mt-8 bg-nile-gold/10 border border-nile-gold/30 p-5">
+      <p class="eyebrow text-center mb-3">ما تشمله كل رحلة علاجية — بدون استثناء</p>
+      <div class="grid grid-cols-2 gap-2 text-xs text-nile-muted mb-4">
+        <div>✓ كافة الإجراءات الإكلينيكية والجراحية</div>
+        <div>✓ خامات زرعات سويسرية وألمانية متميزة</div>
+        <div>✓ بروتوكول رعاية ومتابعة مكتوب</div>
+        <div>✓ ضمان كتابي ثنائي لزرعات الأسنان</div>
+        <div>✓ دعم واستشارات عبر واتساب 24/7</div>
+        <div>✓ منسق رعاية ومرافقة طبية شخصي</div>
+      </div>
+      <p class="text-[10px] text-center text-nile-gold italic border-t border-nile-gold/20 pt-3">
+        الإقامة الفندقية، الاستقبال بالمطار، والجولات السياحية تتوفر كـ <strong>إضافات سفر اختيارية</strong> — يتم تنسيقها واختيارها بشكل منفصل بعد استلام ومراجعة خطتك العلاجية.
+      </p>
+    </div>
+
+    <!-- CTA -->
+    <div class="mt-8 text-center">
+      <p class="text-nile-muted text-sm mb-4">هل أنت مستعد لبدء رحلة ابتسامتك الجديدة؟</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="https://wa.me/201503308333?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D9%86%D8%A7%D9%8A%D9%84%20%D8%B3%D9%85%D8%A7%D9%8A%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%20PDF" 
+           target="_blank" rel="noopener" 
+           class="btn btn-gold shine-auto flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>احصل على الدليل الشامل عبر واتساب</a>
+        <a href="/ar/#consult" 
+           onclick="closeModal('journeyModal')"
+           class="btn btn-outline-dark">
+          طلب تقييم طبي مجاني
+        </a>
+      </div>
+      <p class="text-[10px] text-nile-muted italic mt-4">رد أولي عبر واتساب خلال ساعتين • دون أي التزام • خصوصية تامة</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+
+
+<!-- ═══════════════════ STICKY TOC ═══════════════════ -->
+<div class="sticky-toc" id="stickyToc" aria-label="Section navigation">
+  <a href="/ar/#founder" class="toc-dot" data-label="Founder" aria-label="Go to Founder section"></a>
+  <a href="/ar/science/#science" class="toc-dot" data-label="Science" aria-label="Go to Clinical Science section"></a>
+  <a href="/ar/journey/#why-prices" class="toc-dot" data-label="Why Our Prices" aria-label="Go to Why Our Prices section"></a>
+  <a href="#packages" class="toc-dot" data-label="Packages" aria-label="Go to Treatment Packages"></a>
+  <a href="/ar/science/#guarantees" class="toc-dot" data-label="Warranty" aria-label="Go to Guarantees and Warranty"></a>
+  <a href="/ar/journey/#legal" class="toc-dot" data-label="Legal" aria-label="Go to Legal Framework"></a>
+  <a href="/ar/results/#reviews" class="toc-dot" data-label="Founding Patients" aria-label="Go to Founding Patients Program"></a>
+  <a href="/ar/faq/#faq" class="toc-dot" data-label="FAQ" aria-label="Go to FAQ"></a>
+  <a href="/ar/#consult" class="toc-dot" data-label="Free Review" aria-label="Go to Free Clinical Review"></a>
+</div>
+
+
+
+
+
+<!-- ═══════════════════ A/B TESTING SUITE ═══════════════════ -->
+
+
+<!-- ═══════════════════ STICKY CTA — DESKTOP ═══════════════════ -->
+<div id="stickyCta" class="sticky-cta-desktop" aria-hidden="true">
+  <div class="sticky-cta-inner">
+    <div class="sticky-cta-text">
+      <p class="sticky-cta-eyebrow">تقييم سريري مجاني للأشعة</p>
+      <p class="sticky-cta-headline">وفر حتى 33% مقارنة بالأسعار القياسية — ينتهي <span class="js-offer-end">نهاية الشهر الحالي</span></p>
+      <p class="sticky-cta-sub">مراجعة إكلينيكية مكتوبة خلال 48 ساعة عمل من استلام الأشعة</p>
+    </div>
+    <div class="sticky-cta-actions">
+      <a href="/ar/#consult" class="sticky-cta-btn-primary">احصل على تقييمي المجاني ←</a>
+      <button type="button" class="sticky-cta-btn-close" aria-label="إغلاق">×</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ EXIT INTENT POPUP ═══════════════════ -->
+<div id="exitPopup" class="exit-popup" role="dialog" aria-modal="true" aria-labelledby="exitTitle" aria-hidden="true">
+  <div class="exit-popup-overlay"></div>
+  <div class="exit-popup-box">
+    <button type="button" class="exit-popup-close" aria-label="إغلاق">×</button>
+
+    <div class="exit-popup-badge">انتظر لحظة — قبل ما تغادر</div>
+
+    <div class="exit-popup-icon">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l9 4v6c0 5.5-3.8 10.7-9 12-5.2-1.3-9-6.5-9-12V6l9-4z"/>
+        <path d="M9 12l2 2 4-4"/>
+      </svg>
+    </div>
+
+    <h3 id="exitTitle" class="exit-popup-title">
+      احصل على عرض سعر وخطة علاج مجاناً — <span class="gold-text italic">دون أي التزام</span>
+    </h3>
+
+    <p class="exit-popup-desc">
+      أرسل أشعتك عبر الواتساب وسيقوم استشاري زراعة مرخص بدراستها وإرسال <strong>خطة علاجية مخصصة</strong> لك خلال 48 ساعة عمل من استلام الأشعة. مجاناً. وبسرية تامة ودون أي ضغوط.
+    </p>
+
+    <ul class="exit-popup-benefits">
+      <li><span class="check">✓</span>خطة علاجية سريرية موثقة ومفصلة</li>
+      <li><span class="check">✓</span>تسعير وتفصيل مالي دقيق بالريال السعودي</li>
+      <li><span class="check">✓</span>توصية باسم ونوع الزرعات السويسرية المناسبة</li>
+      <li><span class="check">✓</span>الجدول الزمني المريح وفترة التعافي</li>
+    </ul>
+
+    <form id="exitForm" class="exit-popup-form">
+      <input type="email" required placeholder="أدخل بريدك الإلكتروني" aria-label="البريد الإلكتروني" class="exit-popup-input">
+      <button type="submit" class="exit-popup-submit">احصل على تقييمي المجاني ←</button>
+    </form>
+
+    <p class="exit-popup-note">
+      <strong>مقاعد محدودة لـ 20 مريضاً فقط.</strong> أسعار تأسيسية مثبتة مدى الحياة.
+    </p>
+
+    <button type="button" class="exit-popup-skip">شكراً — سأقرر في وقت لاحق</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ STICKY CTA + EXIT INTENT SCRIPT ═══════════════════ -->
+
+
+
+<!-- ═══════════════════ BEFORE/AFTER SLIDER ═══════════════════ -->
+
+
+
+<!-- ═══════════════════ END BEFORE/AFTER SLIDER ═══════════════════ -->
+
+<!-- ═══════════════════ CTA OPTIMIZATION — Reduce 48 → 15 Buttons ═══════════════════ -->
+
+
+
+<!-- ═══════════════════ END CTA OPTIMIZATION ═══════════════════ -->
+
+<!-- ═══════════════════ MOBILE LUXE ANIMATIONS ═══════════════════ -->
+
+
+
+<!-- ═══════════════════ END MOBILE LUXE ═══════════════════ -->
+
+<!-- Removed Infinite Loop Script -->
+
+<!-- ═══════════════════ H2-AS-H3 VISUAL STYLE ═══════════════════ -->
+
+
+<!-- content-visibility removed — conflicts with .reveal IntersectionObserver (hidden sections never revealed) -->
+<!-- ═══════════════════ SEARCH MODAL ═══════════════════ -->
+<div id="searchModal" class="search-modal" role="dialog" aria-modal="true" aria-labelledby="searchTitle" aria-hidden="true">
+  <div class="search-modal-overlay" data-search-close></div>
+  <div class="search-modal-box">
+    <h2 id="searchTitle" class="sr-only">البحث في الموقع</h2>
+
+    <div class="search-modal-input-wrap">
+      <svg class="search-modal-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" id="searchModalInput" class="search-modal-input" 
+             placeholder="ابحث عن الباقات، الأسعار، الضمان، المؤسس..." 
+             aria-label="البحث في الموقع"
+             autocomplete="off" spellcheck="false">
+      <button type="button" class="search-modal-close" data-search-close aria-label="إغلاق البحث">
+        <kbd>ESC</kbd>
+      </button>
+    </div>
+
+    <div id="searchModalResults" class="search-modal-results">
+      <!-- Results injected here -->
+    </div>
+
+    <div class="search-modal-footer">
+      <span><kbd>↑↓</kbd> للتنقل</span>
+      <span><kbd>↵</kbd> الانتقال للقسم</span>
+      <span><kbd>ESC</kbd> إغلاق</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ FINAL CLEANUP — v2 ═══════════════════ -->
+
+<!-- ═══════════ UX/UI POLISH — Conversion & Readability ═══════════ -->
+
+
+<!-- ═══ COUNTERS FIX — BULLETPROOF JS ═══ -->
+
+
+<!-- ═══ DARK MODE SCRIPT ═══ -->
+
+<!-- تم نقل إصلاحات الـ Hero إلى #zIndexAndModalFixMaster -->
+<!-- ═══════════════════ MAP CENTERING — Mobile Fix ═══════════════════ -->
+
+<!-- ═══════════════════ LIVE CLOCKS — Country Times ═══════════════════ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<nav class="apple-dock theme-light" id="appleDock">
+  <a href="/ar/" class="dock-item active" aria-label="Home" data-target="main">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      <polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+  </a>
+  <a href="#packages" class="dock-item" aria-label="Packages" data-target="packages">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7"/>
+      <rect x="14" y="3" width="7" height="7"/>
+      <rect x="14" y="14" width="7" height="7"/>
+      <rect x="3" y="14" width="7" height="7"/>
+    </svg>
+  </a>
+  <a href="/ar/results/#results" class="dock-item" aria-label="Results" data-target="results">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+      <circle cx="8.5" cy="8.5" r="1.5"/>
+      <polyline points="21 15 16 10 5 21"/>
+    </svg>
+  </a>
+  <a href="/ar/science/#implant-systems" class="dock-item" aria-label="Implants" data-target="implant-systems">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2v6.5a4.5 4.5 0 0 1-4.5 4.5H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1.5A4.5 4.5 0 0 1 14 8.5V2"/>
+      <path d="M8 2h8"/><path d="M12 14v4"/><path d="M10 18h4"/>
+    </svg>
+  </a>
+  <a href="/ar/science/#guarantees" class="dock-item" aria-label="Guarantees" data-target="guarantees">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </svg>
+  </a>
+  <a href="/ar/faq/#faq" class="dock-item" aria-label="FAQ" data-target="faq">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+      <line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+  </a>
+  <a href="https://wa.me/201503308333" target="_blank" rel="noopener" class="dock-item wa-btn" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+    </svg>
+  </a>
+</nav>
+
+
+
+
+
+
+
+    
+    <!-- ═══════ SOLUTION: Performance Master Fix ═══════ -->
+
+
+
+
+
+<!-- ═══════════════════ CURRENCY CONVERTER ADDITION ═══════════════════ -->
+
+
+<!-- ═══════════════════ MODERN PILL BUTTONS (2026 UI/UX) ═══════════════════ -->
+
+
+
+<!-- ═══ Dynamic FAQ Schema — Auto-synced with visible FAQ section ═══ -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     MASTER FIX: Fixes Logo Links, Dark Text, Mobile Lag, & Overlaps
+     ═══════════════════════════════════════════════════════════ -->
+
+
+
+
+
+
+
+
+
+
+
+
+<template id="formSuccessTemplate">
+  <div style="background:rgba(174,145,100,.1);border:1px solid rgba(174,145,100,.4);padding:2rem;border-radius:4px;text-align:center"><div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="color:#E8C88A;font-family:Playfair Display,serif;font-size:1.5rem;margin-bottom:.75rem">شكراً لتواصلك معنا</h3><p style="color:#F6F3EE;font-size:.95rem;line-height:1.7">سيقوم استشاري زراعة الأسنان بدراسة أشعتك وإعداد خطتك المكتوبة خلال <strong style="color:#E8C88A">48 ساعة عمل من استلام الأشعة</strong>.</p><p style="color:#8FA1B2;font-size:.8rem;margin-top:1rem">تم فتح محادثة الواتساب لك تلقائياً — وإذا لم تفتح، يرجى مراسلتنا على: <a href="https://wa.me/201503308333" target="_blank" style="color:#C9A96E;text-decoration:underline">+20 150 330 8333</a>.</p></div>
+</template>
+<template id="exitSuccessTemplate">
+  <div class="exit-popup-success">
+    <div class="exit-popup-success-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1F2A36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>تم استلام طلبك بنجاح</h3>
+    <p>فتحنا لك محادثة الواتساب. سيقوم استشاري زراعة الأسنان بدراسة حالتك وإرسال مراجعة إكلينيكية مكتوبة خلال <strong>48 ساعة عمل من استلام الأشعة</strong>.</p>
+    <p style="margin-top:1rem;font-size:.78rem;color:#AE9164;font-style:italic">إذا لم تفتح محادثة الواتساب تلقائياً، يمكنك مراسلتنا مباشرة على: 333 330 150 20+.</p>
+  </div>
+</template>
+
+<script src="/assets/site.js?v=20261223-1" defer></script>
+</body>
+</html>
