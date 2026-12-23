@@ -154,17 +154,100 @@ try {
     });
   }
 
+  /* ── Strict step validation (Item 5) ── */
+  var IS_AR = (document.documentElement.getAttribute('lang') || '').indexOf('ar') === 0
+    || document.documentElement.getAttribute('dir') === 'rtl';
+  var MSG = IS_AR ? {
+    country: 'الرجاء اختيار الدولة.',
+    treatment: 'الرجاء اختيار نوع العلاج.',
+    name: 'الرجاء إدخال الاسم الكامل (كلمتان على الأقل).',
+    email: 'الرجاء إدخال بريد إلكتروني صحيح.',
+    phone: 'الرجاء إدخال رقم هاتف صحيح وفق رمز الدولة المحدد.'
+  } : {
+    country: 'Please select your country.',
+    treatment: 'Please select a treatment.',
+    name: 'Please enter your full name (at least two words).',
+    email: 'Please enter a valid email address.',
+    phone: 'Please enter a valid phone number for the selected country code.'
+  };
+  var PHONE_LEN = { '+966':[9,9], '+971':[9,9], '+965':[8,8], '+974':[8,8], '+973':[8,8], '+968':[8,8], '+20':[10,11] };
+  var CODE_BY_COUNTRY = { SA:'+966', AE:'+971', KW:'+965', QA:'+974', BH:'+973', OM:'+968', UK:'+44', US:'+1', CA:'+1', AU:'+61' };
+
+  function clearError(field){
+    field.removeAttribute('aria-invalid');
+    var id = field.getAttribute('aria-describedby');
+    var box = id ? document.getElementById(id) : null;
+    if(box && box.classList.contains('field-error')){ box.textContent = ''; box.hidden = true; }
+  }
+  function setError(field, msg){
+    if(!msg){ clearError(field); return; }
+    field.setAttribute('aria-invalid', 'true');
+    var id = field.getAttribute('aria-describedby');
+    var box = id ? document.getElementById(id) : null;
+    if(!box){
+      box = document.createElement('p');
+      box.className = 'field-error';
+      box.id = (field.id || 'field') + 'Err';
+      field.setAttribute('aria-describedby', box.id);
+      field.insertAdjacentElement('afterend', box);
+    }
+    box.textContent = msg; box.hidden = false;
+  }
+  function phoneOk(code, value){
+    var d = String(value || '').replace(/\D/g, '');
+    if(!d) return false;
+    var r = PHONE_LEN[code];
+    if(r) return d.length >= r[0] && d.length <= r[1];
+    return d.length >= 7 && d.length <= 15;
+  }
+  function validateStep(stepEl){
+    var bad = [];
+    if(!stepEl) return bad;
+    var country = stepEl.querySelector('#formCountry');
+    var treatment = stepEl.querySelector('#formTreatment');
+    var name = stepEl.querySelector('#formName');
+    var email = stepEl.querySelector('#formEmail');
+    var phone = stepEl.querySelector('#formPhone');
+    var codeSel = stepEl.querySelector('#formPhoneCode');
+    if(country){ if(!country.value){ setError(country, MSG.country); bad.push(country); } else clearError(country); }
+    if(treatment){ if(!treatment.value){ setError(treatment, MSG.treatment); bad.push(treatment); } else clearError(treatment); }
+    if(name){
+      var nv = name.value.trim();
+      var words = nv.split(/\s+/).filter(Boolean);
+      var okName = nv.length >= 4 && words.length >= 2 && !/^\d+$/.test(nv.replace(/\s+/g, ''));
+      if(!okName){ setError(name, MSG.name); bad.push(name); } else clearError(name);
+    }
+    if(email){ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){ setError(email, MSG.email); bad.push(email); } else clearError(email); }
+    if(phone){
+      var code = codeSel ? codeSel.value : '+20';
+      if(!phoneOk(code, phone.value)){ setError(phone, MSG.phone); bad.push(phone); } else clearError(phone);
+    }
+    return bad;
+  }
+
+  // Live-clear inline errors as the user types
+  form.addEventListener('input', function(e){ if(e.target && e.target.id) clearError(e.target); });
+  form.addEventListener('change', function(e){ if(e.target && e.target.id) clearError(e.target); });
+
+  // Auto-sync country code with Step 1 country
+  (function(){
+    var countrySel = document.getElementById('formCountry');
+    var codeSel = document.getElementById('formPhoneCode');
+    if(!countrySel || !codeSel) return;
+    countrySel.addEventListener('change', function(){
+      var c = CODE_BY_COUNTRY[countrySel.value];
+      if(!c) return;
+      for(var i = 0; i < codeSel.options.length; i++){
+        if(codeSel.options[i].value === c){ codeSel.selectedIndex = i; break; }
+      }
+    });
+  })();
+
   form.querySelectorAll('.form-next').forEach(function(btn){
     btn.addEventListener('click', function(){
-      // Validate current step
       var step = form.querySelector('.form-step[data-step="' + current + '"]');
-      var required = step.querySelectorAll('[required]');
-      var valid = true;
-      required.forEach(function(f){
-        if(!f.value.trim()){ valid = false; f.style.borderColor = '#C85A5A'; }
-        else { f.style.borderColor = ''; }
-      });
-      if(!valid) return;
+      var bad = validateStep(step);
+      if(bad.length){ bad[0].focus(); return; }
       if(current < 3) showStep(current + 1);
     });
   });
@@ -2153,7 +2236,7 @@ try {
     document.querySelectorAll('.js-offer-end-short').forEach(function(el){ el.textContent = endShortTxt; });
     document.querySelectorAll('.js-offer-next').forEach(function(el){ el.textContent = nextTxt; });
     document.querySelectorAll('.js-offer-year').forEach(function(el){ el.textContent = String(end.getFullYear()); });
-    document.querySelectorAll('.js-copyright-year').forEach(function(el){ el.textContent = String(new Date().getFullYear()); });
+    document.querySelectorAll('.js-year, .js-copyright-year').forEach(function(el){ el.textContent = String(new Date().getFullYear()); });
   } catch (e) {}
 })();
 } catch (e) { console.warn('[NSC:dynamicOfferDate]', e); }
