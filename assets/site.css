@@ -14,12 +14,12 @@
     min-height:42px !important;
     letter-spacing:.1em !important;
   }
-  
+
   /* Hide email button — WhatsApp only */
   a[href^="mailto:"].btn-outline-dark{
     display:none !important;
   }
-  
+
   /* Travel Add-Ons: buttons → outline smaller */
   #travel-addons .card a[href*="wa.me"]{
     background:transparent !important;
@@ -28,7 +28,7 @@
     padding:.7rem 1.2rem !important;
     font-size:.65rem !important;
   }
-  
+
   /* Sticky Mobile — WhatsApp full width */
   .sticky-mobile a[href^="tel:"]{
     display:none !important;
@@ -46,20 +46,20 @@
   --slate-600:#4F6070;
   --slate-500:#6B7D8E;
   --slate-400:#8FA1B2;
-  
+
   /* Gold Palette */
   --gold-900:#8A7248;
   --gold-700:#AE9164;
   --gold-500:#C9A96E;
   --gold-300:#E8C88A;
   --gold-100:#F5E9D0;
-  
+
   /* Neutral */
   --cream-50:#FBFAF7;
   --cream-100:#F6F3EE;
   --cream-200:#EDE6DA;
   --cream-300:#E0D5C0;
-  
+
   /* Pure */
   --black-900:#0A0D10;
   --black-800:#14181D;
@@ -254,24 +254,22 @@ img{
   h1{letter-spacing:-0.025em}
   a{color:inherit;text-decoration:none}
   button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
-  
+
   /* Skip link */
   .skip-link{position:absolute;left:-9999px;top:0;z-index:9999;background:#AE9164;color:#fff;padding:12px 24px;border-radius:0 0 8px 0;font-weight:600}
   .skip-link:focus{left:0}
-  
-  /* Loading curtain — REMOVED (replaced by #logoIntro) */
-  
-  /* Scroll progress */
-  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#AE9164,#E8C88A,#AE9164);z-index:9998;box-shadow:0 0 12px rgba(174,145,100,.5);transition:width .1s linear}
-  
+
+  /* Native scroll progress baseline; motion is progressively enhanced below. */
+  #progress{position:fixed;inset:0 0 auto;height:2px;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#C4963F 0%,#2A7D82 100%);z-index:9998;pointer-events:none}
+
   /* Reduced motion */
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   }
-  
+
   /* Accessible focus */
   :focus-visible{outline:3px solid #AE9164;outline-offset:3px;border-radius:4px}
-  
+
   /* Fragment targets stay clear of the fixed header */
   main[id],section[id],header[id],:target{scroll-margin-top:var(--header-offset)}
 
@@ -282,17 +280,17 @@ img{
     position: relative;
     overflow: hidden;
   }
-  
+
   .founder-card::before {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: 
+    background-image:
       radial-gradient(circle at 30% 20%, rgba(201, 169, 110, 0.08) 0%, transparent 60%),
       radial-gradient(circle at 70% 80%, rgba(201, 169, 110, 0.06) 0%, transparent 60%);
     pointer-events: none;
   }
-  
+
   /* Monogram — NS in gold script */
   .founder-monogram {
     position: relative;
@@ -304,12 +302,12 @@ img{
     border: 1px solid rgba(174, 145, 100, 0.35);
     border-radius: 50%;
     background: rgba(174, 145, 100, 0.05);
-    box-shadow: 
+    box-shadow:
       0 0 0 4px rgba(174, 145, 100, 0.08),
       inset 0 0 24px rgba(174, 145, 100, 0.08);
     animation: monogramGlow 5s ease-in-out infinite;
   }
-  
+
   .founder-monogram span {
     font-family: 'Italianno', cursive;
     font-size: 3.2rem;
@@ -321,12 +319,12 @@ img{
     -webkit-text-fill-color: transparent;
     animation: goldFlow 5s ease-in-out infinite;
   }
-  
+
   @keyframes monogramGlow {
     0%, 100% { box-shadow: 0 0 0 4px rgba(174,145,100,0.08), inset 0 0 24px rgba(174,145,100,0.08); }
     50% { box-shadow: 0 0 0 6px rgba(174,145,100,0.12), inset 0 0 32px rgba(174,145,100,0.15); }
   }
-  
+
   /* Signature stamp */
   .founder-signature {
     padding: 6px 16px;
@@ -334,7 +332,7 @@ img{
     border-radius: 12px;
     background: rgba(174, 145, 100, 0.05);
   }
-  
+
   .founder-signature span {
     font-family: 'Montserrat', sans-serif;
     font-size: 0.6rem;
@@ -364,15 +362,12 @@ img{
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
     transition: all 0.3s ease;
   }
-  
+
   .top-bar:hover .top-badge {
     box-shadow: 0 0 12px rgba(174, 145, 100, 0.7),
                 inset 0 1px 0 rgba(255, 255, 255, 0.4);
     transform: scale(1.05);
   }
-  /* ============ SCROLL PROGRESS BAR ============ */
-  #progress{width:0}
-
   .logo-sans{
     font-family: 'Montserrat', sans-serif;
     font-weight: 600;
@@ -401,7 +396,7 @@ img{
                 max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
                 margin-top 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  
+
   .logo-shimmer{
     position:absolute;top:0;left:-150%;width:100%;height:100%;
     background:linear-gradient(120deg,transparent 30%,rgba(255,215,130,.45) 50%,transparent 70%);
@@ -410,7 +405,7 @@ img{
   }
   @keyframes shimmer{0%,72%{left:-150%}100%{left:160%}}
 
-  
+
   .btn{
     display: inline-flex;
     align-items: center;
@@ -432,7 +427,7 @@ img{
                 box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
                 background-position 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  
+
   /* زر ذهبي احترافي */
   .btn-gold{
     background: linear-gradient(135deg, #AE9164 0%, #C9A96E 50%, #AE9164 100%);
@@ -441,7 +436,7 @@ img{
     border: 1px solid rgba(174,145,100,.5);
     box-shadow: 0 4px 15px rgba(174,145,100,.2);
   }
-  
+
   /* Shine اللي بيمشي على الزر */
   .btn-gold::before{
     content: '';
@@ -452,7 +447,7 @@ img{
     transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 1;
   }
-  
+
   /* Glow اللي بيظهر حوالين الزر عند الـ hover */
   .btn-gold::after{
     content: '';
@@ -485,15 +480,15 @@ img{
     box-shadow: 0 12px 32px rgba(174,145,100,.5),
                 0 0 0 4px rgba(174,145,100,.1);
   }
-  
+
   .btn-gold:hover::before{ left: 100%; }
   .btn-gold:hover::after{ opacity: 1; }
-  
+
   .btn-gold:active{
     transform: translateY(-1px) scale(0.99);
     transition-duration: 0.1s;
   }
-  
+
   /* Shine تلقائي مستمر */
   .btn-gold.shine-auto::before{
     animation: autoShine 4.5s ease-in-out infinite;
@@ -502,7 +497,7 @@ img{
     0%, 85% { left: -100%; }
     100% { left: 100%; }
   }
-  
+
   /* زر Outline فاتح (خلفيات غامقة) */
   .btn-outline{
     border: 1px solid rgba(174,145,100,.55);
@@ -516,7 +511,7 @@ img{
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(174,145,100,.2);
   }
-  
+
   /* زر Outline غامق (خلفيات فاتحة) */
   .btn-outline-dark{
     border: 1px solid rgba(79,96,112,.3);
@@ -530,7 +525,7 @@ img{
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(79,96,112,.15);
   }
-  
+
   /* Breathe — نبض الـ glow */
   @keyframes breathe{
     0%, 100% {
@@ -559,73 +554,9 @@ img{
   .hero-content{
   position:relative;z-index:1;max-width:60rem;text-align:center;color:#fff;
 }
-.hero-content > * {
-  opacity: 0;
-  transform: translateY(30px);
-  animation: heroStagger 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.hero-content > *:nth-child(1){ animation-delay: 0.4s; }
-.hero-content > *:nth-child(2){ animation-delay: 0.55s; }
-.hero-content > *:nth-child(3){ animation-delay: 0.7s; }
-.hero-content > *:nth-child(4){ animation-delay: 0.85s; }
-.hero-content > *:nth-child(5){ animation-delay: 1.0s; }
-.hero-content > *:nth-child(6){ animation-delay: 1.15s; }
-@keyframes heroStagger {
-  to { opacity: 1; transform: translateY(0); }
-}
   /* ============ GOLD GRADIENT TEXT ============ */
   .gold-text{background:linear-gradient(135deg,#AE9164 0%,#E8C88A 45%,#AE9164 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;animation:goldFlow 5s ease-in-out infinite}
   @keyframes goldFlow{0%,100%{background-position:0% center}50%{background-position:100% center}}
-
-  /* ============ REVEAL — SILK SMOOTH (V2) ============ */
-  .reveal,
-  .stagger > * {
-    opacity: 1;
-    transform: none;
-  }
-  .reveal-ready .reveal {
-    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal-ready .stagger > * {
-    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal-ready .reveal:not(.visible) {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  .reveal-ready .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .reveal-ready .stagger:not(.visible) > * {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  .reveal-ready .stagger.visible > * {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal-ready .reveal,
-    .reveal-ready .stagger > * {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
-    }
-  }
-  .reveal-ready .stagger.visible > *:nth-child(1){ transition-delay: 0.05s; }
-  .reveal-ready .stagger.visible > *:nth-child(2){ transition-delay: 0.10s; }
-  .reveal-ready .stagger.visible > *:nth-child(3){ transition-delay: 0.15s; }
-  .reveal-ready .stagger.visible > *:nth-child(4){ transition-delay: 0.20s; }
-  .reveal-ready .stagger.visible > *:nth-child(5){ transition-delay: 0.25s; }
-  .reveal-ready .stagger.visible > *:nth-child(6){ transition-delay: 0.30s; }
-  .reveal-ready .stagger.visible > *:nth-child(7){ transition-delay: 0.35s; }
-  .reveal-ready .stagger.visible > *:nth-child(8){ transition-delay: 0.40s; }
-
-  
 
   /* ============ MODALS ============ */
   .modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(20,20,20,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -747,7 +678,7 @@ img{
 
   /* ============ LOADING CURTAIN AUTO HIDE — REMOVED ============ */
   /* ═══════════ MOTION GRAPHICS — PREMIUM ═══════════ */
-  
+
   /* 10. Reduced Motion — احترام تفضيلات المستخدم */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -911,23 +842,23 @@ img{
   overflow-y:hidden;
   -webkit-overflow-scrolling:touch;
   scrollbar-width:none;
-  
+
   /* Glass morphism + subtle gold radial accent */
   background:
     radial-gradient(ellipse at 50% 0%, rgba(232,200,138,.10) 0%, transparent 65%),
     linear-gradient(180deg, rgba(251,250,247,.985) 0%, rgba(246,243,238,.96) 100%);
   backdrop-filter:blur(24px) saturate(180%);
   -webkit-backdrop-filter:blur(24px) saturate(180%);
-  
+
   border-bottom:1px solid rgba(174,145,100,.20);
-  
+
   /* Layered depth shadows */
   box-shadow:
     0 1px 0 rgba(255,255,255,.85) inset,
     0 2px 6px rgba(31,42,54,.04),
     0 8px 24px rgba(31,42,54,.06),
     0 20px 48px rgba(31,42,54,.05);
-  
+
   /* Entrance animation */
   opacity:0;
   visibility:hidden;
@@ -2125,53 +2056,6 @@ html.dark-mode .search-modal-input { color:#F6F3EE; }
 html.dark-mode .search-result-item strong { color:#E8C88A; }
 html.dark-mode .search-result-item span { color:#B8C5D1; }
 
-/* [en:cssCounters] */
-@property --num {
-  syntax: '<integer>';
-  initial-value: 0;
-  inherits: false;
-}
-
-.css-counter {
-  display: inline-block;
-  --num: 0;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .css-counter {
-      animation: cssCounterAnim 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
-}
-
-.css-counter:empty::after {
-  counter-reset: csscounter var(--num);
-  content: counter(csscounter);
-}
-
-@keyframes cssCounterAnim {
-  from { --num: 0; }
-  to   { --num: var(--target, 0); }
-}
-
-/* Fallback: browsers without animation-timeline — show final value immediately */
-@supports not (animation-timeline: view()) {
-  .css-counter {
-    --num: var(--target, 0);
-  }
-}
-
-/* Reduced motion: no animation, just final value */
-@media (prefers-reduced-motion: reduce) {
-  .css-counter {
-    --num: var(--target, 0);
-    animation: none !important;
-  }
-}
-
 /* [en:limitedPriceStyles] */
 /* ═══ LIMITED FOUNDING PRICE — Global Styling ═══ */
 .limited-badge{
@@ -2237,7 +2121,7 @@ section.bg-nile-beige .limited-badge,
   box-shadow: none !important;
   border: none !important;
   position: relative !important;
-  z-index: 2 !important; 
+  z-index: 2 !important;
 }
 
 /* --- DYNAMIC HEADER (Glass Pill) --- */
@@ -2388,9 +2272,9 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
    HIDE ALL STICKY / FLOATING BUTTONS
    (We use the Apple Dock at the bottom instead)
    ============================================================ */
-.float-wa, 
-.sticky-mobile, 
-#stickyCta, 
+.float-wa,
+.sticky-mobile,
+#stickyCta,
 #exitPopup {
   display: none !important;
 }
@@ -3676,11 +3560,6 @@ html.dark-mode #results .text-nile-gold{color:#D8B77A}
 
 /* [en:mobileLuxe] */
 @media(max-width:767px){
-  /* Hero — دخول سينمائي */
-  .hero-content > *{
-    transform:translateY(40px) scale(.98);
-    transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1);
-  }
   /* Hero bg — parallax + scale */
   .hero-bg img{will-change:transform;transform:translateZ(0)}
 
@@ -3726,8 +3605,6 @@ html.dark-mode #results .text-nile-gold{color:#D8B77A}
     display:none !important;
   }
 
-  /* Progress bar — أعمق */
-  #progress{height:3px !important;box-shadow:0 2px 12px rgba(232,200,138,.6) !important}
 
   /* Gallery cards — حركة أوضح */
   .gallery-card{transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
@@ -3736,13 +3613,6 @@ html.dark-mode #results .text-nile-gold{color:#D8B77A}
   /* Package Cards — توهج عند الضغط */
   #packages .card:active{border-color:rgba(232,200,138,.6) !important}
 
-  /* Reveal — stagger أسرع للموبايل */
-  .stagger.visible > *:nth-child(1){transition-delay:.04s}
-  .stagger.visible > *:nth-child(2){transition-delay:.10s}
-  .stagger.visible > *:nth-child(3){transition-delay:.16s}
-  .stagger.visible > *:nth-child(4){transition-delay:.22s}
-  .stagger.visible > *:nth-child(5){transition-delay:.28s}
-  .stagger.visible > *:nth-child(6){transition-delay:.34s}
 }
 
 /* [en:inline] */
@@ -3964,11 +3834,6 @@ summary:focus-visible {
 
 /* [en:inline] */
 /* إصلاح تداخل النصوص والأزرار في الـ Hero */
-  .hero-content > * {
-    animation: none !important; /* إيقاف الأنيميشن اللي بيلخبط الأزرار */
-    opacity: 1 !important;
-    transform: none !important;
-  }
   .hero-content .flex-col {
     flex-direction: column !important;
     gap: 1rem !important;
@@ -4071,7 +3936,7 @@ summary:focus-visible {
     border: none !important;
     box-shadow: 0 4px 15px rgba(174,145,100,.3) !important;
   }
-  
+
   .btn-gold:hover {
     background-position: right center !important;
     transform: translateY(-3px) scale(1.02) !important;
@@ -4114,7 +3979,7 @@ summary:focus-visible {
       font-size: 0.75rem !important;
       width: 100% !important; /* الزر ياخد عرض الشاشة في الموبايل */
     }
-    
+
     .hero-content .btn {
       margin-bottom: 0.75rem !important;
     }
@@ -4836,12 +4701,6 @@ body { padding-bottom: 90px !important; }
 }
 
 /* ═══ MODERN 2026 LAYER (unlayered so it cleanly overrides legacy & styles.css) ═══ */
-  @media (prefers-reduced-motion: no-preference) {
-    @view-transition {
-      navigation: auto;
-    }
-  }
-
   :root {
     --header-offset: calc(var(--nsc-h-height, 48px) + 36px);
     --nsc-radius-card: 18px;
@@ -5983,3 +5842,69 @@ html.dark-mode #location .eyebrow { color: #E8C88A !important; background: rgba(
   font-weight: 600;
   letter-spacing: 0.04em;
 }
+
+/* ═══ PROGRESSIVE MOTION — CONTENT-SAFE DEFAULTS ═══ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  @keyframes dentalHeroEntrance {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dental-home-hero .hero-content > *,
+  body.is-subpage .route-hero-banner .container > * {
+    animation: dentalHeroEntrance 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .dental-home-hero .hero-content > :nth-child(2),
+  body.is-subpage .route-hero-banner .container > :nth-child(2) { animation-delay: 70ms; }
+  .dental-home-hero .hero-content > :nth-child(3),
+  body.is-subpage .route-hero-banner .container > :nth-child(3) { animation-delay: 140ms; }
+  .dental-home-hero .hero-content > :nth-child(4),
+  body.is-subpage .route-hero-banner .container > :nth-child(4) { animation-delay: 210ms; }
+  .dental-home-hero .hero-content > :nth-child(5),
+  body.is-subpage .route-hero-banner .container > :nth-child(5) { animation-delay: 280ms; }
+  .dental-home-hero .hero-content > :nth-child(6),
+  body.is-subpage .route-hero-banner .container > :nth-child(6) { animation-delay: 350ms; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes dentalScrollProgress {
+      to { transform: scaleX(1); }
+    }
+
+    #progress {
+      animation: dentalScrollProgress 1s linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0% 100%;
+    }
+
+    .reveal-item,
+    .reveal {
+      animation: dentalReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    @keyframes dentalReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+}
+
+@supports (animation-timeline: view()) and (top: calc(sibling-index() * 1px)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-stagger > *,
+    .stagger > * {
+      animation: dentalReveal linear both;
+      animation-timeline: view();
+      animation-range: entry calc(min(sibling-index() * 1%, 8%)) cover calc(26% + min(sibling-index() * 1.5%, 10%));
+    }
+  }
+}
+
+html[dir="rtl"] #progress { transform-origin: 100% 50%; }

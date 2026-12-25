@@ -59,7 +59,7 @@
     fullmouth:  { SA:160000, AE:190000,KW:175000,QA:200000,OM_BH:150000,US_UK:220000,Nile:43000 },
     zygomatic:  { SA:140000, AE:160000,KW:150000,QA:170000,OM_BH:135000,US_UK:190000,Nile:74600 }
   };
-  
+
   var co = document.getElementById('savCountry');
   var tr = document.getElementById('savTreatment');
   var ho = document.getElementById('savHotel');
@@ -112,8 +112,8 @@
       if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
         const arr = Array.from(tabs);
         const i = arr.indexOf(btn);
-        const next = e.key === 'ArrowRight' 
-          ? arr[(i + 1) % arr.length] 
+        const next = e.key === 'ArrowRight'
+          ? arr[(i + 1) % arr.length]
           : arr[(i - 1 + arr.length) % arr.length];
         next.focus();
       }
@@ -222,19 +222,6 @@
 (function(){
   'use strict';
 
-  /* ═════════ 2. SCROLL PROGRESS ═════════ */
-  const progress = document.getElementById('progress');
-  let progTick = false;
-  function updateProgress(){
-    if(progTick) return;
-    progTick = true;
-    requestAnimationFrame(()=>{
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = h > 0 ? (window.scrollY/h*100)+'%' : '0%';
-      progTick = false;
-    });
-  }
-
   /* ═════════ 3. HEADER: SMOOTH SHRINK ONLY (NO HIDE) ═════════ */
   const header = document.getElementById('header');
   let navTick = false;
@@ -251,42 +238,9 @@
   }
 
   window.addEventListener('scroll', ()=>{
-    updateProgress();
     updateHeader();
     if (typeof updateActiveChip === 'function') updateActiveChip();
-    if (typeof revealManualFallback === 'function') revealManualFallback();
   }, {passive:true});
-
-  /* ═════════ 4. REVEAL ON SCROLL — PREMIUM SHADE ═════════ */
-  const revealEls = document.querySelectorAll('.reveal, .stagger');
-  const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver(function(entries, observer){
-        entries.forEach(function(e){
-          if(e.isIntersecting){
-            requestAnimationFrame(function(){
-              e.target.classList.add('visible');
-              observer.unobserve(e.target);
-            });
-          }
-        });
-      }, {rootMargin:'0px 0px -60px 0px', threshold:0.1})
-    : null;
-
-  if(io){
-    revealEls.forEach(el=>io.observe(el));
-  } else {
-    revealEls.forEach(el=>el.classList.add('visible'));
-  }
-
-  /* Fallback removed for performance */
-
-  /* ✅ Fallback 2: ضمان نهائي — يشتغل بس لو IO مش مدعوم */
-  if(!('IntersectionObserver' in window)){
-    setTimeout(()=>{
-      document.querySelectorAll('.reveal:not(.visible), .stagger:not(.visible)')
-        .forEach(el=>el.classList.add('visible'));
-    }, 800);
-  }
 
   /* ═════════ 5. MOBILE MENU ═════════ */
   const menuBtn = document.getElementById('menuBtn');
@@ -389,12 +343,12 @@
   });
  document.querySelectorAll('.btn-gold').forEach(btn => {
     const text = (btn.textContent || '').toLowerCase().trim();
-    
+
     // كل الأزرار الذهبية تاخد shine-auto
     btn.classList.add('shine-auto');
-    
+
     // الأزرار الرئيسية تاخد breathe كمان
-    if (text.includes('consultation') || 
+    if (text.includes('consultation') ||
         text.includes('book free')) {
       btn.classList.add('breathe');
     }
@@ -402,14 +356,14 @@
    document.querySelectorAll('section h2, footer h2').forEach(h2 => {
     const section = h2.closest('section, footer');
     if (!section) return;
-    
+
     // لو القسم داكن → جراديينت ذهبي
     const isDark = section.classList.contains('bg-nile-blue') ||
                    section.classList.contains('bg-nile-blue-dark') ||
                    section.id === 'science' ||
                    section.id === 'consult' ||
                    section.tagName === 'FOOTER';
-    
+
     h2.classList.add(isDark ? 'gold-grad' : 'section-heading');
   });
 
@@ -602,14 +556,14 @@
   const dots = toc.querySelectorAll('.toc-dot');
   const sections = Array.from(dots).map(d => document.querySelector(d.getAttribute('href'))).filter(Boolean);
   let sectionTops = [];
-  
+
   function calcTops() {
     sectionTops = sections.map(sec => ({
       id: sec.id,
       top: sec.getBoundingClientRect().top + window.scrollY - 200
     }));
   }
-  
+
   let ticking = false;
   function updateToc(){
     if (ticking) return;
@@ -618,19 +572,19 @@
       const scrollY = window.scrollY;
       if (scrollY > 600) toc.classList.add('show');
       else toc.classList.remove('show');
-      
+
       let current = null;
       for (let i = 0; i < sectionTops.length; i++) {
         if (scrollY >= sectionTops[i].top) current = sectionTops[i].id;
       }
-      
+
       dots.forEach(d => {
         d.classList.toggle('active', d.getAttribute('href') === '#' + current);
       });
       ticking = false;
     });
   }
-  
+
   window.addEventListener('load', calcTops);
   window.addEventListener('resize', () => { calcTops(); updateToc(); });
   window.addEventListener('scroll', updateToc, {passive: true});
@@ -1194,7 +1148,7 @@
 
   // Hero parallax ناعم
   const heroImg = document.getElementById('heroImg');
-  if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (heroImg && !heroImg.closest('.dental-home-hero') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let ticking = false;
     window.addEventListener('scroll', ()=>{
       if (ticking) return;
@@ -1207,18 +1161,6 @@
     }, {passive:true});
   }
 
-  // Reveal on scroll — enhance
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          obs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
-    document.querySelectorAll('.reveal, .stagger').forEach(el=>obs.observe(el));
-  }
 })();
 
 /* --- Block 13 --- */
@@ -1556,12 +1498,12 @@
   // 1. Search Modal Logic (Toggle & Fix)
   var trigger = document.getElementById('searchTrigger');
   var modal = document.getElementById('searchModal');
-  
+
   if (trigger && modal) {
     trigger.addEventListener('click', function(e) {
       e.preventDefault();
       e.stopPropagation(); // Prevent event bubbling
-      
+
       var isOpen = modal.classList.contains('open');
       if (isOpen) {
         modal.classList.remove('open');
@@ -1575,7 +1517,7 @@
         if (input) setTimeout(function() { input.focus(); }, 100);
       }
     });
-    
+
     // Close on overlay click or close button
     modal.addEventListener('click', function(e) {
       if (e.target === modal || e.target.hasAttribute('data-search-close') || e.target.closest('[data-search-close]')) {
@@ -1584,7 +1526,7 @@
         document.body.style.overflow = '';
       }
     });
-    
+
     // ESC key to close
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && modal.classList.contains('open')) {
@@ -1684,7 +1626,7 @@
       if(!mapWrap) return;
       var svg = mapWrap.querySelector('svg');
       if(!svg) return;
-      
+
       var observer = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
           if(entry.isIntersecting){
@@ -1714,13 +1656,13 @@ document.addEventListener('DOMContentLoaded', function() {
       link.addEventListener('click', function(e) {
         var targetId = this.getAttribute('href');
         if(targetId === '#') return;
-        
+
         var targetElement = document.querySelector(targetId);
         if(targetElement) {
           e.preventDefault();
           var headerHeight = document.querySelector('.site-header').offsetHeight || 90;
           var elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
-          
+
           window.scrollTo({
             top: elementPosition - headerHeight - 20,
             behavior: 'smooth'
@@ -1814,48 +1756,4 @@ document.addEventListener('DOMContentLoaded', function() {
       gtag('event', 'quote_decoded', { event_category: 'Engagement', event_label: opt.value, value: savings });
     }
   });
-})();
-
-/* --- Block 22 --- */
-document.addEventListener("DOMContentLoaded", function() {
-  document.body.classList.add('js-enabled');
-  const reveals = document.querySelectorAll('.reveal, .card, .section-heading, details, .bg-modern-teaser');
-  reveals.forEach(el => el.classList.add('fade-in-up'));
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-
-  document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
-});
-
-/* --- Block 23 --- */
-document.addEventListener("DOMContentLoaded", () => {
-  const counters = document.querySelectorAll('.stat-number');
-  counters.forEach(counter => {
-    const raw = (counter.innerText || '').trim();
-    const numericMatch = raw.match(/^([0-9.]+)(.*)$/);
-    if (!numericMatch) return;
-    const target = parseFloat(numericMatch[1]);
-    const suffix = numericMatch[2];
-    if (isNaN(target)) return;
-
-    let current = 0;
-    const increment = target / 50;
-    const updateCounter = () => {
-      current += increment;
-      if (current < target) {
-        counter.innerText = (target % 1 !== 0 ? current.toFixed(1) : Math.ceil(current)) + suffix;
-        requestAnimationFrame(updateCounter);
-      } else {
-        counter.innerText = target + suffix;
-      }
-    };
-    updateCounter();
-  });
-});
+})(); // Trust figures remain static in HTML; no count-up is used.
