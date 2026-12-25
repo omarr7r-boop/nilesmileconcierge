@@ -667,7 +667,7 @@ img{
   /* ============ STICKY MOBILE BAR ============ */
   .sticky-mobile{position:fixed;bottom:0;left:0;right:0;z-index:48;background:#4F6070;border-top:1px solid rgba(174,145,100,.35);padding:.75rem;display:flex;gap:.6rem;box-shadow:0 -4px 24px rgba(0,0,0,.2)}
   .sticky-mobile>*{flex:1;text-align:center;padding:.9rem .5rem;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-radius: 12px;min-height:48px;display:flex;align-items:center;justify-content:center}
-  @media(min-width:768px){.sticky-mobile{display:none}body{padding-bottom:0}}
+  @media(min-width:768px){.sticky-mobile{display:none}}
 
   /* ============ SECTION SPACING ============ */
 .section{padding:4rem 1rem}
@@ -2265,7 +2265,7 @@ section.bg-nile-beige .limited-badge,
   fill: #1F2A36;
   stroke: none;
 }
-body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
+body { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
 
 /* [en:modernHeroButtons] */
 /* ============================================================
@@ -2375,11 +2375,11 @@ body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
 }
 
 /* [en:zIndexAndModalFix] */
-.apple-dock { z-index: 900 !important; }
+.apple-dock { z-index: var(--z-dock, 1000) !important; }
 .float-wa { z-index: 800 !important; }
-.modal { z-index: 9000 !important; }
-.search-modal { z-index: 9500 !important; }
-.exit-popup { z-index: 10000 !important; }
+.modal { z-index: var(--z-modal, 1200) !important; }
+.search-modal { z-index: calc(var(--z-modal, 1200) + 100) !important; }
+.exit-popup { z-index: calc(var(--z-modal, 1200) + 200) !important; }
 
 /* Cookie banner floating above Apple Dock */
 #cookieBanner {
@@ -3815,7 +3815,7 @@ summary:focus-visible {
   html body,
   html body.has-sticky-mobile,
   html body.has-cookie-banner {
-    padding-bottom: 0 !important;
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
   }
   footer.bg-nile-blue-dark {
     padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)) !important;
@@ -3999,7 +3999,7 @@ summary:focus-visible {
   html body,
   html body.has-sticky-mobile,
   html body.has-cookie-banner {
-    padding-bottom: 0 !important;
+    padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
     margin-bottom: 0 !important;
   }
   footer.bg-nile-blue-dark {
@@ -4431,7 +4431,7 @@ summary:focus-visible {
   }
 
   /* Base Layout Standard (Matching EN) */
-body { padding-bottom: 90px !important; }
+body { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
 
 /* [ar:finalArabicMobileFix] */
 /* ═══ 1. إصلاح اتصال الحروف العربية (يتغلب على أي letter-spacing بـ !important) ═══ */
@@ -4761,11 +4761,11 @@ body { padding-bottom: 90px !important; }
 
   @media (max-width: 1023px) {
     body {
-      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
     }
     #appleDock,
     .apple-dock {
-      padding-bottom: 0.45rem;
+      padding-bottom: 6px;
     }
   }
 
@@ -5908,3 +5908,428 @@ html.dark-mode #location .eyebrow { color: #E8C88A !important; background: rgba(
 }
 
 html[dir="rtl"] #progress { transform-origin: 100% 50%; }
+
+/* ═══ DENTAL AUDIT — Z-INDEX TOKENS, DOCK CONTRAST, CURRENCY SWITCHER, PACKAGE CARDS ═══ */
+:root {
+  --z-base: 0;
+  --z-content: 10;
+  --z-header: 900;
+  --z-dock: 1000;
+  --z-modal: 1200;
+}
+
+/* Interactive widgets own a local stacking context */
+.currency-switcher-wrap,
+.apple-dock,
+.ta-carousel-shell,
+.search-modal-content,
+.modal-content,
+header.site-header {
+  isolation: isolate;
+}
+
+/* ── 1. Mobile dock: same 5 links + WhatsApp on every page (rendered by assets/site.js) ── */
+.apple-dock {
+  --dock-surface: #FCFBF8;
+  --dock-border: rgba(174, 145, 100, 0.45);
+  --dock-ink: #263544;
+  --dock-active-bg: #E7DAC0;
+  --dock-active-ink: #3B2A12;
+  --dock-hover-bg: rgba(114, 89, 48, 0.14);
+  --dock-hover-ink: #3B2A12;
+  --dock-focus: #6E5128;
+  --dock-shadow: 0 10px 30px rgba(10, 13, 16, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+  position: fixed;
+  inset-inline: 0;
+  margin-inline: auto;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  width: min(96%, 440px);
+  max-width: 440px;
+  height: 64px;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border-radius: 28px;
+  border: 1px solid var(--dock-border);
+  background: var(--dock-surface);
+  background: color-mix(in srgb, var(--dock-surface) 94%, transparent);
+  box-shadow: var(--dock-shadow);
+  color: var(--dock-ink);
+  z-index: var(--z-dock, 1000) !important;
+  transform: translateY(0);
+  isolation: isolate;
+  gap: 2px;
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  transition: transform 0.24s ease, opacity 0.24s ease;
+}
+
+.apple-dock.theme-light {
+  --dock-surface: #FCFBF8;
+  --dock-border: rgba(174, 145, 100, 0.45);
+  --dock-ink: #263544;
+  --dock-active-bg: #E7DAC0;
+  --dock-active-ink: #3B2A12;
+  --dock-hover-bg: rgba(114, 89, 48, 0.14);
+  --dock-hover-ink: #3B2A12;
+  --dock-focus: #6E5128;
+  --dock-shadow: 0 10px 30px rgba(10, 13, 16, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  background: var(--dock-surface);
+  background: color-mix(in srgb, var(--dock-surface) 94%, transparent);
+  border-color: var(--dock-border);
+  box-shadow: var(--dock-shadow);
+}
+
+.apple-dock.theme-dark {
+  --dock-surface: #0B0F14;
+  --dock-border: rgba(232, 200, 138, 0.38);
+  --dock-ink: #F3EFE7;
+  --dock-active-bg: #3A2F1D;
+  --dock-active-ink: #FFF4D6;
+  --dock-hover-bg: rgba(232, 200, 138, 0.18);
+  --dock-hover-ink: #FFF4D6;
+  --dock-focus: #E8C88A;
+  --dock-shadow: 0 10px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  background: var(--dock-surface);
+  background: color-mix(in srgb, var(--dock-surface) 94%, transparent);
+  border-color: var(--dock-border);
+  box-shadow: var(--dock-shadow);
+}
+
+.apple-dock .dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 48px;
+  width: auto;
+  height: 52px;
+  padding: 4px 2px;
+  gap: 3px;
+  border-radius: 16px;
+  color: var(--dock-ink);
+  background: transparent;
+  text-decoration: none;
+  position: relative;
+  transition: transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.apple-dock .dock-item::before { content: none; }
+.apple-dock .dock-item .dock-icon {
+  order: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 22px;
+  block-size: 22px;
+  flex: 0 0 auto;
+}
+.apple-dock .dock-item svg {
+  order: 1;
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+  fill: none;
+  stroke: currentColor;
+  flex: 0 0 auto;
+}
+.apple-dock .dock-item .dock-label {
+  order: 2;
+  display: block;
+  font-family: 'Montserrat', 'IBM Plex Sans Arabic', sans-serif;
+  font-size: clamp(9.5px, 2.8vw, 10.5px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: inherit;
+}
+.apple-dock .dock-item:hover {
+  background: var(--dock-hover-bg);
+  color: var(--dock-hover-ink);
+}
+.apple-dock .dock-item:focus-visible {
+  outline: 2px solid var(--dock-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(232, 200, 138, 0.26);
+}
+.apple-dock .dock-item.active,
+.apple-dock .dock-item[aria-current="page"] {
+  background: var(--dock-active-bg);
+  color: var(--dock-active-ink);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(174, 145, 100, 0.34);
+}
+.apple-dock .dock-item.active:hover,
+.apple-dock .dock-item[aria-current="page"]:hover {
+  background: var(--dock-active-bg);
+  color: var(--dock-active-ink);
+}
+.apple-dock .dock-item.active::after,
+.apple-dock .dock-item[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+/* WhatsApp CTA inside the dock */
+.apple-dock .dock-item.wa-btn {
+  flex: 0 0 46px;
+  width: 46px;
+  min-width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #AE9164, #E8C88A);
+  color: #1F2A36;
+  box-shadow: 0 4px 12px rgba(174, 145, 100, 0.38);
+}
+.apple-dock .dock-item.wa-btn::before { content: none; }
+.apple-dock .dock-item.wa-btn:hover {
+  background: linear-gradient(135deg, #E8C88A, #AE9164);
+  color: #1F2A36;
+  transform: scale(1.05);
+}
+.apple-dock .dock-item.wa-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: #1F2A36;
+  stroke: none;
+}
+.apple-dock .dock-item.wa-btn:focus-visible {
+  outline: 3px solid #FFF4D6;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #1F2A36;
+}
+
+.apple-dock.is-scroll-hidden:not(:focus-within) {
+  transform: translateY(calc(100% + env(safe-area-inset-bottom, 0px) + 20px));
+  opacity: 0;
+  pointer-events: none;
+}
+.apple-dock.is-scroll-hidden:focus-within {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .apple-dock {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .apple-dock.theme-light {
+    --dock-surface: #FCFBF8;
+    background: #FCFBF8;
+  }
+  .apple-dock.theme-dark {
+    --dock-surface: #0B0F14;
+    background: #0B0F14;
+  }
+}
+
+/* ── 2. Currency switcher (rendered by assets/site.js) ── */
+.currency-switcher-mount {
+  display: flex;
+  justify-content: center;
+  margin-block: 1rem 1.5rem;
+  padding-inline: 0.5rem;
+}
+.currency-switcher-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  isolation: isolate;
+}
+.currency-switcher {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(232, 200, 138, 0.55);
+  border-radius: 999px;
+  background: #1A2430;
+  background: linear-gradient(135deg, #16202B 0%, #263545 100%);
+  box-shadow: 0 8px 24px rgba(10, 13, 16, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.currency-switcher::-webkit-scrollbar { display: none; }
+.currency-switcher .currency-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.4rem;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #F6F3EE;
+  font-family: 'Montserrat', 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.currency-switcher .currency-btn-symbol {
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+.currency-switcher .currency-btn-code { font-size: 0.66rem; }
+@media (max-width: 440px) {
+  .currency-switcher .currency-btn-symbol { display: none; }
+  .currency-switcher .currency-btn { justify-content: center; }
+  .currency-switcher-mount { padding-inline: 0; }
+}
+@media (max-width: 380px) {
+  .currency-switcher-mount { margin-inline: -0.65rem; }
+}
+.currency-switcher .currency-btn:hover {
+  background: rgba(232, 200, 138, 0.16);
+  color: #FFF4D6;
+}
+.currency-switcher .currency-btn:focus-visible {
+  outline: 2px solid #E8C88A;
+  outline-offset: 0;
+  box-shadow: inset 0 0 0 2px #1A2430, inset 0 0 0 4px #E8C88A;
+}
+.currency-switcher .currency-btn.is-active,
+.currency-switcher .currency-btn[aria-checked="true"] {
+  background: linear-gradient(135deg, #E8C88A 0%, #C9A96E 100%);
+  color: #1F2A36;
+  border-color: #E8C88A;
+  box-shadow: 0 2px 10px rgba(232, 200, 138, 0.35);
+}
+.currency-switcher .currency-btn.is-active .currency-btn-symbol,
+.currency-switcher .currency-btn[aria-checked="true"] .currency-btn-symbol {
+  opacity: 1;
+}
+.currency-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid rgba(174, 145, 100, 0.42);
+  border-radius: 999px;
+  background: rgba(251, 250, 247, 0.94);
+  color: #1F2A36;
+  font-family: 'Montserrat', 'IBM Plex Sans Arabic', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(10, 13, 16, 0.14);
+}
+.currency-badge-code {
+  font-weight: 700;
+  color: #6E5128;
+  letter-spacing: 0.08em;
+}
+
+/* ── 3. Package card header hierarchy + included-item grid ── */
+.package-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: clamp(1.25rem, 3.5vw, 1.75rem);
+  background: linear-gradient(160deg, #1F2A36 0%, #2C3B4B 100%) !important;
+  border-bottom: 1px solid rgba(232, 200, 138, 0.35);
+}
+.package-card-header .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgba(232, 200, 138, 0.45);
+  border-radius: 999px;
+  background: rgba(232, 200, 138, 0.12);
+  color: #E8C88A !important;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.package-card-header h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 5vw, 1.65rem) !important;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+  text-wrap: balance;
+}
+.package-card-header p:not(.eyebrow) {
+  margin: 0;
+  max-width: 34ch;
+  color: #D8E0EA !important;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+html[dir="rtl"] .package-card-header h3,
+html[lang="ar"] .package-card-header h3 {
+  font-family: 'IBM Plex Sans Arabic', serif;
+  letter-spacing: 0;
+}
+.package-price-block > p:first-child {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.package-price-block > p:nth-child(2) {
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.package-price-block [data-price-code] {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.included-item {
+  display: grid;
+  grid-template-columns: 1.25rem 1fr;
+  column-gap: 0.625rem;
+  align-items: start;
+}
+.included-item > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  line-height: 1.25rem;
+  margin-block-start: 0.12em;
+  text-align: center;
+}
+.included-item > .included-text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
