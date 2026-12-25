@@ -98,19 +98,100 @@ async function waitForPaint(page) {
           const titleRect = title && title.getBoundingClientRect();
           const headerRect = header && header.getBoundingClientRect();
           const hero = document.querySelector('.route-hero-banner');
+          const progress = document.querySelector('#progress');
+          const progressStyle = progress && getComputedStyle(progress);
+          const heroImage = document.querySelector('.dental-home-hero .hero-bg img#heroImg');
+          const heroImageStyle = heroImage && getComputedStyle(heroImage);
+          const dividerStyle = hero && getComputedStyle(hero, '::before');
+          const dock = document.querySelector('.apple-dock');
+          const cachedResources = Array.from(document.querySelectorAll('link[href], script[src]')).filter((element) => {
+            const url = element.href || element.src;
+            return /\/(?:styles\.css|header\.css|assets\/site\.css|assets\/site\.js)$/.test(new URL(url, location.href).pathname);
+          });
+          const revealTargets = Array.from(document.querySelectorAll('main .ns-reveal-target'));
+          const hiddenAboveFold = revealTargets.filter((element) => {
+            const rect = element.getBoundingClientRect();
+            return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight && Number(getComputedStyle(element).opacity) < 0.99;
+          }).length;
           return {
             scrollY,
             titleVisible: !!titleRect && titleRect.top >= (headerRect ? headerRect.bottom : 0) && titleRect.bottom <= innerHeight,
+            titleOpacity: title ? getComputedStyle(title).opacity : null,
+            revealReady: document.documentElement.classList.contains('ns-reveal-ready'),
+            revealCount: revealTargets.length,
+            hiddenAboveFold,
+            cacheVersioned: cachedResources.length > 0 && cachedResources.every((element) => new URL(element.href || element.src, location.href).searchParams.get('v') === '20261225-15'),
+            supportsScrollTimeline: CSS.supports('animation-timeline: scroll()'),
+            supportsViewTimeline: CSS.supports('animation-timeline: view()'),
+            supportsViewTransitions: CSS.supports('view-transition-name: nsc-header'),
+            progressPosition: progressStyle && progressStyle.position,
+            progressHeight: progressStyle && progressStyle.height,
+            progressAnimation: progressStyle && progressStyle.animationName,
+            progressTimeline: progressStyle && progressStyle.animationTimeline,
+            heroImageAnimation: heroImageStyle && heroImageStyle.animationName,
+            heroImageTimeline: heroImageStyle && heroImageStyle.animationTimeline,
+            dividerGlintAnimation: dividerStyle && dividerStyle.animationName,
+            headerViewTransitionName: header && getComputedStyle(header).viewTransitionName,
+            dockViewTransitionName: dock && getComputedStyle(dock).viewTransitionName,
             heroTop: hero ? hero.getBoundingClientRect().top : null,
-            overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2
+            htmlOverflowX: getComputedStyle(document.documentElement).overflowX,
+            bodyOverflowX: getComputedStyle(document.body).overflowX,
+            overflowX: document.documentElement.scrollWidth > innerWidth
           };
         });
         check(initial.scrollY === 0, `${route}: expected initial scrollY 0, got ${initial.scrollY}`);
         check(initial.titleVisible, `${route}: H1 is not fully visible below the floating header`);
+        check(initial.titleOpacity === '1', `${route}: H1 is not immediately visible (opacity ${initial.titleOpacity})`);
+        check(initial.revealCount > 0 && initial.revealReady, `${route}: reveal targets or initialization class are missing`);
+        check(initial.hiddenAboveFold === 0, `${route}: ${initial.hiddenAboveFold} above-the-fold reveal target(s) are hidden`);
+        check(initial.cacheVersioned, `${route}: a linked local CSS/JS asset is not versioned 20261225-15`);
+        check(initial.progressPosition === 'fixed' && initial.progressHeight === '2px', `${route}: the progress hairline is not fixed at 2px`);
+        if (initial.supportsScrollTimeline) {
+          check(initial.progressAnimation.includes('nscScrollProgress') && initial.progressTimeline.includes('scroll'), `${route}: progress is not driven by a root scroll timeline`);
+          if (route === '/') check(initial.heroImageAnimation.includes('nscHeroParallax') && initial.heroImageTimeline.includes('scroll'), `${route}: pyramid image parallax is missing its scroll timeline`);
+        }
+        if (initial.supportsViewTimeline && initial.heroTop !== null) {
+          check(initial.dividerGlintAnimation.includes('nscDividerGlint'), `${route}: divider glint is missing its view timeline`);
+        }
+        if (initial.supportsViewTransitions) {
+          check(initial.headerViewTransitionName === 'nsc-header', `${route}: floating header is not preserved by cross-document transitions`);
+          check(initial.dockViewTransitionName === 'nsc-dock', `${route}: bottom dock is not preserved by cross-document transitions`);
+        }
+        check(initial.htmlOverflowX !== 'hidden' && initial.bodyOverflowX !== 'hidden', `${route}: horizontal overflow containment computed to hidden (html=${initial.htmlOverflowX}, body=${initial.bodyOverflowX})`);
         if (route.endsWith('/science/') || route.endsWith('/journey/') || route.endsWith('/packages/') || route.endsWith('/results/') || route.endsWith('/faq/')) {
           check(initial.heroTop === 0, `${route}: dark hero begins at y=${initial.heroTop}`);
         }
         check(!initial.overflowX, `${route}: horizontal overflow on initial load`);
+
+        if (route === '/packages/') {
+          const revealScroll = await page.evaluate(async () => {
+            const root = document.documentElement;
+            root.style.scrollBehavior = 'auto';
+            const maxScroll = Math.max(0, root.scrollHeight - innerHeight);
+            const step = Math.max(300, Math.round(innerHeight * 0.72));
+            const pause = (duration) => new Promise((resolve) => setTimeout(resolve, duration));
+            const progressAtTop = getComputedStyle(document.querySelector('#progress')).transform;
+            for (let y = 0; y <= maxScroll; y += step) {
+              window.scrollTo(0, y);
+              await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 35)));
+            }
+            window.scrollTo(0, maxScroll);
+            await pause(120);
+            const progressAtBottom = getComputedStyle(document.querySelector('#progress')).transform;
+            window.scrollTo(0, 0);
+            await pause(800);
+            const stuck = Array.from(document.querySelectorAll('main .ns-reveal-target')).filter((element) => {
+              return element.getClientRects().length && Number(getComputedStyle(element).opacity) < 0.99;
+            });
+            return {
+              stuck: stuck.length,
+              pending: document.querySelectorAll('main .ns-reveal-pending').length,
+              progressChanged: progressAtTop !== progressAtBottom
+            };
+          });
+          check(revealScroll.stuck === 0 && revealScroll.pending === 0, `${route}: reveal items remain hidden after scrolling down and back up (${revealScroll.stuck} opacity-hidden, ${revealScroll.pending} pending)`);
+          if (initial.supportsScrollTimeline) check(revealScroll.progressChanged, `${route}: scroll progress did not advance while scrolling`);
+        }
       }
 
       await page.goto(`http://${HOST}:${PORT}${prefix}/journey/`, { waitUntil: 'domcontentloaded' });
@@ -134,7 +215,7 @@ async function waitForPaint(page) {
             scrollY,
             titleVisible: !!titleRect && titleRect.top >= (headerRect ? headerRect.bottom : 0) && titleRect.bottom <= innerHeight,
             heroTop: hero ? hero.getBoundingClientRect().top : null,
-            overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2
+            overflowX: document.documentElement.scrollWidth > innerWidth
           };
         });
         check(state.pathname === expectedPath, `${prefix || '/'} Dock ${target}: expected ${expectedPath}, got ${state.pathname}`);
@@ -145,6 +226,23 @@ async function waitForPaint(page) {
         check(!state.overflowX, `${prefix || '/'} Dock ${target}: horizontal overflow`);
       }
     }
+
+    await page.goto(`http://${HOST}:${PORT}/packages/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#appleDock[data-nsc-dock-ready="true"]');
+    await waitForPaint(page);
+    const bfcacheReveal = await page.evaluate(() => {
+      const hadPending = document.querySelectorAll('main .ns-reveal-pending').length > 0;
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+      const targets = Array.from(document.querySelectorAll('main .ns-reveal-target')).filter((element) => element.getClientRects().length);
+      return {
+        hadPending,
+        revealReady: document.documentElement.classList.contains('ns-reveal-ready'),
+        pending: document.querySelectorAll('main .ns-reveal-pending').length,
+        hidden: targets.filter((element) => Number(getComputedStyle(element).opacity) < 0.99 || getComputedStyle(element).visibility === 'hidden').length
+      };
+    });
+    check(bfcacheReveal.hadPending, 'bfcache reveal test did not start with offscreen items');
+    check(!bfcacheReveal.revealReady && bfcacheReveal.pending === 0 && bfcacheReveal.hidden === 0, `bfcache restore did not reveal content immediately (${bfcacheReveal.pending} pending, ${bfcacheReveal.hidden} hidden)`);
 
     await page.evaluate(() => localStorage.setItem('ab_hero_cta_text', 'A'));
     await page.goto(`http://${HOST}:${PORT}/ar/`, { waitUntil: 'domcontentloaded' });
@@ -187,12 +285,31 @@ async function waitForPaint(page) {
       return {
         background: edge.backgroundImage,
         shadow: edge.boxShadow,
-        overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2
+        overflowX: document.documentElement.scrollWidth > innerWidth
       };
     });
     check(darkHeroStyle.shadow !== heroStyle.shadow, '/ar/results/: dark-mode divider shadow did not change');
     check(darkHeroStyle.background !== heroStyle.background, '/ar/results/: dark-mode divider highlight did not change');
     check(!darkHeroStyle.overflowX, '/ar/results/: horizontal overflow in dark mode');
+
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    await page.goto(`http://${HOST}:${PORT}/packages/`, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('#appleDock[data-nsc-dock-ready="true"]');
+    await waitForPaint(page);
+    const reducedMotion = await page.evaluate(() => {
+      const candidates = Array.from(document.querySelectorAll('main .card, main .reveal, main .reveal-item, main .stagger > *, main .reveal-stagger > *'));
+      const rendered = candidates.filter((element) => element.getClientRects().length);
+      return {
+        reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        revealReady: document.documentElement.classList.contains('ns-reveal-ready'),
+        hidden: rendered.filter((element) => Number(getComputedStyle(element).opacity) < 0.99).length,
+        heroOpacity: getComputedStyle(document.querySelector('main h1')).opacity
+      };
+    });
+    check(reducedMotion.reduced, 'reduced-motion media feature was not emulated');
+    check(!reducedMotion.revealReady && reducedMotion.hidden === 0, `reduced motion left reveal items hidden (${reducedMotion.hidden})`);
+    check(reducedMotion.heroOpacity === '1', `reduced motion hid the hero heading (opacity ${reducedMotion.heroOpacity})`);
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
 
     const contrastPairs = [
       ['header light over white', '#1F2A36', compositeColor('#FAF8F4', '#FFFFFF', 0.90)],
@@ -211,7 +328,7 @@ async function waitForPaint(page) {
     });
 
     if (failed) process.exitCode = 1;
-    else console.log('PASS UI audit v2: Dock navigation, hero clearance, RTL CTA, divider, and Arabic active indicator');
+    else console.log('PASS UI audit v2: Dock navigation, hero clearance, RTL CTA, divider, Arabic active indicator, scroll reveals, bfcache, reduced motion, and overflow');
   } catch (error) {
     console.error(error.stack || error.message);
     process.exitCode = 1;

@@ -2679,3 +2679,117 @@ try {
   }
 })();
 } catch (e) {}
+
+/* [nscOneShotScrollReveal] */
+try {
+  (function () {
+    var root = document.documentElement;
+    var motionPreference = window.matchMedia && window.matchMedia('(prefers-reduced-motion: no-preference)');
+    var main = document.querySelector('main');
+    if (!motionPreference || !motionPreference.matches || !main || !window.IntersectionObserver) return;
+
+    var candidates = Array.prototype.slice.call(main.querySelectorAll(
+      '.reveal, .reveal-item, .reveal-stagger > *, .stagger > *, .card'
+    ));
+    var candidateSet = new Set(candidates);
+
+    function isExcluded(element) {
+      if (element.closest('header.site-header, #appleDock, .apple-dock, .hero, .hero-trust-strip, .route-hero-banner, footer, .sticky-mobile, .sticky-footer, .sticky-cta-desktop, .quick-bar, [data-sticky-footer], [data-ba-slider]')) return true;
+      var ancestor = element;
+      while (ancestor && ancestor !== main) {
+        var ancestorPosition = window.getComputedStyle(ancestor).position;
+        if (ancestorPosition === 'fixed' || ancestorPosition === 'sticky') return true;
+        if (ancestor.hasAttribute('data-ba-slider')) return true;
+        if (ancestor.classList) {
+          for (var i = 0; i < ancestor.classList.length; i++) {
+            if (/^ba-/i.test(ancestor.classList[i])) return true;
+          }
+        }
+        ancestor = ancestor.parentElement;
+      }
+      return false;
+    }
+
+    var targets = candidates.filter(function (element) {
+      return !isExcluded(element);
+    }).filter(function (element) {
+      var ancestor = element.parentElement;
+      while (ancestor && ancestor !== main) {
+        if (candidateSet.has(ancestor)) return false;
+        ancestor = ancestor.parentElement;
+      }
+      return true;
+    });
+    if (!targets.length) return;
+
+    var rows = [];
+    targets.forEach(function (element) {
+      var rect = element.getBoundingClientRect();
+      var row = null;
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].parent === element.parentElement && Math.abs(rows[i].top - rect.top) <= 12) {
+          row = rows[i];
+          break;
+        }
+      }
+      if (!row) {
+        row = { parent: element.parentElement, top: rect.top, index: 0 };
+        rows.push(row);
+      }
+      element.style.setProperty('--ns-reveal-delay', Math.min(row.index * 70, 280) + 'ms');
+      row.index++;
+    });
+
+    function isInViewport(element) {
+      var rect = element.getBoundingClientRect();
+      return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+    }
+
+    var pending = [];
+    targets.forEach(function (element) {
+      element.classList.add('ns-reveal-target');
+      if (isInViewport(element)) {
+        element.classList.add('ns-reveal-visible');
+      } else {
+        element.classList.add('ns-reveal-pending');
+        pending.push(element);
+      }
+    });
+    root.classList.add('ns-reveal-ready');
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('ns-reveal-pending');
+        entry.target.classList.add('ns-reveal-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    pending.forEach(function (element) { observer.observe(element); });
+
+    function revealEverything() {
+      window.clearTimeout(safetyTimer);
+      observer.disconnect();
+      pending.forEach(function (element) {
+        element.classList.remove('ns-reveal-pending');
+        element.classList.add('ns-reveal-visible');
+      });
+      pending.length = 0;
+    }
+
+    var safetyTimer = window.setTimeout(revealEverything, 12000);
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted) return;
+      root.classList.remove('ns-reveal-ready');
+      revealEverything();
+    });
+    if (motionPreference.addEventListener) {
+      motionPreference.addEventListener('change', function (event) {
+        if (event.matches) return;
+        root.classList.remove('ns-reveal-ready');
+        revealEverything();
+      });
+    }
+  })();
+} catch (e) { console.warn('[NSC:oneShotScrollReveal]', e); }
