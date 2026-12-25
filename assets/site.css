@@ -246,7 +246,7 @@ img{
     font-size:17px;line-height:1.7;
     background:#F6F3EE;color:#1a202c;
     -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;max-width:100vw;
+    overflow-x:clip;max-width:100vw;
     padding-bottom:76px;
   }
   img,svg,iframe,video{max-width:100%;height:auto;display:block}
@@ -260,7 +260,8 @@ img{
   .skip-link:focus{left:0}
 
   /* Native scroll progress baseline; motion is progressively enhanced below. */
-  #progress{position:fixed;inset:0 0 auto;height:2px;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#C4963F 0%,#2A7D82 100%);z-index:9998;pointer-events:none}
+  #progress{position:fixed;inset-block-start:0;inset-inline:0;height:2px;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#8C6D37 0%,#DFC68E 38%,#F7EBCC 50%,#DFC68E 62%,#8C6D37 100%);z-index:850;pointer-events:none}
+  html[dir="rtl"] #progress{transform-origin:right center}
 
   /* Reduced motion */
   @media(prefers-reduced-motion:reduce){
@@ -2438,7 +2439,7 @@ body { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important
   html, body {
     max-width: 100% !important;
     width: 100% !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
   }
 
   /* ═══ 3. fallback لـ viewport units (iOS قديم) ═══ */
@@ -4456,8 +4457,8 @@ body { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important
   /* ═══ 2. منع تجاوز الحدود أفقياً — إصلاح iOS 100vw ═══ */
   html, body {
     max-width: 100% !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
     position: relative !important;
     -webkit-text-size-adjust: 100% !important;
     text-size-adjust: 100% !important;
@@ -5905,65 +5906,90 @@ html.dark-mode #location .eyebrow { color: #E8C88A !important; background: rgba(
     navigation: auto;
   }
 
-  @keyframes dentalHeroEntrance {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+  }
+  header.site-header { view-transition-name: nsc-header; }
+  .apple-dock { view-transition-name: nsc-dock; }
+  ::view-transition-old(nsc-header),
+  ::view-transition-new(nsc-header),
+  ::view-transition-old(nsc-dock),
+  ::view-transition-new(nsc-dock) {
+    animation: none;
   }
 
-  .dental-home-hero .hero-content > *,
-  body.is-subpage .route-hero-banner .container > * {
-    animation: dentalHeroEntrance 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  html.ns-reveal-ready .ns-reveal-target {
+    transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--ns-reveal-delay, 0ms);
   }
-  .dental-home-hero .hero-content > :nth-child(2),
-  body.is-subpage .route-hero-banner .container > :nth-child(2) { animation-delay: 70ms; }
-  .dental-home-hero .hero-content > :nth-child(3),
-  body.is-subpage .route-hero-banner .container > :nth-child(3) { animation-delay: 140ms; }
-  .dental-home-hero .hero-content > :nth-child(4),
-  body.is-subpage .route-hero-banner .container > :nth-child(4) { animation-delay: 210ms; }
-  .dental-home-hero .hero-content > :nth-child(5),
-  body.is-subpage .route-hero-banner .container > :nth-child(5) { animation-delay: 280ms; }
-  .dental-home-hero .hero-content > :nth-child(6),
-  body.is-subpage .route-hero-banner .container > :nth-child(6) { animation-delay: 350ms; }
-}
+  html.ns-reveal-ready .ns-reveal-target.ns-reveal-pending {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 18px, 0) scale(0.99);
+  }
+  html.ns-reveal-ready .ns-reveal-target.ns-reveal-visible:not(:hover) {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  html.ns-reveal-ready .ns-reveal-target.ns-reveal-visible:hover {
+    transition-delay: 0ms;
+  }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes dentalScrollProgress {
+  @supports (animation-timeline: scroll()) {
+    @keyframes nscScrollProgress {
+      from { transform: scaleX(0); }
       to { transform: scaleX(1); }
     }
 
     #progress {
-      animation: dentalScrollProgress 1s linear both;
-      animation-timeline: scroll(root);
+      animation: nscScrollProgress 1s linear;
+      animation-timeline: scroll(root block);
       animation-range: 0% 100%;
+      animation-fill-mode: both;
     }
 
-    .reveal-item,
-    .reveal {
-      animation: dentalReveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 26%;
+    @keyframes nscHeroParallax {
+      from { transform: translate3d(0, 0, 0) scale(1.06); }
+      to { transform: translate3d(0, 28px, 0) scale(1.06); }
     }
 
-    @keyframes dentalReveal {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  }
-}
-
-@supports (animation-timeline: view()) and (top: calc(sibling-index() * 1px)) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal-stagger > *,
-    .stagger > * {
-      animation: dentalReveal linear both;
-      animation-timeline: view();
-      animation-range: entry calc(min(sibling-index() * 1%, 8%)) cover calc(26% + min(sibling-index() * 1.5%, 10%));
+    body:not(.is-subpage) .dental-home-hero .hero-bg img#heroImg {
+      animation: nscHeroParallax 1s linear;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 650px;
+      animation-fill-mode: both;
     }
   }
-}
 
-html[dir="rtl"] #progress { transform-origin: 100% 50%; }
+  @supports (animation-timeline: view()) {
+    @keyframes nscDividerGlint {
+      from { opacity: 0; transform: translate3d(0, 0, 0); }
+      45% { opacity: 0.7; }
+      to { opacity: 0; transform: translate3d(var(--nsc-glint-travel, 520%), 0, 0); }
+    }
+
+    .route-hero-banner::before {
+      --nsc-glint-travel: 520%;
+      content: '';
+      position: absolute;
+      inset-block-end: 1px;
+      inset-inline-start: -24%;
+      width: 24%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 246, 224, 0.78), transparent);
+      pointer-events: none;
+      z-index: 2;
+      animation: nscDividerGlint 1s linear;
+      animation-timeline: view(block);
+      animation-range: entry 0% exit 100%;
+      animation-fill-mode: both;
+    }
+    [dir="rtl"] .route-hero-banner::before { --nsc-glint-travel: -520%; }
+  }
+}
 
 /* ═══ DENTAL AUDIT — Z-INDEX TOKENS, DOCK CONTRAST, CURRENCY SWITCHER, PACKAGE CARDS ═══ */
 :root {
