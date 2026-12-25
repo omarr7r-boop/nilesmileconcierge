@@ -1,8 +1,8 @@
 /* Nile Smile Concierge ? Unified Glass Header v3 (Single Source of Truth, Zero !important, EN === AR) */
 :root {
-  --nsc-h-bg-light: rgba(250, 248, 244, 0.90);
+  --nsc-h-bg-light: rgba(250, 248, 244, 0.40);
   --nsc-h-bg-light-solid: rgba(251, 250, 247, 0.96);
-  --nsc-h-bg-dark: rgba(11, 18, 27, 0.92);
+  --nsc-h-bg-dark: rgba(11, 18, 27, 0.40);
   --nsc-h-bg-dark-solid: rgba(15, 21, 28, 0.96);
   --nsc-h-text-light: #1F2A36;
   --nsc-h-text-dark: #F6F3EE;
@@ -11,7 +11,7 @@
   --nsc-h-gold-light-bg: #725930;
   --nsc-h-gold-dark-bg: #E8C88A;
   --nsc-h-gold-accent: #AE9164;
-  --nsc-h-blur: blur(16px);
+  --nsc-h-blur: blur(24px) saturate(180%);
   --nsc-h-height: 48px;
   --nsc-h-max-w: 800px;
   --nsc-cta-height: 30px;
@@ -72,12 +72,17 @@ header.site-header *::after {
 /* Light frosted glass (WCAG AA verified over both #FFFFFF and #1F2A36) */
 header.site-header.theme-light {
   background: var(--nsc-h-bg-light);
-  border-color: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255, 255, 255, 0.68);
+  border-bottom-color: rgba(174, 145, 100, 0.52);
   box-shadow: 0 8px 28px rgba(31, 42, 54, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
-header.site-header.theme-light .logo-script,
 header.site-header.theme-light .icon-btn {
   color: var(--nsc-h-text-light);
+}
+header.site-header.theme-light .logo-script {
+  color: var(--nsc-h-gold-light-bg);
+  --nsc-logo-ink: var(--nsc-h-gold-light-bg);
+  --nsc-logo-glint: #C9A96E;
 }
 header.site-header.theme-light .logo-concierge {
   color: var(--nsc-h-gold-light-bg);
@@ -98,8 +103,17 @@ html.dark-mode header.site-header.theme-light,
 html.dark-mode header.site-header.theme-dark,
 html.dark-mode header.site-header.surface-dark {
   background: var(--nsc-h-bg-dark);
-  border-color: rgba(232, 200, 138, 0.18);
+  border-color: rgba(255, 255, 255, 0.24);
+  border-bottom-color: rgba(232, 200, 138, 0.5);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+header.site-header.theme-light.scrolled {
+  box-shadow: 0 10px 32px rgba(31, 42, 54, 0.17), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+header.site-header.theme-dark.scrolled,
+header.site-header.surface-dark.scrolled,
+html.dark-mode header.site-header.scrolled {
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 header.site-header.theme-dark .logo-script,
 header.site-header.theme-dark .icon-btn,
@@ -114,6 +128,13 @@ html.dark-mode header.site-header.theme-light .icon-btn,
 html.dark-mode header.site-header.theme-dark .icon-btn,
 html.dark-mode header.site-header.surface-dark .icon-btn {
   color: var(--nsc-h-text-dark);
+}
+header.site-header.theme-dark .logo-script,
+header.site-header.surface-dark .logo-script,
+html.dark-mode header.site-header .logo-script {
+  color: var(--nsc-h-gold-dark-bg);
+  --nsc-logo-ink: var(--nsc-h-gold-dark-bg);
+  --nsc-logo-glint: #FFF4D6;
 }
 header.site-header.theme-dark .logo-concierge,
 header.site-header.surface-dark .logo-concierge,
@@ -196,9 +217,22 @@ header.site-header .logo-script {
   font-family: 'Italianno', cursive;
   font-size: 1.7rem;
   line-height: 0.85;
+  color: var(--nsc-logo-ink, #725930);
   white-space: nowrap;
   direction: ltr;
   unicode-bidi: isolate;
+  animation: logoGoldShimmer 5.5s ease-in-out infinite;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  header.site-header .logo-script {
+    background-image: linear-gradient(110deg, var(--nsc-logo-ink, #725930) 0%, var(--nsc-logo-ink, #725930) 38%, var(--nsc-logo-glint, #C9A96E) 44%, #FFF4D6 50%, var(--nsc-logo-glint, #C9A96E) 56%, var(--nsc-logo-ink, #725930) 62%, var(--nsc-logo-ink, #725930) 100%);
+    background-size: 220% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
 }
 header.site-header .logo-text-group {
   display: flex;
@@ -402,5 +436,20 @@ header.site-header .header-nav {
   html.dark-mode header.site-header .header-nav-link[aria-current="page"] {
     background: rgba(232, 200, 138, 0.16);
     color: var(--nsc-h-gold-dark-bg);
+  }
+}
+
+@keyframes logoGoldShimmer {
+  0%, 68% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header.site-header .logo-script {
+    animation: none;
+    background-image: none;
+    color: var(--nsc-logo-ink, #725930);
+    -webkit-text-fill-color: var(--nsc-logo-ink, #725930);
+    text-shadow: none;
   }
 }

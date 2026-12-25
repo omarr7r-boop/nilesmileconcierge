@@ -572,8 +572,21 @@ try {
   }, {passive:true});
 
   /* ═════════ 4. REVEAL ON SCROLL — PREMIUM SHADE ═════════ */
+  document.querySelectorAll('main section:not(.hero)').forEach(function(section){
+    section.querySelectorAll('h2, h3').forEach(function(heading){
+      if(!heading.closest('.reveal')) heading.classList.add('reveal');
+    });
+    section.querySelectorAll('.grid').forEach(function(group){
+      if(group.querySelectorAll(':scope > .card').length > 1) group.classList.add('stagger');
+    });
+    section.querySelectorAll('.card').forEach(function(card){
+      if(!card.closest('.reveal') && !card.closest('.stagger')) card.classList.add('reveal');
+    });
+  });
+
   const revealEls = document.querySelectorAll('.reveal, .stagger');
-  const io = 'IntersectionObserver' in window
+  const revealMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = !revealMotionReduced && 'IntersectionObserver' in window
     ? new IntersectionObserver(function(entries, observer){
         entries.forEach(function(e){
           if(e.isIntersecting){
@@ -583,23 +596,14 @@ try {
             });
           }
         });
-      }, {rootMargin:'0px 0px -60px 0px', threshold:0.1})
+      }, {rootMargin:'0px 0px -40px 0px', threshold:0})
     : null;
 
   if(io){
+    document.documentElement.classList.add('reveal-ready');
     revealEls.forEach(el=>io.observe(el));
   } else {
     revealEls.forEach(el=>el.classList.add('visible'));
-  }
-
-  /* Fallback removed for performance */
-
-  /* ✅ Fallback 2: ضمان نهائي — يشتغل بس لو IO مش مدعوم */
-  if(!('IntersectionObserver' in window)){
-    setTimeout(()=>{
-      document.querySelectorAll('.reveal:not(.visible), .stagger:not(.visible)')
-        .forEach(el=>el.classList.add('visible'));
-    }, 800);
   }
 
   /* ═════════ 5. MOBILE MENU ═════════ */
@@ -1980,6 +1984,10 @@ try {
       if (!match) return;
       
       const target = parseInt(match[1], 10);
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = String(target);
+        return;
+      }
       const duration = 1800;
       const startTime = performance.now();
       
@@ -2010,7 +2018,6 @@ try {
       }, { threshold: 0.1 });
 
       counters.forEach(counter => {
-        counter.textContent = '0';
         observer.observe(counter);
       });
     } else {
@@ -2154,6 +2161,45 @@ try {
   var dock = document.getElementById('appleDock');
   var darkSections = document.querySelectorAll('.hero, .bg-nile-blue, .bg-nile-blue-dark, #science, #consult, #turkey-rescue, #top-tier, #guarantees, #legal');
 
+  if (dock) {
+    var lastDockScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    var dockScrollDirection = 0;
+    var dockDirectionDistance = 0;
+    var dockScrollFrame = false;
+
+    window.addEventListener('scroll', function() {
+      if (dockScrollFrame) return;
+      dockScrollFrame = true;
+      window.requestAnimationFrame(function() {
+        dockScrollFrame = false;
+        var currentDockScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        var dockScrollDelta = currentDockScrollY - lastDockScrollY;
+        lastDockScrollY = currentDockScrollY;
+
+        if (currentDockScrollY <= 120) {
+          dockScrollDirection = 0;
+          dockDirectionDistance = 0;
+          dock.classList.remove('is-scroll-hidden');
+          return;
+        }
+
+        if (Math.abs(dockScrollDelta) < 1) return;
+        var nextDockDirection = dockScrollDelta > 0 ? 1 : -1;
+        if (nextDockDirection !== dockScrollDirection) {
+          dockScrollDirection = nextDockDirection;
+          dockDirectionDistance = 0;
+        }
+        dockDirectionDistance += Math.abs(dockScrollDelta);
+
+        var directionThreshold = dockScrollDirection > 0 ? 18 : 12;
+        if (dockDirectionDistance >= directionThreshold) {
+          dock.classList.toggle('is-scroll-hidden', dockScrollDirection > 0);
+          dockDirectionDistance = 0;
+        }
+      });
+    }, { passive: true });
+  }
+
   if (header && darkSections.length) {
     var intersectingDarkHeader = new Set();
     var wasHeaderDark = null;
@@ -2169,8 +2215,8 @@ try {
       if (isDark !== wasHeaderDark) {
         wasHeaderDark = isDark;
         requestAnimationFrame(function() {
-          header.classList.toggle('theme-dark', isDark);
-          header.classList.toggle('theme-light', !isDark);
+          header.classList.toggle('theme-light', isDark);
+          header.classList.toggle('theme-dark', !isDark);
         });
       }
     }, { rootMargin: '0px 0px -85% 0px', threshold: 0 });
@@ -2193,8 +2239,8 @@ try {
       if (isDark !== wasDockDark) {
         wasDockDark = isDark;
         requestAnimationFrame(function() {
-          dock.classList.toggle('theme-dark', isDark);
-          dock.classList.toggle('theme-light', !isDark);
+          dock.classList.toggle('theme-light', isDark);
+          dock.classList.toggle('theme-dark', !isDark);
         });
       }
     }, { rootMargin: '-85% 0px 0px 0px', threshold: 0 });

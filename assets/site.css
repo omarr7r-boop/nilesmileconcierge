@@ -4,20 +4,6 @@
 /* ═══ NILE SMILE CONCIERGE — SHARED SITE CSS ═══ */
 
 /* [en:inline] */
-/* ═══ SCROLL-DRIVEN REVEAL — NATIVE CSS (with JS fallback awareness) ═══ */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal:not(.visible) {
-      animation: reveal-on-scroll linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 80%;
-    }
-    @keyframes reveal-on-scroll {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-  }
-}
 /* ═══ BUTTON HIERARCHY — Mobile ═══ */
 @media(max-width:767px){
   /* Package CTA buttons visible on mobile for conversion */
@@ -130,8 +116,6 @@ thead tr{
 }
 
 /* [en:inline] */
-50%{transform:scaleX(1);opacity:1}
-}
 .nav-link{position:relative;padding:4px 0}
 .nav-link::before{
   content:'';position:absolute;top:50%;right:-14px;width:5px;height:5px;
@@ -595,46 +579,52 @@ img{
   @keyframes goldFlow{0%,100%{background-position:0% center}50%{background-position:100% center}}
 
   /* ============ REVEAL — SILK SMOOTH (V2) ============ */
-  .reveal{
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  .reveal,
+  .stagger > * {
+    opacity: 1;
+    transform: none;
   }
-  .reveal.visible{
+  .reveal-ready .reveal {
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal-ready .stagger > * {
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal-ready .reveal:not(.visible) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .reveal-ready .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-ready .stagger:not(.visible) > * {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .reveal-ready .stagger.visible > * {
     opacity: 1;
     transform: translateY(0);
   }
 
-  /* Stagger — كل ابن بيظهر بـ delay مختلف */
-  .stagger > *{
-    opacity: 0;
-    transform: translateY(24px) scale(0.99);
-    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .stagger.visible > *{
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  /* احترام إعدادات تقليل الحركة */
-  @media (prefers-reduced-motion: reduce){
-    .reveal,
-    .stagger > *{
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-ready .reveal,
+    .reveal-ready .stagger > * {
       opacity: 1 !important;
       transform: none !important;
       transition: none !important;
     }
   }
-  .stagger.visible > *:nth-child(1){ transition-delay: 0.08s; }
-  .stagger.visible > *:nth-child(2){ transition-delay: 0.18s; }
-  .stagger.visible > *:nth-child(3){ transition-delay: 0.28s; }
-  .stagger.visible > *:nth-child(4){ transition-delay: 0.38s; }
-  .stagger.visible > *:nth-child(5){ transition-delay: 0.48s; }
-  .stagger.visible > *:nth-child(6){ transition-delay: 0.58s; }
-  .stagger.visible > *:nth-child(7){ transition-delay: 0.68s; }
-  .stagger.visible > *:nth-child(8){ transition-delay: 0.78s; }
+  .reveal-ready .stagger.visible > *:nth-child(1){ transition-delay: 0.05s; }
+  .reveal-ready .stagger.visible > *:nth-child(2){ transition-delay: 0.10s; }
+  .reveal-ready .stagger.visible > *:nth-child(3){ transition-delay: 0.15s; }
+  .reveal-ready .stagger.visible > *:nth-child(4){ transition-delay: 0.20s; }
+  .reveal-ready .stagger.visible > *:nth-child(5){ transition-delay: 0.25s; }
+  .reveal-ready .stagger.visible > *:nth-child(6){ transition-delay: 0.30s; }
+  .reveal-ready .stagger.visible > *:nth-child(7){ transition-delay: 0.35s; }
+  .reveal-ready .stagger.visible > *:nth-child(8){ transition-delay: 0.40s; }
 
   
 
@@ -2158,7 +2148,7 @@ html.dark-mode .search-result-item span { color:#B8C5D1; }
   }
 }
 
-.css-counter::after {
+.css-counter:empty::after {
   counter-reset: csscounter var(--num);
   content: counter(csscounter);
 }
@@ -2253,8 +2243,8 @@ section.bg-nile-beige .limited-badge,
 
 /* --- DYNAMIC HEADER (Glass Pill) --- */
 :root {
-  --header-light-bg: rgba(251, 250, 247, 0.85);
-  --header-dark-bg: rgba(10, 13, 16, 0.65);
+  --header-light-bg: rgba(251, 250, 247, 0.40);
+  --header-dark-bg: rgba(10, 13, 16, 0.40);
   --header-light-text: #4F6070;
   --header-dark-text: #F6F3EE;
 }
@@ -2263,11 +2253,12 @@ section.bg-nile-beige .limited-badge,
 
 /* --- DYNAMIC APPLE DOCK --- */
 .apple-dock {
+  box-sizing: border-box;
   position: fixed;
-  bottom: 15px;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
-  width: 92%;
+  width: 96%;
   max-width: 400px;
   height: 60px;
   border-radius: 30px;
@@ -2275,44 +2266,79 @@ section.bg-nile-beige .limited-badge,
   justify-content: space-around;
   align-items: center;
   z-index: 9990;
-  transition: background-color 0.4s ease, border-color 0.4s ease;
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+  transition: transform 0.24s ease, opacity 0.24s ease, background-color 0.4s ease, border-color 0.4s ease;
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid transparent;
-  padding: 0 8px;
+  padding: 0 6px;
 }
+
 /* Dock Light */
 .apple-dock.theme-light {
   background: var(--header-light-bg);
-  border-color: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.68);
   box-shadow: 0 8px 30px rgba(31, 42, 54, 0.15), inset 0 1px 0 rgba(255,255,255,0.6);
 }
-.apple-dock.theme-light .dock-item { color: #6B7D8E; }
-.apple-dock.theme-light .dock-item.active { background: rgba(174, 145, 100, 0.15); color: #AE9164; }
+.apple-dock.theme-light .dock-item { color: #4F6070; }
+.apple-dock.theme-light .dock-item.active { background: rgba(114, 89, 48, 0.12); color: #725930; }
 
 /* Dock Dark */
 .apple-dock.theme-dark {
   background: var(--header-dark-bg);
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.24);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
 }
-.apple-dock.theme-dark .dock-item { color: #B8C5D1; }
+.apple-dock.theme-dark .dock-item { color: #CBD5E1; }
 .apple-dock.theme-dark .dock-item.active { background: rgba(232, 200, 138, 0.2); color: #E8C88A; }
+
+.apple-dock.is-scroll-hidden:not(:focus-within) {
+  transform: translate(-50%, calc(100% + env(safe-area-inset-bottom, 0px) + 16px));
+  opacity: 0;
+  pointer-events: none;
+}
+.apple-dock.is-scroll-hidden:focus-within {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .apple-dock.theme-light { background: rgba(251, 250, 247, 0.98); }
+  .apple-dock.theme-dark { background: rgba(10, 13, 16, 0.96); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .apple-dock { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .apple-dock.theme-light { background: rgba(251, 250, 247, 0.98); }
+  .apple-dock.theme-dark { background: rgba(10, 13, 16, 0.96); }
+}
 
 .dock-item {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  flex: 1 1 0;
+  min-width: 48px;
+  min-height: 48px;
+  width: auto;
+  height: 48px;
+  gap: 2px;
   border-radius: 12px;
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   text-decoration: none;
   position: relative;
 }
+.dock-item::before {
+  content: attr(aria-label);
+  order: 2;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
 .dock-item svg {
-  width: 20px;
-  height: 20px;
+  order: 1;
+  width: 22px;
+  height: 22px;
   stroke-width: 1.8;
   fill: none;
   stroke: currentColor;
@@ -2328,15 +2354,24 @@ section.bg-nile-beige .limited-badge,
   background: currentColor;
   border-radius: 50%;
 }
+.apple-dock .dock-item[data-target="implant-systems"],
+.apple-dock .dock-item[data-target="guarantees"] {
+  display: none;
+}
 
 /* Gold WhatsApp Button */
 .dock-item.wa-btn {
+  flex: 0 0 48px;
+  min-width: 48px;
+  width: 48px;
+  height: 48px;
   background: linear-gradient(135deg, #AE9164, #E8C88A);
   color: #1F2A36;
   border-radius: 50%;
   box-shadow: 0 4px 10px rgba(174, 145, 100, 0.4);
   padding: 0;
 }
+.dock-item.wa-btn::before { content: none; }
 .dock-item.wa-btn:hover {
   background: linear-gradient(135deg, #E8C88A, #AE9164);
   transform: scale(1.05);
@@ -2347,7 +2382,7 @@ section.bg-nile-beige .limited-badge,
   fill: #1F2A36;
   stroke: none;
 }
-body { padding-bottom: 90px !important; }
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; }
 
 /* [en:modernHeroButtons] */
 /* ============================================================
@@ -2466,7 +2501,7 @@ body { padding-bottom: 90px !important; }
 /* Cookie banner floating above Apple Dock */
 #cookieBanner {
   z-index: 99999 !important;
-  bottom: 85px !important;
+  bottom: calc(85px + env(safe-area-inset-bottom, 0px)) !important;
 }
 #cookieBanner button {
   pointer-events: auto !important;
@@ -3948,7 +3983,7 @@ summary:focus-visible {
 /* 1) إيقاف كل الأنيميشن اللانهائي */
 .breathe, .waPulse, .goldFlow, .sectionFlow, .shimmer, .logoGoldSweep, .routeDash, .mapPinPulse, .hubPulse, .autoShine, .primaryShimmer, .quickDot, .trustFloat, .monogramGlow, .shine-auto::before{
   animation: none !important;
-}.apple-dock, .card, .modal-content, .search-modal-overlay, .exit-popup-overlay, .quick-bar, .sticky-mobile, .hero-content, .world-map-wrap, .float-wa{
+}.card, .modal-content, .search-modal-overlay, .exit-popup-overlay, .quick-bar, .sticky-mobile, .hero-content, .world-map-wrap, .float-wa{
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }/* 3) إيقاف حركة الخريطة (SVG animateMotion) */
@@ -4854,13 +4889,118 @@ body { padding-bottom: 90px !important; }
     }
     #appleDock,
     .apple-dock {
-      padding-bottom: max(0.45rem, env(safe-area-inset-bottom, 0px));
+      padding-bottom: 0.45rem;
     }
   }
 
   /* ═══ HERO SCRIM & NON-CRUSHING CTA GROUP ═══ */
-  .hero-overlay {
-    background: linear-gradient(180deg, rgba(8, 11, 14, 0.80) 0%, rgba(12, 18, 26, 0.74) 55%, rgba(8, 11, 14, 0.92) 100%) !important;
+  .dental-home-hero {
+    padding: 8rem 1.25rem 3rem;
+  }
+  .dental-home-hero::before { content: none !important; }
+  .dental-home-hero .hero-bg { inset: -1px 0; }
+  .dental-home-hero .hero-overlay {
+    background: linear-gradient(180deg, rgba(8, 11, 14, 0.54) 0%, rgba(12, 18, 26, 0.36) 55%, rgba(31, 42, 54, 0.82) 90%, #1F2A36 100%) !important;
+  }
+  .dental-home-hero .hero-founding-offer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    max-width: 100%;
+    margin: 0 auto 1rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(232, 200, 138, 0.42);
+    border-radius: 999px;
+    background: rgba(232, 200, 138, 0.12);
+    color: #FFF4D6;
+    font-family: 'Montserrat', 'IBM Plex Sans Arabic', sans-serif;
+    font-size: clamp(0.54rem, 2.4vw, 0.68rem);
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .dental-home-hero .hero-founding-offer svg { flex: 0 0 auto; }
+  .dental-home-hero h1 {
+    max-width: 55rem;
+    margin: 0 auto 0.9rem;
+    font-size: clamp(2rem, 7vw, 4rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: 0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.42);
+  }
+  .dental-home-hero .hero-subtitle {
+    max-width: 40rem;
+    margin: 0 auto 1.35rem;
+    color: #F6F3EE;
+    font-size: clamp(0.92rem, 2.4vw, 1.1rem);
+    line-height: 1.55;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.42);
+  }
+  .dental-home-hero .hero-cta-group { margin: 0 auto; }
+  .dental-home-hero .hero-rescue-link {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    margin: 12px auto 0;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgba(232, 200, 138, 0.76);
+    border-radius: 999px;
+    background: rgba(31, 42, 54, 0.24);
+    color: #FFF4D6;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+  }
+  .hero-trust-strip {
+    position: relative;
+    z-index: 1;
+    margin-top: -1px;
+    padding: 1.15rem 1rem 1.35rem;
+    background: #1F2A36;
+    color: #F6F3EE;
+    text-align: center;
+  }
+  .hero-trust-strip p {
+    max-width: 68rem;
+    margin: 0.35rem auto;
+    color: #CBD5E1;
+    font-size: 0.76rem;
+    line-height: 1.55;
+  }
+  .hero-trust-strip .hero-trust-tier {
+    color: #E8C88A;
+    font-weight: 700;
+  }
+  .hero-trust-strip .hero-trust-response { color: #F6F3EE; }
+  .hero-trust-strip .home-trust-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem 1rem;
+    margin: 0.8rem auto 0;
+    color: #CBD5E1;
+    font-size: 0.67rem;
+    line-height: 1.45;
+  }
+  .hero-trust-strip .home-trust-badges > span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+  @media (max-width: 767px) {
+    .dental-home-hero { padding: 7rem 1rem 2.5rem; }
+    .dental-home-hero .hero-founding-offer { gap: 0.3rem; padding-inline: 0.45rem; }
+    .hero-trust-strip { padding: 0.9rem 1rem 1.1rem; }
+    .hero-trust-strip p { font-size: 0.72rem; }
+    .hero-trust-strip .home-trust-badges { gap: 0.4rem 0.75rem; font-size: 0.63rem; }
   }
   .hero .eyebrow {
     font-size: 0.75rem;
