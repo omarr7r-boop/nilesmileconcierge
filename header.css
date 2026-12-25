@@ -59,7 +59,7 @@ header.site-header {
   max-width: var(--nsc-h-max-w);
   block-size: var(--nsc-h-height);
   height: var(--nsc-h-height);
-  z-index: 1000;
+  z-index: var(--z-header, 900);
   border-radius: 999px;
   border: 1px solid transparent;
   overflow: visible;

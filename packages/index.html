@@ -55,8 +55,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- (محذوف — مش محتاجين preconnect للـ CDN بعد الآن) -->
 
 <!-- Tailwind build output — preload for fastest paint -->
-<link rel="preload" href="/styles.css?v=20261223-5" as="style">
-<link rel="stylesheet" href="/styles.css?v=20261223-5">
+<link rel="preload" href="/styles.css?v=20261225-12" as="style">
+<link rel="stylesheet" href="/styles.css?v=20261225-12">
 
 <!-- Fonts: minimal weights -->
 <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -528,8 +528,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             viewport units, touch-action, dead rules
      ═══════════════════════════════════════════════════════════ -->
 
-<link rel="stylesheet" href="/header.css?v=20261225-10">
-<link rel="stylesheet" href="/assets/site.css?v=20261225-10">
+<link rel="stylesheet" href="/header.css?v=20261225-12">
+<link rel="stylesheet" href="/assets/site.css?v=20261225-12">
 
 
 
@@ -610,6 +610,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow mb-4">Transparent Pricing — No Hidden Fees</p>
       <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.75rem)">Treatment Packages</h2>
       <p class="text-nile-muted mb-4" style="font-size:1.05rem"><strong class="text-nile-blue">Clinical-only pricing.</strong> Hotel, airport transfers, and concierge are available as separate add-ons — so you see exactly what you pay for treatment, and exactly what you pay for comfort.</p>
+      <div class="currency-switcher-mount" data-currency-switcher></div>
       <div class="bg-nile-gold/10 border-2 border-nile-gold/40 p-5 max-w-3xl mx-auto mt-5 text-left">
         <p class="text-sm text-nile-blue leading-relaxed font-semibold mb-3">
           <strong>Choose Your Tier — 3 Brands, 3 Prices, 3 Service Levels</strong>
@@ -635,13 +636,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <strong class="text-nile-blue">What differs between tiers?</strong> Not just the implant brand. <strong>15+ elements differ:</strong> imaging (Pan vs CBCT vs CBCT+Digital Scan), surgical guides, anesthesia (local vs oral vs IV), crown material, temporary prosthesis, bone graft inclusion, warranty length, night guard, whitening, and more. See full comparison table below.
         </p>
         <p class="text-xs text-nile-muted leading-relaxed mb-3">
-          <strong class="text-nile-blue">Important — Please Read:</strong> All prices shown are <strong>indicative estimates in USD</strong>, based on typical cases. Final pricing depends on your clinical evaluation (CBCT scan, bone density, medical history) and is always confirmed in writing before you travel. <strong>AUD/CAD/EUR/GBP equivalents</strong> provided at consultation.
+          <strong class="text-nile-blue">Important — Please Read:</strong> All prices shown are <strong>indicative estimates in <span data-price-code>USD</span></strong>, based on typical cases. Final pricing depends on your clinical evaluation (CBCT scan, bone density, medical history) and is always confirmed in writing before you travel. <strong>AUD/CAD/EUR/GBP equivalents</strong> provided at consultation.
         </p>
         <p class="text-xs text-nile-muted leading-relaxed">
           <strong class="text-nile-blue">Seasonal Hotel Pricing:</strong> Hotel rates vary by season. <strong>Peak (Nov–Mar):</strong> +30–50%. <strong>Low (May–Sep):</strong> discounted. Final hotel quotes confirmed after clinical review.
         </p>
         <p class="text-xs text-nile-muted leading-relaxed mt-3 pt-3 border-t border-nile-gold/20">
-          <strong class="text-nile-blue">Additional Procedures (if clinically indicated):</strong> Bone grafting, sinus lift, and additional extractions are <strong>not included</strong> in standard package pricing — they depend on your CBCT findings. If required, they are quoted separately in writing after your free clinical review. <strong>Typical range: $600–$2,500 per site.</strong>
+          <strong class="text-nile-blue">Additional Procedures (if clinically indicated):</strong> Bone grafting, sinus lift, and additional extractions are <strong>not included</strong> in standard package pricing — they depend on your CBCT findings. If required, they are quoted separately in writing after your free clinical review. <strong>Typical range: <span data-price-min-usd="600" data-price-max-usd="2500" data-price-role="range">$600–$2,500</span> per site.</strong>
         </p>
       </div>
     </div>
@@ -719,24 +720,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <!-- Essential Card 1: Single Implant -->
           <div class="card card-top-gold overflow-hidden flex flex-col">
-            <div class="bg-nile-blue text-white p-7 text-center">
+            <div class="bg-nile-blue text-white p-7 text-center package-card-header">
               <p class="eyebrow eyebrow-light mb-2">Essential 01</p>
               <h3 class="font-serif mb-2" style="font-size:1.5rem">Single Implant — Essential</h3>
               <p class="text-gray-300 text-sm italic">One missing tooth — restored. No frills. No compromise on safety.</p>
             </div>
             <div class="p-7 flex-1 flex flex-col">
-              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
                 <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort</p>
-                <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">$599 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $899</span> <span style="color:#AE9164;font-style:italic">— save $300</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem"><span data-price-usd="599" data-price-role="founding">$599</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="899" data-price-role="standard">$899</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="300" data-price-role="savings">$300</span></span></p>
               </div>
               <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
               <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>1 Osstem implant</strong> (Korean, FDA/CE approved)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>1 zirconia crown on the implant</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>CBCT-guided planning</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>1-year implant warranty</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Written aftercare protocol</li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>1 Osstem implant</strong> (Korean, FDA/CE approved)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">1 zirconia crown on the implant</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">CBCT-guided planning</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">1-year implant warranty</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Written aftercare protocol</span></li>
               </ul>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">Best for:</strong> Patients missing <strong>one tooth</strong> seeking documented, safe treatment at entry price.
@@ -750,24 +751,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <!-- Essential Card 2: Overdenture -->
           <div class="card card-top-gold overflow-hidden flex flex-col">
-            <div class="bg-nile-blue text-white p-7 text-center">
+            <div class="bg-nile-blue text-white p-7 text-center package-card-header">
               <p class="eyebrow eyebrow-light mb-2">Essential 02</p>
               <h3 class="font-serif mb-2" style="font-size:1.5rem">Overdenture — Essential</h3>
               <p class="text-gray-300 text-sm italic">Removable denture stabilized by 2–4 implants — far more stable than traditional dentures.</p>
             </div>
             <div class="p-7 flex-1 flex flex-col">
-              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
                 <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort</p>
-                <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">$2,990 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $3,990</span> <span style="color:#AE9164;font-style:italic">— save $1,000</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem"><span data-price-usd="2990" data-price-role="founding">$2,990</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="3990" data-price-role="standard">$3,990</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="1000" data-price-role="savings">$1,000</span></span></p>
               </div>
               <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
               <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>2–4 Osstem implants</strong> (single arch)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Custom removable overdenture (locator-attached)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>CBCT-guided planning</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Hotel &amp; transfers available as add-on (from $700)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>1-year warranty</li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>2–4 Osstem implants</strong> (single arch)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Custom removable overdenture (locator-attached)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">CBCT-guided planning</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Hotel &amp; transfers available as add-on (from <span data-price-usd="700" data-price-role="addon">$700</span>)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">1-year warranty</span></li>
               </ul>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">Best for:</strong> Seniors or patients on a budget who want <strong>stability without All-on-X cost</strong>.
@@ -781,24 +782,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <!-- Essential Card 3: All-on-4 Essential -->
           <div class="card card-top-gold overflow-hidden flex flex-col lg:col-span-2 lg:max-w-2xl lg:mx-auto w-full">
-            <div class="bg-nile-blue text-white p-7 text-center">
+            <div class="bg-nile-blue text-white p-7 text-center package-card-header">
               <p class="eyebrow eyebrow-light mb-2">Essential 03</p>
               <h3 class="font-serif mb-2" style="font-size:1.5rem">All-on-4 — Essential</h3>
               <p class="text-gray-300 text-sm italic">4 Osstem implants + standard bridge — the entry-level full-arch option.</p>
             </div>
             <div class="p-7 flex-1 flex flex-col">
-              <div class="text-center pb-6 mb-6 border-nile-gold/20 border-b">
+              <div class="text-center pb-6 mb-6 border-nile-gold/20 border-b package-price-block">
                 <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort</p>
-                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">$4,490 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $5,990</span> <span style="color:#AE9164;font-style:italic">— save $1,500</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem"><span data-price-usd="4490" data-price-role="founding">$4,490</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="5990" data-price-role="standard">$5,990</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="1500" data-price-role="savings">$1,500</span></span></p>
               </div>
               <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
               <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>4 Osstem implants</strong> (single arch) + standard PMMA/acrylic bridge</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>CBCT-guided surgical planning</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Hotel &amp; transfers available as add-on (from $700)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>1-year warranty</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Written aftercare + 1 telehealth follow-up</li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>4 Osstem implants</strong> (single arch) + standard PMMA/acrylic bridge</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">CBCT-guided surgical planning</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Hotel &amp; transfers available as add-on (from <span data-price-usd="700" data-price-role="addon">$700</span>)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">1-year warranty</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Written aftercare + 1 telehealth follow-up</span></li>
               </ul>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">Best for:</strong> Budget-conscious patients who want documented, safe full-arch restoration. <em>Upgrade path to Premium available before treatment starts.</em>
@@ -812,24 +813,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <!-- ═══ Essential Card 4: All-on-6 Essential ($5,550) ═══ -->
           <div class="card card-top-gold overflow-hidden flex flex-col lg:col-span-2 lg:max-w-2xl lg:mx-auto w-full">
-            <div class="bg-nile-blue text-white p-7 text-center">
+            <div class="bg-nile-blue text-white p-7 text-center package-card-header">
               <p class="eyebrow eyebrow-light mb-2">Essential 04</p>
               <h3 class="font-serif mb-2" style="font-size:1.5rem">All-on-6 — Essential</h3>
               <p class="text-gray-300 text-sm italic">6 Osstem implants + standard bridge — better support than All-on-4, at entry price.</p>
             </div>
             <div class="p-7 flex-1 flex flex-col">
-              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
                 <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Limited Founding Price — <span class="js-offer-year">2027</span> Cohort</p>
-                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">$5,550 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $7,490</span> <span style="color:#AE9164;font-style:italic">— save $1,940</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem"><span data-price-usd="5550" data-price-role="founding">$5,550</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="7490" data-price-role="standard">$7,490</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="1940" data-price-role="savings">$1,940</span></span></p>
               </div>
               <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
               <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>6 Osstem implants</strong> (single arch) + standard PMMA/acrylic bridge</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>CBCT-guided surgical planning</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Better load distribution than All-on-4 — stronger for heavy bites</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>1-year implant warranty</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Written aftercare + 1 telehealth follow-up</li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>6 Osstem implants</strong> (single arch) + standard PMMA/acrylic bridge</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">CBCT-guided surgical planning</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Better load distribution than All-on-4 — stronger for heavy bites</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">1-year implant warranty</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Written aftercare + 1 telehealth follow-up</span></li>
               </ul>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">Best for:</strong> Patients with sufficient back-jaw bone who want <strong>extra support</strong> at entry price. Upgrade path to Premium available.
@@ -865,26 +866,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- Package 1 -->
       <div class="card card-top-gold overflow-hidden flex flex-col">
-        <div class="bg-nile-blue text-white p-7 text-center">
+        <div class="bg-nile-blue text-white p-7 text-center package-card-header">
           <p class="eyebrow eyebrow-light mb-2">Package 01</p>
           <h3 class="font-serif mb-2" style="font-size:1.6rem">Zirconia Crowns — Premium</h3>
           <p class="text-gray-300 text-sm italic">Single-arch smile makeover — 12–14 monolithic zirconia crowns, no implants</p>
         </div>
         <div class="p-7 flex-1 flex flex-col">
-          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
             <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort Only</p>
-            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">$4,990 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $9,500</span> <span style="color:#AE9164;font-style:italic">— save $4,510</span></p>
-            <p class="text-xs text-nile-gold italic mt-2">Clinical-only. Hotel &amp; transfers available as optional add-on — from $700.</p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem"><span data-price-usd="4990" data-price-role="founding">$4,990</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="9500" data-price-role="standard">$9,500</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="4510" data-price-role="savings">$4,510</span></span></p>
+            <p class="text-xs text-nile-gold italic mt-2">Clinical-only. Hotel &amp; transfers available as optional add-on — from <span data-price-usd="700" data-price-role="addon">$700</span>.</p>
           </div>
           <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
           <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>12–14 monolithic zirconia crowns</strong> (single arch)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Digital Smile Design (DSD) simulation</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Laser gum contouring where indicated</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Root canal treatment on crowned teeth if clinically required</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>CAD/CAM precision bite alignment</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>5-year crown warranty (documented)</li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>12–14 monolithic zirconia crowns</strong> (single arch)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Digital Smile Design (DSD) simulation</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Laser gum contouring where indicated</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Root canal treatment on crowned teeth if clinically required</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">CAD/CAM precision bite alignment</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">5-year crown warranty (documented)</span></li>
           </ul>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">Best for:</strong> Patients with healthy existing teeth who want a full cosmetic makeover — <strong>no implants needed.</strong>
@@ -898,27 +899,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- Package 2 -->
       <div class="card card-top-gold overflow-hidden flex flex-col">
-        <div class="bg-nile-blue text-white p-7 text-center">
+        <div class="bg-nile-blue text-white p-7 text-center package-card-header">
           <p class="eyebrow eyebrow-light mb-2">Package 02</p>
           <h3 class="font-serif mb-2" style="font-size:1.6rem">Full-Arch Restoration — Premium</h3>
           <p class="text-gray-300 text-sm italic">Single-arch full restoration — 4–6 implants + 10–12 zirconia crowns</p>
         </div>
         <div class="p-7 flex-1 flex flex-col">
-          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
             <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort Only</p>
-            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">$6,490 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $8,990</span> <span style="color:#AE9164;font-style:italic">— save $2,500</span></p>
-            <p class="text-xs text-nile-gold italic mt-2">Clinical-only. Hotel &amp; transfers available as optional add-on — from $700.</p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem"><span data-price-usd="6490" data-price-role="founding">$6,490</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="8990" data-price-role="standard">$8,990</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="2500" data-price-role="savings">$2,500</span></span></p>
+            <p class="text-xs text-nile-gold italic mt-2">Clinical-only. Hotel &amp; transfers available as optional add-on — from <span data-price-usd="700" data-price-role="addon">$700</span>.</p>
           </div>
           <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
           <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>4–6 Bego / Camlog / Anthogyr implants</strong> (single arch)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>10–12 zirconia crowns</strong> (single-piece, high translucency)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Full CBCT-guided planning with 3D surgical templates</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Immediate loading protocol where indicated</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Fixed provisional restoration during healing</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Final review + gum contouring at 3–4 months</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>2-tier implant warranty (documented)</li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>4–6 Bego / Camlog / Anthogyr implants</strong> (single arch)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>10–12 zirconia crowns</strong> (single-piece, high translucency)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Full CBCT-guided planning with 3D surgical templates</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Immediate loading protocol where indicated</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Fixed provisional restoration during healing</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Final review + gum contouring at 3–4 months</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">2-tier implant warranty (documented)</span></li>
           </ul>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">Best for:</strong> Patients missing most or all teeth in <strong>one jaw</strong>, who want a fixed full-arch solution with premium implants.
@@ -928,11 +929,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="bg-nile-gold/10 border border-nile-gold/30 p-3 mb-5 text-[11px] text-nile-muted">
             <p class="font-semibold text-nile-blue mb-1.5">Realistic Total Investment</p>
-            <div class="flex justify-between"><span>Clinical package — founding price:</span><span class="font-semibold">$6,490</span></div>
-            <div class="flex justify-between"><span>Typical round-trip flights × 2:</span><span>~$1,800</span></div>
-            <div class="flex justify-between"><span>Tours (optional):</span><span>~$750</span></div>
-            <div class="flex justify-between border-t border-nile-gold/30 pt-1 mt-1"><span class="font-semibold text-nile-blue">Approx. Total:</span><span class="font-semibold text-nile-blue">~$9,040</span></div>
-            <p class="mt-2 italic text-[10px]">Compare: USA single-arch: $18,000–$30,000</p>
+            <div class="flex justify-between"><span>Clinical package — founding price:</span><span class="font-semibold"><span data-price-usd="6490" data-price-role="founding">$6,490</span></span></div>
+            <div class="flex justify-between"><span>Typical round-trip flights × 2:</span><span>~<span data-price-usd="1800" data-price-role="addon">$1,800</span></span></div>
+            <div class="flex justify-between"><span>Tours (optional):</span><span>~<span data-price-usd="750" data-price-role="addon">$750</span></span></div>
+            <div class="flex justify-between border-t border-nile-gold/30 pt-1 mt-1"><span class="font-semibold text-nile-blue">Approx. Total:</span><span class="font-semibold text-nile-blue">~<span data-price-usd="9040" data-price-role="addon">$9,040</span></span></div>
+            <p class="mt-2 italic text-[10px]">Compare: USA single-arch: <span data-price-min-usd="18000" data-price-max-usd="30000" data-price-role="range">$18,000–$30,000</span></p>
           </div>
           <a href="https://wa.me/201503308333?text=Hi%20Nile%20Smile%2C%20I%27m%20interested%20in%20the%20Full-Arch%20Restoration%20Premium%20package" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">Request This Package</a>
         </div>
@@ -940,26 +941,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- Package 3 -->
       <div class="card card-top-gold overflow-hidden flex flex-col">
-        <div class="bg-nile-blue text-white p-7 text-center">
+        <div class="bg-nile-blue text-white p-7 text-center package-card-header">
           <p class="eyebrow eyebrow-light mb-2">Package 03</p>
           <h3 class="font-serif mb-2" style="font-size:1.6rem">Full-Mouth Restoration — Premium</h3>
           <p class="text-gray-300 text-sm italic">Complete full-mouth reconstruction — both jaws, 12 implants + 22-unit prosthesis</p>
         </div>
         <div class="p-7 flex-1 flex flex-col">
-          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
             <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort Only</p>
-            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">$11,490 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $15,990</span> <span style="color:#AE9164;font-style:italic">— save $4,500</span></p>
-            <p class="text-xs text-nile-gold italic mt-2">Clinical-only. Hotel &amp; transfers available as optional add-on — from $700.</p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem"><span data-price-usd="11490" data-price-role="founding">$11,490</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="15990" data-price-role="standard">$15,990</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="4500" data-price-role="savings">$4,500</span></span></p>
+            <p class="text-xs text-nile-gold italic mt-2">Clinical-only. Hotel &amp; transfers available as optional add-on — from <span data-price-usd="700" data-price-role="addon">$700</span>.</p>
           </div>
           <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
           <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>12 premium implants</strong> (6 per arch, guided surgery)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>Full-arch zirconia prosthesis — 22 units</strong> (11 per arch)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>CBCT-guided planning with 3D-printed surgical templates</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Lightweight BioHPP framework (bone-preserving)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Titanium framework upgrade available (quote on request)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>2-tier implant warranty (documented)</li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>12 premium implants</strong> (6 per arch, guided surgery)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>Full-arch zirconia prosthesis — 22 units</strong> (11 per arch)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">CBCT-guided planning with 3D-printed surgical templates</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Lightweight BioHPP framework (bone-preserving)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Titanium framework upgrade available (quote on request)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">2-tier implant warranty (documented)</span></li>
           </ul>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">Best for:</strong> Patients with <strong>complete tooth loss in both jaws</strong> — the most comprehensive restoration we offer.
@@ -969,11 +970,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="bg-nile-gold/10 border border-nile-gold/30 p-3 mb-5 text-[11px] text-nile-muted">
             <p class="font-semibold text-nile-blue mb-1.5">Realistic Total Investment</p>
-            <div class="flex justify-between"><span>Clinical package — founding price:</span><span class="font-semibold">$11,490</span></div>
-            <div class="flex justify-between"><span>Typical round-trip flights × 2:</span><span>~$1,800</span></div>
-            <div class="flex justify-between"><span>Tours (optional):</span><span>~$1,200</span></div>
-            <div class="flex justify-between border-t border-nile-gold/30 pt-1 mt-1"><span class="font-semibold text-nile-blue">Approx. Total:</span><span class="font-semibold text-nile-blue">~$14,490</span></div>
-            <p class="mt-2 italic text-[10px]">Compare: USA full-mouth: $50,000–$80,000+</p>
+            <div class="flex justify-between"><span>Clinical package — founding price:</span><span class="font-semibold"><span data-price-usd="11490" data-price-role="founding">$11,490</span></span></div>
+            <div class="flex justify-between"><span>Typical round-trip flights × 2:</span><span>~<span data-price-usd="1800" data-price-role="addon">$1,800</span></span></div>
+            <div class="flex justify-between"><span>Tours (optional):</span><span>~<span data-price-usd="1200" data-price-role="addon">$1,200</span></span></div>
+            <div class="flex justify-between border-t border-nile-gold/30 pt-1 mt-1"><span class="font-semibold text-nile-blue">Approx. Total:</span><span class="font-semibold text-nile-blue">~<span data-price-usd="14490" data-price-role="addon">$14,490</span></span></div>
+            <p class="mt-2 italic text-[10px]">Compare: USA full-mouth: <span data-price-min-usd="50000" data-price-max-usd="80000" data-price-role="range">$50,000–$80,000</span>+</p>
           </div>
           <a href="https://wa.me/201503308333?text=Hi%20Nile%20Smile%2C%20I%27m%20interested%20in%20the%20Full-Mouth%20Restoration%20Premium%20package" target="_blank" rel="noopener" class="btn btn-gold shine-auto w-full">Request This Package</a>
         </div>
@@ -981,27 +982,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- Package 4 -->
       <div class="card card-top-gold overflow-hidden flex flex-col">
-        <div class="bg-nile-blue text-white p-7 text-center">
+        <div class="bg-nile-blue text-white p-7 text-center package-card-header">
           <p class="eyebrow eyebrow-light mb-2">Package 04</p>
           <h3 class="font-serif mb-2" style="font-size:1.6rem">Implant Rescue — Premium</h3>
           <p class="text-gray-300 text-sm italic">Complete rescue protocol for 1–4 failed implants — removal, grafting & replacement</p>
         </div>
         <div class="p-7 flex-1 flex flex-col">
-          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
             <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort Only</p>
-            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">$7,990 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $10,990</span> <span style="color:#AE9164;font-style:italic">— save $3,000</span></p>
-            <p class="text-xs text-nile-gold italic mt-2">Clinical-only. Hotel &amp; transfers available as optional add-on — from $700.</p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem"><span data-price-usd="7990" data-price-role="founding">$7,990</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="10990" data-price-role="standard">$10,990</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="3000" data-price-role="savings">$3,000</span></span></p>
+            <p class="text-xs text-nile-gold italic mt-2">Clinical-only. Hotel &amp; transfers available as optional add-on — from <span data-price-usd="700" data-price-role="addon">$700</span>.</p>
           </div>
           <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
           <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Full CBCT diagnostic evaluation of <strong>1–4 failed implants</strong></li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Atraumatic removal of failed fixtures</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Bone grafting / socket preservation as clinically required</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>1–4 new premium implants</strong> (Bego / Camlog / Anthogyr)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>New zirconia crown(s) on the replaced implant(s)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>2-tier implant warranty (documented)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Titanium framework upgrade available if converting to full arch <em class="text-nile-gold-bright">(quote on request)</em></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Full CBCT diagnostic evaluation of <strong>1–4 failed implants</strong></span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Atraumatic removal of failed fixtures</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Bone grafting / socket preservation as clinically required</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>1–4 new premium implants</strong> (Bego / Camlog / Anthogyr)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">New zirconia crown(s) on the replaced implant(s)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">2-tier implant warranty (documented)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Titanium framework upgrade available if converting to full arch <em class="text-nile-gold-bright">(quote on request)</em></span></li>
           </ul>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">Best for:</strong> Patients with failed or failing implants from previous treatment (anywhere in the world) who need expert removal and re-placement.
@@ -1015,27 +1016,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- Package 5 -->
       <div class="card card-top-gold overflow-hidden flex flex-col lg:col-span-2 lg:max-w-2xl lg:mx-auto w-full">
-        <div class="bg-nile-blue text-white p-7 text-center">
+        <div class="bg-nile-blue text-white p-7 text-center package-card-header">
           <p class="eyebrow eyebrow-light mb-2">Package 05</p>
           <h3 class="font-serif mb-2" style="font-size:1.6rem">Clear Aligners — Premium</h3>
           <p class="text-gray-300 text-sm italic">Full clear aligner treatment — from first scan to final retainer (both jaws)</p>
         </div>
         <div class="p-7">
-          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
             <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort Only</p>
-            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">$8,900 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem"><span data-price-usd="8900" data-price-role="founding">$8,900</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
             <p class="text-xs mt-1" style="color:#AE9164;font-style:italic">Price locked for <span class="js-offer-year">2027</span> cohort</p>
-            <p class="text-xs text-nile-gold italic mt-2">Clinical-only. Hotel &amp; transfers available as optional add-on — from $700.</p>
+            <p class="text-xs text-nile-gold italic mt-2">Clinical-only. Hotel &amp; transfers available as optional add-on — from <span data-price-usd="700" data-price-role="addon">$700</span>.</p>
           </div>
           <h4 class="font-serif text-nile-blue mb-3">What's Included — Full Treatment</h4>
           <ul class="space-y-2 text-sm text-nile-muted mb-6">
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>3D digital scan + AI treatment simulation (where available)</strong> (see your final result before starting)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>All custom clear aligner sets</strong> — complete treatment to final result</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>Remote monitoring</strong> via photo uploads between visits</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>2 in-person visits in Egypt</strong> (start + final refinement)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>Fixed + removable retainers</strong> at completion</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>Professional whitening session</strong> at final visit</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Orthodontic coordinator on WhatsApp 24/7</li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>3D digital scan + AI treatment simulation (where available)</strong> (see your final result before starting)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>All custom clear aligner sets</strong> — complete treatment to final result</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>Remote monitoring</strong> via photo uploads between visits</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>2 in-person visits in Egypt</strong> (start + final refinement)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>Fixed + removable retainers</strong> at completion</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>Professional whitening session</strong> at final visit</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Orthodontic coordinator on WhatsApp 24/7</span></li>
           </ul>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">Best for:</strong> Patients with misaligned teeth (crowding, spacing, bite issues) who prefer invisible treatment over traditional braces.
@@ -1049,25 +1050,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- ═══ NEW: Single Implant Premium ═══ -->
       <div class="card card-top-gold overflow-hidden flex flex-col">
-        <div class="bg-nile-blue text-white p-7 text-center">
+        <div class="bg-nile-blue text-white p-7 text-center package-card-header">
           <p class="eyebrow eyebrow-light mb-2">Premium — New</p>
           <h3 class="font-serif mb-2" style="font-size:1.5rem">Single Implant — Premium</h3>
           <p class="text-gray-300 text-sm italic">One missing tooth — Bego/Camlog/Anthogyr with full warranty and concierge.</p>
         </div>
         <div class="p-7 flex-1 flex flex-col">
-          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
             <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort</p>
-            <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">$899 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $1,299</span> <span style="color:#AE9164;font-style:italic">— save $400</span></p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem"><span data-price-usd="899" data-price-role="founding">$899</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="1299" data-price-role="standard">$1,299</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="400" data-price-role="savings">$400</span></span></p>
           </div>
           <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
           <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>1 Bego / Camlog / Anthogyr implant</strong></li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Zirconia crown (premium lab)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>CBCT + digital scan + 3D planning</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>2-tier warranty (documented)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>3 telehealth follow-ups (1w / 1m / 3m)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Bilingual coordinator + 24/7 WhatsApp</li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>1 Bego / Camlog / Anthogyr implant</strong></span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Zirconia crown (premium lab)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">CBCT + digital scan + 3D planning</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">2-tier warranty (documented)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">3 telehealth follow-ups (1w / 1m / 3m)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Bilingual coordinator + 24/7 WhatsApp</span></li>
           </ul>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">Best for:</strong> Single tooth loss where patient wants premium implant brand + full documentation.
@@ -1081,24 +1082,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- ═══ NEW: Overdenture Premium ═══ -->
       <div class="card card-top-gold overflow-hidden flex flex-col">
-        <div class="bg-nile-blue text-white p-7 text-center">
+        <div class="bg-nile-blue text-white p-7 text-center package-card-header">
           <p class="eyebrow eyebrow-light mb-2">Premium — New</p>
           <h3 class="font-serif mb-2" style="font-size:1.5rem">Overdenture — Premium</h3>
           <p class="text-gray-300 text-sm italic">2–4 premium implants + high-quality overdenture. The accountable budget option.</p>
         </div>
         <div class="p-7 flex-1 flex flex-col">
-          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
             <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort</p>
-            <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem">$4,490 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $5,990</span> <span style="color:#AE9164;font-style:italic">— save $1,500</span></p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.2rem"><span data-price-usd="4490" data-price-role="founding">$4,490</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="5990" data-price-role="standard">$5,990</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="1500" data-price-role="savings">$1,500</span></span></p>
           </div>
           <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
           <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>2–4 Bego / Camlog / Anthogyr implants</strong></li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Custom overdenture (premium lab, locator attachments)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>CBCT + digital planning</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Hotel &amp; transfers available as add-on — Premium tier</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>2-tier warranty (documented)</li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>2–4 Bego / Camlog / Anthogyr implants</strong></span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Custom overdenture (premium lab, locator attachments)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">CBCT + digital planning</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Hotel &amp; transfers available as add-on — Premium tier</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">2-tier warranty (documented)</span></li>
           </ul>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">Best for:</strong> Patients who want premium implants but don't need full-arch fixed restoration.
@@ -1112,25 +1113,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <!-- ═══ NEW: All-on-6 Premium ═══ -->
       <div class="card card-top-gold overflow-hidden flex flex-col lg:col-span-2 lg:max-w-2xl lg:mx-auto w-full">
-        <div class="bg-nile-blue text-white p-7 text-center">
+        <div class="bg-nile-blue text-white p-7 text-center package-card-header">
           <p class="eyebrow eyebrow-light mb-2">Premium — New</p>
           <h3 class="font-serif mb-2" style="font-size:1.6rem">All-on-6 — Premium</h3>
           <p class="text-gray-300 text-sm italic">6 premium implants — better load distribution, longer lifespan, fewer mechanical complications.</p>
         </div>
         <div class="p-7 flex-1 flex flex-col">
-          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+          <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
             <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort</p>
-            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">$7,990 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $11,490</span> <span style="color:#AE9164;font-style:italic">— save $3,500</span></p>
+            <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem"><span data-price-usd="7990" data-price-role="founding">$7,990</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+            <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="11490" data-price-role="standard">$11,490</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="3500" data-price-role="savings">$3,500</span></span></p>
           </div>
           <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
           <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>6 Bego / Camlog / Anthogyr implants</strong> (single arch)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>10–12 zirconia crowns (premium lab)</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>CBCT + 3D-guided surgery with printed templates</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Immediate loading where indicated</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Hotel &amp; transfers available as add-on — Premium tier</li>
-            <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>2-tier warranty (documented) + 3 telehealth follow-ups</li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>6 Bego / Camlog / Anthogyr implants</strong> (single arch)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">10–12 zirconia crowns (premium lab)</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">CBCT + 3D-guided surgery with printed templates</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Immediate loading where indicated</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Hotel &amp; transfers available as add-on — Premium tier</span></li>
+            <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">2-tier warranty (documented) + 3 telehealth follow-ups</span></li>
           </ul>
           <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
             <strong class="text-nile-blue">Best for:</strong> Patients with sufficient bone in the back, strong bite, bruxism, or those wanting maximum implant support. Distribution on 6 points reduces per-implant stress.
@@ -1169,24 +1170,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <!-- Signature Card 1: All-on-4 Signature -->
           <div class="card card-top-gold overflow-hidden flex flex-col">
-            <div class="bg-nile-blue text-white p-7 text-center">
+            <div class="bg-nile-blue text-white p-7 text-center package-card-header">
               <p class="eyebrow eyebrow-light mb-2" style="color:#E8C88A;display:inline-flex;align-items:center;gap:.4rem"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Top Tier 01</p>
               <h3 class="font-serif mb-2" style="font-size:1.5rem">All-on-4 — Signature</h3>
               <p class="text-gray-300 text-sm italic">4 Straumann/Nobel implants + full zirconia + 5★ suite + Signature VIP concierge.</p>
             </div>
             <div class="p-7 flex-1 flex flex-col">
-              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
                 <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort</p>
-                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">$8,490 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $9,990</span> <span style="color:#AE9164;font-style:italic">— save $1,500</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem"><span data-price-usd="8490" data-price-role="founding">$8,490</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="9990" data-price-role="standard">$9,990</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="1500" data-price-role="savings">$1,500</span></span></p>
               </div>
               <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
               <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>4 Straumann / Nobel Biocare implants</strong> + full zirconia bridge (10–12 units)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>5★ suite available as Signature VIP add-on (optional)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Private chauffeur &amp; concierge — Signature VIP add-on (optional)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Private Giza tour &amp; Nile yacht dinner — Signature VIP add-on (optional)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Extended 2-tier warranty + lifetime priority service</li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>4 Straumann / Nobel Biocare implants</strong> + full zirconia bridge (10–12 units)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">5★ suite available as Signature VIP add-on (optional)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Private chauffeur &amp; concierge — Signature VIP add-on (optional)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Private Giza tour &amp; Nile yacht dinner — Signature VIP add-on (optional)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Extended 2-tier warranty + lifetime priority service</span></li>
               </ul>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">Best for:</strong> Patients who want premium clinical materials — Signature VIP experience optional.
@@ -1200,24 +1201,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <!-- Signature Card 2: All-on-6 Signature -->
           <div class="card card-top-gold overflow-hidden flex flex-col">
-            <div class="bg-nile-blue text-white p-7 text-center">
+            <div class="bg-nile-blue text-white p-7 text-center package-card-header">
               <p class="eyebrow eyebrow-light mb-2" style="color:#E8C88A;display:inline-flex;align-items:center;gap:.4rem"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Top Tier 02</p>
               <h3 class="font-serif mb-2" style="font-size:1.5rem">All-on-6 — Signature</h3>
               <p class="text-gray-300 text-sm italic">6 premium implants + full zirconia + 5★ suite + Signature VIP — maximum support, maximum comfort.</p>
             </div>
             <div class="p-7 flex-1 flex flex-col">
-              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
                 <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort</p>
-                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">$9,990 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $11,990</span> <span style="color:#AE9164;font-style:italic">— save $2,000</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem"><span data-price-usd="9990" data-price-role="founding">$9,990</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="11990" data-price-role="standard">$11,990</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="2000" data-price-role="savings">$2,000</span></span></p>
               </div>
               <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
               <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>6 Straumann / Nobel Biocare implants</strong> + full zirconia bridge (12–14 units)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>5★ suite available as Signature VIP add-on (optional)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Private chauffeur &amp; concierge — Signature VIP add-on (optional)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Private Giza tour, Nile yacht &amp; Luxor — Signature VIP add-on (optional)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Extended 2-tier warranty + lifetime priority service</li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>6 Straumann / Nobel Biocare implants</strong> + full zirconia bridge (12–14 units)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">5★ suite available as Signature VIP add-on (optional)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Private chauffeur &amp; concierge — Signature VIP add-on (optional)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Private Giza tour, Nile yacht &amp; Luxor — Signature VIP add-on (optional)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Extended 2-tier warranty + lifetime priority service</span></li>
               </ul>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">Best for:</strong> Patients who want the strongest All-on-X — Signature VIP experience optional.
@@ -1231,24 +1232,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <!-- Signature Card 3: Zygomatic -->
           <div class="card card-top-gold overflow-hidden flex flex-col lg:col-span-2 lg:max-w-2xl lg:mx-auto w-full">
-            <div class="bg-nile-blue text-white p-7 text-center">
+            <div class="bg-nile-blue text-white p-7 text-center package-card-header">
               <p class="eyebrow eyebrow-light mb-2" style="color:#E8C88A;display:inline-flex;align-items:center;gap:.4rem"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Top Tier 03 — Advanced</p>
               <h3 class="font-serif mb-2" style="font-size:1.5rem">Zygomatic / Pterygoid</h3>
               <p class="text-gray-300 text-sm italic">For severe upper-jaw bone loss where All-on-4 is not possible. Advanced surgical protocol.</p>
             </div>
             <div class="p-7 flex-1 flex flex-col">
-              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20">
+              <div class="text-center pb-6 mb-6 border-b border-nile-gold/20 package-price-block">
                 <p class="text-nile-muted text-xs uppercase tracking-widest mb-2">Founding Price — <span class="js-offer-year">2027</span> Cohort</p>
-                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem">$19,900 <span class="text-base font-sans font-normal text-nile-muted">USD</span></p>
-                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: $26,900</span> <span style="color:#AE9164;font-style:italic">— save $7,000</span></p>
+                <p class="font-serif font-bold text-nile-gold" style="font-size:2.4rem"><span data-price-usd="19900" data-price-role="founding">$19,900</span> <span class="text-base font-sans font-normal text-nile-muted"><span data-price-code>USD</span></span></p>
+                <p class="text-xs mt-1"><span style="text-decoration:line-through;color:#8FA1B2">Standard: <span data-price-usd="26900" data-price-role="standard">$26,900</span></span> <span style="color:#AE9164;font-style:italic">— save <span data-price-usd="7000" data-price-role="savings">$7,000</span></span></p>
               </div>
               <h4 class="font-serif text-nile-blue mb-3">What's Included</h4>
               <ul class="space-y-2 text-sm text-nile-muted mb-6 flex-1">
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span><strong>Zygomatic + Pterygoid implants</strong> (2–4 zygomatic + 2–4 conventional per arch)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Full-arch zirconia prosthesis</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Led by senior implantologist with zygomatic credentials</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>5★ suite &amp; private chauffeur — Signature VIP add-on (optional)</li>
-                <li class="flex gap-2"><span class="text-nile-gold flex-shrink-0">✓</span>Extended warranty (post-surgical monitoring included)</li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text"><strong>Zygomatic + Pterygoid implants</strong> (2–4 zygomatic + 2–4 conventional per arch)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Full-arch zirconia prosthesis</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Led by senior implantologist with zygomatic credentials</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">5★ suite &amp; private chauffeur — Signature VIP add-on (optional)</span></li>
+                <li class="included-item"><span class="text-nile-gold flex-shrink-0">✓</span><span class="included-text">Extended warranty (post-surgical monitoring included)</span></li>
               </ul>
               <div class="bg-nile-beige p-4 border border-nile-gold/20 mb-5 text-xs text-nile-muted">
                 <strong class="text-nile-blue">Best for:</strong> Patients with <strong>severe maxillary atrophy</strong> where bone grafting has failed or is not viable. <em>Requires CBCT + specialist consultation.</em>
@@ -1280,39 +1281,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <th class="center">Arches</th>
               <th class="center">Implants</th>
               <th class="center">Crowns / Units</th>
-              <th class="center gold">From (USD)</th>
+              <th class="center gold">From (<span data-price-code>USD</span>)</th>
             </tr>
           </thead>
           <tbody>
             <tr style="background:rgba(143,161,178,.08)"><td class="td-label" colspan="5" style="font-weight:700;color:#4F6070;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase">Essential Tier</td></tr>
-            <tr><td class="td-label">Single Implant — Essential</td><td class="td-center">Partial</td><td class="td-center">1</td><td class="td-center">1</td><td class="td-gold td-center">$599</td></tr>
-            <tr><td class="td-label">Overdenture — Essential</td><td class="td-center">1 (single jaw)</td><td class="td-center">2–4</td><td class="td-muted td-center">Overdenture</td><td class="td-gold td-center">$2,990</td></tr>
-            <tr><td class="td-label">All-on-4 — Essential</td><td class="td-center">1 (single jaw)</td><td class="td-center">4</td><td class="td-center">10–12</td><td class="td-gold td-center">$4,490</td></tr>
-            <tr><td class="td-label">All-on-6 — Essential</td><td class="td-center">1 (single jaw)</td><td class="td-center">6</td><td class="td-center">12–14</td><td class="td-gold td-center">$5,550</td></tr>
+            <tr><td class="td-label">Single Implant — Essential</td><td class="td-center">Partial</td><td class="td-center">1</td><td class="td-center">1</td><td class="td-gold td-center"><span data-price-usd="599" data-price-role="founding">$599</span></td></tr>
+            <tr><td class="td-label">Overdenture — Essential</td><td class="td-center">1 (single jaw)</td><td class="td-center">2–4</td><td class="td-muted td-center">Overdenture</td><td class="td-gold td-center"><span data-price-usd="2990" data-price-role="founding">$2,990</span></td></tr>
+            <tr><td class="td-label">All-on-4 — Essential</td><td class="td-center">1 (single jaw)</td><td class="td-center">4</td><td class="td-center">10–12</td><td class="td-gold td-center"><span data-price-usd="4490" data-price-role="founding">$4,490</span></td></tr>
+            <tr><td class="td-label">All-on-6 — Essential</td><td class="td-center">1 (single jaw)</td><td class="td-center">6</td><td class="td-center">12–14</td><td class="td-gold td-center"><span data-price-usd="5550" data-price-role="founding">$5,550</span></td></tr>
             <tr style="background:rgba(174,145,100,.08)"><td class="td-label" colspan="5" style="font-weight:700;color:#AE9164;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase">Premium Tier</td></tr>
-            <tr><td class="td-label">Zirconia Crowns — Premium</td><td class="td-center">1 (single jaw)</td><td class="td-muted td-center">— crowns only</td><td class="td-center">12–14</td><td class="td-gold td-center">$4,990</td></tr>
-            <tr><td class="td-label">Single Implant — Premium</td><td class="td-center">Partial</td><td class="td-center">1</td><td class="td-center">1</td><td class="td-gold td-center">$899</td></tr>
-            <tr><td class="td-label">Overdenture — Premium</td><td class="td-center">1 (single jaw)</td><td class="td-center">2–4</td><td class="td-muted td-center">Overdenture</td><td class="td-gold td-center">$4,490</td></tr>
-            <tr><td class="td-label">Full-Arch Restoration — Premium</td><td class="td-center">1 (single jaw)</td><td class="td-center">4–6</td><td class="td-center">10–12</td><td class="td-gold td-center">$6,490</td></tr>
-            <tr><td class="td-label">All-on-6 — Premium</td><td class="td-center">1 (single jaw)</td><td class="td-center">6</td><td class="td-center">12–14</td><td class="td-gold td-center">$7,990</td></tr>
-            <tr><td class="td-label">Full-Mouth Restoration — Premium</td><td class="td-center">2 (both jaws)</td><td class="td-center">12</td><td class="td-center">22</td><td class="td-gold td-center">$11,490</td></tr>
-            <tr><td class="td-label">Implant Rescue — Premium</td><td class="td-center">Partial</td><td class="td-center">1–4 (replacement)</td><td class="td-center">1–4</td><td class="td-gold td-center">$7,990</td></tr>
-            <tr><td class="td-label">Clear Aligners — Premium</td><td class="td-center">Both jaws</td><td class="td-muted td-center">— aligners</td><td class="td-muted td-center">— aligners</td><td class="td-gold td-center">$8,900</td></tr>
+            <tr><td class="td-label">Zirconia Crowns — Premium</td><td class="td-center">1 (single jaw)</td><td class="td-muted td-center">— crowns only</td><td class="td-center">12–14</td><td class="td-gold td-center"><span data-price-usd="4990" data-price-role="founding">$4,990</span></td></tr>
+            <tr><td class="td-label">Single Implant — Premium</td><td class="td-center">Partial</td><td class="td-center">1</td><td class="td-center">1</td><td class="td-gold td-center"><span data-price-usd="899" data-price-role="founding">$899</span></td></tr>
+            <tr><td class="td-label">Overdenture — Premium</td><td class="td-center">1 (single jaw)</td><td class="td-center">2–4</td><td class="td-muted td-center">Overdenture</td><td class="td-gold td-center"><span data-price-usd="4490" data-price-role="founding">$4,490</span></td></tr>
+            <tr><td class="td-label">Full-Arch Restoration — Premium</td><td class="td-center">1 (single jaw)</td><td class="td-center">4–6</td><td class="td-center">10–12</td><td class="td-gold td-center"><span data-price-usd="6490" data-price-role="founding">$6,490</span></td></tr>
+            <tr><td class="td-label">All-on-6 — Premium</td><td class="td-center">1 (single jaw)</td><td class="td-center">6</td><td class="td-center">12–14</td><td class="td-gold td-center"><span data-price-usd="7990" data-price-role="founding">$7,990</span></td></tr>
+            <tr><td class="td-label">Full-Mouth Restoration — Premium</td><td class="td-center">2 (both jaws)</td><td class="td-center">12</td><td class="td-center">22</td><td class="td-gold td-center"><span data-price-usd="11490" data-price-role="founding">$11,490</span></td></tr>
+            <tr><td class="td-label">Implant Rescue — Premium</td><td class="td-center">Partial</td><td class="td-center">1–4 (replacement)</td><td class="td-center">1–4</td><td class="td-gold td-center"><span data-price-usd="7990" data-price-role="founding">$7,990</span></td></tr>
+            <tr><td class="td-label">Clear Aligners — Premium</td><td class="td-center">Both jaws</td><td class="td-muted td-center">— aligners</td><td class="td-muted td-center">— aligners</td><td class="td-gold td-center"><span data-price-usd="8900" data-price-role="founding">$8,900</span></td></tr>
             <tr style="background:rgba(232,200,138,.1)"><td class="td-label" colspan="5" style="font-weight:700;color:#AE9164;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase">Signature Tier</td></tr>
-            <tr><td class="td-label">All-on-4 — Signature</td><td class="td-center">1 (single jaw)</td><td class="td-center">4</td><td class="td-center">10–12</td><td class="td-gold td-center">$8,490</td></tr>
-            <tr><td class="td-label">All-on-6 — Signature</td><td class="td-center">1 (single jaw)</td><td class="td-center">6</td><td class="td-center">12–14</td><td class="td-gold td-center">$9,990</td></tr>
-            <tr><td class="td-label">Zygomatic / Pterygoid</td><td class="td-center">1 (upper jaw)</td><td class="td-center">4–8 (incl. zygomatic)</td><td class="td-center">10–12</td><td class="td-gold td-center">$19,900</td></tr>
+            <tr><td class="td-label">All-on-4 — Signature</td><td class="td-center">1 (single jaw)</td><td class="td-center">4</td><td class="td-center">10–12</td><td class="td-gold td-center"><span data-price-usd="8490" data-price-role="founding">$8,490</span></td></tr>
+            <tr><td class="td-label">All-on-6 — Signature</td><td class="td-center">1 (single jaw)</td><td class="td-center">6</td><td class="td-center">12–14</td><td class="td-gold td-center"><span data-price-usd="9990" data-price-role="founding">$9,990</span></td></tr>
+            <tr><td class="td-label">Zygomatic / Pterygoid</td><td class="td-center">1 (upper jaw)</td><td class="td-center">4–8 (incl. zygomatic)</td><td class="td-center">10–12</td><td class="td-gold td-center"><span data-price-usd="19900" data-price-role="founding">$19,900</span></td></tr>
           </tbody>
         </table>
       </div>
       <p class="text-xs text-nile-muted italic text-center mt-4 max-w-3xl mx-auto">
-        <strong class="text-nile-blue">Founding Prices — <span class="js-offer-year">2027</span> Cohort Only.</strong> Standard pricing resumes <span class="js-offer-next">next month</span> — Essential: $899 / $3,990 / $5,990 / $7,490. Premium: $1,299 / $5,990 / $8,990 / $9,500 / $10,990 / $11,490 / $15,990 / $8,900. Top Tier: $9,990 / $11,990 / $26,900.
+        <strong class="text-nile-blue">Founding Prices — <span class="js-offer-year">2027</span> Cohort Only.</strong> Standard pricing resumes <span class="js-offer-next">next month</span> — Essential: <span data-price-usd="899" data-price-role="standard">$899</span> / <span data-price-usd="3990" data-price-role="standard">$3,990</span> / <span data-price-usd="5990" data-price-role="standard">$5,990</span> / <span data-price-usd="7490" data-price-role="standard">$7,490</span>. Premium: <span data-price-usd="1299" data-price-role="standard">$1,299</span> / <span data-price-usd="5990" data-price-role="standard">$5,990</span> / <span data-price-usd="8990" data-price-role="standard">$8,990</span> / <span data-price-usd="9500" data-price-role="standard">$9,500</span> / <span data-price-usd="10990" data-price-role="standard">$10,990</span> / <span data-price-usd="11490" data-price-role="standard">$11,490</span> / <span data-price-usd="15990" data-price-role="standard">$15,990</span> / <span data-price-usd="8900" data-price-role="standard">$8,900</span>. Top Tier: <span data-price-usd="9990" data-price-role="standard">$9,990</span> / <span data-price-usd="11990" data-price-role="standard">$11,990</span> / <span data-price-usd="26900" data-price-role="standard">$26,900</span>.
       </p>
     </div>
 
     <div class="bg-white p-7 border border-nile-gold/25 text-center">
       <p class="text-nile-muted mb-3"><strong class="text-nile-blue">Not sure which package is right for you?</strong> Upload your X-ray or CBCT scan for a free clinical review — our licensed dentists will recommend the optimal treatment plan with no obligation.</p>
-      <p class="text-xs text-nile-muted italic mb-4">All prices are indicative and quoted in USD. Written quotes are valid for 30 days from issue date. Prices may vary based on clinical complexity, material selection, and seasonal availability. Final pricing is confirmed in writing before any payment.</p>
+      <p class="text-xs text-nile-muted italic mb-4">All prices are indicative and quoted in <span data-price-code>USD</span>. Written quotes are valid for 30 days from issue date. Prices may vary based on clinical complexity, material selection, and seasonal availability. Final pricing is confirmed in writing before any payment.</p>
       <div class="flex justify-center max-w-lg mx-auto">
         <a href="/#consult" class="btn btn-gold shine-auto">Get Your Free Treatment Plan</a>
       </div>
@@ -1362,7 +1363,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Step 1 -->
       <div style="background:rgba(255,255,255,.05);border:1px solid rgba(232,200,138,.3);border-radius:6px;padding:1.75rem;text-align:center">
         <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:#1F2A36;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700">1</div>
-        <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:#F6F3EE;margin-bottom:.75rem">Second Opinion Assessment — $250</h3>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:#F6F3EE;margin-bottom:.75rem">Second Opinion Assessment — <span data-price-usd="250" data-price-role="addon">$250</span></h3>
         <p style="color:#8FA1B2;font-size:.85rem;line-height:1.6;margin-bottom:1rem">Send your X-rays. Get a written report within 48 business hours of receiving them: what went wrong, what can be salvaged, what it costs to fix.</p>
         <p style="color:#E8C88A;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Fastest path to clarity</p>
       </div>
@@ -1371,7 +1372,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div style="background:rgba(232,200,138,.08);border:2px solid rgba(232,200,138,.5);border-radius:6px;padding:1.75rem;text-align:center;position:relative">
         <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#AE9164,#E8C88A);color:#1F2A36;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.35rem 1rem;border-radius:100px">Most Chosen</div>
         <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:#1F2A36;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700">2</div>
-        <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:#F6F3EE;margin-bottom:.75rem">Video Consult — $99</h3>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:#F6F3EE;margin-bottom:.75rem">Video Consult — <span data-price-usd="99" data-price-role="addon">$99</span></h3>
         <p style="color:#8FA1B2;font-size:.85rem;line-height:1.6;margin-bottom:1rem">30-minute private call with a licensed dentist. Discuss your case, see your options, ask anything — no pressure.</p>
         <p style="color:#E8C88A;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Talk to a real dentist</p>
       </div>
@@ -1379,7 +1380,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Step 3 -->
       <div style="background:rgba(255,255,255,.05);border:1px solid rgba(232,200,138,.3);border-radius:6px;padding:1.75rem;text-align:center">
         <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#AE9164,#E8C88A);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;color:#1F2A36;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700">3</div>
-        <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:#F6F3EE;margin-bottom:.75rem">Full Rescue — from $4,990</h3>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.15rem;color:#F6F3EE;margin-bottom:.75rem">Full Rescue — from <span data-price-usd="4990" data-price-role="founding">$4,990</span></h3>
         <p style="color:#8FA1B2;font-size:.85rem;line-height:1.6;margin-bottom:1rem">Complete recovery: failed implant removal, bone grafting (if needed), new premium implants, new crowns. Written warranty.</p>
         <p style="color:#E8C88A;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase">Comprehensive corrective plan</p>
       </div>
@@ -1406,40 +1407,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="mt-10 max-w-3xl mx-auto">
       <details class="bg-white/5 border border-nile-gold/30 rounded-lg p-5 cursor-pointer group">
         <summary class="font-serif text-nile-gold-bright text-lg flex justify-between items-center list-none">
-          <span>What does the $4,990 Full Rescue include? (Click to expand)</span>
+          <span>What does the <span data-price-usd="4990" data-price-role="founding">$4,990</span> Full Rescue include? (Click to expand)</span>
           <span class="text-2xl group-open:rotate-180 transition-transform">▾</span>
         </summary>
         <div class="mt-6 space-y-3 text-sm text-gray-300">
           <div class="flex justify-between border-b border-white/10 pb-2">
             <span>Atraumatic removal of failed implants</span>
-            <span class="font-bold text-white">$500</span>
+            <span class="font-bold text-white"><span data-price-usd="500" data-price-role="founding">$500</span></span>
           </div>
           <div class="flex justify-between border-b border-white/10 pb-2">
             <span>Bone grafting / Socket preservation (if needed)</span>
-            <span class="font-bold text-white">$600 – $1,500</span>
+            <span class="font-bold text-white"><span data-price-min-usd="600" data-price-max-usd="1500" data-price-role="range">$600–$1,500</span></span>
           </div>
           <div class="flex justify-between border-b border-white/10 pb-2">
             <span>New Premium Implant (Bego / Camlog / Anthogyr)</span>
-            <span class="font-bold text-white">$1,200</span>
+            <span class="font-bold text-white"><span data-price-usd="1200" data-price-role="founding">$1,200</span></span>
           </div>
           <div class="flex justify-between border-b border-white/10 pb-2">
             <span>New Zirconia Crown</span>
-            <span class="font-bold text-white">$800</span>
+            <span class="font-bold text-white"><span data-price-usd="800" data-price-role="founding">$800</span></span>
           </div>
           <div class="flex justify-between border-b border-white/10 pb-2">
             <span>CBCT 3D Scan + Surgical Guide</span>
-            <span class="font-bold text-white">$200</span>
+            <span class="font-bold text-white"><span data-price-usd="200" data-price-role="founding">$200</span></span>
           </div>
           <div class="flex justify-between border-b border-white/10 pb-2">
             <span>Clinical Labor & Follow-ups</span>
-            <span class="font-bold text-white">$500</span>
+            <span class="font-bold text-white"><span data-price-usd="500" data-price-role="founding">$500</span></span>
           </div>
           <div class="flex justify-between pt-2 text-nile-gold-bright text-lg font-bold">
             <span>Total Estimated Value</span>
-            <span>$3,800 – $4,700+</span>
+            <span><span data-price-min-usd="3800" data-price-max-usd="4700" data-price-role="range">$3,800–$4,700</span>+</span>
           </div>
           <p class="text-xs text-gray-400 italic mt-4">
-            * The $4,990 flat fee covers a complete single-tooth rescue (removal + grafting + new premium implant + crown). Complex full-arch rescues are quoted separately. This fee is fully deductible from your final treatment package if you decide to proceed with us.
+            * The <span data-price-usd="4990" data-price-role="founding">$4,990</span> flat fee covers a complete single-tooth rescue (removal + grafting + new premium implant + crown). Complex full-arch rescues are quoted separately. This fee is fully deductible from your final treatment package if you decide to proceed with us.
           </p>
         </div>
       </details>
@@ -1448,10 +1449,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- CTA -->
     <div class="text-center" style="display:flex;flex-direction:column;gap:.75rem;max-width:32rem;margin:0 auto">
       <a href="https://wa.me/201503308333?text=Hi%20Nile%20Smile%2C%20I%20need%20a%20Turkey%20Rescue%20Second%20Opinion%20(%24250)" target="_blank" rel="noopener" class="btn btn-gold shine-auto" style="justify-content:center">
-        Get Turkey Rescue Assessment — $250
+        Get Turkey Rescue Assessment — <span data-price-usd="250" data-price-role="addon">$250</span>
       </a>
       <a href="https://wa.me/201503308333?text=Hi%20Nile%20Smile%2C%20I%20need%20a%20Video%20Consultation%20(%2499)" target="_blank" rel="noopener" class="btn btn-outline" style="justify-content:center">
-        Book Video Consultation — $99
+        Book Video Consultation — <span data-price-usd="99" data-price-role="addon">$99</span>
       </a>
     </div>
 
@@ -1468,6 +1469,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow mb-4">The Honest Comparison</p>
       <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.5rem)">You Have 3 Choices. <span class="italic gold-text">Only 1 Makes Sense.</span></h2>
       <p class="text-nile-muted max-w-2xl mx-auto">Turkey and the USA represent different price points. We sit in the middle — with the same clinical standards, at a transparent price.</p>
+      <div class="currency-switcher-mount" data-currency-switcher></div>
     </div>
 
     <div class="table-wrap mb-8">
@@ -1531,9 +1533,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </tr>
           <tr>
             <td class="td-label"><strong>Full Mouth — True Cost</strong></td>
-            <td class="td-gold td-center" style="font-weight:700;font-size:1.05rem">$11,490 Premium<br><span style="font-size:.7rem;font-weight:400;color:#5A6875">Top Tier: on request</span></td>
-            <td class="td-center" style="color:#C85A5A;font-weight:600">$6,000 → $15,000<br><span class="comparison-muted" style="font-size:.7rem">potential price range</span></td>
-            <td class="td-center" style="font-weight:600">$50,000 – $80,000</td>
+            <td class="td-gold td-center" style="font-weight:700;font-size:1.05rem"><span data-price-usd="11490" data-price-role="founding">$11,490</span> Premium<br><span style="font-size:.7rem;font-weight:400;color:#5A6875">Top Tier: on request</span></td>
+            <td class="td-center" style="color:#C85A5A;font-weight:600"><span data-price-min-usd="6000" data-price-max-usd="15000" data-price-role="range" data-price-separator=" → ">$6,000 → $15,000</span><br><span class="comparison-muted" style="font-size:.7rem">potential price range</span></td>
+            <td class="td-center" style="font-weight:600"><span data-price-min-usd="50000" data-price-max-usd="80000" data-price-role="range">$50,000–$80,000</span></td>
           </tr>
           <tr>
             <td class="td-label"><strong>What You Actually Get</strong></td>
@@ -1557,6 +1559,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow eyebrow-light mb-4">Quick Estimate</p>
       <h2 class="mb-4" style="font-size:clamp(1.75rem,4vw,2.5rem)">Get a Rough Idea in 30 Seconds</h2>
       <p class="text-gray-300 text-sm max-w-2xl mx-auto">Select your country, treatment, and add-ons — see an indicative total including flights, hotel, and treatment.</p>
+      <div class="currency-switcher-mount" data-currency-switcher></div>
     </div>
 
     <div class="bg-white/5 border border-nile-gold/30 p-6 md:p-10 max-w-2xl mx-auto">
@@ -1566,14 +1569,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">1. Departure Country</label>
         <select id="estCountry" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="0">— Select country —</option>
-          <option value="1350">Australia (Sydney / Melbourne) — round trip (from $1,350)</option>
-          <option value="1450">Australia (Brisbane / Perth) — round trip (from $1,450)</option>
-          <option value="1550">New Zealand — round trip (from $1,550)</option>
-          <option value="900">USA — round trip (from $900)</option>
-          <option value="750">Canada — round trip (from $750)</option>
-          <option value="380">UK — round trip (from $380)</option>
-          <option value="280">Gulf (KSA / UAE / Kuwait) — (from $280)</option>
-          <option value="480">Europe — round trip (from $480)</option>
+          <option value="1350" data-price-usd="1350" data-price-role="addon" data-price-prefix="Australia (Sydney / Melbourne) — round trip (from " data-price-suffix=")">Australia (Sydney / Melbourne) — round trip (from $1,350)</option>
+          <option value="1450" data-price-usd="1450" data-price-role="addon" data-price-prefix="Australia (Brisbane / Perth) — round trip (from " data-price-suffix=")">Australia (Brisbane / Perth) — round trip (from $1,450)</option>
+          <option value="1550" data-price-usd="1550" data-price-role="addon" data-price-prefix="New Zealand — round trip (from " data-price-suffix=")">New Zealand — round trip (from $1,550)</option>
+          <option value="900" data-price-usd="900" data-price-role="addon" data-price-prefix="USA — round trip (from " data-price-suffix=")">USA — round trip (from $900)</option>
+          <option value="750" data-price-usd="750" data-price-role="addon" data-price-prefix="Canada — round trip (from " data-price-suffix=")">Canada — round trip (from $750)</option>
+          <option value="380" data-price-usd="380" data-price-role="addon" data-price-prefix="UK — round trip (from " data-price-suffix=")">UK — round trip (from $380)</option>
+          <option value="280" data-price-usd="280" data-price-role="addon" data-price-prefix="Gulf (KSA / UAE / Kuwait) — (from " data-price-suffix=")">Gulf (KSA / UAE / Kuwait) — (from $280)</option>
+          <option value="480" data-price-usd="480" data-price-role="addon" data-price-prefix="Europe — round trip (from " data-price-suffix=")">Europe — round trip (from $480)</option>
         </select>
       </div>
 
@@ -1583,25 +1586,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <select id="estTreatment" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="0|0">— Select treatment —</option>
           <optgroup label="Essential — The Smart Entry (Korean)">
-            <option value="599|1">Single Implant Essential — $599</option>
-            <option value="2990|1">Overdenture Essential — $2,990</option>
-            <option value="4490|2">All-on-4 Essential — $4,490</option>
-            <option value="5550|2">All-on-6 Essential — $5,550</option>
+            <option value="599|1" data-price-usd="599" data-price-role="founding" data-price-prefix="Single Implant Essential — ">Single Implant Essential — $599</option>
+            <option value="2990|1" data-price-usd="2990" data-price-role="founding" data-price-prefix="Overdenture Essential — ">Overdenture Essential — $2,990</option>
+            <option value="4490|2" data-price-usd="4490" data-price-role="founding" data-price-prefix="All-on-4 Essential — ">All-on-4 Essential — $4,490</option>
+            <option value="5550|2" data-price-usd="5550" data-price-role="founding" data-price-prefix="All-on-6 Essential — ">All-on-6 Essential — $5,550</option>
           </optgroup>
           <optgroup label="Premium — European Standard">
-            <option value="899|1">Single Implant Premium — $899</option>
-            <option value="4490|1">Overdenture Premium — $4,490</option>
-            <option value="6490|2">Full-Arch Restoration — Premium — $6,490</option>
-            <option value="7990|2">All-on-6 Premium — $7,990</option>
-            <option value="11490|2">Full-Mouth Restoration — Premium — $11,490</option>
-            <option value="4990|1">Zirconia Crowns — Premium — $4,990</option>
-            <option value="7990|2">Implant Rescue — Premium — $7,990</option>
-            <option value="8900|2">Clear Aligners — Premium — $8,900</option>
+            <option value="899|1" data-price-usd="899" data-price-role="founding" data-price-prefix="Single Implant Premium — ">Single Implant Premium — $899</option>
+            <option value="4490|1" data-price-usd="4490" data-price-role="founding" data-price-prefix="Overdenture Premium — ">Overdenture Premium — $4,490</option>
+            <option value="6490|2" data-price-usd="6490" data-price-role="founding" data-price-prefix="Full-Arch Restoration — Premium — ">Full-Arch Restoration — Premium — $6,490</option>
+            <option value="7990|2" data-price-usd="7990" data-price-role="founding" data-price-prefix="All-on-6 Premium — ">All-on-6 Premium — $7,990</option>
+            <option value="11490|2" data-price-usd="11490" data-price-role="founding" data-price-prefix="Full-Mouth Restoration — Premium — ">Full-Mouth Restoration — Premium — $11,490</option>
+            <option value="4990|1" data-price-usd="4990" data-price-role="founding" data-price-prefix="Zirconia Crowns — Premium — ">Zirconia Crowns — Premium — $4,990</option>
+            <option value="7990|2" data-price-usd="7990" data-price-role="founding" data-price-prefix="Implant Rescue — Premium — ">Implant Rescue — Premium — $7,990</option>
+            <option value="8900|2" data-price-usd="8900" data-price-role="founding" data-price-prefix="Clear Aligners — Premium — ">Clear Aligners — Premium — $8,900</option>
           </optgroup>
           <optgroup label="⭐ Top Tier — Swiss / American">
-            <option value="8490|2">All-on-4 Top Tier — $8,490</option>
-            <option value="9990|2">All-on-6 Top Tier — $9,990</option>
-            <option value="19900|2">Zygomatic/Pterygoid — $19,900</option>
+            <option value="8490|2" data-price-usd="8490" data-price-role="founding" data-price-prefix="All-on-4 Top Tier — ">All-on-4 Top Tier — $8,490</option>
+            <option value="9990|2" data-price-usd="9990" data-price-role="founding" data-price-prefix="All-on-6 Top Tier — ">All-on-6 Top Tier — $9,990</option>
+            <option value="19900|2" data-price-usd="19900" data-price-role="founding" data-price-prefix="Zygomatic/Pterygoid — ">Zygomatic/Pterygoid — $19,900</option>
           </optgroup>
         </select>
       </div>
@@ -1611,10 +1614,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">3. Hotel (Optional)</label>
         <select id="estHotel" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="0">— No hotel (clinical only) —</option>
-          <option value="700">3★ Hotel (10 nights) — $700</option>
-          <option value="1200">4★ Hotel (10 nights) — $1,200</option>
-          <option value="2500">5★ Hotel (10 nights) — $2,500</option>
-          <option value="4500">5★ Suite VIP (10 nights) — $4,500</option>
+          <option value="700" data-price-usd="700" data-price-role="addon" data-price-prefix="3★ Hotel (10 nights) — ">3★ Hotel (10 nights) — $700</option>
+          <option value="1200" data-price-usd="1200" data-price-role="addon" data-price-prefix="4★ Hotel (10 nights) — ">4★ Hotel (10 nights) — $1,200</option>
+          <option value="2500" data-price-usd="2500" data-price-role="addon" data-price-prefix="5★ Hotel (10 nights) — ">5★ Hotel (10 nights) — $2,500</option>
+          <option value="4500" data-price-usd="4500" data-price-role="addon" data-price-prefix="5★ Suite VIP (10 nights) — ">5★ Suite VIP (10 nights) — $4,500</option>
         </select>
       </div>
 
@@ -1623,9 +1626,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">4. Concierge Add-On (Optional)</label>
         <select id="estAddon" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="0">— No add-on —</option>
-          <option value="2100">Recovery Care Package (+$2,100)</option>
-          <option value="1700">Premium Concierge (+$1,700)</option>
-          <option value="3000">Signature VIP Experience (+$3,000)</option>
+          <option value="2100" data-price-usd="2100" data-price-role="addon" data-price-prefix="Recovery Care Package (+" data-price-suffix=")">Recovery Care Package (+$2,100)</option>
+          <option value="1700" data-price-usd="1700" data-price-role="addon" data-price-prefix="Premium Concierge (+" data-price-suffix=")">Premium Concierge (+$1,700)</option>
+          <option value="3000" data-price-usd="3000" data-price-role="addon" data-price-prefix="Signature VIP Experience (+" data-price-suffix=")">Signature VIP Experience (+$3,000)</option>
         </select>
       </div>
 
@@ -1698,10 +1701,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label class="block text-nile-gold-bright text-xs uppercase tracking-widest font-semibold mb-3">Hotel Tier (Optional)</label>
         <select id="savHotel" class="w-full px-4 py-3 bg-white text-nile-ink border border-nile-gold/30 focus:outline-none focus:ring-2 focus:ring-nile-gold" style="border-radius:12px">
           <option value="0">Clinical only (no hotel)</option>
-          <option value="700">3★ Hotel — $700</option>
-          <option value="1200">4★ Hotel — $1,200</option>
-          <option value="2500">5★ Hotel — $2,500</option>
-          <option value="4500">5★ Suite VIP — $4,500</option>
+          <option value="700" data-price-usd="700" data-price-role="addon" data-price-prefix="3★ Hotel — ">3★ Hotel — $700</option>
+          <option value="1200" data-price-usd="1200" data-price-role="addon" data-price-prefix="4★ Hotel — ">4★ Hotel — $1,200</option>
+          <option value="2500" data-price-usd="2500" data-price-role="addon" data-price-prefix="5★ Hotel — ">5★ Hotel — $2,500</option>
+          <option value="4500" data-price-usd="4500" data-price-role="addon" data-price-prefix="5★ Suite VIP — ">5★ Suite VIP — $4,500</option>
         </select>
       </div>
 
@@ -2302,7 +2305,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <ul class="exit-popup-benefits">
       <li><span class="check">✓</span>Written treatment plan (not a sales pitch)</li>
-      <li><span class="check">✓</span>Itemized pricing in USD</li>
+      <li><span class="check">✓</span>Itemized pricing in <span data-price-code>USD</span></li>
       <li><span class="check">✓</span>Implant brand recommendation</li>
       <li><span class="check">✓</span>Timeline + travel estimate</li>
     </ul>
@@ -2417,60 +2420,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 
-<nav class="apple-dock theme-light" id="appleDock">
-  <a href="/" class="dock-item active" aria-label="Home" data-target="main">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-      <polyline points="9 22 9 12 15 12 15 22"/>
-    </svg>
-  </a>
-  <a href="#packages" class="dock-item" aria-label="Packages" data-target="packages">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="7" height="7"/>
-      <rect x="14" y="3" width="7" height="7"/>
-      <rect x="14" y="14" width="7" height="7"/>
-      <rect x="3" y="14" width="7" height="7"/>
-    </svg>
-  </a>
-  <a href="/journey/" class="dock-item" aria-label="Journey" data-target="journey">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="6" cy="18" r="2"/>
-      <circle cx="18" cy="6" r="2"/>
-      <path d="M8 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/>
-    </svg>
-  </a>
-  <a href="/results/#results" class="dock-item" aria-label="Results" data-target="results">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-      <circle cx="8.5" cy="8.5" r="1.5"/>
-      <polyline points="21 15 16 10 5 21"/>
-    </svg>
-  </a>
-  <a href="/science/#implant-systems" class="dock-item" aria-label="Implants" data-target="implant-systems">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 2v6.5a4.5 4.5 0 0 1-4.5 4.5H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1.5A4.5 4.5 0 0 1 14 8.5V2"/>
-      <path d="M8 2h8"/><path d="M12 14v4"/><path d="M10 18h4"/>
-    </svg>
-  </a>
-  <a href="/science/#guarantees" class="dock-item" aria-label="Guarantees" data-target="guarantees">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      <path d="M9 12l2 2 4-4"/>
-    </svg>
-  </a>
-  <a href="/faq/#faq" class="dock-item" aria-label="FAQ" data-target="faq">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="10"/>
-      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-      <line x1="12" y1="17" x2="12.01" y2="17"/>
-    </svg>
-  </a>
-  <a href="https://wa.me/201503308333" target="_blank" rel="noopener" class="dock-item wa-btn" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
-    </svg>
-  </a>
-</nav>
+<nav class="apple-dock theme-light" id="appleDock" aria-label="Quick navigation"></nav>
 
 
 
@@ -2511,6 +2461,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </template>
 
-<script src="/assets/site.js?v=20261225-6" defer></script>
+<script src="/assets/site.js?v=20261225-12" defer></script>
 </body>
 </html>

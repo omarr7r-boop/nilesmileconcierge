@@ -1,5 +1,297 @@
 /* ═══ NILE SMILE CONCIERGE — SHARED SITE JS ═══ */
 
+/* [sharedCurrencyEngine + appleDock SSOT] */
+try {
+(function () {
+  'use strict';
+
+  /* ── 1. Currency engine (single source of truth) ── */
+  var CURRENCY_KEY = 'nsc-currency';
+  var CURRENCY_ORDER = ['USD', 'AUD', 'GBP', 'EUR', 'CAD'];
+  var CURRENCY_CONFIG = {
+    USD: { rate: 1,    locale: 'en-US', display: 'symbol', symbol: '$' },
+    AUD: { rate: 1.52, locale: 'en-US', display: 'symbol', symbol: 'A$' },
+    GBP: { rate: 0.78, locale: 'en-US', display: 'symbol', symbol: '£' },
+    EUR: { rate: 0.92, locale: 'en-US', display: 'symbol', symbol: '€' },
+    CAD: { rate: 1.36, locale: 'en-US', display: 'symbol', symbol: 'CA$' }
+  };
+  var formatterCache = {};
+
+  function getFormatter(code) {
+    if (!formatterCache[code]) {
+      var cfg = CURRENCY_CONFIG[code];
+      formatterCache[code] = new Intl.NumberFormat(cfg.locale, {
+        style: 'currency',
+        currency: code,
+        currencyDisplay: cfg.display,
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      });
+    }
+    return formatterCache[code];
+  }
+
+  function toDisplayAmount(usd, code) {
+    var cfg = CURRENCY_CONFIG[code] || CURRENCY_CONFIG.USD;
+    var num = Number(usd);
+    if (!isFinite(num)) return '';
+    return Math.round(num * cfg.rate);
+  }
+
+  function formatMoney(usd, code) {
+    if (!CURRENCY_CONFIG[code]) code = currentCurrency || 'USD';
+    var num = Number(usd);
+    if (!isFinite(num)) return '';
+    return getFormatter(code).format(toDisplayAmount(num, code));
+  }
+
+  function formatMoneyRange(minUsd, maxUsd, code, separator) {
+    return formatMoney(minUsd, code) + (separator || '–') + formatMoney(maxUsd, code);
+  }
+
+  function readStoredCurrency() {
+    try {
+      var saved = window.localStorage.getItem(CURRENCY_KEY);
+      return CURRENCY_CONFIG[saved] ? saved : null;
+    } catch (e) { return null; }
+  }
+
+  function storeCurrency(code) {
+    try { window.localStorage.setItem(CURRENCY_KEY, code); } catch (e) {}
+  }
+
+  var hasCurrencyUI = !!document.querySelector('[data-price-usd], [data-price-min-usd], [data-currency-switcher]');
+  var currentCurrency = (hasCurrencyUI && readStoredCurrency()) || 'USD';
+
+  function paintPriceElement(el, code) {
+    if (el.tagName === 'OPTION' && el.hasAttribute('data-price-usd')) {
+      var optUsd = parseFloat(el.getAttribute('data-price-usd'));
+      var optText = formatMoney(optUsd, code);
+      if (el.hasAttribute('data-price-prefix')) optText = el.getAttribute('data-price-prefix') + optText;
+      if (el.hasAttribute('data-price-suffix')) optText = optText + el.getAttribute('data-price-suffix');
+      el.textContent = optText;
+      return;
+    }
+    if (el.hasAttribute('data-price-min-usd') && el.hasAttribute('data-price-max-usd')) {
+      var minUsd = parseFloat(el.getAttribute('data-price-min-usd'));
+      var maxUsd = parseFloat(el.getAttribute('data-price-max-usd'));
+      var separator = el.getAttribute('data-price-separator') || '–';
+      el.textContent = formatMoneyRange(minUsd, maxUsd, code, separator);
+      return;
+    }
+    if (el.hasAttribute('data-price-usd')) {
+      el.textContent = formatMoney(parseFloat(el.getAttribute('data-price-usd')), code);
+    }
+  }
+
+  function paintPrices(code) {
+    var priceNodes = document.querySelectorAll('[data-price-usd], [data-price-min-usd]');
+    for (var i = 0; i < priceNodes.length; i++) paintPriceElement(priceNodes[i], code);
+    var codeBadges = document.querySelectorAll('[data-price-code]');
+    for (var j = 0; j < codeBadges.length; j++) codeBadges[j].textContent = code;
+  }
+
+  function syncSwitchers(code) {
+    var buttons = document.querySelectorAll('.currency-switcher [data-currency]');
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i];
+      var active = btn.getAttribute('data-currency') === code;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-checked', active ? 'true' : 'false');
+      btn.tabIndex = active ? 0 : -1;
+    }
+  }
+
+  function applyCurrency(code, options) {
+    options = options || {};
+    if (!CURRENCY_CONFIG[code]) code = 'USD';
+    currentCurrency = code;
+    paintPrices(code);
+    syncSwitchers(code);
+    if (options.persist !== false) storeCurrency(code);
+    if (!options.silent) {
+      document.dispatchEvent(new CustomEvent('currencychange', {
+        detail: { currency: code, rate: CURRENCY_CONFIG[code].rate }
+      }));
+    }
+  }
+
+  function renderSwitchers() {
+    var mounts = document.querySelectorAll('[data-currency-switcher]');
+    if (!mounts.length) return;
+    var isArabic = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
+    var groupLabel = isArabic ? 'اختر عملة العرض' : 'Display currency';
+    var badgeLabel = isArabic ? 'الأسعار معروضة بـ' : 'Prices shown in';
+
+    for (var i = 0; i < mounts.length; i++) {
+      var mount = mounts[i];
+      if (mount.querySelector('.currency-switcher')) continue;
+      var wrap = document.createElement('div');
+      wrap.className = 'currency-switcher-wrap';
+      var group = document.createElement('div');
+      group.className = 'currency-switcher';
+      group.setAttribute('role', 'radiogroup');
+      group.setAttribute('aria-label', groupLabel);
+
+      CURRENCY_ORDER.forEach(function (code) {
+        var cfg = CURRENCY_CONFIG[code];
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'currency-btn';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('data-currency', code);
+        btn.setAttribute('aria-checked', code === currentCurrency ? 'true' : 'false');
+        btn.tabIndex = code === currentCurrency ? 0 : -1;
+        var symbol = document.createElement('span');
+        symbol.className = 'currency-btn-symbol';
+        symbol.setAttribute('aria-hidden', 'true');
+        symbol.textContent = cfg.symbol;
+        var label = document.createElement('span');
+        label.className = 'currency-btn-code';
+        label.textContent = code;
+        btn.appendChild(symbol);
+        btn.appendChild(label);
+        group.appendChild(btn);
+      });
+
+      var badge = document.createElement('span');
+      badge.className = 'currency-badge';
+      badge.setAttribute('aria-live', 'polite');
+      badge.appendChild(document.createTextNode(badgeLabel + ' '));
+      var badgeCode = document.createElement('span');
+      badgeCode.className = 'currency-badge-code';
+      badgeCode.setAttribute('data-price-code', '');
+      badgeCode.textContent = currentCurrency;
+      badge.appendChild(badgeCode);
+
+      wrap.appendChild(group);
+      wrap.appendChild(badge);
+      mount.replaceChildren(wrap);
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.currency-switcher [data-currency]') : null;
+      if (!btn) return;
+      var next = btn.getAttribute('data-currency');
+      if (next && CURRENCY_CONFIG[next] && next !== currentCurrency) applyCurrency(next);
+      else syncSwitchers(currentCurrency);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.currency-switcher [data-currency]') : null;
+      if (!btn) return;
+      var group = btn.closest('.currency-switcher');
+      if (!group) return;
+      var all = Array.prototype.slice.call(group.querySelectorAll('[data-currency]'));
+      var idx = all.indexOf(btn);
+      var nextIdx = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (idx + 1) % all.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (idx - 1 + all.length) % all.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = all.length - 1;
+      if (nextIdx === null) return;
+      e.preventDefault();
+      var nextBtn = all[nextIdx];
+      nextBtn.focus();
+      var nextCode = nextBtn.getAttribute('data-currency');
+      if (nextCode && nextCode !== currentCurrency) applyCurrency(nextCode);
+    });
+  }
+
+  window.NSC = window.NSC || {};
+  window.NSC.formatMoney = formatMoney;
+  window.NSC.currency = {
+    get: function () { return currentCurrency; },
+    set: function (code) { applyCurrency(code); },
+    format: formatMoney,
+    formatRange: formatMoneyRange,
+    refresh: function () { paintPrices(currentCurrency); syncSwitchers(currentCurrency); }
+  };
+
+  /* ── 2. Mobile dock renderer (SSOT for all routes & languages) ── */
+  var DOCK_ARIA = {
+    en: 'Quick navigation',
+    ar: 'التنقل السريع'
+  };
+  var DOCK_LABELS = {
+    en: { home: 'Home', packages: 'Packages', journey: 'Journey', results: 'Results', faq: 'FAQ', whatsapp: 'Chat on WhatsApp' },
+    ar: { home: 'الرئيسية', packages: 'الباقات', journey: 'الرحلة', results: 'النتائج', faq: 'الأسئلة', whatsapp: 'تواصل عبر واتساب' }
+  };
+  var DOCK_ICONS = {
+    home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+    packages: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
+    journey: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/>',
+    results: '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+    faq: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    whatsapp: '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>'
+  };
+
+  function normalizeRoute(pathname) {
+    var p = String(pathname || '/').replace(/\/index\.html?$/i, '/');
+    p = p.replace(/^\/ar(?=\/|$)/i, '') || '/';
+    if (p.charAt(0) !== '/') p = '/' + p;
+    return p.replace(/\/+$/, '') || '/';
+  }
+
+  function renderDock() {
+    var dock = document.getElementById('appleDock');
+    if (!dock || dock.getAttribute('data-nsc-dock-ready') === 'true') return;
+    var isArabic = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0 ||
+      document.documentElement.getAttribute('dir') === 'rtl';
+    var lang = isArabic ? 'ar' : 'en';
+    var labels = DOCK_LABELS[lang];
+    var prefix = isArabic ? '/ar' : '';
+    var route = normalizeRoute(window.location.pathname);
+    var items = [
+      { label: labels.home, href: prefix + '/#main', route: '/', icon: 'home' },
+      { label: labels.packages, href: prefix + '/packages/#packages', route: '/packages', icon: 'packages' },
+      { label: labels.journey, href: prefix + '/journey/', route: '/journey', icon: 'journey' },
+      { label: labels.results, href: prefix + '/results/#results', route: '/results', icon: 'results' },
+      { label: labels.faq, href: prefix + '/faq/#faq', route: '/faq', icon: 'faq' }
+    ];
+
+    dock.setAttribute('aria-label', DOCK_ARIA[lang]);
+    dock.replaceChildren();
+
+    items.forEach(function (item) {
+      var link = document.createElement('a');
+      link.href = item.href;
+      link.className = 'dock-item';
+      link.setAttribute('data-route', item.route);
+      if (route === item.route) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      }
+      var iconWrap = document.createElement('span');
+      iconWrap.className = 'dock-icon';
+      iconWrap.setAttribute('aria-hidden', 'true');
+      iconWrap.innerHTML = '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" focusable="false">' + DOCK_ICONS[item.icon] + '</svg>';
+      var label = document.createElement('span');
+      label.className = 'dock-label';
+      label.textContent = item.label;
+      link.appendChild(iconWrap);
+      link.appendChild(label);
+      dock.appendChild(link);
+    });
+
+    var wa = document.createElement('a');
+    wa.href = 'https://wa.me/201503308333';
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.className = 'dock-item wa-btn';
+    wa.setAttribute('aria-label', labels.whatsapp);
+    wa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + DOCK_ICONS.whatsapp + '</svg>';
+    dock.appendChild(wa);
+    dock.setAttribute('data-nsc-dock-ready', 'true');
+  }
+
+  /* ── 3. Boot ── */
+  renderDock();
+  renderSwitchers();
+  if (hasCurrencyUI) applyCurrency(currentCurrency, { silent: true, persist: false });
+})();
+} catch (e) { console.warn('[NSC:sharedEngine]', e); }
+
 /* [inline] */
 try {
 (function(){
@@ -11,7 +303,10 @@ try {
   const brk = document.getElementById('estBreakdown');
   if(!co || !tr || !ad || !out) return;
 
-  function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function fmt(n){
+    if (window.NSC && window.NSC.formatMoney) return window.NSC.formatMoney(n);
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
 
   function update(){
     const c = parseFloat(co.value) || 0;
@@ -54,6 +349,8 @@ try {
   tr.addEventListener('change', update);
   ad.addEventListener('change', update);
   if(ho) ho.addEventListener('change', update);
+  document.addEventListener('currencychange', update);
+  document.addEventListener('DOMContentLoaded', update);
 })();
 } catch (e) { console.warn('[NSC:inline]', e); }
 
@@ -78,7 +375,10 @@ try {
   var outPct = document.getElementById('savPct');
   if(!co || !tr || !outHome) return;
 
-  function fmt(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function fmt(n){
+    if (window.NSC && window.NSC.formatMoney) return window.NSC.formatMoney(n);
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
 
   function update(){
     var c = co.value, t = tr.value;
@@ -97,7 +397,9 @@ try {
   co.addEventListener('change', update);
   tr.addEventListener('change', update);
   if(ho) ho.addEventListener('change', update);
+  document.addEventListener('currencychange', update);
   update();
+  document.addEventListener('DOMContentLoaded', update);
 })();
 } catch (e) { console.warn('[NSC:inline]', e); }
 
@@ -1121,7 +1423,15 @@ try {
     if (!priceEl) return;
 
     if (variant === 'B') {
-      priceEl.innerHTML = '<span style="text-decoration:line-through;color:#8FA1B2;font-size:1.2rem;font-family:sans-serif;font-weight:400;margin-right:8px;">$1,700</span> + $3,600 <span class="text-base font-sans font-normal text-nile-muted">USD</span>';
+      var paintPremiumPrice = function() {
+        var fmt = window.NSC && window.NSC.formatMoney
+          ? window.NSC.formatMoney
+          : function(v) { return '$' + Math.round(Number(v)).toLocaleString('en-US'); };
+        var code = window.NSC && window.NSC.currency ? window.NSC.currency.get() : 'USD';
+        priceEl.innerHTML = '<span style="text-decoration:line-through;color:#8FA1B2;font-size:1.2rem;font-family:sans-serif;font-weight:400;margin-right:8px;">' + fmt(1700) + '</span> + ' + fmt(3600) + ' <span class="text-base font-sans font-normal text-nile-muted" data-price-code>' + code + '</span>';
+      };
+      paintPremiumPrice();
+      document.addEventListener('currencychange', paintPremiumPrice);
     }
 
     trackEvent('ab_test_impression', { test_name: TEST, variant: variant });
@@ -2122,8 +2432,7 @@ try {
     darkSections.forEach(function(sec) { dockThemeObserver.observe(sec); });
   }
 
-  // 3. Active Navigation State (Home sections only; route state stays intact elsewhere)
-  var dockItems = document.querySelectorAll('.dock-item[data-target]');
+  // 3. Header desktop nav active state on Home (dock active state is route-based, set in shared engine)
   var homePath = window.location.pathname.replace(/index\.html$/i, '').replace(/\/+$/, '') || '/';
   var isHomePage = homePath === '/' || homePath === '/ar';
 
@@ -2140,10 +2449,6 @@ try {
         var itemTarget = path === '/' ? 'main' : path.split('/').pop();
         if (itemTarget === headerTarget) item.setAttribute('aria-current', 'page');
         else item.removeAttribute('aria-current');
-      });
-
-      dockItems.forEach(function(item) {
-        item.classList.toggle('active', item.getAttribute('data-target') === activeTarget);
       });
     }
 
@@ -2177,31 +2482,6 @@ try {
       observeHomeSections();
       window.addEventListener('resize', observeHomeSections, { passive: true });
     }
-  } else if (dockItems.length) {
-    var navSections = Array.from(dockItems).map(function(item) {
-      return { el: document.getElementById(item.getAttribute('data-target')), link: item };
-    }).filter(function(s) { return s.el !== null; });
-
-    var currentActive = '';
-    var activeObserver = new IntersectionObserver(function(entries) {
-      var latestIntersectingId = null;
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          latestIntersectingId = entry.target.id;
-        }
-      });
-
-      if (latestIntersectingId && latestIntersectingId !== currentActive) {
-        currentActive = latestIntersectingId;
-        requestAnimationFrame(function() {
-          dockItems.forEach(function(item) {
-            item.classList.toggle('active', item.getAttribute('data-target') === currentActive);
-          });
-        });
-      }
-    }, { rootMargin: '-20% 0px -50% 0px', threshold: 0.1 });
-
-    navSections.forEach(function(s) { activeObserver.observe(s.el); });
   }
 })();
 } catch (e) { console.warn('[NSC:dynamicUIScript]', e); }
@@ -2226,79 +2506,6 @@ try {
       observer.observe(mapWrap);
     })();
 } catch (e) { console.warn('[NSC:svgPerformanceFix]', e); }
-
-/* [currencySwitcherScript] */
-try {
-(function(){
-  'use strict';
-  // أسعار تحويل تقريبية (يمكنك تعديلها لاحقاً)
-  const rates = {
-    USD: 1,
-    AUD: 1.52,
-    GBP: 0.78,
-    EUR: 0.92,
-    CAD: 1.36
-  };
-
-  const symbols = {
-    USD: '$',
-    AUD: 'A$',
-    GBP: '£',
-    EUR: '€',
-    CAD: 'C$'
-  };
-
-  // إضافة أزرار العملات داخل قسم الباقات
-  const packagesSection = document.getElementById('packages');
-  if(packagesSection){
-    const header = packagesSection.querySelector('.text-center');
-    if(header){
-      const switcherHTML = `
-        <div class="currency-switcher mt-6">
-          <button class="currency-btn active" data-currency="USD">USD ($)</button>
-          <button class="currency-btn" data-currency="AUD">AUD (A$)</button>
-          <button class="currency-btn" data-currency="GBP">GBP (£)</button>
-          <button class="currency-btn" data-currency="EUR">EUR (€)</button>
-          <button class="currency-btn" data-currency="CAD">CAD (C$)</button>
-        </div>
-      `;
-      header.insertAdjacentHTML('beforeend', switcherHTML);
-    }
-  }
-
-  // دالة تحويل الأسعار
-  function convertPrices(currency) {
-    const rate = rates[currency];
-    const symbol = symbols[currency];
-
-    // البحث عن كل الأسعار داخل قسم الباقات
-    const priceElements = document.querySelectorAll('#packages .font-serif.font-bold.text-nile-gold');
-
-    priceElements.forEach(el => {
-      const text = el.innerText;
-      const match = text.match(/([\d,]+)/);
-      if (match) {
-        const originalNum = parseFloat(match[0].replace(/,/g, ''));
-        if (originalNum > 0) {
-          const newNum = Math.round(originalNum * rate);
-          const formattedNewNum = newNum.toLocaleString('en-US');
-          const newText = text.replace(match[0], formattedNewNum).replace('$', symbol);
-          el.textContent = newText;
-        }
-      }
-    });
-  }
-
-  // تفعيل الأزرار
-  document.addEventListener('click', function(e) {
-    if (e.target.classList.contains('currency-btn')) {
-      document.querySelectorAll('.currency-btn').forEach(btn => btn.classList.remove('active'));
-      e.target.classList.add('active');
-      convertPrices(e.target.dataset.currency);
-    }
-  });
-})();
-} catch (e) { console.warn('[NSC:currencySwitcherScript]', e); }
 
 /* [travelCarouselJS] */
 try {

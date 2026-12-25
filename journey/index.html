@@ -55,8 +55,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- (محذوف — مش محتاجين preconnect للـ CDN بعد الآن) -->
 
 <!-- Tailwind build output — preload for fastest paint -->
-<link rel="preload" href="/styles.css?v=20261223-5" as="style">
-<link rel="stylesheet" href="/styles.css?v=20261223-5">
+<link rel="preload" href="/styles.css?v=20261225-12" as="style">
+<link rel="stylesheet" href="/styles.css?v=20261225-12">
 
 <!-- Fonts: minimal weights -->
 <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -528,8 +528,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             viewport units, touch-action, dead rules
      ═══════════════════════════════════════════════════════════ -->
 
-<link rel="stylesheet" href="/header.css?v=20261225-10">
-<link rel="stylesheet" href="/assets/site.css?v=20261225-10">
+<link rel="stylesheet" href="/header.css?v=20261225-12">
+<link rel="stylesheet" href="/assets/site.css?v=20261225-12">
 
 
 
@@ -659,7 +659,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <th class="center">Origin</th>
             <th class="center">10-Year Success</th>
             <th class="center">Best For</th>
-            <th class="center gold">From (USD)</th>
+            <th class="center gold">From (<span data-price-code>USD</span>)</th>
           </tr>
         </thead>
         <tbody>
@@ -668,21 +668,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <td class="td-center">Switzerland</td>
             <td class="td-green td-center">99.2%</td>
             <td class="td-center">Esthetic zones, complex cases</td>
-            <td class="td-gold td-center">$1,200</td>
+            <td class="td-gold td-center"><span data-price-usd="1200" data-price-role="addon">$1,200</span></td>
           </tr>
           <tr>
             <td class="td-label">Nobel Biocare</td>
             <td class="td-center">Sweden / USA</td>
             <td class="td-green td-center">98.8%</td>
             <td class="td-center">Immediate loading, full-arch</td>
-            <td class="td-gold td-center">$1,100</td>
+            <td class="td-gold td-center"><span data-price-usd="1100" data-price-role="addon">$1,100</span></td>
           </tr>
           <tr>
             <td class="td-label">Osstem</td>
             <td class="td-center">South Korea</td>
             <td class="td-center">97.5%</td>
             <td class="td-center">Standard cases, value option</td>
-            <td class="td-gold td-center">$600</td>
+            <td class="td-gold td-center"><span data-price-usd="600" data-price-role="addon">$600</span></td>
           </tr>
         </tbody>
       </table>
@@ -846,6 +846,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow mb-4">Premium Value</p>
       <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.5rem)">What Makes Our Service Different?</h2>
       <p class="text-nile-muted max-w-2xl mx-auto">We don't cut corners. Here is exactly what your all-inclusive investment covers — and why it guarantees a safer, higher-quality experience from start to finish.</p>
+      <div class="currency-switcher-mount" data-currency-switcher></div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
@@ -887,6 +888,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="eyebrow mb-4">Build Your Stay — Your Way</p>
       <h2 class="text-nile-blue mb-5" style="font-size:clamp(1.75rem,4vw,2.75rem)">Unified Travel & Concierge Builder</h2>
       <p class="text-nile-muted">Select your preferred hotel tier and add any concierge services. Prices are indicative for a standard 10-night stay and confirmed in writing after your clinical review.</p>
+      <div class="currency-switcher-mount" data-currency-switcher></div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
@@ -906,8 +908,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <p class="text-nile-muted text-xs">Sheikh Zayed / New Cairo · Breakfast & Transfers</p>
             </div>
             <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">$700</p>
-              <p class="text-[10px] text-nile-muted uppercase">$70/night</p>
+              <p class="font-serif text-nile-gold text-xl"><span data-price-usd="700" data-price-role="addon">$700</span></p>
+              <p class="text-[10px] text-nile-muted uppercase"><span data-price-usd="70" data-price-role="addon">$70</span>/night</p>
             </div>
           </div>
           <!-- 4 Star -->
@@ -920,8 +922,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <p class="text-nile-muted text-xs">Novotel / Hilton / Marriott · Breakfast & Transfers</p>
             </div>
             <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">$1,200</p>
-              <p class="text-[10px] text-nile-muted uppercase">$120/night</p>
+              <p class="font-serif text-nile-gold text-xl"><span data-price-usd="1200" data-price-role="addon">$1,200</span></p>
+              <p class="text-[10px] text-nile-muted uppercase"><span data-price-usd="120" data-price-role="addon">$120</span>/night</p>
             </div>
           </div>
           <!-- 5 Star -->
@@ -931,8 +933,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <p class="text-nile-muted text-xs">Four Seasons / Ritz-Carlton · Nile/Pyramids View</p>
             </div>
             <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">$2,500</p>
-              <p class="text-[10px] text-nile-muted uppercase">$250/night</p>
+              <p class="font-serif text-nile-gold text-xl"><span data-price-usd="2500" data-price-role="addon">$2,500</span></p>
+              <p class="text-[10px] text-nile-muted uppercase"><span data-price-usd="250" data-price-role="addon">$250</span>/night</p>
             </div>
           </div>
           <!-- 5 Star Suite -->
@@ -942,8 +944,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <p class="text-nile-muted text-xs">Four Seasons Nile Plaza / St. Regis · Private Chauffeur</p>
             </div>
             <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">$4,500</p>
-              <p class="text-[10px] text-nile-muted uppercase">$450/night</p>
+              <p class="font-serif text-nile-gold text-xl"><span data-price-usd="4500" data-price-role="addon">$4,500</span></p>
+              <p class="text-[10px] text-nile-muted uppercase"><span data-price-usd="450" data-price-role="addon">$450</span>/night</p>
             </div>
           </div>
         </div>
@@ -964,7 +966,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <p class="text-nile-muted text-xs">Daily nurse, physiotherapy, pharmacy delivery, chef meals.</p>
             </div>
             <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">+$2,100</p>
+              <p class="font-serif text-nile-gold text-xl">+<span data-price-usd="2100" data-price-role="addon">$2,100</span></p>
               <p class="text-[10px] text-nile-muted uppercase">Per patient</p>
             </div>
           </div>
@@ -978,7 +980,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <p class="text-nile-muted text-xs">Dedicated coordinator, unlimited transfers, Nile dinner cruise.</p>
             </div>
             <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">+$1,700</p>
+              <p class="font-serif text-nile-gold text-xl">+<span data-price-usd="1700" data-price-role="addon">$1,700</span></p>
               <p class="text-[10px] text-nile-muted uppercase">Per patient</p>
             </div>
           </div>
@@ -989,7 +991,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <p class="text-nile-muted text-xs">Private chef, Giza tour, Luxor trip, personal shopper, yacht dinner.</p>
             </div>
             <div class="text-right">
-              <p class="font-serif text-nile-gold text-xl">+$3,000</p>
+              <p class="font-serif text-nile-gold text-xl">+<span data-price-usd="3000" data-price-role="addon">$3,000</span></p>
               <p class="text-[10px] text-nile-muted uppercase">Per patient</p>
             </div>
           </div>
@@ -1004,15 +1006,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-nile-muted">
         <div class="text-center bg-white p-4 border border-nile-gold/10">
           <p class="font-semibold text-nile-blue mb-1">Budget-Conscious</p>
-          <p>3★ Hotel + No Add-on = <strong class="text-nile-gold">$700</strong></p>
+          <p>3★ Hotel + No Add-on = <strong class="text-nile-gold"><span data-price-usd="700" data-price-role="addon">$700</span></strong></p>
         </div>
         <div class="text-center bg-white p-4 border border-nile-gold/10">
           <p class="font-semibold text-nile-blue mb-1">Balanced</p>
-          <p>4★ Hotel + Premium Concierge = <strong class="text-nile-gold">$2,900</strong></p>
+          <p>4★ Hotel + Premium Concierge = <strong class="text-nile-gold"><span data-price-usd="2900" data-price-role="addon">$2,900</span></strong></p>
         </div>
         <div class="text-center bg-white p-4 border border-nile-gold/10">
           <p class="font-semibold text-nile-blue mb-1">Full VIP</p>
-          <p>5★ Suite + Signature VIP = <strong class="text-nile-gold">$7,500</strong></p>
+          <p>5★ Suite + Signature VIP = <strong class="text-nile-gold"><span data-price-usd="7500" data-price-role="addon">$7,500</span></strong></p>
         </div>
       </div>
     </div>
@@ -1387,7 +1389,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3 class="font-serif text-nile-blue text-lg mb-2">Giza Pyramids & Sphinx</h3>
         <p class="text-nile-gold text-xs uppercase tracking-widest mb-3">Half-Day • 4–5 hours</p>
         <p class="text-nile-muted text-sm mb-4 flex-1">Private guided tour with Egyptologist, hotel pickup, and skip-the-line entry. Low-impact, fully seated transport.</p>
-        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold">$120</strong> per person</p>
+        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold"><span data-price-usd="120" data-price-role="addon">$120</span></strong> per person</p>
         <p class="text-[10px] text-nile-muted italic border-t border-nile-gold/15 pt-3 flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F855A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Included in Signature VIP</p>
       </div>
 
@@ -1396,7 +1398,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3 class="font-serif text-nile-blue text-lg mb-2">Nile Dinner Cruise</h3>
         <p class="text-nile-gold text-xs uppercase tracking-widest mb-3">Evening • 2 hours</p>
         <p class="text-nile-muted text-sm mb-4 flex-1">Private table on a 5-star floating restaurant, live entertainment, and buffet dinner. Soft-food menu available.</p>
-        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold">$85</strong> per person</p>
+        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold"><span data-price-usd="85" data-price-role="addon">$85</span></strong> per person</p>
         <p class="text-[10px] text-nile-muted italic border-t border-nile-gold/15 pt-3 flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F855A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Included in Premium & Signature</p>
       </div>
 
@@ -1405,7 +1407,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3 class="font-serif text-nile-blue text-lg mb-2">Egyptian Museum (GEM)</h3>
         <p class="text-nile-gold text-xs uppercase tracking-widest mb-3">Half-Day • 3–4 hours</p>
         <p class="text-nile-muted text-sm mb-4 flex-1">Private tour of the Grand Egyptian Museum with King Tut treasures. Includes wheelchair access and rest stops.</p>
-        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold">$95</strong> per person</p>
+        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold"><span data-price-usd="95" data-price-role="addon">$95</span></strong> per person</p>
         <p class="text-[10px] text-nile-muted italic border-t border-nile-gold/15 pt-3">Available for all patients</p>
       </div>
 
@@ -1414,7 +1416,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3 class="font-serif text-nile-blue text-lg mb-2">Khan el-Khalili Bazaar</h3>
         <p class="text-nile-gold text-xs uppercase tracking-widest mb-3">Half-Day • 3 hours</p>
         <p class="text-nile-muted text-sm mb-4 flex-1">Private guided walking tour of Cairo's oldest market. Personal shopper + translator included.</p>
-        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold">$70</strong> per person</p>
+        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold"><span data-price-usd="70" data-price-role="addon">$70</span></strong> per person</p>
         <p class="text-[10px] text-nile-muted italic border-t border-nile-gold/15 pt-3">Available for all patients</p>
       </div>
 
@@ -1423,7 +1425,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3 class="font-serif text-nile-blue text-lg mb-2">Luxor Day Trip</h3>
         <p class="text-nile-gold text-xs uppercase tracking-widest mb-3">Full-Day • Domestic flight</p>
         <p class="text-nile-muted text-sm mb-4 flex-1">Valley of the Kings, Karnak Temple, and Hatshepsut Temple. Post-recovery only. All transfers + lunch included.</p>
-        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold">$450</strong> per person</p>
+        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold"><span data-price-usd="450" data-price-role="addon">$450</span></strong> per person</p>
         <p class="text-[10px] text-nile-muted italic border-t border-nile-gold/15 pt-3 flex items-center gap-1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2F855A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Included in Signature VIP</p>
       </div>
 
@@ -1432,7 +1434,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h3 class="font-serif text-nile-blue text-lg mb-2">Red Sea Extension</h3>
         <p class="text-nile-gold text-xs uppercase tracking-widest mb-3">2–5 Days • Hurghada / Sharm</p>
         <p class="text-nile-muted text-sm mb-4 flex-1">Post-treatment recovery by the Red Sea. 5★ resort + domestic flight + transfers. Optional diving for the healed.</p>
-        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold">$890</strong> / 3 days</p>
+        <p class="text-nile-blue font-bold text-sm mb-3">From <strong class="text-nile-gold"><span data-price-usd="890" data-price-role="addon">$890</span></strong> / 3 days</p>
         <p class="text-[10px] text-nile-muted italic border-t border-nile-gold/15 pt-3">Post-treatment only</p>
       </div>
     </div>
@@ -1690,7 +1692,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="bg-nile-gold/5 border-l-4 border-nile-gold p-4 text-xs text-nile-muted mt-auto">
           <strong class="text-nile-blue">Potentially additional (quoted in writing after CBCT):</strong>
           <ul class="mt-2 space-y-1">
-            <li>• Bone grafting / sinus lift (typically $600–$2,500 per site)</li>
+            <li>• Bone grafting / sinus lift (typically <span data-price-min-usd="600" data-price-max-usd="2500" data-price-role="range">$600–$2,500</span> per site)</li>
             <li>• Additional extractions beyond the standard protocol</li>
             <li>• Travel and accommodation for warranty re-treatment in Cairo</li>
             <li>• Cosmetic add-ons (whitening, gum recontouring beyond standard)</li>
@@ -2339,7 +2341,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <ul class="exit-popup-benefits">
       <li><span class="check">✓</span>Written treatment plan (not a sales pitch)</li>
-      <li><span class="check">✓</span>Itemized pricing in USD</li>
+      <li><span class="check">✓</span>Itemized pricing in <span data-price-code>USD</span></li>
       <li><span class="check">✓</span>Implant brand recommendation</li>
       <li><span class="check">✓</span>Timeline + travel estimate</li>
     </ul>
@@ -2454,60 +2456,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 
-<nav class="apple-dock theme-light" id="appleDock">
-  <a href="/" class="dock-item active" aria-label="Home" data-target="main">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-      <polyline points="9 22 9 12 15 12 15 22"/>
-    </svg>
-  </a>
-  <a href="/packages/#packages" class="dock-item" aria-label="Packages" data-target="packages">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="7" height="7"/>
-      <rect x="14" y="3" width="7" height="7"/>
-      <rect x="14" y="14" width="7" height="7"/>
-      <rect x="3" y="14" width="7" height="7"/>
-    </svg>
-  </a>
-  <a href="/journey/" class="dock-item" aria-label="Journey" data-target="journey">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="6" cy="18" r="2"/>
-      <circle cx="18" cy="6" r="2"/>
-      <path d="M8 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/>
-    </svg>
-  </a>
-  <a href="/results/#results" class="dock-item" aria-label="Results" data-target="results">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-      <circle cx="8.5" cy="8.5" r="1.5"/>
-      <polyline points="21 15 16 10 5 21"/>
-    </svg>
-  </a>
-  <a href="/science/#implant-systems" class="dock-item" aria-label="Implants" data-target="implant-systems">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 2v6.5a4.5 4.5 0 0 1-4.5 4.5H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2h-1.5A4.5 4.5 0 0 1 14 8.5V2"/>
-      <path d="M8 2h8"/><path d="M12 14v4"/><path d="M10 18h4"/>
-    </svg>
-  </a>
-  <a href="/science/#guarantees" class="dock-item" aria-label="Guarantees" data-target="guarantees">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-      <path d="M9 12l2 2 4-4"/>
-    </svg>
-  </a>
-  <a href="/faq/#faq" class="dock-item" aria-label="FAQ" data-target="faq">
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="10"/>
-      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-      <line x1="12" y1="17" x2="12.01" y2="17"/>
-    </svg>
-  </a>
-  <a href="https://wa.me/201503308333" target="_blank" rel="noopener" class="dock-item wa-btn" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
-    </svg>
-  </a>
-</nav>
+<nav class="apple-dock theme-light" id="appleDock" aria-label="Quick navigation"></nav>
 
 
 
@@ -2548,6 +2497,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </template>
 
-<script src="/assets/site.js?v=20261225-6" defer></script>
+<script src="/assets/site.js?v=20261225-12" defer></script>
 </body>
 </html>
