@@ -629,7 +629,7 @@ try {
 
   /* ═════════ 8. HERO PARALLAX (subtle) ═════════ */
   const heroImg = document.getElementById('heroImg');
-  if(heroImg && !prefersReduced && window.innerWidth > 768){
+  if(heroImg && !heroImg.closest('.dental-home-hero') && !prefersReduced && window.innerWidth > 768){
     let heroTick = false;
     window.addEventListener('scroll', ()=>{
       if(heroTick) return;
@@ -1632,7 +1632,7 @@ try {
 
   // Hero parallax ناعم
   const heroImg = document.getElementById('heroImg');
-  if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (heroImg && !heroImg.closest('.dental-home-hero') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let ticking = false;
     window.addEventListener('scroll', ()=>{
       if (ticking) return;
@@ -2248,9 +2248,62 @@ try {
     darkSections.forEach(function(sec) { dockThemeObserver.observe(sec); });
   }
 
-  // 3. Dock Active State (Debounced & Layout-Thrashing-Proof)
+  // 3. Active Navigation State (Home sections only; route state stays intact elsewhere)
   var dockItems = document.querySelectorAll('.dock-item[data-target]');
-  if (dockItems.length) {
+  var homePath = window.location.pathname.replace(/index\.html$/i, '').replace(/\/+$/, '') || '/';
+  var isHomePage = homePath === '/' || homePath === '/ar';
+
+  if (isHomePage) {
+    var headerItems = document.querySelectorAll('.header-nav-link');
+    var homeSections = document.querySelectorAll('main [data-nav-section]');
+
+    function setHomeActive(target) {
+      var activeTarget = target || 'main';
+      var headerTarget = activeTarget === 'implant-systems' || activeTarget === 'guarantees' ? 'science' : activeTarget;
+
+      headerItems.forEach(function(item) {
+        var path = new URL(item.href, window.location.href).pathname.replace(/^\/ar(?=\/)/, '').replace(/\/+$/, '') || '/';
+        var itemTarget = path === '/' ? 'main' : path.split('/').pop();
+        if (itemTarget === headerTarget) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+      });
+
+      dockItems.forEach(function(item) {
+        item.classList.toggle('active', item.getAttribute('data-target') === activeTarget);
+      });
+    }
+
+    setHomeActive('main');
+    if ('IntersectionObserver' in window && homeSections.length) {
+      var homeSectionsInView = new Set();
+      var homeNavObserver;
+
+      function observeHomeSections() {
+        if (homeNavObserver) homeNavObserver.disconnect();
+        homeSectionsInView.clear();
+        var inset = Math.round(window.innerHeight * 0.46);
+        homeNavObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) homeSectionsInView.add(entry.target);
+            else homeSectionsInView.delete(entry.target);
+          });
+
+          var activeSection = null;
+          var marker = window.innerHeight / 2;
+          homeSectionsInView.forEach(function(section) {
+            var rect = section.getBoundingClientRect();
+            if (rect.top <= marker && rect.bottom >= marker) activeSection = section;
+          });
+          setHomeActive(activeSection ? activeSection.getAttribute('data-nav-section') : 'main');
+        }, { rootMargin: '-' + inset + 'px 0px -' + inset + 'px 0px', threshold: 0 });
+
+        homeSections.forEach(function(section) { homeNavObserver.observe(section); });
+      }
+
+      observeHomeSections();
+      window.addEventListener('resize', observeHomeSections, { passive: true });
+    }
+  } else if (dockItems.length) {
     var navSections = Array.from(dockItems).map(function(item) {
       return { el: document.getElementById(item.getAttribute('data-target')), link: item };
     }).filter(function(s) { return s.el !== null; });

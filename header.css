@@ -381,6 +381,20 @@ header.site-header .header-cta:focus-visible {
   header.site-header .lang-btn { inline-size: auto; padding-inline: 8px; }
   header.site-header .header-cta { display: inline-flex; }
 }
+@media (min-width: 600px) and (max-width: 899px) {
+  header.site-header {
+    inline-size: calc(100vw - 24px);
+    width: calc(100vw - 24px);
+  }
+  header.site-header .header-inner {
+    gap: 0.25rem;
+    padding-inline: 0.6rem;
+  }
+  header.site-header .header-actions { gap: 0.125rem; }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  header.site-header .header-cta { display: none; }
+}
 
 /* Desktop inline route navigation inside floating pill (>=1024px) */
 header.site-header .header-nav {

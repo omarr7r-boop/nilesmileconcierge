@@ -4156,10 +4156,17 @@ summary:focus-visible {
     top: 0;
     left: 0;
     right: 0;
-    height: 2px;
+    height: 1px;
     pointer-events: none;
     z-index: 2;
-    background: linear-gradient(90deg, transparent 4%, rgba(174,145,100,.5) 30%, #E8C88A 50%, rgba(174,145,100,.5) 70%, transparent 96%);
+    background: linear-gradient(90deg, transparent 4%, rgba(79,96,112,.12) 30%, rgba(79,96,112,.2) 50%, rgba(79,96,112,.12) 70%, transparent 96%);
+  }
+  section.section.bg-nile-blue::before,
+  section.section.bg-nile-blue-dark::before {
+    background: linear-gradient(90deg, transparent 4%, rgba(246,243,238,.03) 30%, rgba(246,243,238,.12) 50%, rgba(246,243,238,.03) 70%, transparent 96%) !important;
+  }
+  html.dark-mode section.section:not(.bg-nile-blue):not(.bg-nile-blue-dark)::before {
+    background: linear-gradient(90deg, transparent 4%, rgba(246,243,238,.03) 30%, rgba(246,243,238,.12) 50%, rgba(246,243,238,.03) 70%, transparent 96%) !important;
   }
 
   /* 3. Tighter, balanced vertical spacing */
@@ -4898,7 +4905,8 @@ body { padding-bottom: 90px !important; }
     padding: 8rem 1.25rem 3rem;
   }
   .dental-home-hero::before { content: none !important; }
-  .dental-home-hero .hero-bg { inset: -1px 0; }
+  .dental-home-hero .hero-bg { inset: -1px 0; background: #1F2A36; }
+  .dental-home-hero .hero-bg img { display: block; }
   .dental-home-hero .hero-overlay {
     background: linear-gradient(180deg, rgba(8, 11, 14, 0.54) 0%, rgba(12, 18, 26, 0.36) 55%, rgba(31, 42, 54, 0.82) 90%, #1F2A36 100%) !important;
   }
@@ -5041,6 +5049,101 @@ body { padding-bottom: 90px !important; }
       text-align: center;
     }
   }
+
+/* ── Dental homepage audit: interaction, spacing, and surface polish ── */
+#explore-hub .explore-card {
+  position: relative;
+  padding-block-end: 3.75rem !important;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+#explore-hub .explore-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(174, 145, 100, 0.72);
+  box-shadow: 0 18px 38px rgba(31, 42, 54, 0.18);
+}
+#explore-hub .explore-card:active {
+  transform: translateY(-1px) scale(0.99);
+  transition-duration: 0.08s;
+}
+#explore-hub .explore-card:focus-visible {
+  outline: 3px solid #AE9164;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(174, 145, 100, 0.18);
+}
+#explore-hub .explore-card-arrow {
+  position: absolute;
+  inset-inline-end: 1.75rem;
+  bottom: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #8A7248;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+#explore-hub .card-conversion .explore-card-arrow { color: #E8C88A; }
+#explore-hub .explore-card:hover .explore-card-arrow { transform: translateX(4px); }
+html[dir="rtl"] #explore-hub .explore-card-arrow,
+html[lang="ar"] #explore-hub .explore-card-arrow { transform: scaleX(-1); }
+html[dir="rtl"] #explore-hub .explore-card:hover .explore-card-arrow,
+html[lang="ar"] #explore-hub .explore-card:hover .explore-card-arrow { transform: scaleX(-1) translateX(4px); }
+
+@media (min-width: 640px) {
+  .dental-home-hero .hero-cta-group {
+    width: min(100%, 380px);
+    max-width: 380px;
+    margin-inline: auto;
+  }
+  .dental-home-hero .hero-cta-group .btn {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.home-centered-line {
+  max-width: 48rem;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+
+@media (max-width: 1023px) {
+  footer.bg-nile-blue-dark {
+    padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+footer .logo-script {
+  animation: logoGoldShimmer 5.5s ease-in-out infinite;
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  footer .logo-script {
+    background-image: linear-gradient(110deg, #C9A96E 0%, #C9A96E 38%, #E8C88A 44%, #FFF4D6 50%, #E8C88A 56%, #C9A96E 62%, #C9A96E 100%);
+    background-size: 220% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #explore-hub .explore-card,
+  #explore-hub .explore-card-arrow,
+  footer .logo-script {
+    animation: none;
+    transition: none;
+  }
+  footer .logo-script {
+    background-image: none;
+    -webkit-text-fill-color: #C9A96E;
+    color: #C9A96E;
+  }
+}
 
   /* ═══ MODERN CARDS, BOXES, ACCORDIONS, MODALS ═══ */
   .card,
