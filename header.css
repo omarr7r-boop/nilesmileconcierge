@@ -20,12 +20,13 @@
   --nsc-h-gold-dark-bg: #E8C88A;
   --nsc-h-gold-accent: #AE9164;
   --nsc-h-blur: blur(24px) saturate(180%);
+  --nsc-h-top: 8px;
   --nsc-h-height: 48px;
   --nsc-h-max-w: 800px;
   --nsc-cta-height: 30px;
 }
 @media (min-width: 768px) {
-  :root { --nsc-h-height: 52px; }
+  :root { --nsc-h-top: 10px; --nsc-h-height: 52px; }
 }
 
 /* Shared brand script font (also used outside header) */
@@ -45,7 +46,7 @@
 header.site-header {
   box-sizing: border-box;
   position: fixed;
-  top: 8px;
+  top: calc(env(safe-area-inset-top, 0px) + var(--nsc-h-top, 8px));
   left: 0;
   right: 0;
   inset-inline: 0;
@@ -69,7 +70,6 @@ header.site-header {
 }
 @media (min-width: 768px) {
   header.site-header {
-    top: 10px;
     inline-size: 94%;
     width: 94%;
   }

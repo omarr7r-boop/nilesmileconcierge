@@ -2229,13 +2229,14 @@ section.bg-nile-beige .limited-badge,
 .dock-item.active::after {
   content: '';
   position: absolute;
-  bottom: 3px;
+  top: 2px;
+  bottom: auto;
   left: 50%;
   transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
+  width: 16px;
+  height: 2px;
   background: currentColor;
-  border-radius: 50%;
+  border-radius: 999px;
 }
 .apple-dock .dock-item[data-target="implant-systems"],
 .apple-dock .dock-item[data-target="guarantees"] {
@@ -2326,6 +2327,14 @@ body { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important
   flex: 0 0 auto; /* Desktop fit-content; mobile stacked below 640px */
   position: relative !important;
   overflow: hidden !important;
+}
+.hero-content #heroMainCta .hero-cta-arrow {
+  display: inline-block;
+  flex: 0 0 auto;
+  margin-inline-start: 0.35em;
+}
+[dir="rtl"] #heroMainCta .hero-cta-arrow {
+  transform: scaleX(-1);
 }
 
 /* Shimmer Effect for Primary Button */
@@ -4707,20 +4716,20 @@ body { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important
   .hero.dental-home-hero {
     min-height: min(100svh, 760px) !important;
     height: auto !important;
-    padding-block: 8rem calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-block: calc(var(--header-offset) + 1rem) calc(104px + env(safe-area-inset-bottom, 0px)) !important;
     padding-inline: 0 !important;
     background: #11141B !important;
   }
   @media (max-width: 767px) {
     .hero.dental-home-hero {
-      padding-block: 7rem calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+      padding-block: calc(var(--header-offset) + 1rem) calc(104px + env(safe-area-inset-bottom, 0px)) !important;
     }
   }
 }
 
 /* ═══ MODERN 2026 LAYER (unlayered so it cleanly overrides legacy & styles.css) ═══ */
   :root {
-    --header-offset: calc(var(--nsc-h-height, 48px) + 36px);
+    --header-offset: calc(env(safe-area-inset-top, 0px) + var(--nsc-h-top, 8px) + var(--nsc-h-height, 48px) + 16px);
     --nsc-radius-card: 18px;
     --nsc-radius-inner: 12px;
     --nsc-radius-table: 16px;
@@ -4768,7 +4777,10 @@ body { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important
 
   /* ═══ SUBPAGE HEADER CLEARANCE & SINGLE-NAV DOCK RULES ═══ */
   body.is-subpage main { padding-top: 0; }
-  body.is-subpage .route-hero-banner { padding-top: var(--header-offset); }
+  body.is-subpage .route-hero-banner {
+    margin-block-start: 0;
+    padding-block-start: var(--header-offset);
+  }
 
   @media (min-width: 1024px) {
     #appleDock,
@@ -5165,11 +5177,37 @@ footer .logo-script {
 
   /* ═══ DISTINCT ROUTE HERO BANNERS & SCIENCE TOC & FAQ FILTER ═══ */
   .route-hero-banner {
+    position: relative;
+    isolation: isolate;
     background: linear-gradient(135deg, #0F1722 0%, #1F2A36 60%, #2B3948 100%);
     color: #F6F3EE;
     padding: 2.75rem 1.25rem;
-    border-bottom: 2px solid rgba(200, 168, 107, 0.35);
+    border-bottom: 0;
     text-align: center;
+  }
+  .route-hero-banner::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    box-sizing: border-box;
+    background:
+      linear-gradient(to bottom, rgba(255, 246, 224, 0.72) 0 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125, 95, 46, 0.25) 0%, #8C6D37 16%, #DFC68E 38%, #F7EBCC 50%, #DFC68E 62%, #8C6D37 84%, rgba(125, 95, 46, 0.25) 100%);
+    border-bottom: 1px solid rgba(64, 46, 20, 0.55);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65), 0 4px 8px -2px rgba(13, 20, 32, 0.34), 0 14px 24px -8px rgba(13, 20, 32, 0.22);
+    pointer-events: none;
+    z-index: 1;
+  }
+  html.dark-mode .route-hero-banner::after,
+  html[data-theme="dark"] .route-hero-banner::after {
+    background:
+      linear-gradient(to bottom, rgba(255, 244, 214, 0.9) 0 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125, 95, 46, 0.42) 0%, #8C6D37 16%, #DFC68E 38%, #F7EBCC 50%, #DFC68E 62%, #8C6D37 84%, rgba(125, 95, 46, 0.42) 100%);
+    border-bottom-color: rgba(20, 14, 7, 0.82);
+    box-shadow: 0 1px 0 rgba(255, 244, 214, 0.9), 0 4px 8px -2px rgba(0, 0, 0, 0.62), 0 14px 24px -8px rgba(0, 0, 0, 0.48);
   }
   .route-hero-banner h1 {
     font-family: 'Playfair Display', 'Almarai', serif;
@@ -6092,13 +6130,14 @@ header.site-header {
 .apple-dock .dock-item[aria-current="page"]::after {
   content: '';
   position: absolute;
-  inset-inline-start: 50%;
-  bottom: 2px;
+  top: 2px;
+  bottom: auto;
+  left: 50%;
   transform: translateX(-50%);
-  width: 4px;
-  height: 4px;
+  width: 16px;
+  height: 2px;
   background: currentColor;
-  border-radius: 50%;
+  border-radius: 999px;
 }
 
 /* WhatsApp CTA inside the dock */
