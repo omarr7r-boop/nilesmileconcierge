@@ -68,7 +68,7 @@ try {
     fullmouth:  { AU:50000, US:55000, CA:42000, UK:38000, NZ:48000, Nile:11490 },
     zygomatic:  { AU:45000, US:50000, CA:42000, UK:38000, NZ:45000, Nile:19900 }
   };
-  
+
   var co = document.getElementById('savCountry');
   var tr = document.getElementById('savTreatment');
   var ho = document.getElementById('savHotel');
@@ -123,8 +123,8 @@ try {
       if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
         const arr = Array.from(tabs);
         const i = arr.indexOf(btn);
-        const next = e.key === 'ArrowRight' 
-          ? arr[(i + 1) % arr.length] 
+        const next = e.key === 'ArrowRight'
+          ? arr[(i + 1) % arr.length]
           : arr[(i - 1 + arr.length) % arr.length];
         next.focus();
       }
@@ -536,19 +536,6 @@ try {
 (function(){
   'use strict';
 
-  /* ═════════ 2. SCROLL PROGRESS ═════════ */
-  const progress = document.getElementById('progress');
-  let progTick = false;
-  function updateProgress(){
-    if(progTick) return;
-    progTick = true;
-    requestAnimationFrame(()=>{
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = h > 0 ? (window.scrollY/h*100)+'%' : '0%';
-      progTick = false;
-    });
-  }
-
   /* ═════════ 3. HEADER: SMOOTH SHRINK ONLY (NO HIDE) ═════════ */
   const header = document.getElementById('header');
   let navTick = false;
@@ -565,42 +552,9 @@ try {
   }
 
   window.addEventListener('scroll', ()=>{
-    updateProgress();
     updateHeader();
     if (typeof updateActiveChip === 'function') updateActiveChip();
-    if (typeof revealManualFallback === 'function') revealManualFallback();
   }, {passive:true});
-
-  /* ═════════ 4. REVEAL ON SCROLL — PREMIUM SHADE ═════════ */
-  const revealEls = document.querySelectorAll('.reveal, .stagger');
-  const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver(function(entries, observer){
-        entries.forEach(function(e){
-          if(e.isIntersecting){
-            requestAnimationFrame(function(){
-              e.target.classList.add('visible');
-              observer.unobserve(e.target);
-            });
-          }
-        });
-      }, {rootMargin:'0px 0px -60px 0px', threshold:0.1})
-    : null;
-
-  if(io){
-    revealEls.forEach(el=>io.observe(el));
-  } else {
-    revealEls.forEach(el=>el.classList.add('visible'));
-  }
-
-  /* Fallback removed for performance */
-
-  /* ✅ Fallback 2: ضمان نهائي — يشتغل بس لو IO مش مدعوم */
-  if(!('IntersectionObserver' in window)){
-    setTimeout(()=>{
-      document.querySelectorAll('.reveal:not(.visible), .stagger:not(.visible)')
-        .forEach(el=>el.classList.add('visible'));
-    }, 800);
-  }
 
   /* ═════════ 5. MOBILE MENU ═════════ */
   const menuBtn = document.getElementById('menuBtn');
@@ -625,7 +579,7 @@ try {
 
   /* ═════════ 8. HERO PARALLAX (subtle) ═════════ */
   const heroImg = document.getElementById('heroImg');
-  if(heroImg && !prefersReduced && window.innerWidth > 768){
+  if(heroImg && !heroImg.closest('.dental-home-hero') && !prefersReduced && window.innerWidth > 768){
     let heroTick = false;
     window.addEventListener('scroll', ()=>{
       if(heroTick) return;
@@ -700,12 +654,12 @@ try {
   });
  document.querySelectorAll('.btn-gold').forEach(btn => {
     const text = (btn.textContent || '').toLowerCase().trim();
-    
+
     // كل الأزرار الذهبية تاخد shine-auto
     btn.classList.add('shine-auto');
-    
+
     // الأزرار الرئيسية تاخد breathe كمان
-    if (text.includes('consultation') || 
+    if (text.includes('consultation') ||
         text.includes('book free')) {
       btn.classList.add('breathe');
     }
@@ -713,14 +667,14 @@ try {
    document.querySelectorAll('section h2, footer h2').forEach(h2 => {
     const section = h2.closest('section, footer');
     if (!section) return;
-    
+
     // لو القسم داكن → جراديينت ذهبي
     const isDark = section.classList.contains('bg-nile-blue') ||
                    section.classList.contains('bg-nile-blue-dark') ||
                    section.id === 'science' ||
                    section.id === 'consult' ||
                    section.tagName === 'FOOTER';
-    
+
     h2.classList.add(isDark ? 'gold-grad' : 'section-heading');
   });
 
@@ -1042,14 +996,14 @@ try {
   const dots = toc.querySelectorAll('.toc-dot');
   const sections = Array.from(dots).map(d => document.querySelector(d.getAttribute('href'))).filter(Boolean);
   let sectionTops = [];
-  
+
   function calcTops() {
     sectionTops = sections.map(sec => ({
       id: sec.id,
       top: sec.getBoundingClientRect().top + window.scrollY - 200
     }));
   }
-  
+
   let ticking = false;
   function updateToc(){
     if (ticking) return;
@@ -1058,19 +1012,19 @@ try {
       const scrollY = window.scrollY;
       if (scrollY > 600) toc.classList.add('show');
       else toc.classList.remove('show');
-      
+
       let current = null;
       for (let i = 0; i < sectionTops.length; i++) {
         if (scrollY >= sectionTops[i].top) current = sectionTops[i].id;
       }
-      
+
       dots.forEach(d => {
         d.classList.toggle('active', d.getAttribute('href') === '#' + current);
       });
       ticking = false;
     });
   }
-  
+
   window.addEventListener('load', calcTops);
   window.addEventListener('resize', () => { calcTops(); updateToc(); });
   window.addEventListener('scroll', updateToc, {passive: true});
@@ -1628,7 +1582,7 @@ try {
 
   // Hero parallax ناعم
   const heroImg = document.getElementById('heroImg');
-  if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (heroImg && !heroImg.closest('.dental-home-hero') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let ticking = false;
     window.addEventListener('scroll', ()=>{
       if (ticking) return;
@@ -1641,18 +1595,6 @@ try {
     }, {passive:true});
   }
 
-  // Reveal on scroll — enhance
-  if ('IntersectionObserver' in window) {
-    const obs = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          obs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
-    document.querySelectorAll('.reveal, .stagger').forEach(el=>obs.observe(el));
-  }
 })();
 } catch (e) { console.warn('[NSC:mobileLuxeScript]', e); }
 
@@ -1959,67 +1901,6 @@ try {
 })();
 } catch (e) { console.warn('[NSC:inline]', e); }
 
-/* [inline] */
-try {
-(function() {
-  // 1. إخفاء أكواد الـ CSS القديمة اللي بتظهر الصفر
-  const style = document.createElement('style');
-  style.innerHTML = '.css-counter::after { display: none !important; }';
-  document.head.appendChild(style);
-
-  // 2. انتظار انتهاء سكريبت ترتيب الأقسام (1.5 ثانية) ثم تشغيل العداد
-  setTimeout(() => {
-    const counters = document.querySelectorAll('.css-counter');
-    
-    const animateCounter = (el) => {
-      if (el.dataset.animated) return; // يشتغل مرة واحدة بس
-      el.dataset.animated = 'true';
-
-      const styleAttr = el.getAttribute('style') || '';
-      const match = styleAttr.match(/--target:\s*(\d+)/);
-      if (!match) return;
-      
-      const target = parseInt(match[1], 10);
-      const duration = 1800;
-      const startTime = performance.now();
-      
-      const update = (currentTime) => {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const easeOut = 1 - Math.pow(1 - progress, 3);
-        
-        el.textContent = Math.floor(easeOut * target);
-        
-        if (progress < 1) {
-          requestAnimationFrame(update);
-        } else {
-          el.textContent = target;
-        }
-      };
-      requestAnimationFrame(update);
-    };
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            animateCounter(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-
-      counters.forEach(counter => {
-        counter.textContent = '0';
-        observer.observe(counter);
-      });
-    } else {
-      counters.forEach(animateCounter);
-    }
-  }, 1500);
-})();
-} catch (e) { console.warn('[NSC:inline]', e); }
-
 /* [darkModeScript] */
 try {
 (function(){
@@ -2110,12 +1991,12 @@ try {
   // 1. Search Modal Logic (Toggle & Fix)
   var trigger = document.getElementById('searchTrigger');
   var modal = document.getElementById('searchModal');
-  
+
   if (trigger && modal) {
     trigger.addEventListener('click', function(e) {
       e.preventDefault();
       e.stopPropagation(); // Prevent event bubbling
-      
+
       var isOpen = modal.classList.contains('open');
       if (isOpen) {
         modal.classList.remove('open');
@@ -2129,7 +2010,7 @@ try {
         if (input) setTimeout(function() { input.focus(); }, 100);
       }
     });
-    
+
     // Close on overlay click or close button
     modal.addEventListener('click', function(e) {
       if (e.target === modal || e.target.hasAttribute('data-search-close') || e.target.closest('[data-search-close]')) {
@@ -2138,7 +2019,7 @@ try {
         document.body.style.overflow = '';
       }
     });
-    
+
     // ESC key to close
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape' && modal.classList.contains('open')) {
@@ -2153,6 +2034,45 @@ try {
   var header = document.getElementById('header');
   var dock = document.getElementById('appleDock');
   var darkSections = document.querySelectorAll('.hero, .bg-nile-blue, .bg-nile-blue-dark, #science, #consult, #turkey-rescue, #top-tier, #guarantees, #legal');
+
+  if (dock) {
+    var lastDockScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    var dockScrollDirection = 0;
+    var dockDirectionDistance = 0;
+    var dockScrollFrame = false;
+
+    window.addEventListener('scroll', function() {
+      if (dockScrollFrame) return;
+      dockScrollFrame = true;
+      window.requestAnimationFrame(function() {
+        dockScrollFrame = false;
+        var currentDockScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        var dockScrollDelta = currentDockScrollY - lastDockScrollY;
+        lastDockScrollY = currentDockScrollY;
+
+        if (currentDockScrollY <= 120) {
+          dockScrollDirection = 0;
+          dockDirectionDistance = 0;
+          dock.classList.remove('is-scroll-hidden');
+          return;
+        }
+
+        if (Math.abs(dockScrollDelta) < 1) return;
+        var nextDockDirection = dockScrollDelta > 0 ? 1 : -1;
+        if (nextDockDirection !== dockScrollDirection) {
+          dockScrollDirection = nextDockDirection;
+          dockDirectionDistance = 0;
+        }
+        dockDirectionDistance += Math.abs(dockScrollDelta);
+
+        var directionThreshold = dockScrollDirection > 0 ? 18 : 12;
+        if (dockDirectionDistance >= directionThreshold) {
+          dock.classList.toggle('is-scroll-hidden', dockScrollDirection > 0);
+          dockDirectionDistance = 0;
+        }
+      });
+    }, { passive: true });
+  }
 
   if (header && darkSections.length) {
     var intersectingDarkHeader = new Set();
@@ -2169,8 +2089,8 @@ try {
       if (isDark !== wasHeaderDark) {
         wasHeaderDark = isDark;
         requestAnimationFrame(function() {
-          header.classList.toggle('theme-dark', isDark);
-          header.classList.toggle('theme-light', !isDark);
+          header.classList.toggle('theme-light', isDark);
+          header.classList.toggle('theme-dark', !isDark);
         });
       }
     }, { rootMargin: '0px 0px -85% 0px', threshold: 0 });
@@ -2193,8 +2113,8 @@ try {
       if (isDark !== wasDockDark) {
         wasDockDark = isDark;
         requestAnimationFrame(function() {
-          dock.classList.toggle('theme-dark', isDark);
-          dock.classList.toggle('theme-light', !isDark);
+          dock.classList.toggle('theme-light', isDark);
+          dock.classList.toggle('theme-dark', !isDark);
         });
       }
     }, { rootMargin: '-85% 0px 0px 0px', threshold: 0 });
@@ -2202,9 +2122,62 @@ try {
     darkSections.forEach(function(sec) { dockThemeObserver.observe(sec); });
   }
 
-  // 3. Dock Active State (Debounced & Layout-Thrashing-Proof)
+  // 3. Active Navigation State (Home sections only; route state stays intact elsewhere)
   var dockItems = document.querySelectorAll('.dock-item[data-target]');
-  if (dockItems.length) {
+  var homePath = window.location.pathname.replace(/index\.html$/i, '').replace(/\/+$/, '') || '/';
+  var isHomePage = homePath === '/' || homePath === '/ar';
+
+  if (isHomePage) {
+    var headerItems = document.querySelectorAll('.header-nav-link');
+    var homeSections = document.querySelectorAll('main [data-nav-section]');
+
+    function setHomeActive(target) {
+      var activeTarget = target || 'main';
+      var headerTarget = activeTarget === 'implant-systems' || activeTarget === 'guarantees' ? 'science' : activeTarget;
+
+      headerItems.forEach(function(item) {
+        var path = new URL(item.href, window.location.href).pathname.replace(/^\/ar(?=\/)/, '').replace(/\/+$/, '') || '/';
+        var itemTarget = path === '/' ? 'main' : path.split('/').pop();
+        if (itemTarget === headerTarget) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+      });
+
+      dockItems.forEach(function(item) {
+        item.classList.toggle('active', item.getAttribute('data-target') === activeTarget);
+      });
+    }
+
+    setHomeActive('main');
+    if ('IntersectionObserver' in window && homeSections.length) {
+      var homeSectionsInView = new Set();
+      var homeNavObserver;
+
+      function observeHomeSections() {
+        if (homeNavObserver) homeNavObserver.disconnect();
+        homeSectionsInView.clear();
+        var inset = Math.round(window.innerHeight * 0.46);
+        homeNavObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) homeSectionsInView.add(entry.target);
+            else homeSectionsInView.delete(entry.target);
+          });
+
+          var activeSection = null;
+          var marker = window.innerHeight / 2;
+          homeSectionsInView.forEach(function(section) {
+            var rect = section.getBoundingClientRect();
+            if (rect.top <= marker && rect.bottom >= marker) activeSection = section;
+          });
+          setHomeActive(activeSection ? activeSection.getAttribute('data-nav-section') : 'main');
+        }, { rootMargin: '-' + inset + 'px 0px -' + inset + 'px 0px', threshold: 0 });
+
+        homeSections.forEach(function(section) { homeNavObserver.observe(section); });
+      }
+
+      observeHomeSections();
+      window.addEventListener('resize', observeHomeSections, { passive: true });
+    }
+  } else if (dockItems.length) {
     var navSections = Array.from(dockItems).map(function(item) {
       return { el: document.getElementById(item.getAttribute('data-target')), link: item };
     }).filter(function(s) { return s.el !== null; });
@@ -2240,7 +2213,7 @@ try {
       if(!mapWrap) return;
       var svg = mapWrap.querySelector('svg');
       if(!svg) return;
-      
+
       var observer = new IntersectionObserver(function(entries){
         entries.forEach(function(entry){
           if(entry.isIntersecting){
@@ -2297,10 +2270,10 @@ try {
   function convertPrices(currency) {
     const rate = rates[currency];
     const symbol = symbols[currency];
-    
+
     // البحث عن كل الأسعار داخل قسم الباقات
     const priceElements = document.querySelectorAll('#packages .font-serif.font-bold.text-nile-gold');
-    
+
     priceElements.forEach(el => {
       const text = el.innerText;
       const match = text.match(/([\d,]+)/);

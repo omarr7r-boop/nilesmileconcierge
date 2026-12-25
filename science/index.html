@@ -10,30 +10,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <style id="viewTransitionsStyles">
-/* ═══ VIEW TRANSITIONS — SMOOTH SPATIAL NAVIGATION ═══ */
-@view-transition {
-  navigation: auto;
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.35s;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-::view-transition-old(root) {
-  animation-name: fade-out;
-}
-::view-transition-new(root) {
-  animation-name: fade-in;
-}
-@keyframes fade-out {
-  to { opacity: 0; transform: scale(0.98); }
-}
-@keyframes fade-in {
-  from { opacity: 0; transform: scale(1.02); }
-}
-  </style>
-
 <!-- ═══════════════════ SEO ═══════════════════ -->
 <title>Clinical Science, Implant Systems & Guarantees | Nile Smile Concierge</title>
 <meta name="description" content="Explore Swiss Straumann & Nobel Biocare implant systems, 3D CBCT digital planning, sterilization protocols, bone grafts, and written lifetime warranties.">
@@ -240,12 +216,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 <!-- ═══════════════════ FULL STYLES ═══════════════════ -->
 
-  
+
 
 
 <!-- Reveal fallback: لو JS فشل تماماً، اظهر كل حاجة -->
 <noscript>
-  
+
 </noscript>
 
 
@@ -258,7 +234,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- ═══════════ END MOBILE DECLUTTER ═══════════ -->
  <!-- ═══════════ GLOBAL MAP FIX — تنسيق أوضح للموبايل ═══════════ -->
 
- 
+
 <!-- ═══════════════════ HIDE REDUNDANT + SCHEMA ADDITIONS — v2 ═══════════════════ -->
 
 
@@ -517,7 +493,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 <!-- ═══════════════════ END HIDE REDUNDANT + SCHEMA ═══════════════════ -->
- 
+
 
 
 
@@ -552,8 +528,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             viewport units, touch-action, dead rules
      ═══════════════════════════════════════════════════════════ -->
 
-<link rel="stylesheet" href="/header.css?v=20261223-4">
-<link rel="stylesheet" href="/assets/site.css?v=20261223-3">
+<link rel="stylesheet" href="/header.css?v=20261225-10">
+<link rel="stylesheet" href="/assets/site.css?v=20261225-10">
 
 
 
@@ -575,7 +551,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </a>
 
-    
+
     <nav class="header-nav" aria-label="Primary navigation"><a href="/" class="header-nav-link">Home</a><a href="/packages/" class="header-nav-link">Packages</a><a href="/results/" class="header-nav-link">Results</a><a href="/science/" class="header-nav-link" aria-current="page">Science</a><a href="/journey/" class="header-nav-link">Journey</a><a href="/faq/" class="header-nav-link">FAQ</a></nav>
     <div class="header-actions">
   <!-- زر التحويل للنسخة العربية -->
@@ -630,8 +606,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="science-toc-bar"><div class="science-toc-list"><a href="#science" class="science-toc-pill">Clinical Rigor</a><a href="#implant-systems" class="science-toc-pill">Implant Systems</a><a href="#technology-stack" class="science-toc-pill">3D Tech Stack</a><a href="#clinical-protocol" class="science-toc-pill">Clinical Protocol</a><a href="#warranty-truth" class="science-toc-pill">Warranty Truth</a><a href="#implant-passport" class="science-toc-pill">Implant Passport</a></div></div>
 
 
-<section id="science" class="section bg-nile-blue text-white reveal">
-  <div class="container">
+<section id="science" class="section bg-nile-blue text-white reveal reveal-item">
+  <div class="container reveal-stagger">
     <div class="text-center max-w-3xl mx-auto mb-14">
       <p class="eyebrow eyebrow-light mb-4">Clinical Excellence</p>
       <h2 class="mb-5" style="font-size:clamp(1.75rem,4vw,2.75rem)">The Science Behind Your Smile</h2>
@@ -949,7 +925,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // 2. Realistic Studio Lighting
       var pmremGenerator = new THREE.PMREMGenerator(renderer);
       scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
-      
+
       var ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
       scene.add(ambientLight);
 
@@ -986,9 +962,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // توسيط العظم
       boneGeo.center();
 
-      var boneMat = new THREE.MeshPhysicalMaterial({ 
+      var boneMat = new THREE.MeshPhysicalMaterial({
         color: 0xE6DCC3, // لون عظمي فاتح
-        transparent: true, 
+        transparent: true,
         opacity: 0.45,
         roughness: 0.7,
         metalness: 0.1,
@@ -1016,9 +992,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var gumGeo = new THREE.ExtrudeGeometry(gumShape, { depth: 2.2, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 0.1, bevelThickness: 0.1 });
       gumGeo.center();
 
-      var gumMat = new THREE.MeshPhysicalMaterial({ 
+      var gumMat = new THREE.MeshPhysicalMaterial({
         color: 0xE0888A, // لون وردي للثة
-        transparent: true, 
+        transparent: true,
         opacity: 0.35,
         roughness: 0.3,
         transmission: 0.4, // شفافية أعلى
@@ -1033,9 +1009,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       anatomyGroup.add(gumMesh);
 
       // --- ج) بناء الزرعة (Implant) بشكل واقعي ---
-      var implantMat = new THREE.MeshStandardMaterial({ 
+      var implantMat = new THREE.MeshStandardMaterial({
         color: 0xC8C8C8, // لون التيتانيوم
-        metalness: 0.95, 
+        metalness: 0.95,
         roughness: 0.15,
         envMapIntensity: 1.5
       });
@@ -1073,9 +1049,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         crownPoints.push(new THREE.Vector2(x, y));
       }
       var crownGeo = new THREE.LatheGeometry(crownPoints, 32);
-      var crownMat = new THREE.MeshPhysicalMaterial({ 
+      var crownMat = new THREE.MeshPhysicalMaterial({
         color: 0xFAFAFA, // لون أبيض عاجي
-        roughness: 0.1, 
+        roughness: 0.1,
         metalness: 0.0,
         transmission: 0.3, // شفافية خفيفة
         thickness: 1.0,
@@ -1100,7 +1076,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       controls.addEventListener('start', function(){ controls.autoRotate = false; });
 
-      
+
         if(loading) loading.style.display = 'none';
 
         // Pause 3D rendering when not in viewport to save CPU
@@ -1119,12 +1095,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           controls.update();
           renderer.render(scene, camera);
         }
-        
+
 
       // 6. Layer Toggles
       var toggleBone = document.getElementById('toggleBone');
       var toggleGum = document.getElementById('toggleGum');
-      
+
       if(toggleBone) {
         toggleBone.addEventListener('change', function(e) {
           boneMesh.visible = e.target.checked;
@@ -1159,8 +1135,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="card card-top-gold p-6">
-        <h4 class="font-serif text-nile-blue text-base mb-2">CBCT + AI Segmentation</h4>
-        <p class="text-nile-muted text-xs leading-relaxed">AI-assisted CBCT segmentation identifies bone, sinus, and mandibular canal with >90% accuracy — reducing planning time and human error. The surgeon validates every AI output, but the planning starts from a higher baseline.</p>
+        <h4 class="font-serif text-nile-blue text-base mb-2">CBCT + AI Segmentation (where available)</h4>
+        <p class="text-nile-muted text-xs leading-relaxed">AI-assisted CBCT segmentation — where available — identifies bone, sinus, and mandibular canal with >90% accuracy, reducing planning time and human error. The surgeon validates every AI output, but the planning starts from a higher baseline.</p>
       </div>
       <div class="card card-top-gold p-6">
         <h4 class="font-serif text-nile-blue text-base mb-2">3D-Printed Surgical Guides</h4>
@@ -1173,7 +1149,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="warning-box max-w-4xl mx-auto mt-8">
-      <p class="text-sm text-nile-muted"><strong class="text-nile-blue">The honest position:</strong> "Robotic" is not magic. In single-tooth, straightforward cases, a well-planned static guide is sufficient. Robotics adds value in complex anatomy, posterior regions, and full-arch cases where angular precision is critical. <strong>We choose the technology based on your case — not the marketing budget.</strong></p>
+      <p class="text-sm text-nile-muted"><strong class="text-nile-blue">The honest position:</strong> "Robotic" is not magic. In single-tooth, straightforward cases, a well-planned static guide is sufficient. Robotics, where available, adds value in complex anatomy, posterior regions, and full-arch cases where angular precision is critical. <strong>We choose the technology based on your case — not the marketing budget.</strong></p>
     </div>
   </div>
 </section>
@@ -1188,7 +1164,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="warning-box max-w-4xl mx-auto">
       <div class="warn-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-      <p class="text-sm text-nile-muted mb-2"><strong class="text-nile-blue">The number that should stop you:</strong> In Australia, removing a failed implant, grafting the bone, and placing a new one costs the patient <strong class="red-flag">USD 5,000?9,000 out of pocket</strong> — even after any warranty contribution. If an All-on-4 fails, a full redo costs <strong class="red-flag">USD 20,000?40,000</strong>.</p>
+      <p class="text-sm text-nile-muted mb-2"><strong class="text-nile-blue">The number that should stop you:</strong> In Australia, removing a failed implant, grafting the bone, and placing a new one costs the patient <strong class="red-flag">USD 5,000–9,000 out of pocket</strong> — even after any warranty contribution. If an All-on-4 fails, a full redo costs <strong class="red-flag">USD 20,000–40,000</strong>.</p>
       <p class="text-xs text-nile-muted italic">Source: Australian private dental fee data, 2026. "Warranty contribution" covers the part, not the surgery.</p>
     </div>
 
@@ -1229,7 +1205,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </tr>
           <tr class="safe-row">
             <td class="td-label"><strong>True total cost of ownership</strong></td>
-            <td class="red-flag">$400–$900 + <strong>$5,000?$9,000 if it fails</strong> = <strong>$5,400?$9,900</strong></td>
+            <td class="red-flag">$400–$900 + <strong>$5,000–$9,000 if it fails</strong> = <strong>$5,400–$9,900</strong></td>
             <td class="green-flag"><strong>$1,900 — once</strong>, with a documented warranty</td>
           </tr>
         </tbody>
@@ -1765,7 +1741,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-14">
       <div>
-        <div class="logo-script mb-1" style="color:#C9A96E">Nile Smile</div>
+        <div class="logo-script mb-1">Nile Smile</div>
         <div class="logo-sans" style="color:#F6F3EE">Concierge</div>
         <p class="text-nile-gold-bright text-xs font-semibold mt-2">Clinician-Led Dental Concierge</p>
         <p class="text-nile-gold-bright/70 italic text-xs mt-2">World-Class Smile • Timeless Journey</p>
@@ -1861,7 +1837,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </a>
     </div>
 
-  
+
 
     <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
       <p>&copy; <span class="js-year js-copyright-year">2026</span> <span class="text-nile-gold-bright">Nile Smile Concierge</span>. All rights reserved.</p>
@@ -1898,7 +1874,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h3 id="warrantyTitle" class="font-serif text-nile-blue mb-5 pr-10" style="font-size:1.75rem">Implant Warranty — Full Terms</h3>
     <div class="space-y-4 text-nile-muted text-sm leading-relaxed">
       <p><strong class="text-nile-blue">Structure of Coverage:</strong> Implants carry a two-tier warranty:</p>
-      
+
       <div class="bg-nile-beige p-4 border-l-4 border-nile-gold">
         <p class="font-semibold text-nile-blue mb-2">Tier 1 — Manufacturer Warranty (Lifetime)</p>
         <p class="text-xs">The implant <em>fixture</em> itself (Straumann, Nobel Biocare, Osstem) carries the manufacturer's lifetime warranty against structural failure. If the fixture fractures, the manufacturer replaces the fixture free of charge.</p>
@@ -2201,10 +2177,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="mt-8 text-center">
       <p class="text-nile-muted text-sm mb-4">Ready to start your journey?</p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
-        <a href="https://wa.me/201503308333?text=Hi%20Nile%20Smile%2C%20I%27d%20like%20to%20get%20a%20full%20treatment%20guide%20PDF" 
-           target="_blank" rel="noopener" 
+        <a href="https://wa.me/201503308333?text=Hi%20Nile%20Smile%2C%20I%27d%20like%20to%20get%20a%20full%20treatment%20guide%20PDF"
+           target="_blank" rel="noopener"
            class="btn btn-gold shine-auto flex items-center justify-center gap-2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Get Full Guide on WhatsApp</a>
-        <a href="/#consult" 
+        <a href="/#consult"
            onclick="closeModal('journeyModal')"
            class="btn btn-outline-dark">
           Request Free Review
@@ -2335,8 +2311,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <svg class="search-modal-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
-      <input type="text" id="searchModalInput" class="search-modal-input" 
-             placeholder="Search packages, results, founder, guarantees..." 
+      <input type="text" id="searchModalInput" class="search-modal-input"
+             placeholder="Search packages, results, founder, guarantees..."
              aria-label="Search the site"
              autocomplete="off" spellcheck="false">
       <button type="button" class="search-modal-close" data-search-close aria-label="Close search">
@@ -2409,6 +2385,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <rect x="3" y="14" width="7" height="7"/>
     </svg>
   </a>
+  <a href="/journey/" class="dock-item" aria-label="Journey" data-target="journey">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="18" r="2"/>
+      <circle cx="18" cy="6" r="2"/>
+      <path d="M8 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/>
+    </svg>
+  </a>
   <a href="/results/#results" class="dock-item" aria-label="Results" data-target="results">
     <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
@@ -2448,7 +2431,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 
-    
+
     <!-- ═══════ SOLUTION: Performance Master Fix ═══════ -->
 
 
@@ -2481,6 +2464,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </template>
 
-<script src="/assets/site.js?v=20261223-3" defer></script>
+<script src="/assets/site.js?v=20261225-6" defer></script>
 </body>
 </html>
