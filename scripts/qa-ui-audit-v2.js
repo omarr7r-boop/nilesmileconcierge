@@ -1,0 +1,222 @@
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+const puppeteer = require('puppeteer-core');
+
+const ROOT = path.resolve(__dirname, '..');
+const HOST = '127.0.0.1';
+const PORT = 8777;
+const CHROME_PATH = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const ROUTES = ['/', '/packages/', '/results/', '/science/', '/journey/', '/faq/'];
+const MIME_TYPES = {
+  '.css': 'text/css; charset=utf-8',
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml'
+};
+
+function startServer() {
+  return new Promise((resolve, reject) => {
+    const server = http.createServer((req, res) => {
+      try {
+        let pathname = decodeURIComponent(new URL(req.url, `http://${HOST}:${PORT}`).pathname);
+        if (pathname.endsWith('/')) pathname += 'index.html';
+        const filePath = path.resolve(ROOT, '.' + pathname);
+        if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
+          res.writeHead(403).end('Forbidden');
+          return;
+        }
+        fs.stat(filePath, (error, stat) => {
+          if (error || !stat.isFile()) {
+            res.writeHead(404).end('Not found');
+            return;
+          }
+          res.writeHead(200, { 'Content-Type': MIME_TYPES[path.extname(filePath).toLowerCase()] || 'application/octet-stream' });
+          fs.createReadStream(filePath).pipe(res);
+        });
+      } catch (error) {
+        res.writeHead(500).end(error.message);
+      }
+    });
+    server.once('error', reject);
+    server.listen(PORT, HOST, () => resolve(server));
+  });
+}
+
+function contrastRatio(foreground, background) {
+  const luminance = (hex) => {
+    const channels = hex.match(/[0-9a-f]{2}/gi).map((channel) => parseInt(channel, 16) / 255);
+    const linear = channels.map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+  };
+  const first = luminance(foreground);
+  const second = luminance(background);
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+}
+
+function compositeColor(surface, underlay, opacity) {
+  const top = surface.match(/[0-9a-f]{2}/gi).map((channel) => parseInt(channel, 16));
+  const bottom = underlay.match(/[0-9a-f]{2}/gi).map((channel) => parseInt(channel, 16));
+  return '#' + top.map((channel, index) => Math.round(channel * opacity + bottom[index] * (1 - opacity)).toString(16).padStart(2, '0')).join('');
+}
+
+async function waitForPaint(page) {
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+}
+
+(async () => {
+  const server = await startServer();
+  let browser;
+  let failed = false;
+  const check = (condition, message) => {
+    if (!condition) {
+      failed = true;
+      console.error('FAIL ' + message);
+    }
+  };
+
+  try {
+    browser = await puppeteer.launch({
+      executablePath: CHROME_PATH,
+      headless: 'new',
+      args: ['--no-sandbox', '--disable-setuid-sandbox']
+    });
+    const page = await browser.newPage();
+    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
+
+    for (const prefix of ['', '/ar']) {
+      const localizedRoutes = ROUTES.map((route) => prefix + route);
+      for (const route of localizedRoutes) {
+        await page.goto(`http://${HOST}:${PORT}${route}`, { waitUntil: 'domcontentloaded' });
+        await page.waitForSelector('#appleDock[data-nsc-dock-ready="true"]');
+        await waitForPaint(page);
+        const hashes = await page.$$eval('.dock-item[data-route]', (items) => items.map((item) => item.getAttribute('href')).filter((href) => href.includes('#')));
+        check(hashes.length === 0, `${route}: Dock contains hash links (${hashes.join(', ')})`);
+        const initial = await page.evaluate(() => {
+          const title = document.querySelector('.route-hero-banner h1') || document.querySelector('main h1');
+          const header = document.querySelector('.site-header');
+          const titleRect = title && title.getBoundingClientRect();
+          const headerRect = header && header.getBoundingClientRect();
+          const hero = document.querySelector('.route-hero-banner');
+          return {
+            scrollY,
+            titleVisible: !!titleRect && titleRect.top >= (headerRect ? headerRect.bottom : 0) && titleRect.bottom <= innerHeight,
+            heroTop: hero ? hero.getBoundingClientRect().top : null,
+            overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2
+          };
+        });
+        check(initial.scrollY === 0, `${route}: expected initial scrollY 0, got ${initial.scrollY}`);
+        check(initial.titleVisible, `${route}: H1 is not fully visible below the floating header`);
+        if (route.endsWith('/science/') || route.endsWith('/journey/') || route.endsWith('/packages/') || route.endsWith('/results/') || route.endsWith('/faq/')) {
+          check(initial.heroTop === 0, `${route}: dark hero begins at y=${initial.heroTop}`);
+        }
+        check(!initial.overflowX, `${route}: horizontal overflow on initial load`);
+      }
+
+      await page.goto(`http://${HOST}:${PORT}${prefix}/journey/`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('.dock-item[data-route="/"]');
+      const targets = ['/', '/packages', '/journey', '/results', '/faq'];
+      for (const target of targets) {
+        const expectedPath = `${prefix}${target === '/' ? '/' : target + '/'}`;
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        await page.click(`.dock-item[data-route="${target}"]`);
+        await page.waitForFunction((pathname) => location.pathname === pathname && document.readyState !== 'loading' && document.querySelector('#appleDock[data-nsc-dock-ready="true"]'), { timeout: 10000 }, expectedPath);
+        await waitForPaint(page);
+        const state = await page.evaluate(() => {
+          const title = document.querySelector('.route-hero-banner h1') || document.querySelector('main h1');
+          const header = document.querySelector('.site-header');
+          const titleRect = title && title.getBoundingClientRect();
+          const headerRect = header && header.getBoundingClientRect();
+          const hero = document.querySelector('.route-hero-banner');
+          return {
+            pathname: location.pathname,
+            hash: location.hash,
+            scrollY,
+            titleVisible: !!titleRect && titleRect.top >= (headerRect ? headerRect.bottom : 0) && titleRect.bottom <= innerHeight,
+            heroTop: hero ? hero.getBoundingClientRect().top : null,
+            overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2
+          };
+        });
+        check(state.pathname === expectedPath, `${prefix || '/'} Dock ${target}: expected ${expectedPath}, got ${state.pathname}`);
+        check(state.hash === '', `${prefix || '/'} Dock ${target}: unexpected hash ${state.hash}`);
+        check(state.scrollY === 0, `${prefix || '/'} Dock ${target}: expected scrollY 0, got ${state.scrollY}`);
+        check(state.titleVisible, `${prefix || '/'} Dock ${target}: H1 is not fully visible below the floating header`);
+        if (target !== '/') check(state.heroTop === 0, `${prefix || '/'} ${target}: dark hero begins at y=${state.heroTop}`);
+        check(!state.overflowX, `${prefix || '/'} Dock ${target}: horizontal overflow`);
+      }
+    }
+
+    await page.evaluate(() => localStorage.setItem('ab_hero_cta_text', 'A'));
+    await page.goto(`http://${HOST}:${PORT}/ar/`, { waitUntil: 'domcontentloaded' });
+    for (const variant of ['A', 'B', 'C']) {
+      if (variant !== 'A') {
+        await page.evaluate((value) => localStorage.setItem('ab_hero_cta_text', value), variant);
+        await page.reload({ waitUntil: 'domcontentloaded' });
+      }
+      const cta = await page.$eval('#heroMainCta', (button) => ({
+        text: button.innerText.replace(/\s+/g, ' ').trim(),
+        arrow: button.querySelector('.hero-cta-arrow') && getComputedStyle(button.querySelector('.hero-cta-arrow')).transform
+      }));
+      const expectedText = variant === 'C' ? 'وفّر 60–75%' : 'احصل على خطتي العلاجية المجانية';
+      check(cta.text.includes(expectedText), `Arabic home CTA variant ${variant} is unexpected: ${cta.text}`);
+      check(!/[A-Za-z]{3,}/.test(cta.text), `Arabic home CTA variant ${variant} contains English: ${cta.text}`);
+      check(cta.arrow && cta.arrow.startsWith('matrix(-1'), `Arabic home CTA variant ${variant} arrow is not flipped: ${cta.arrow}`);
+    }
+
+    await page.goto(`http://${HOST}:${PORT}/ar/packages/`, { waitUntil: 'domcontentloaded' });
+    const dot = await page.$eval('.dock-item.active', (item) => {
+      const style = getComputedStyle(item, '::after');
+      return { height: style.height, width: style.width, top: style.top };
+    });
+    check(dot.height === '2px' && dot.width === '16px' && dot.top === '2px', `Arabic Dock indicator is not the top capsule: ${dot.width}x${dot.height} at ${dot.top}`);
+
+    await page.goto(`http://${HOST}:${PORT}/ar/results/`, { waitUntil: 'domcontentloaded' });
+    const heroStyle = await page.$eval('.route-hero-banner', (hero) => ({
+      top: hero.getBoundingClientRect().top,
+      edgeHeight: getComputedStyle(hero, '::after').height,
+      shadow: getComputedStyle(hero, '::after').boxShadow,
+      background: getComputedStyle(hero, '::after').backgroundImage
+    }));
+    check(heroStyle.top === 0, `/ar/results/: dark hero begins at y=${heroStyle.top}`);
+    check(heroStyle.edgeHeight === '4px', `/ar/results/: expected 4px beveled edge, got ${heroStyle.edgeHeight}`);
+    check(heroStyle.shadow !== 'none', `/ar/results/: divider depth shadow is missing`);
+    const darkHeroStyle = await page.evaluate(() => {
+      document.documentElement.classList.add('dark-mode');
+      const hero = document.querySelector('.route-hero-banner');
+      const edge = getComputedStyle(hero, '::after');
+      return {
+        background: edge.backgroundImage,
+        shadow: edge.boxShadow,
+        overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 2
+      };
+    });
+    check(darkHeroStyle.shadow !== heroStyle.shadow, '/ar/results/: dark-mode divider shadow did not change');
+    check(darkHeroStyle.background !== heroStyle.background, '/ar/results/: dark-mode divider highlight did not change');
+    check(!darkHeroStyle.overflowX, '/ar/results/: horizontal overflow in dark mode');
+
+    const contrastPairs = [
+      ['header light over white', '#1F2A36', compositeColor('#FAF8F4', '#FFFFFF', 0.90)],
+      ['header light over hero', '#1F2A36', compositeColor('#FAF8F4', '#0F1722', 0.90)],
+      ['header dark over light', '#F6F3EE', compositeColor('#0B121B', '#FBFAF7', 0.78)],
+      ['Dock light over hero', '#263544', compositeColor('#FCFBF8', '#0F1722', 0.94)],
+      ['Dock dark over light', '#F3EFE7', compositeColor('#0B0F14', '#FCFBF8', 0.94)],
+      ['Dock active light', '#3B2A12', '#E7DAC0'],
+      ['Dock active dark', '#FFF4D6', '#3A2F1D'],
+      ['main CTA', '#1F2A36', '#AE9164']
+    ];
+    contrastPairs.forEach(([name, foreground, background]) => {
+      const ratio = contrastRatio(foreground, background);
+      check(ratio >= 4.5, `${name}: contrast ${ratio.toFixed(2)}:1 is below 4.5:1`);
+      console.log(`Contrast ${name}: ${ratio.toFixed(2)}:1`);
+    });
+
+    if (failed) process.exitCode = 1;
+    else console.log('PASS UI audit v2: Dock navigation, hero clearance, RTL CTA, divider, and Arabic active indicator');
+  } catch (error) {
+    console.error(error.stack || error.message);
+    process.exitCode = 1;
+  } finally {
+    if (browser) await browser.close();
+    await new Promise((resolve) => server.close(resolve));
+  }
+})();

@@ -642,9 +642,9 @@
 
     // Apply variant
     if (variant === 'B') {
-      heroCta.textContent = 'احصل على خطتي وتكلفتي مجاناً ←';
+      heroCta.innerHTML = 'احصل على خطتي العلاجية المجانية <span class="hero-cta-arrow" aria-hidden="true">→</span>';
     } else if (variant === 'C') {
-      heroCta.textContent = 'وفر 60–75% — ابدأ التقييم الطبي مجاناً ←';
+      heroCta.innerHTML = 'وفّر 60–75% — ابدأ مراجعتك المجانية <span class="hero-cta-arrow" aria-hidden="true">→</span>';
     }
     // Variant A = default (Request Clinical Review)
 

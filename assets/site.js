@@ -243,11 +243,11 @@ try {
     var prefix = isArabic ? '/ar' : '';
     var route = normalizeRoute(window.location.pathname);
     var items = [
-      { label: labels.home, href: prefix + '/#main', route: '/', icon: 'home' },
-      { label: labels.packages, href: prefix + '/packages/#packages', route: '/packages', icon: 'packages' },
+      { label: labels.home, href: prefix + '/', route: '/', icon: 'home' },
+      { label: labels.packages, href: prefix + '/packages/', route: '/packages', icon: 'packages' },
       { label: labels.journey, href: prefix + '/journey/', route: '/journey', icon: 'journey' },
-      { label: labels.results, href: prefix + '/results/#results', route: '/results', icon: 'results' },
-      { label: labels.faq, href: prefix + '/faq/#faq', route: '/faq', icon: 'faq' }
+      { label: labels.results, href: prefix + '/results/', route: '/results', icon: 'results' },
+      { label: labels.faq, href: prefix + '/faq/', route: '/faq', icon: 'faq' }
     ];
 
     dock.setAttribute('aria-label', DOCK_ARIA[lang]);
@@ -1383,12 +1383,18 @@ try {
 
     const heroCta = document.getElementById('heroMainCta');
     if (!heroCta) return;
+    const isArabic = document.documentElement.dir === 'rtl' || (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
+    const arrow = '<span class="hero-cta-arrow" aria-hidden="true">→</span>';
 
     // Apply variant
     if (variant === 'B') {
-      heroCta.textContent = 'Get My Free Treatment Plan →';
+      heroCta[isArabic ? 'innerHTML' : 'textContent'] = isArabic
+        ? 'احصل على خطتي العلاجية المجانية ' + arrow
+        : 'Get My Free Treatment Plan →';
     } else if (variant === 'C') {
-      heroCta.textContent = 'Save 60–75% — Start Free Review →';
+      heroCta[isArabic ? 'innerHTML' : 'textContent'] = isArabic
+        ? 'وفّر 60–75% — ابدأ مراجعتك المجانية ' + arrow
+        : 'Save 60–75% — Start Free Review →';
     }
     // Variant A = default (Request Clinical Review)
 
