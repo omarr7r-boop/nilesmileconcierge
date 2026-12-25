@@ -190,7 +190,7 @@ details[open] summary .acc-icon{transform:rotate(135deg)}
 /* [en:inline] */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html{
-  scroll-padding-top:92px;
+  scroll-padding-top:var(--header-offset);
   -webkit-text-size-adjust:100%;
   scroll-behavior: smooth; /* ← native smooth كـ fallback */
 }
@@ -272,9 +272,8 @@ img{
   /* Accessible focus */
   :focus-visible{outline:3px solid #AE9164;outline-offset:3px;border-radius:4px}
   
-  /* Section anchors get offset from fixed header */
-  section[id],header[id],main[id]{scroll-margin-top:92px}
-  @media(max-width:768px){html{scroll-padding-top:88px}section[id],header[id],main[id]{scroll-margin-top:88px}}
+  /* Fragment targets stay clear of the fixed header */
+  main[id],section[id],header[id],:target{scroll-margin-top:var(--header-offset)}
 
 /* [en:inline] */
 /* ============ FOUNDER IDENTITY CARD ============ */
@@ -2243,8 +2242,8 @@ section.bg-nile-beige .limited-badge,
 
 /* --- DYNAMIC HEADER (Glass Pill) --- */
 :root {
-  --header-light-bg: rgba(251, 250, 247, 0.40);
-  --header-dark-bg: rgba(10, 13, 16, 0.40);
+  --header-light-bg: rgba(251, 250, 247, 0.78);
+  --header-dark-bg: rgba(10, 13, 16, 0.78);
   --header-light-text: #4F6070;
   --header-dark-text: #F6F3EE;
 }
@@ -2288,8 +2287,8 @@ section.bg-nile-beige .limited-badge,
   border-color: rgba(255, 255, 255, 0.24);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.1);
 }
-.apple-dock.theme-dark .dock-item { color: #CBD5E1; }
-.apple-dock.theme-dark .dock-item.active { background: rgba(232, 200, 138, 0.2); color: #E8C88A; }
+.apple-dock.theme-dark .dock-item { color: #F6F3EE; }
+.apple-dock.theme-dark .dock-item.active { background: rgba(232, 200, 138, 0.2); color: #FFF4D6; }
 
 .apple-dock.is-scroll-hidden:not(:focus-within) {
   transform: translate(-50%, calc(100% + env(safe-area-inset-bottom, 0px) + 16px));
@@ -3838,6 +3837,14 @@ section.bg-white .text-nile-gold {
   margin-left: auto;
   margin-right: auto;
 }
+#price-anchor .container p {
+  margin-inline: auto;
+}
+#price-anchor .price-comparison-copy > p,
+#price-anchor .price-savings-card > p {
+  margin-inline: auto;
+  text-align: center;
+}
 
 /* ═══ 6. إبراز الأرقام المهمة ═══ */
 .hero-content h1 {
@@ -4829,11 +4836,14 @@ body { padding-bottom: 90px !important; }
 }
 
 /* ═══ MODERN 2026 LAYER (unlayered so it cleanly overrides legacy & styles.css) ═══ */
-  @view-transition {
-    navigation: auto;
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
   }
 
   :root {
+    --header-offset: calc(var(--nsc-h-height, 48px) + 36px);
     --nsc-radius-card: 18px;
     --nsc-radius-inner: 12px;
     --nsc-radius-table: 16px;
@@ -4881,7 +4891,7 @@ body { padding-bottom: 90px !important; }
 
   /* ═══ SUBPAGE HEADER CLEARANCE & SINGLE-NAV DOCK RULES ═══ */
   body.is-subpage main { padding-top: 0; }
-  body.is-subpage .route-hero-banner { padding-top: calc(var(--nsc-h-height, 52px) + 2.75rem); }
+  body.is-subpage .route-hero-banner { padding-top: var(--header-offset); }
 
   @media (min-width: 1024px) {
     #appleDock,
@@ -5118,30 +5128,20 @@ html[lang="ar"] #explore-hub .explore-card:hover .explore-card-arrow { transform
 }
 
 footer .logo-script {
-  animation: logoGoldShimmer 5.5s ease-in-out infinite;
-}
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  footer .logo-script {
-    background-image: linear-gradient(110deg, #C9A96E 0%, #C9A96E 38%, #E8C88A 44%, #FFF4D6 50%, #E8C88A 56%, #C9A96E 62%, #C9A96E 100%);
-    background-size: 220% 100%;
-    background-position: 100% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
+  --nsc-logo-solid: #B8C5D1;
+  --nsc-logo-base: #B8C5D1;
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #B8C5D1;
+  -webkit-text-fill-color: #B8C5D1;
+  animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
   #explore-hub .explore-card,
-  #explore-hub .explore-card-arrow,
-  footer .logo-script {
+  #explore-hub .explore-card-arrow {
     animation: none;
     transition: none;
-  }
-  footer .logo-script {
-    background-image: none;
-    -webkit-text-fill-color: #C9A96E;
-    color: #C9A96E;
   }
 }
 
@@ -5618,6 +5618,23 @@ html.dark-mode input:focus, html.dark-mode select:focus, html.dark-mode textarea
   box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.35) !important;
 }
 #consult select option, html.dark-mode select option { background: #151B22; color: #F1F5F9; }
+#consult select {
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: center;
+  text-align-last: center;
+  padding-inline-end: 3.25rem !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%23E8C88A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 20px center !important;
+  background-size: 12px 12px !important;
+}
+html[dir="rtl"] #consult select,
+html[lang="ar"] #consult select {
+  background-position: left 20px center !important;
+}
+#consult select option { text-align: center; }
+#consult #formPhoneCode { direction: ltr; unicode-bidi: isolate; }
 
 /* ── ITEM 12: Compact legal strip + payment badge helpers ── */
 .legal-strip {
@@ -5707,8 +5724,14 @@ footer .pay-badges { justify-content: center !important; }
 /* ── ITEM 4: AR footer columns align to start (RTL) + LTR contact isolation ── */
 html[dir="rtl"] footer > .container > div.grid { text-align: start; }
 html[dir="rtl"] footer > .container > div.grid > div { text-align: start; }
-@media (max-width: 639px) {
-  html[dir="rtl"] footer > .container > div.grid > div { text-align: center; }
+html[dir="rtl"] footer .logo-script,
+html[dir="rtl"] footer .logo-sans {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+@media (max-width: 1023px) {
+  html[dir="rtl"] footer > .container > div.grid,
+  html[dir="rtl"] footer > .container > div.grid > div { text-align: right !important; }
 }
 footer a[href^="tel:"],
 footer a[href^="mailto:"] {
