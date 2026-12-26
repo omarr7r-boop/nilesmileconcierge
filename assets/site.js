@@ -1920,138 +1920,336 @@ try {
 (function(){
   'use strict';
 
-  /* ───── Build Search Index from all sections ───── */
+  var isAr = (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0 || document.documentElement.dir === 'rtl';
+  var prefix = isAr ? '/ar' : '';
+  var ROUTES = {
+    home: prefix + '/',
+    packages: prefix + '/packages/',
+    journey: prefix + '/journey/',
+    science: prefix + '/science/',
+    results: prefix + '/results/',
+    faq: prefix + '/faq/'
+  };
+  var ROUTE_LABELS = isAr
+    ? { home: 'الرئيسية', packages: 'الباقات', journey: 'الرحلة', science: 'العلم', results: 'النتائج', faq: 'الأسئلة الشائعة' }
+    : { home: 'Home', packages: 'Packages', journey: 'Journey', science: 'Science', results: 'Results', faq: 'FAQ' };
+
+  function normalizePath(pathname){
+    var p = String(pathname || '/').replace(/index\.html$/i, '');
+    p = p.replace(/\/+$/, '');
+    return p || '/';
+  }
+  var currentPath = normalizePath(window.location.pathname);
+
+  function normalizeText(value){
+    var s = String(value == null ? '' : value).toLowerCase();
+    if (s.normalize) s = s.normalize('NFKD');
+    s = s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '');
+    s = s.replace(/[\u0623\u0625\u0622\u0671\u0672\u0673]/g, '\u0627');
+    s = s.replace(/\u0649/g, '\u064A');
+    s = s.replace(/\u0626/g, '\u064A');
+    s = s.replace(/\u0624/g, '\u0648');
+    s = s.replace(/\u0629/g, '\u0647');
+    s = s.replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x0660); });
+    s = s.replace(/[\u06F0-\u06F9]/g, function(d){ return String(d.charCodeAt(0) - 0x06F0); });
+    return s.replace(/\s+/g, ' ').trim();
+  }
+
+  /* ───── Build Search Index from all sections + global localized routes ───── */
   var searchIndex = [];
+  var localIndex = [];
+  var globalIndex = [];
 
-  function buildIndex(){
-    searchIndex = [];
-    var main = document.getElementById('main');
-    if(!main) return;
+  function buildGlobalIndex(){
+    var entries = [];
+    function add(routeKey, anchor, title, desc, kw, tags){
+      entries.push({
+        routeKey: routeKey,
+        anchor: anchor,
+        title: title,
+        desc: desc,
+        kw: kw,
+        tags: tags
+      });
+    }
 
-    // Manual friendly titles + keywords
-    var meta = {
-      'packages':        { title:'Treatment Packages & Pricing', kw:'prices cost all-on-4 implants full-arch money quote' },
-      'founder':         { title:'Meet the Founder — Dr. Omar Fathi', kw:'doctor dentist clinician licensed bds omar' },
-      'results':         { title:'Before & After — Clinical Cases', kw:'results gallery photos clinical cases smile' },
-      'reviews':         { title:'Founding Patients Program', kw:'reviews testimonials patients trust' },
-      'guarantees':      { title:'Guarantees & Warranty', kw:'warranty refund guarantee protection policy' },
-      'legal':           { title:'Legal Framework', kw:'law legal rights protection patient' },
-      'faq':             { title:'Frequently Asked Questions', kw:'questions answers faq help support' },
-      'consult':         { title:'Free Clinical Review', kw:'consult contact free review x-ray consultation' },
-      'science':         { title:'Clinical Science', kw:'science evidence research implants biology' },
-      'why-egypt':       { title:'Why Egypt', kw:'egypt destination travel tourism location' },
-      'why-prices':      { title:'Why Our Prices', kw:'pricing transparency why cost' },
-      'comparison':      { title:'Egypt vs Turkey vs Mexico', kw:'compare comparison competition vs' },
-      'team':            { title:'Our Specialists', kw:'team doctors dentists surgeons specialists' },
-      'comfort':         { title:'Anesthesia & Comfort', kw:'anesthesia sedation pain comfort iv local' },
-      'bone-graft':      { title:'Bone Graft Materials', kw:'bone graft grafting sinus augmentation' },
-      'crown-materials': { title:'Crown & Prosthesis Materials', kw:'zirconia emax crown prosthesis materials' },
-      'orthodontics':    { title:'Orthodontics — Aligners vs Braces', kw:'aligners braces orthodontics invisalign' },
-      'travel':          { title:'Travel & Logistics', kw:'travel logistics flights airport transfer' },
-      'travel-addons':   { title:'Travel Add-Ons', kw:'add-ons vip premium signature recovery care' },
-      'curated-tours':   { title:'Curated Tours & Experiences', kw:'tours pyramids luxor nile excursion' },
-      'journey':         { title:'Patient Journey', kw:'journey steps process timeline' },
-      'timeline':        { title:'Day-by-Day Timeline', kw:'timeline days schedule protocol' },
-      'recovery':        { title:'Recovery — Week by Week', kw:'recovery healing weeks aftercare' },
-      'risks':           { title:'Risks & Complications', kw:'risks complications safety side effects' },
-      'payment':         { title:'Payment Security', kw:'payment pay deposit milestone money' },
-      'discover-egypt':  { title:'Discover Egypt', kw:'discover egypt gallery photos tourism' },
-      'location':        { title:'Our Clinic Location', kw:'location address map clinic cairo giza' },
-      'academic':        { title:'Academic Pedigree', kw:'academic university training education' },
-      'price-anchor':    { title:'Price Comparison', kw:'price compare cheap affordable save' },
-      'trust':           { title:'Accreditations', kw:'accreditations trust gahar iso eda iti' },
-      'trust-stats':     { title:'Trust Statistics', kw:'stats numbers experience success rate' },
-      'global-patients': { title:'Our Global Patients — World Map', kw:'global countries markets international map worldwide patients destinations usa canada uk australia new zealand' },
-      'who-for':         { title:'Who This Service Is For', kw:'who for eligibility candidates' },
-      'peace-of-mind':   { title:'Peace of Mind', kw:'peace of mind aftercare follow-up' },
-      'implant-systems': { title:'Implant Systems — Full Transparency', kw:'straumann nobel osstem implant brand comparison tier premium mid entry' },
-      'brutal-truth':    { title:'The Brutal Truth About Cheap Implants', kw:'cheap implant generic risk failure cost' },
-      'surface-material':{ title:'Surface & Material Science', kw:'slactive roxolid tiunite surface alloy osseointegration' },
-      'technology-stack':{ title:'Technology Stack', kw:'cbct robotics dynamic navigation surgical guide ai' },
-      'clinical-protocol':{ title:'Clinical Protocol — Prehabilitation', kw:'prevention peri-implantitis maintenance spic' },
-      'cost-of-cheap':   { title:'The Real Cost of a Cheap Implant', kw:'cost cheap failure replacement redo' },
-      'warranty-truth':  { title:'Warranty — What Actually Travels', kw:'manufacturer warranty clinic warranty lifetime lot number' },
-      'implant-passport':{ title:'Implant Passport', kw:'implant passport lot number qr warranty claim' },
-      'verify-us':       { title:'Verify Us — Credentials', kw:'verify license accreditation certificate documents' },
-      'doctor-credentials':{ title:'Doctor Credentials', kw:'credentials license syndicate msc phd experience' },
-      'destination-deep-dive':{ title:'Egypt vs Turkey vs Mexico', kw:'turkey mexico comparison destination deep dive' }
+    if (!isAr) {
+      add('home', 'price-anchor', 'Price Comparison & Savings', 'Compare founding prices and what a full smile costs in Egypt vs. abroad.', 'prices pricing price cost fees money save affordable comparison cheap quote', 'prices pricing cost');
+      add('home', 'top-tier', 'Top Tier Signature Package', 'The premium full-mouth package with VIP concierge and clinical guarantees.', 'top tier signature vip package premium all-on-4 full arch price', 'packages prices top tier');
+      add('home', 'trust-stats', 'Experience & Success Statistics', '10+ years, 20 specialists, 94.6% success rate, 24/7 support.', 'stats numbers experience success rate years trust', 'stats trust');
+      add('home', 'trust', 'Accreditations & Professional Standards', 'Partner clinics accredited by GAHAR, ISO, EDA and ITI standards.', 'accreditations gahar iso eda iti standards trust clinics', 'accreditations trust');
+      add('home', 'founder', 'Meet the Founder — Dr. Omar Fathi', 'BDS, Egyptian Dental Syndicate. Clinical authority, not sales.', 'founder doctor dentist clinician bds omar fathi syndicate licensed credentials', 'founder doctor');
+      add('home', 'team', 'Our Specialists', 'Meet the clinicians and surgeons behind your treatment plan.', 'team specialists doctors surgeons dentists clinicians', 'team doctors');
+      add('home', 'consult', 'Free Clinical Review', 'Send your X-ray or photos for a free treatment plan and fixed written pricing.', 'consult contact free review x-ray xray consultation form whatsapp', 'consult contact');
+      add('home', 'xray-before-travel', 'X-Ray Before You Travel', 'How to share your imaging for a remote clinical review before booking.', 'xray x-ray cbct imaging scan before travel', 'xray imaging');
+
+      add('packages', 'packages', 'Treatment Packages & Pricing', 'Essential, Premium and Top Tier packages with fixed written pricing.', 'packages package prices pricing cost all-on-4 implants full-arch money quote treatment plans', 'packages prices');
+      add('packages', 'tier-essential', 'Essential Package — Founding Prices', 'Single implant, multiple implants and full-arch essential packages from $599.', 'essential basic silver single implant prices cost cheap affordable', 'packages essential prices');
+      add('packages', 'tier-premium', 'Premium Package — European Standard', 'Premium implants, CBCT-guided planning and optional concierge add-ons from $700.', 'premium european standard package implants prices hotel transfers add-ons', 'packages premium prices');
+      add('packages', 'tier-signature', 'Top Tier Signature Package', 'Signature VIP experience with comprehensive concierge and clinical care.', 'top tier signature vip gold package premium prices', 'packages top tier prices');
+      add('packages', 'comparison', 'Compare Package Tiers', 'Side-by-side comparison of Essential, Premium and Top Tier inclusions.', 'comparison compare packages difference table tiers', 'compare packages');
+      add('packages', 'turkey-rescue', 'Turkey Rescue Program', 'Revision and rescue planning for failed or complicated implants abroad.', 'turkey rescue revision failed complications', 'turkey rescue');
+      add('packages', 'estimator', 'Cost Estimator', 'Estimate your treatment cost by country, treatment and hotel.', 'estimator calculator cost prices price estimate', 'prices calculator');
+      add('packages', 'savings', 'Savings Calculator', 'See how much you save compared with treatment at home.', 'savings calculator compare prices cost save', 'prices savings');
+      add('packages', 'payment', 'Payment & Milestones', 'Transparent payment schedule and secure milestone payments.', 'payment pay deposit milestone money installments', 'payment');
+
+      add('journey', 'travel', 'Travel & Logistics', 'Flights, airport transfers, visas and planning your trip to Egypt.', 'travel flights airport transfer logistics visa', 'travel');
+      add('journey', 'travel-addons', 'Hotels, Transfers & Concierge Add-Ons', 'Choose hotel tier and optional add-ons; hotel & transfers available from $700.', 'hotels hotel transfers add-ons concierge vip signature recovery care stay 700 packages', 'hotels transfers addons concierge travel');
+      add('journey', 'curated-tours', 'Curated Tours & Experiences', 'Pyramids, Luxor, Nile cruises and guided tours around your treatment.', 'tours tour excursions pyramids luxor nile cruise sightseeing experiences', 'tours tourism');
+      add('journey', 'discover-egypt', 'Discover Egypt', 'Explore Egypt during your recovery with curated experiences.', 'discover egypt gallery photos tourism tours', 'tourism tours');
+      add('journey', 'location', 'Clinic Location', 'Find our clinic in Cairo/Giza with map and directions.', 'location address map clinic cairo giza directions', 'location clinic');
+      add('journey', 'timeline', 'Day-by-Day Timeline', 'Your treatment and recovery schedule day by day.', 'timeline days schedule protocol journey', 'journey timeline');
+      add('journey', 'recovery', 'Recovery — Week by Week', 'What to expect while healing after treatment.', 'recovery healing weeks aftercare', 'recovery');
+      add('journey', 'risks', 'Risks & Complications', 'Honest information about implant risks and safety.', 'risks complications safety side effects', 'risks');
+      add('journey', 'journey', 'Patient Journey', 'The step-by-step process from first review to final smile.', 'journey steps process timeline', 'journey');
+      add('journey', 'why-egypt', 'Why Egypt', 'Why patients travel to Egypt for treatment.', 'egypt destination travel tourism location', 'egypt');
+
+      add('science', 'science', 'Clinical Science', 'The evidence and clinical standards behind your treatment.', 'science evidence research implants biology', 'science');
+      add('science', 'warranty-truth', 'Warranty — What Actually Travels', 'How implant warranties work and what your documents cover.', 'warranty warranties guarantee manufacturer clinic lifetime lot number', 'warranty guarantees');
+      add('science', 'guarantees', 'Guarantees & Warranty', 'Written warranty, emergency support and patient rights.', 'warranty warranties guarantees refund protection policy rights', 'warranty guarantees');
+      add('science', 'implant-passport', 'Implant Passport', 'Your implant documentation, lot numbers and QR verification.', 'implant passport lot number qr warranty claim', 'warranty passport');
+      add('science', 'implant-systems', 'Implant Systems — Full Transparency', 'Straumann, Nobel and Osstem implant systems explained.', 'straumann nobel osstem implant brand comparison tier premium mid entry', 'implants');
+      add('science', 'technology-stack', 'Technology Stack', 'CBCT, robotics, dynamic navigation and surgical guides.', 'cbct robotics dynamic navigation surgical guide ai technology xray', 'technology');
+      add('science', 'doctor-credentials', 'Doctor Credentials', 'Licenses, syndicate registration and clinical experience.', 'credentials license syndicate msc phd experience doctor founder', 'doctor founder');
+      add('science', 'verify-us', 'Verify Us — Credentials', 'How to verify licenses, accreditations and certificates.', 'verify license accreditation certificate documents', 'verify');
+      add('science', 'brutal-truth', 'The Brutal Truth About Cheap Implants', 'Why low-cost generic implants carry extra risk.', 'cheap implant generic risk failure cost', 'implants');
+      add('science', 'cost-of-cheap', 'The Real Cost of a Cheap Implant', 'Understanding revision and replacement costs.', 'cost cheap failure replacement redo prices', 'prices cost');
+
+      add('results', 'results', 'Before & After — Clinical Cases', 'Real patient results and clinical case photos.', 'results before after gallery photos clinical cases smile', 'results');
+      add('results', 'reviews', 'Founding Patients Program — Reviews', 'Reviews and testimonials from founding patients.', 'reviews testimonials patients trust founding', 'reviews');
+      add('results', 'peace-of-mind', 'Peace of Mind', 'Aftercare and follow-up support after you return home.', 'peace of mind aftercare follow-up', 'aftercare');
+
+      add('faq', 'faq', 'Frequently Asked Questions (FAQ)', 'Answers about packages, prices, warranty, travel, tours and treatment.', 'faq frequently asked questions answers help support', 'faq questions');
+      add('faq', 'faq', 'Pricing & Payment — FAQ', 'Questions about founding prices, payment milestones and refunds.', 'faq prices pricing cost payment refund money', 'faq prices');
+      add('faq', 'faq', 'Warranty & Guarantees — FAQ', 'Questions about written warranties and guarantees.', 'faq warranty warranties guarantee written', 'faq warranty');
+      add('faq', 'faq', 'Travel, Hotels & Tours — FAQ', 'Questions about hotels, transfers, add-ons and tours.', 'faq travel hotel hotels tours transfers add-ons concierge', 'faq travel tours');
+    } else {
+      add('home', 'price-anchor', 'مقارنة الأسعار والتوفير', 'قارن الأسعار التأسيسية وتكلفة الابتسامة الكاملة في مصر مقارنة بالخارج.', 'الأسعار اسعار السعر سعر الأسعار prices pricing price cost التكلفة تكلفة توفير مقارنة أرخص', 'الأسعار التكلفة');
+      add('home', 'top-tier', 'باقة المستوى الأول — سيجنتشر', 'الباقة الشاملة المميزة مع خدمة كونسيرج VIP وضمانات علاجية.', 'المستوى الأول الباقة المميزة top tier signature vip package premium تكلفة سعر', 'الباقات الأسعار');
+      add('home', 'trust-stats', 'إحصائيات الخبرة والنجاح', 'أكثر من 10 سنوات، 20 أخصائياً، نسبة نجاح 94.6%، دعم 24/7.', 'إحصائيات أرقام خبرة نجاح سنوات trust stats', 'الثقة الإحصائيات');
+      add('home', 'trust', 'الاعتمادات والمعايير المهنية', 'عيادات شريكة معتمدة وفق معايير GAHAR وISO وEDA وITI.', 'اعتمادات معايير جاهار أيزو trust accreditations gahar iso eda iti', 'الاعتمادات');
+      add('home', 'founder', 'تعرف على المؤسس — د. عمر فتحي', 'بكالوريوس طب وجراحة الفم والأسنان، نقابة أطباء الأسنان المصرية. سلطة سريرية لا بيع.', 'المؤسس مؤسس الدكتور دكتور عمر فتحي founder doctor dentist clinician bds syndicate', 'المؤسس الطبيب');
+      add('home', 'team', 'فريق الأخصائيين', 'تعرف على الأطباء والجراحين الذين يضعون خطة علاجك.', 'الفريق أخصائيين أطباء جراحين team specialists doctors surgeons', 'الفريق الأطباء');
+      add('home', 'consult', 'المراجعة السريرية المجانية', 'أرسل أشعتك أو صورك للحصول على خطة علاجية مجانية وتسعير كتابي ثابت.', 'استشارة تواصل مراجعة مجانية أشعة أشعة سينية consult contact free review x-ray xray whatsapp', 'الاستشارة التواصل');
+      add('home', 'xray-before-travel', 'الأشعة قبل السفر', 'كيف تشارك أشعتك للمراجعة السريرية عن بُعد قبل الحجز.', 'أشعة أشعة سينية cbct تصوير قبل السفر xray x-ray imaging', 'الأشعة');
+
+      add('packages', 'packages', 'باقات العلاج والأسعار', 'باقات الأساسي والمميز والمستوى الأول بأسعار كتابية ثابتة.', 'الباقات باقات الباقة الأسعار اسعار الأسعار prices packages تكلفة زراعة كل الفم', 'الباقات الأسعار');
+      add('packages', 'tier-essential', 'الباقة الأساسية — الأسعار التأسيسية', 'زرعة مفردة وزرعات متعددة وباقات الفم الكامل الأساسية تبدأ من 599 دولاراً.', 'الأساسي الأساسية الباقة الفضية essential basic silver prices cost', 'الباقات الأساسية الأسعار');
+      add('packages', 'tier-premium', 'الباقة المميزة — المعيار الأوروبي', 'زرعات مميزة وتخطيط CBCT وإضافات كونسيرج اختيارية تبدأ من 700 دولار.', 'المميز الباقة الأوروبي premium european standard package hotels transfers add-ons', 'الباقات المميزة الأسعار');
+      add('packages', 'tier-signature', 'باقة المستوى الأول — سيجنتشر', 'تجربة VIP متكاملة مع رعاية كونسيرج وعلاجية شاملة.', 'المستوى الأول سيجنتشر top tier signature vip gold premium', 'الباقات المستوى الأول');
+      add('packages', 'comparison', 'مقارنة مستويات الباقات', 'مقارنة تفصيلية بين ما تتضمنه الباقات الأساسية والمميزة والمستوى الأول.', 'مقارنة مقارنه الفرق الباقات comparison compare packages', 'المقارنة الباقات');
+      add('packages', 'turkey-rescue', 'برنامج إنقاذ حالات تركيا', 'إعادة تخطيط وإنقاذ الزراعات الفاشلة أو المعقدة في الخارج.', 'تركيا إنقاذ إعادة turkey rescue revision failed', 'تركيا الإنقاذ');
+      add('packages', 'estimator', 'حاسبة التكلفة', 'احسب تكلفة علاجك حسب البلد والعلاج والفندق.', 'حاسبة التكلفة الأسعار اسعار تقدير estimator calculator cost prices', 'الأسعار الحاسبة');
+      add('packages', 'savings', 'حاسبة التوفير', 'اكتشف مقدار توفيرك مقارنة بالعلاج في بلدك.', 'حاسبة التوفير وفر الأسعار savings calculator compare', 'الأسعار التوفير');
+      add('packages', 'payment', 'الدفع والمراحل', 'جدول دفع واضح ومدفوعات آمنة على مراحل.', 'الدفع دفع عربون مراحل payment deposit milestone money', 'الدفع');
+
+      add('journey', 'travel', 'السفر والخدمات اللوجستية', 'الرحلات الجوية والاستقبال من المطار والتأشيرات وتخطيط رحلتك إلى مصر.', 'السفر الطيران المطار التنقلات الفيزا travel flights airport transfer', 'السفر');
+      add('journey', 'travel-addons', 'الفنادق والتنقلات وإضافات الكونسيرج', 'اختر مستوى الفندق والإضافات الاختيارية؛ الفندق والتنقلات متاحان من 700 دولار.', 'الفنادق الفندق التنقلات إضافات كونسيرج vip hotels hotel transfers add-ons packages', 'الفنادق التنقلات الكونسيرج');
+      add('journey', 'curated-tours', 'جولات وتجارب مختارة', 'الأهرامات والأقصر ورحلات النيل والجولات الإرشادية حول علاجك.', 'الجولات جولات رحلات سياحة الأهرامات الأقصر النيل tours tour excursions pyramids luxor nile', 'الجولات السياحة');
+      add('journey', 'discover-egypt', 'اكتشف مصر', 'استكشف مصر أثناء فترة التعافي عبر تجارب مختارة.', 'اكتشف مصر معالم سياحة رحلات جولات discover egypt tours', 'السياحة الجولات');
+      add('journey', 'location', 'موقع العيادة', 'اعرف موقع عيادتنا في القاهرة/الجيزة مع الخريطة والاتجاهات.', 'الموقع العنوان الخريطة العيادة القاهرة الجيزة location map clinic', 'الموقع العيادة');
+      add('journey', 'timeline', 'الجدول الزمني يوماً بيوم', 'جدول علاجك وتعافيك يوماً بيوم.', 'الجدول الزمني الأيام timeline days schedule', 'الرحلة الجدول');
+      add('journey', 'recovery', 'التعافي — أسبوعاً بأسبوع', 'ما تتوقعه أثناء الشفاء بعد العلاج.', 'التعافي الشفاء أسابيع recovery healing weeks', 'التعافي');
+      add('journey', 'risks', 'المخاطر والمضاعفات', 'معلومات صريحة حول مخاطر الزراعة والسلامة.', 'المخاطر المضاعفات السلامة risks complications', 'المخاطر');
+      add('journey', 'journey', 'رحلة المريض', 'الخطوات من المراجعة الأولى حتى الابتسامة النهائية.', 'الرحلة الخطوات المراحل journey steps process', 'الرحلة');
+      add('journey', 'why-egypt', 'لماذا مصر', 'لماذا يسافر المرضى إلى مصر للعلاج.', 'مصر لماذا السياحة السفر why egypt destination travel', 'مصر');
+
+      add('science', 'science', 'العلم السريري', 'الأدلة والمعايير السريرية وراء علاجك.', 'العلم السريري الأدلة الأبحاث الزراعة science evidence research', 'العلم');
+      add('science', 'warranty-truth', 'الضمان — ما ينتقل فعلياً', 'كيف تعمل ضمانات الزراعة وما تغطيه مستنداتك.', 'الضمان ضمان الضمانات warranty warranties guarantee manufacturer clinic lot number', 'الضمان الضمانات');
+      add('science', 'guarantees', 'الضمانات والحقوق', 'ضمان كتابي ودعم طارئ وحقوق المريض.', 'الضمان الضمانات ضمان guarantees warranty refund protection rights', 'الضمان الضمانات');
+      add('science', 'implant-passport', 'جواز الزرعة', 'توثيق الزرعة وأرقام التشغيلة والتحقق عبر رمز QR.', 'جواز الزرعة رقم التشغيلة ضمان implant passport lot qr warranty', 'الضمان الجواز');
+      add('science', 'implant-systems', 'أنظمة الزراعة — شفافية كاملة', 'شرح أنظمة زراعة Straumann وNobel وOsstem.', 'أنظمة الزراعة ستراومان نوبل أوسستيم implant systems straumann nobel osstem', 'الزراعة');
+      add('science', 'technology-stack', 'التقنيات المستخدمة', 'التصوير المقطعي CBCT والروبوتات والملاحة الديناميكية والأدلة الجراحية.', 'تقنيات CBCT روبوتات ملاحة جراحية technology stack cbct robotics', 'التقنيات');
+      add('science', 'doctor-credentials', 'مؤهلات الطبيب', 'التراخيص والتسجيل بالنقابة والخبرة السريرية.', 'مؤهلات ترخيص نقابة خبرة الطبيب المؤسس doctor credentials license syndicate', 'الطبيب المؤسس');
+      add('science', 'verify-us', 'تحقق منا — الاعتمادات', 'كيف تتحقق من التراخيص والاعتمادات والشهادات.', 'تحقق ترخيص اعتماد شهادات verify license accreditation', 'التحقق');
+      add('science', 'brutal-truth', 'الحقيقة المرة عن الزراعات الرخيصة', 'لماذا تحمل الزراعات الرخيصة مخاطر إضافية.', 'الرخيصة الزراعات المخاطر cheap implant generic risk', 'الزراعة');
+      add('science', 'cost-of-cheap', 'التكلفة الحقيقية للزرعة الرخيصة', 'فهم تكاليف الإصلاح والاستبدال.', 'التكلفة الرخيصة الإصلاح الاستبدال cost cheap failure replacement prices', 'الأسعار التكلفة');
+
+      add('results', 'results', 'قبل وبعد — حالات سريرية', 'نتائج مرضى حقيقية وصور حالات سريرية.', 'النتائج قبل بعد صور حالات results before after gallery', 'النتائج');
+      add('results', 'reviews', 'برنامج المرضى المؤسسين — التقييمات', 'تقييمات وشهادات المرضى المؤسسين.', 'التقييمات شهادات المرضى الثقة reviews testimonials founding', 'التقييمات');
+      add('results', 'peace-of-mind', 'راحة البال', 'رعاية ومتابعة بعد عودتك إلى بلدك.', 'راحة البال المتابعة الرعاية peace of mind aftercare', 'المتابعة');
+
+      add('faq', 'faq', 'الأسئلة الشائعة (FAQ)', 'إجابات حول الباقات والأسعار والضمان والسفر والجولات والعلاج.', 'الأسئلة الشائعة أسئلة شائعة أجوبة مساعدة faq frequently asked questions answers help', 'الأسئلة الشائعة faq');
+      add('faq', 'faq', 'الأسعار والدفع — الأسئلة الشائعة', 'أسئلة حول الأسعار التأسيسية ومراحل الدفع والاسترداد.', 'الأسئلة الشائعة أسعار الأسعار الدفع التكلفة refund payment faq prices', 'الأسئلة الشائعة الأسعار');
+      add('faq', 'faq', 'الضمان والضمانات — الأسئلة الشائعة', 'أسئلة حول الضمانات الكتابية والضمان.', 'الأسئلة الشائعة الضمان ضمان guarantees warranty faq', 'الأسئلة الشائعة الضمان');
+      add('faq', 'faq', 'السفر والفنادق والجولات — الأسئلة الشائعة', 'أسئلة حول الفنادق والتنقلات والإضافات والجولات.', 'الأسئلة الشائعة السفر الفنادق الفندق الجولات التنقلات hotel tours transfers faq', 'الأسئلة الشائعة السفر الجولات');
+    }
+
+    globalIndex = entries.map(function(entry){
+      var route = ROUTES[entry.routeKey] || ROUTES.home;
+      var samePage = normalizePath(route) === currentPath;
+      var anchor = entry.anchor ? (samePage ? '#' + entry.anchor : route + '#' + entry.anchor) : route;
+      return {
+        id: entry.anchor || '',
+        title: entry.title,
+        desc: entry.desc || '',
+        routeLabel: ROUTE_LABELS[entry.routeKey] || '',
+        anchor: anchor,
+        keywords: normalizeText([entry.title, entry.desc, entry.kw, entry.tags].join(' ')),
+        titleNorm: normalizeText(entry.title),
+        tagsNorm: normalizeText(entry.tags || ''),
+        descNorm: normalizeText(entry.desc || '')
+      };
+    });
+  }
+
+  function buildLocalIndex(){
+    localIndex = [];
+    // Manual friendly titles + keywords for current-page sections
+    var meta = isAr ? {
+      'packages': 'باقات العلاج والأسعار', 'founder': 'تعرف على المؤسس — د. عمر فتحي',
+      'results': 'قبل وبعد — حالات سريرية', 'reviews': 'برنامج المرضى المؤسسين',
+      'guarantees': 'الضمانات والضمان', 'faq': 'الأسئلة الشائعة',
+      'consult': 'المراجعة السريرية المجانية', 'science': 'العلم السريري',
+      'why-egypt': 'لماذا مصر', 'why-prices': 'لماذا أسعارنا', 'comparison': 'مقارنة الباقات',
+      'team': 'فريق الأخصائيين', 'travel': 'السفر والخدمات اللوجستية',
+      'travel-addons': 'الفنادق والتنقلات والإضافات', 'curated-tours': 'جولات وتجارب مختارة',
+      'journey': 'رحلة المريض', 'timeline': 'الجدول الزمني', 'recovery': 'التعافي',
+      'risks': 'المخاطر والمضاعفات', 'discover-egypt': 'اكتشف مصر', 'location': 'موقع العيادة',
+      'trust': 'الاعتمادات والمعايير المهنية', 'trust-stats': 'إحصائيات الثقة',
+      'implant-systems': 'أنظمة الزراعة', 'technology-stack': 'التقنيات',
+      'warranty-truth': 'الضمان', 'implant-passport': 'جواز الزرعة',
+      'doctor-credentials': 'مؤهلات الطبيب', 'verify-us': 'تحقق منا', 'cost-of-cheap': 'التكلفة الحقيقية'
+    } : {
+      'packages': 'Treatment Packages & Pricing', 'founder': 'Meet the Founder — Dr. Omar Fathi',
+      'results': 'Before & After — Clinical Cases', 'reviews': 'Founding Patients Program',
+      'guarantees': 'Guarantees & Warranty', 'faq': 'Frequently Asked Questions (FAQ)',
+      'consult': 'Free Clinical Review', 'science': 'Clinical Science',
+      'why-egypt': 'Why Egypt', 'why-prices': 'Why Our Prices', 'comparison': 'Compare Package Tiers',
+      'team': 'Our Specialists', 'travel': 'Travel & Logistics', 'travel-addons': 'Hotels, Transfers & Concierge Add-Ons',
+      'curated-tours': 'Curated Tours & Experiences', 'journey': 'Patient Journey', 'timeline': 'Day-by-Day Timeline',
+      'recovery': 'Recovery — Week by Week', 'risks': 'Risks & Complications', 'discover-egypt': 'Discover Egypt',
+      'location': 'Clinic Location', 'trust': 'Accreditations & Professional Standards',
+      'trust-stats': 'Trust Statistics', 'implant-systems': 'Implant Systems — Full Transparency',
+      'technology-stack': 'Technology Stack', 'warranty-truth': 'Warranty — What Actually Travels',
+      'implant-passport': 'Implant Passport', 'doctor-credentials': 'Doctor Credentials',
+      'verify-us': 'Verify Us — Credentials', 'cost-of-cheap': 'The Real Cost of a Cheap Implant'
     };
-
-    // Build from DOM
+    var main = document.getElementById('main');
+    if (!main) return;
     main.querySelectorAll('section[id]').forEach(function(sec){
       var id = sec.id;
-      var m = meta[id] || {};
       var heading = sec.querySelector('h2, h3.h2-as-h3');
-      var title = m.title || (heading ? heading.textContent.trim() : id);
-      var kw = (m.kw || '') + ' ' + title + ' ' + (sec.textContent || '').slice(0, 800);
-      searchIndex.push({
+      var title = meta[id] || (heading ? heading.textContent.trim() : id);
+      var descEl = sec.querySelector('p');
+      var desc = descEl ? descEl.textContent.replace(/\s+/g, ' ').trim().slice(0, 180) : '';
+      var bodyText = (sec.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 1600);
+      localIndex.push({
         id: id,
         title: title,
-        keywords: kw.toLowerCase(),
-        anchor: '#' + id
+        desc: desc,
+        routeLabel: '',
+        anchor: '#' + id,
+        keywords: normalizeText([title, desc, bodyText].join(' ')),
+        titleNorm: normalizeText(title),
+        tagsNorm: '',
+        descNorm: normalizeText(desc)
       });
     });
   }
 
+  function buildIndex(){
+    buildGlobalIndex();
+    buildLocalIndex();
+    var seen = {};
+    var merged = [];
+    localIndex.concat(globalIndex).forEach(function(item){
+      var key = item.anchor + '|' + item.title;
+      if (seen[key]) return;
+      seen[key] = true;
+      merged.push(item);
+    });
+    searchIndex = merged;
+  }
+
   /* ───── Search function ───── */
   function search(query){
-    if(!query || query.length < 2) return [];
-    var q = query.toLowerCase().trim();
+    var q = normalizeText(query);
+    if (!q || q.length < 2) return [];
     var terms = q.split(/\s+/).filter(function(t){ return t.length > 0; });
+    if (!terms.length) return [];
 
     var results = [];
     searchIndex.forEach(function(item){
       var score = 0;
-      var text = item.keywords;
-      var titleLower = item.title.toLowerCase();
-
-      // Score: title match = 5, keyword match = 1 per term
+      var matchedTerms = 0;
       terms.forEach(function(term){
-        if(titleLower.indexOf(term) !== -1) score += 5;
-        var re = new RegExp(term, 'gi');
-        var matches = text.match(re);
-        if(matches) score += matches.length;
+        var termScore = 0;
+        if (item.titleNorm.indexOf(term) !== -1) termScore += 10;
+        if (item.tagsNorm.indexOf(term) !== -1) termScore += 4;
+        if (item.descNorm.indexOf(term) !== -1) termScore += 3;
+        var idx = item.keywords.indexOf(term);
+        if (idx !== -1) {
+          termScore += 1;
+          var count = item.keywords.split(term).length - 1;
+          termScore += Math.min(count, 4);
+        }
+        if (termScore > 0) {
+          matchedTerms++;
+          score += termScore;
+        }
       });
-
-      if(score > 0) results.push({ item: item, score: score });
+      if (score > 0) {
+        if (matchedTerms === terms.length) score += 6;
+        if (item.anchor.charAt(0) === '#') score += 2;
+        results.push({ item: item, score: score });
+      }
     });
 
-    results.sort(function(a,b){ return b.score - a.score; });
-    return results.slice(0, 8);
+    results.sort(function(a,b){
+      if (b.score !== a.score) return b.score - a.score;
+      if (a.item.anchor.charAt(0) === '#' && b.item.anchor.charAt(0) !== '#') return -1;
+      if (b.item.anchor.charAt(0) === '#' && a.item.anchor.charAt(0) !== '#') return 1;
+      return a.item.title.length - b.item.title.length;
+    });
+    // De-duplicate identical title+anchor pairs
+    var out = [];
+    var used = {};
+    results.forEach(function(r){
+      var k = r.item.anchor + '|' + r.item.title;
+      if (used[k]) return;
+      used[k] = true;
+      out.push(r);
+    });
+    return out.slice(0, 8);
   }
 
   /* ───── Safe highlight helpers ───── */
   function safeAnchor(anchor){
     if(typeof anchor !== 'string') return '';
     if(/^#[A-Za-z0-9_-]+$/.test(anchor)) return anchor;
-    if(/^\/(?!\/)[A-Za-z0-9_\-./]*$/.test(anchor)) return anchor;
+    if(/^\/(?!\/)[A-Za-z0-9_\-./]*(?:#[A-Za-z0-9_-]+)?$/.test(anchor)) return anchor;
     return '';
+  }
+
+  function escapeRegExp(value){
+    return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
   function appendHighlighted(parent, text, query){
     text = String(text == null ? '' : text);
-    if(!query){
+    var rawTerms = String(query || '').trim().split(/\s+/).filter(function(t){ return t.length > 1; });
+    if(!rawTerms.length){
       parent.appendChild(document.createTextNode(text));
       return;
     }
-    var terms = query.toLowerCase().split(/\s+/).filter(function(t){ return t.length > 1; });
-    if(!terms.length){
-      parent.appendChild(document.createTextNode(text));
-      return;
-    }
-    var pattern = terms.map(function(t){
-      return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    }).join('|');
+    var pattern = rawTerms.map(escapeRegExp).join('|');
     var re = new RegExp('(' + pattern + ')', 'gi');
     var last = 0;
     var match;
+    var found = false;
     while((match = re.exec(text)) !== null){
+      found = true;
       if(match.index > last) parent.appendChild(document.createTextNode(text.slice(last, match.index)));
       var mark = document.createElement('mark');
       mark.textContent = match[0];
       parent.appendChild(mark);
       last = match.index + match[0].length;
       if(match[0].length === 0) re.lastIndex++;
+    }
+    if(!found){
+      parent.appendChild(document.createTextNode(text));
+      return;
     }
     if(last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
   }
@@ -2060,21 +2258,46 @@ try {
   var modal = document.getElementById('searchModal');
   var input = document.getElementById('searchModalInput');
   var resultsEl = document.getElementById('searchModalResults');
+  var clearBtn = document.getElementById('searchModalClear') || document.querySelector('[data-search-clear]');
+  var searchReturnFocus = null;
   var activeIndex = 0;
   var currentResults = [];
+  var labels = isAr ? {
+    startStrong: 'ابدأ الكتابة…',
+    startHint: 'ابحث عن: الباقات، الأسعار، النتائج، المؤسس، الضمان، الأسئلة الشائعة، الجولات، الموقع — أي شيء.',
+    emptyStrong: 'لا توجد نتائج',
+    emptyHint: 'جرّب: "الباقات"، "الأسعار"، "المؤسس"، "الضمان"، "الجولات"، "FAQ"',
+    jump: 'انتقل إلى القسم ←',
+    jumpPage: 'افتح الصفحة ←'
+  } : {
+    startStrong: 'Start typing…',
+    startHint: 'Search: packages, prices, results, founder, warranty, FAQ, tours, location — anything.',
+    emptyStrong: 'No results found',
+    emptyHint: 'Try: "packages", "prices", "founder", "warranty", "tours", "FAQ"',
+    jump: 'Jump to section →',
+    jumpPage: 'Open page →'
+  };
+
+  function updateClearButton(){
+    if(!clearBtn || !input) return;
+    var hasText = input.value.length > 0;
+    clearBtn.hidden = !hasText;
+    clearBtn.classList.toggle('is-visible', hasText);
+  }
 
   function renderResults(query){
     currentResults = search(query);
     activeIndex = 0;
+    updateClearButton();
 
-    if(!query || query.length < 2){
+    if(!query || normalizeText(query).length < 2){
       resultsEl.replaceChildren();
       var hint = document.createElement('div');
       hint.className = 'search-empty';
       var hintStrong = document.createElement('strong');
-      hintStrong.textContent = 'Start typing…';
+      hintStrong.textContent = labels.startStrong;
       hint.appendChild(hintStrong);
-      hint.appendChild(document.createTextNode('Search: packages, prices, results, founder, warranty, FAQ, tours, location — anything.'));
+      hint.appendChild(document.createTextNode(labels.startHint));
       resultsEl.appendChild(hint);
       return;
     }
@@ -2084,9 +2307,9 @@ try {
       var empty = document.createElement('div');
       empty.className = 'search-empty';
       var emptyStrong = document.createElement('strong');
-      emptyStrong.textContent = 'No results found';
+      emptyStrong.textContent = labels.emptyStrong;
       empty.appendChild(emptyStrong);
-      empty.appendChild(document.createTextNode('Try: "packages", "prices", "founder", "warranty", "tours", "FAQ"'));
+      empty.appendChild(document.createTextNode(labels.emptyHint));
       resultsEl.appendChild(empty);
       return;
     }
@@ -2102,7 +2325,11 @@ try {
       var strong = document.createElement('strong');
       appendHighlighted(strong, r.item.title, query);
       var span = document.createElement('span');
-      span.textContent = 'Jump to section →';
+      var metaParts = [];
+      if (r.item.routeLabel) metaParts.push(r.item.routeLabel);
+      if (r.item.desc) metaParts.push(r.item.desc);
+      metaParts.push(href.charAt(0) === '#' ? labels.jump : labels.jumpPage);
+      span.textContent = metaParts.join(' · ');
       a.appendChild(strong);
       a.appendChild(span);
       frag.appendChild(a);
@@ -2113,19 +2340,27 @@ try {
 
   function openSearch(){
     if(!modal) return;
+    var activeElement = document.activeElement;
+    searchReturnFocus = activeElement && activeElement.id === 'mobileSearchBtn'
+      ? document.getElementById('menuBtn') || document.getElementById('searchTrigger')
+      : activeElement && activeElement !== document.body ? activeElement : document.getElementById('searchTrigger');
     buildIndex();
     modal.classList.add('open');
     modal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
-    setTimeout(function(){ input.focus(); input.select(); }, 100);
-    renderResults(input.value);
+    setTimeout(function(){ if(input){ input.focus(); input.select(); } }, 100);
+    renderResults(input ? input.value : '');
   }
   function closeSearch(){
     if(!modal) return;
+    var focusTarget = searchReturnFocus;
+    searchReturnFocus = null;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
-    input.value = '';
+    if(input) input.value = '';
+    updateClearButton();
+    if(focusTarget && focusTarget.isConnected && focusTarget.getClientRects().length) focusTarget.focus();
   }
 
   /* ───── Keyboard nav ───── */
@@ -2140,25 +2375,61 @@ try {
     if(active) active.scrollIntoView({ block:'nearest', behavior:'smooth' });
   }
 
+  function pathOfHref(href){
+    var match = String(href || '').match(/^([^#]*)(#.*)?$/);
+    return normalizePath((match && match[1]) || '/');
+  }
+
+  function scrollToLocalHash(hash){
+    var el = document.getElementById(hash.slice(1));
+    if(!el) return;
+    var details = el.closest('details');
+    if(details) details.open = true;
+    var secDetails = el.querySelector && el.querySelector('details');
+    if(secDetails) secDetails.open = true;
+    var headerH = (document.querySelector('.site-header') || {}).offsetHeight || 0;
+    var y = el.getBoundingClientRect().top + window.pageYOffset - headerH - 20;
+    window.scrollTo({ top: Math.max(0, y), behavior:'smooth' });
+  }
+
   function jumpToActive(){
     if(currentResults.length === 0) return;
     var target = safeAnchor(currentResults[activeIndex] && currentResults[activeIndex].item && currentResults[activeIndex].item.anchor);
     if(!target) return;
     closeSearch();
     setTimeout(function(){
-      if(target.charAt(0) !== '#'){
-        window.location.assign(target);
+      if(target.charAt(0) === '#'){
+        scrollToLocalHash(target);
         return;
       }
-      var el = document.getElementById(target.slice(1));
-      if(el){
-        var headerH = (document.querySelector('.site-header') || {}).offsetHeight || 0;
-        var y = el.getBoundingClientRect().top + window.pageYOffset - headerH - 20;
-        window.scrollTo({ top:y, behavior:'smooth' });
+      var hashIndex = target.indexOf('#');
+      var targetPath = hashIndex === -1 ? target : target.slice(0, hashIndex);
+      var hash = hashIndex === -1 ? '' : target.slice(hashIndex);
+      if(normalizePath(targetPath) === currentPath){
+        if(hash) scrollToLocalHash(hash);
+        return;
       }
+      try {
+        if(hash) sessionStorage.setItem('nscSearchJump', JSON.stringify({ path: normalizePath(targetPath), hash: hash }));
+      } catch (e) {}
+      window.location.assign(target);
     }, 150);
   }
 
+  function restorePendingJump(){
+    var raw = null;
+    try { raw = sessionStorage.getItem('nscSearchJump'); } catch (e) {}
+    if(!raw) return;
+    try { sessionStorage.removeItem('nscSearchJump'); } catch (e) {}
+    var data;
+    try { data = JSON.parse(raw); } catch (e) { return; }
+    if(!data || data.path !== currentPath || !data.hash) return;
+    var target = document.getElementById(String(data.hash).replace(/^#/, ''));
+    if(!target) return;
+    var details = target.closest('details');
+    if(details) details.open = true;
+    setTimeout(function(){ scrollToLocalHash(data.hash); }, 350);
+  }
 
   /* ───── Attach events ───── */
   var trigger = document.getElementById('searchTrigger');
@@ -2182,6 +2453,9 @@ try {
     document.querySelectorAll('[data-search-close]').forEach(function(el){
       el.addEventListener('click', closeSearch);
     });
+    modal.addEventListener('click', function(e){
+      if(e.target === modal || (e.target.closest && e.target.closest('[data-search-close]'))) closeSearch();
+    });
 
     document.addEventListener('keydown', function(e){
       // ⌘K / Ctrl+K to open
@@ -2204,8 +2478,17 @@ try {
         renderResults(this.value);
       });
     }
+    if(clearBtn){
+      clearBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        if(!input) return;
+        input.value = '';
+        renderResults('');
+        input.focus();
+      });
+    }
 
-    resultsEl.addEventListener('click', function(e){
+    if(resultsEl) resultsEl.addEventListener('click', function(e){
       var item = e.target.closest('.search-result-item');
       if(!item) return;
       e.preventDefault();
@@ -2214,6 +2497,8 @@ try {
       jumpToActive();
     });
   }
+
+  restorePendingJump();
 })();
 } catch (e) { console.warn('[NSC:inline]', e); }
 
@@ -2222,12 +2507,15 @@ try {
 (function(){
   var toggles = document.querySelectorAll('#darkModeToggle, #mobileDarkModeToggle');
   if(toggles.length === 0) return;
-  var isDark = localStorage.getItem('nileDarkMode') === 'true';
-  if(isDark) document.documentElement.classList.add('dark-mode');
+  var isDark = false;
+  try { isDark = localStorage.getItem('nileDarkMode') === 'true'; } catch (e) {}
+  document.documentElement.classList.toggle('dark-mode', isDark);
+  toggles.forEach(function(btn) { btn.setAttribute('aria-pressed', String(isDark)); });
   toggles.forEach(function(btn) {
     btn.addEventListener('click', function(){
       var dark = document.documentElement.classList.toggle('dark-mode');
-      localStorage.setItem('nileDarkMode', dark ? 'true' : 'false');
+      try { localStorage.setItem('nileDarkMode', dark ? 'true' : 'false'); } catch (e) {}
+      toggles.forEach(function(toggle) { toggle.setAttribute('aria-pressed', String(dark)); });
     });
   });
 })();
@@ -2304,138 +2592,64 @@ try {
 (function() {
   'use strict';
 
-  // 1. Search Modal Logic (Toggle & Fix)
-  var trigger = document.getElementById('searchTrigger');
-  var modal = document.getElementById('searchModal');
-
-  if (trigger && modal) {
-    trigger.addEventListener('click', function(e) {
-      e.preventDefault();
-      e.stopPropagation(); // Prevent event bubbling
-
-      var isOpen = modal.classList.contains('open');
-      if (isOpen) {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      } else {
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        var input = document.getElementById('searchModalInput');
-        if (input) setTimeout(function() { input.focus(); }, 100);
-      }
-    });
-
-    // Close on overlay click or close button
-    modal.addEventListener('click', function(e) {
-      if (e.target === modal || e.target.hasAttribute('data-search-close') || e.target.closest('[data-search-close]')) {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-    });
-
-    // ESC key to close
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && modal.classList.contains('open')) {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-      }
-    });
-  }
-
-  // 2. Dynamic Header & Dock Theming (Pure IntersectionObserver — Zero Layout Thrashing)
-  var header = document.getElementById('header');
+  // 2. Dynamic Header & Dock Theming (scroll-synced to the section actually under each glass bar)
+  var header = document.getElementById('header') || document.querySelector('.site-header');
   var dock = document.getElementById('appleDock');
-  var darkSections = document.querySelectorAll('.hero, .bg-nile-blue, .bg-nile-blue-dark, #science, #consult, #turkey-rescue, #top-tier, #guarantees, #legal');
+  var darkBandSelector = '.hero, .route-hero-banner, .bg-nile-blue, .bg-nile-blue-dark, #price-anchor, #top-tier, #turkey-rescue, #science, #consult, #estimator, #savings, #discover-egypt, #legal, #guarantees, #academic, #bone-graft';
+  var themeBands = Array.prototype.slice.call(document.querySelectorAll('section, footer')).filter(function (el) {
+    return el.matches && el.matches(darkBandSelector);
+  });
 
-  if (dock) {
-    var lastDockScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
-    var dockScrollDirection = 0;
-    var dockDirectionDistance = 0;
-    var dockScrollFrame = false;
+  if ((header || dock) && themeBands.length) {
+    var lastHeaderDark = null;
+    var lastDockDark = null;
+    var themeSyncFrame = false;
 
-    window.addEventListener('scroll', function() {
-      if (dockScrollFrame) return;
-      dockScrollFrame = true;
-      window.requestAnimationFrame(function() {
-        dockScrollFrame = false;
-        var currentDockScrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
-        var dockScrollDelta = currentDockScrollY - lastDockScrollY;
-        lastDockScrollY = currentDockScrollY;
-
-        if (currentDockScrollY <= 120) {
-          dockScrollDirection = 0;
-          dockDirectionDistance = 0;
-          dock.classList.remove('is-scroll-hidden');
-          return;
+    var isPointOverDarkBand = function (y) {
+      var x = window.innerWidth / 2;
+      for (var i = 0; i < themeBands.length; i++) {
+        var el = themeBands[i];
+        var rect = el.getBoundingClientRect();
+        if (rect.width >= window.innerWidth * 0.8 && rect.height > 0 && rect.top <= y && rect.bottom >= y && rect.left <= x && rect.right >= x) {
+          return true;
         }
-
-        if (Math.abs(dockScrollDelta) < 1) return;
-        var nextDockDirection = dockScrollDelta > 0 ? 1 : -1;
-        if (nextDockDirection !== dockScrollDirection) {
-          dockScrollDirection = nextDockDirection;
-          dockDirectionDistance = 0;
-        }
-        dockDirectionDistance += Math.abs(dockScrollDelta);
-
-        var directionThreshold = dockScrollDirection > 0 ? 18 : 12;
-        if (dockDirectionDistance >= directionThreshold) {
-          dock.classList.toggle('is-scroll-hidden', dockScrollDirection > 0);
-          dockDirectionDistance = 0;
-        }
-      });
-    }, { passive: true });
-  }
-
-  if (header && darkSections.length) {
-    var intersectingDarkHeader = new Set();
-    var wasHeaderDark = null;
-    var headerObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          intersectingDarkHeader.add(entry.target);
-        } else {
-          intersectingDarkHeader.delete(entry.target);
-        }
-      });
-      var isDark = intersectingDarkHeader.size > 0;
-      if (isDark !== wasHeaderDark) {
-        wasHeaderDark = isDark;
-        requestAnimationFrame(function() {
-          header.classList.toggle('theme-light', isDark);
-          header.classList.toggle('theme-dark', !isDark);
-        });
       }
-    }, { rootMargin: '0px 0px -85% 0px', threshold: 0 });
+      return false;
+    };
 
-    darkSections.forEach(function(sec) { headerObserver.observe(sec); });
-  }
+    var applyTheme = function (el, isDark, previous) {
+      if (isDark === previous) return previous;
+      el.classList.toggle('theme-dark', isDark);
+      el.classList.toggle('theme-light', !isDark);
+      return isDark;
+    };
 
-  if (dock && darkSections.length) {
-    var intersectingDarkDock = new Set();
-    var wasDockDark = null;
-    var dockThemeObserver = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          intersectingDarkDock.add(entry.target);
-        } else {
-          intersectingDarkDock.delete(entry.target);
-        }
-      });
-      var isDark = intersectingDarkDock.size > 0;
-      if (isDark !== wasDockDark) {
-        wasDockDark = isDark;
-        requestAnimationFrame(function() {
-          dock.classList.toggle('theme-light', isDark);
-          dock.classList.toggle('theme-dark', !isDark);
-        });
+    var syncGlassThemes = function () {
+      themeSyncFrame = false;
+      if (header) {
+        var hr = header.getBoundingClientRect();
+        var headerDark = isPointOverDarkBand(hr.top + Math.min(hr.height / 2, Math.max(8, hr.height - 2)));
+        lastHeaderDark = applyTheme(header, headerDark, lastHeaderDark);
       }
-    }, { rootMargin: '-85% 0px 0px 0px', threshold: 0 });
+      if (dock) {
+        var dr = dock.getBoundingClientRect();
+        var dockDark = isPointOverDarkBand(dr.top + dr.height / 2);
+        lastDockDark = applyTheme(dock, dockDark, lastDockDark);
+      }
+    };
 
-    darkSections.forEach(function(sec) { dockThemeObserver.observe(sec); });
+    var requestThemeSync = function () {
+      if (themeSyncFrame) return;
+      themeSyncFrame = true;
+      window.requestAnimationFrame(syncGlassThemes);
+    };
+
+    syncGlassThemes();
+    window.addEventListener('scroll', requestThemeSync, { passive: true });
+    window.addEventListener('resize', requestThemeSync, { passive: true });
+    window.addEventListener('load', requestThemeSync);
+    window.addEventListener('pageshow', requestThemeSync);
+    window.addEventListener('orientationchange', function () { setTimeout(requestThemeSync, 120); });
   }
 
   // 3. Header desktop nav active state on Home (dock active state is route-based, set in shared engine)
@@ -2537,12 +2751,6 @@ try {
     var nav = document.createElement('div');
     nav.className = 'ta-carousel-nav';
 
-    var prevBtn = document.createElement('button');
-    prevBtn.type = 'button';
-    prevBtn.className = 'ta-arrow ta-prev';
-    prevBtn.setAttribute('aria-label', isAr ? '\u0627\u0644\u0633\u0627\u0628\u0642' : 'Previous');
-    prevBtn.innerHTML = isRtl ? '&#8250;' : '&#8249;';
-
     var dotsWrap = document.createElement('div');
     dotsWrap.className = 'ta-dots';
     var dots = cards.map(function (_, i) {
@@ -2559,19 +2767,6 @@ try {
       dotsWrap.appendChild(d);
       return d;
     });
-
-    var nextBtn = document.createElement('button');
-    nextBtn.type = 'button';
-    nextBtn.className = 'ta-arrow ta-next';
-    nextBtn.setAttribute('aria-label', isAr ? '\u0627\u0644\u062a\u0627\u0644\u064a' : 'Next');
-    nextBtn.innerHTML = isRtl ? '&#8249;' : '&#8250;';
-
-    function scrollStep(dir) {
-      var step = Math.round(cards[0].getBoundingClientRect().width + 16);
-      track.scrollBy({ left: (isRtl ? -1 : 1) * dir * step, behavior: 'smooth' });
-    }
-    prevBtn.addEventListener('click', function () { scrollStep(-1); });
-    nextBtn.addEventListener('click', function () { scrollStep(1); });
 
     var ticking = false;
     track.addEventListener('scroll', function () {
@@ -2592,14 +2787,15 @@ try {
     }, { passive: true });
 
     function updateNav() {
-      nav.style.display = track.scrollWidth > track.clientWidth + 8 ? 'flex' : 'none';
+      var overflow = track.scrollWidth > track.clientWidth + 8;
+      nav.style.display = overflow ? 'flex' : 'none';
+      nav.setAttribute('aria-hidden', overflow ? 'false' : 'true');
     }
-    nav.appendChild(prevBtn);
     nav.appendChild(dotsWrap);
-    nav.appendChild(nextBtn);
     shell.appendChild(nav);
     updateNav();
     window.addEventListener('resize', updateNav);
+    window.addEventListener('orientationchange', function(){ setTimeout(updateNav, 120); });
   });
 })();
 } catch (e) { console.warn('[NSC:travelCarouselJS]', e); }
@@ -2665,20 +2861,6 @@ try {
   });
 })();
 } catch (e) { console.warn('[NSC:faqFilter]', e); }
-
-/* [searchTriggerGuard] */
-try {
-(function(){
-  var t = document.getElementById('searchTrigger');
-  var m = document.getElementById('searchModal');
-  if (t && m) {
-    t.addEventListener('click', function(){
-      m.classList.add('open');
-      m.setAttribute('aria-hidden', 'false');
-    });
-  }
-})();
-} catch (e) {}
 
 /* [nscOneShotScrollReveal] */
 try {

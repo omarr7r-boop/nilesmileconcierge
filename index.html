@@ -55,8 +55,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- (محذوف — مش محتاجين preconnect للـ CDN بعد الآن) -->
 
 <!-- Tailwind build output — preload for fastest paint -->
-<link rel="preload" href="/styles.css?v=20261225-15" as="style">
-<link rel="stylesheet" href="/styles.css?v=20261225-15">
+<link rel="preload" href="/styles.css?v=20261225-16" as="style">
+<link rel="stylesheet" href="/styles.css?v=20261225-16">
 
 <!-- Fonts: minimal weights -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -530,8 +530,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             viewport units, touch-action, dead rules
      ═══════════════════════════════════════════════════════════ -->
 
-<link rel="stylesheet" href="/header.css?v=20261225-15">
-<link rel="stylesheet" href="/assets/site.css?v=20261225-15">
+<link rel="stylesheet" href="/header.css?v=20261225-16">
+<link rel="stylesheet" href="/assets/site.css?v=20261225-16">
 
 
 
@@ -617,7 +617,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="eyebrow eyebrow-light mb-4">Clinician-Reviewed • Cairo, Egypt</p>
     <div class="hero-founding-offer">
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      <span>Founding Cohort 2027 — Fixed Written Pricing Through <span class="js-offer-end-short">31 Jan 2027</span></span>
+      <span>Founding Cohort · Fixed Pricing to <span class="js-offer-end-short">31 Jan 2027</span></span>
     </div>
     <h1 class="text-white mb-4" style="font-size:clamp(2rem,5.5vw,4rem);line-height:1.05;letter-spacing:-0.03em">
       All-on-4 from <span class="gold-text"><span data-price-usd="4490" data-price-role="hero">$4,490</span></span>
@@ -920,6 +920,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<div class="nsc-gold-divider nsc-gold-divider--to-light" aria-hidden="true"></div>
+
 <section id="trust-stats" data-nav-section="results" class="section bg-white reveal reveal-item" style="padding:3.5rem 1.25rem">
   <h2 class="sr-only">Trust Statistics</h2>
   <div class="container">    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10 stagger reveal-stagger">
@@ -952,8 +954,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <section id="trust" data-nav-section="implant-systems" class="bg-white border-y border-nile-gold/15 py-8">
-  <h2 class="sr-only">Our Accreditations</h2>
-  <div class="container px-5">    <p class="eyebrow text-center mb-6">Our Partner Clinics Are Accredited By</p>
+  <div class="container px-5">
+    <h2 class="accreditations-heading font-serif text-nile-blue text-center mb-2">Accreditations &amp; Professional Standards</h2>
+    <p class="eyebrow text-center mb-6">Our Partner Clinics Are Accredited By</p>
     <div class="flex flex-wrap justify-center items-center gap-x-10 gap-y-6 md:gap-x-14 opacity-70">
       <div class="text-center">
         <div class="font-serif text-nile-blue text-lg md:text-xl tracking-wide">GAHAR</div>
@@ -1230,20 +1233,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <!-- Divider -->
-        <div class="w-16 h-px bg-nile-gold/40 my-6"></div>
+        <div class="founder-gold-line my-5" aria-hidden="true"></div>
 
         <!-- Name & Title -->
-        <h3 class="font-serif text-nile-beige text-xl md:text-2xl mb-2">Dr. Omar Fathi</h3>
-        <p class="text-nile-gold text-[10px] uppercase tracking-[0.25em] font-bold mb-6">Founder & Clinical Coordinator</p>
+        <h3 class="founder-name font-serif text-nile-beige text-xl md:text-2xl mb-2">Dr. Omar Fathi</h3>
+        <p class="founder-role text-nile-gold text-[10px] uppercase tracking-[0.25em] font-bold mb-5">Founder &amp; Clinical Coordinator</p>
 
         <!-- Credentials -->
-<p class="text-gray-300 text-xs leading-relaxed mb-6">
-  BDS — Licensed Dentist<br>
+<p class="founder-credentials text-gray-300 text-xs leading-relaxed mb-5">
+  <span class="founder-credential-strong">BDS</span> — Licensed Dentist<br>
   Egyptian Dental Syndicate
 </p>
+        <p class="founder-registration">Registration details available on request</p>
 
         <!-- Signature Line -->
-        <div class="founder-signature">
+        <div class="founder-signature" data-founder-badge>
           <span>Clinician-Reviewed</span>
         </div>
       </div>
@@ -1420,16 +1424,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<div class="nsc-gold-divider nsc-gold-divider--to-dark" aria-hidden="true"></div>
+
 <section id="consult" class="section bg-nile-blue text-white reveal">
   <div class="container-narrow text-center">
-    <p class="eyebrow eyebrow-light mb-4">Free Clinical Review</p>
+    <p class="eyebrow eyebrow-light mb-4">Free X-Ray Review</p>
     <h2 class="mb-4" style="font-size:clamp(1.75rem,4vw,2.5rem)">Not Ready to Book?<br><span class="italic font-normal gold-text">Get a Free Review of Your X-ray.</span></h2>
-    <p class="text-gray-300 mb-8 max-w-2xl mx-auto" style="font-size:1.05rem">WhatsApp reply within 2 hours. A licensed dentist will personally review your records and send a written clinical review within 48 business hours of receiving your X-rays. No obligation. No pressure.</p>
+    <p class="text-gray-300 mb-6 max-w-2xl mx-auto" style="font-size:1.05rem">A licensed dentist personally reviews your records and sends a written clinical review. No obligation. No pressure.</p>
 
-    <div class="bg-nile-gold/10 border border-nile-gold/30 p-5 max-w-sm mx-auto mb-8">
-      <p class="text-nile-gold-bright text-xs uppercase tracking-widest mb-2">Free Clinical Review</p>
-      <p class="text-nile-beige font-serif mb-3" style="font-size:1.15rem">Available for International Patients</p>
-      <p class="text-gray-400 text-xs">WhatsApp reply within 2 hours. Written clinical review within 48 business hours of X-ray receipt. No obligation. No pressure.</p>
+    <div class="consult-trust-strip bg-nile-gold/10 border border-nile-gold/30 px-4 py-3 max-w-xl mx-auto mb-6">
+      <p class="consult-trust-title text-nile-gold-bright text-xs uppercase tracking-widest">International Patients · Licensed Dentist Review</p>
+      <p class="consult-trust-line text-nile-beige text-xs">Written clinical review · No obligation</p>
     </div>
 
     <form id="leadForm" class="max-w-xl mx-auto" novalidate>
@@ -2158,8 +2163,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
              placeholder="Search packages, results, founder, guarantees..."
              aria-label="Search the site"
              autocomplete="off" spellcheck="false">
+      <button type="button" class="search-modal-clear" id="searchModalClear" aria-label="Clear search" hidden>&times;</button>
       <button type="button" class="search-modal-close" data-search-close aria-label="Close search">
-        <kbd>ESC</kbd>
+        <span class="search-close-x" aria-hidden="true">&times;</span><span class="search-close-label">Close</span><kbd>ESC</kbd>
       </button>
     </div>
 
@@ -2254,6 +2260,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </template>
 
-<script src="/assets/site.js?v=20261225-15" defer></script>
+<script src="/assets/site.js?v=20261225-16" defer></script>
 </body>
 </html>
