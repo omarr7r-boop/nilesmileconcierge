@@ -8,6 +8,10 @@ const HOST = '127.0.0.1';
 const PORT = 8777;
 const CHROME_PATH = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const ROUTES = ['/', '/packages/', '/results/', '/science/', '/journey/', '/faq/'];
+const VIEWPORTS = [
+  { label: '390x844', width: 390, height: 844 },
+  { label: '360x800', width: 360, height: 800 }
+];
 const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
@@ -82,16 +86,18 @@ async function waitForPaint(page) {
       args: ['--no-sandbox', '--disable-setuid-sandbox']
     });
     const page = await browser.newPage();
-    await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1 });
 
-    for (const prefix of ['', '/ar']) {
-      const localizedRoutes = ROUTES.map((route) => prefix + route);
-      for (const route of localizedRoutes) {
+    for (const viewport of VIEWPORTS) {
+      await page.setViewport({ width: viewport.width, height: viewport.height, deviceScaleFactor: 1 });
+      for (const prefix of ['', '/ar']) {
+        const localizedRoutes = ROUTES.map((route) => prefix + route);
+        for (const route of localizedRoutes) {
+          const routeLabel = `${route} @ ${viewport.label}`;
         await page.goto(`http://${HOST}:${PORT}${route}`, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector('#appleDock[data-nsc-dock-ready="true"]');
         await waitForPaint(page);
         const hashes = await page.$$eval('.dock-item[data-route]', (items) => items.map((item) => item.getAttribute('href')).filter((href) => href.includes('#')));
-        check(hashes.length === 0, `${route}: Dock contains hash links (${hashes.join(', ')})`);
+        check(hashes.length === 0, `${routeLabel}: Dock contains hash links (${hashes.join(', ')})`);
         const initial = await page.evaluate(() => {
           const title = document.querySelector('.route-hero-banner h1') || document.querySelector('main h1');
           const header = document.querySelector('.site-header');
@@ -120,7 +126,7 @@ async function waitForPaint(page) {
             revealReady: document.documentElement.classList.contains('ns-reveal-ready'),
             revealCount: revealTargets.length,
             hiddenAboveFold,
-            cacheVersioned: cachedResources.length > 0 && cachedResources.every((element) => new URL(element.href || element.src, location.href).searchParams.get('v') === '20261225-15'),
+            cacheVersioned: cachedResources.length > 0 && cachedResources.every((element) => new URL(element.href || element.src, location.href).searchParams.get('v') === '20261225-16'),
             supportsScrollTimeline: CSS.supports('animation-timeline: scroll()'),
             supportsViewTimeline: CSS.supports('animation-timeline: view()'),
             supportsViewTransitions: CSS.supports('view-transition-name: nsc-header'),
@@ -139,29 +145,78 @@ async function waitForPaint(page) {
             overflowX: document.documentElement.scrollWidth > innerWidth
           };
         });
-        check(initial.scrollY === 0, `${route}: expected initial scrollY 0, got ${initial.scrollY}`);
-        check(initial.titleVisible, `${route}: H1 is not fully visible below the floating header`);
-        check(initial.titleOpacity === '1', `${route}: H1 is not immediately visible (opacity ${initial.titleOpacity})`);
-        check(initial.revealCount > 0 && initial.revealReady, `${route}: reveal targets or initialization class are missing`);
-        check(initial.hiddenAboveFold === 0, `${route}: ${initial.hiddenAboveFold} above-the-fold reveal target(s) are hidden`);
-        check(initial.cacheVersioned, `${route}: a linked local CSS/JS asset is not versioned 20261225-15`);
-        check(initial.progressPosition === 'fixed' && initial.progressHeight === '2px', `${route}: the progress hairline is not fixed at 2px`);
+        check(initial.scrollY === 0, `${routeLabel}: expected initial scrollY 0, got ${initial.scrollY}`);
+        check(initial.titleVisible, `${routeLabel}: H1 is not fully visible below the floating header`);
+        check(initial.titleOpacity === '1', `${routeLabel}: H1 is not immediately visible (opacity ${initial.titleOpacity})`);
+        check(initial.revealCount > 0 && initial.revealReady, `${routeLabel}: reveal targets or initialization class are missing`);
+        check(initial.hiddenAboveFold === 0, `${routeLabel}: ${initial.hiddenAboveFold} above-the-fold reveal target(s) are hidden`);
+        check(initial.cacheVersioned, `${routeLabel}: a linked local CSS/JS asset is not versioned 20261225-16`);
+        check(initial.progressPosition === 'fixed' && initial.progressHeight === '2px', `${routeLabel}: the progress hairline is not fixed at 2px`);
         if (initial.supportsScrollTimeline) {
-          check(initial.progressAnimation.includes('nscScrollProgress') && initial.progressTimeline.includes('scroll'), `${route}: progress is not driven by a root scroll timeline`);
-          if (route === '/') check(initial.heroImageAnimation.includes('nscHeroParallax') && initial.heroImageTimeline.includes('scroll'), `${route}: pyramid image parallax is missing its scroll timeline`);
+          check(initial.progressAnimation.includes('nscScrollProgress') && initial.progressTimeline.includes('scroll'), `${routeLabel}: progress is not driven by a root scroll timeline`);
+          if (route === `${prefix}/`) check(initial.heroImageAnimation.includes('nscHeroParallax') && initial.heroImageTimeline.includes('scroll'), `${routeLabel}: pyramid image parallax is missing its scroll timeline`);
         }
         if (initial.supportsViewTimeline && initial.heroTop !== null) {
-          check(initial.dividerGlintAnimation.includes('nscDividerGlint'), `${route}: divider glint is missing its view timeline`);
+          check(initial.dividerGlintAnimation.includes('nscDividerGlint'), `${routeLabel}: divider glint is missing its view timeline`);
         }
         if (initial.supportsViewTransitions) {
-          check(initial.headerViewTransitionName === 'nsc-header', `${route}: floating header is not preserved by cross-document transitions`);
-          check(initial.dockViewTransitionName === 'nsc-dock', `${route}: bottom dock is not preserved by cross-document transitions`);
+          check(initial.headerViewTransitionName === 'nsc-header', `${routeLabel}: floating header is not preserved by cross-document transitions`);
+          check(initial.dockViewTransitionName === 'nsc-dock', `${routeLabel}: bottom dock is not preserved by cross-document transitions`);
         }
-        check(initial.htmlOverflowX !== 'hidden' && initial.bodyOverflowX !== 'hidden', `${route}: horizontal overflow containment computed to hidden (html=${initial.htmlOverflowX}, body=${initial.bodyOverflowX})`);
+        check(initial.htmlOverflowX !== 'hidden' && initial.bodyOverflowX !== 'hidden', `${routeLabel}: horizontal overflow containment computed to hidden (html=${initial.htmlOverflowX}, body=${initial.bodyOverflowX})`);
         if (route.endsWith('/science/') || route.endsWith('/journey/') || route.endsWith('/packages/') || route.endsWith('/results/') || route.endsWith('/faq/')) {
-          check(initial.heroTop === 0, `${route}: dark hero begins at y=${initial.heroTop}`);
+          check(initial.heroTop === 0, `${routeLabel}: dark hero begins at y=${initial.heroTop}`);
         }
-        check(!initial.overflowX, `${route}: horizontal overflow on initial load`);
+        check(!initial.overflowX, `${routeLabel}: horizontal overflow on initial load`);
+
+        if (route === `${prefix}/`) {
+          const headerControls = await page.evaluate(async () => {
+            const pause = (duration) => new Promise((resolve) => setTimeout(resolve, duration));
+            const searchTrigger = document.querySelector('#searchTrigger');
+            const searchModal = document.querySelector('#searchModal');
+            const searchInput = document.querySelector('#searchModalInput');
+            const clearButton = document.querySelector('#searchModalClear');
+            const darkModeToggle = document.querySelector('#darkModeToggle');
+            const initialDark = document.documentElement.classList.contains('dark-mode');
+
+            if (darkModeToggle) {
+              darkModeToggle.click();
+              var darkModeApplied = document.documentElement.classList.contains('dark-mode') !== initialDark;
+              var darkModeAnnounced = darkModeToggle.getAttribute('aria-pressed') === String(!initialDark);
+              darkModeToggle.click();
+            }
+
+            if (searchTrigger) {
+              searchTrigger.focus();
+              searchTrigger.click();
+              await pause(120);
+            }
+            const searchOpened = !!searchModal && searchModal.classList.contains('open') && searchModal.getAttribute('aria-hidden') === 'false';
+            const inputFocused = document.activeElement === searchInput;
+            if (searchInput && clearButton) {
+              searchInput.value = 'packages';
+              searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+              clearButton.click();
+            }
+            const clearWorks = !!searchInput && !!clearButton && searchInput.value === '' && clearButton.hidden;
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+
+            return {
+              hasControls: !!searchTrigger && !!searchModal && !!searchInput && !!clearButton && !!darkModeToggle,
+              darkModeApplied: !!darkModeToggle && darkModeApplied,
+              darkModeAnnounced: !!darkModeToggle && darkModeAnnounced,
+              darkModeRestored: document.documentElement.classList.contains('dark-mode') === initialDark,
+              searchOpened,
+              inputFocused,
+              clearWorks,
+              searchClosed: !!searchModal && !searchModal.classList.contains('open') && searchModal.getAttribute('aria-hidden') === 'true',
+              searchFocusRestored: document.activeElement === searchTrigger
+            };
+          });
+          check(headerControls.hasControls, `${routeLabel}: search and theme controls are incomplete`);
+          check(headerControls.darkModeApplied && headerControls.darkModeAnnounced && headerControls.darkModeRestored, `${routeLabel}: dark-mode toggle state or aria-pressed is incorrect`);
+          check(headerControls.searchOpened && headerControls.inputFocused && headerControls.clearWorks && headerControls.searchClosed && headerControls.searchFocusRestored, `${routeLabel}: search open, clear, close, or focus-return behavior failed`);
+        }
 
         if (route === '/packages/') {
           const revealScroll = await page.evaluate(async () => {
@@ -189,41 +244,43 @@ async function waitForPaint(page) {
               progressChanged: progressAtTop !== progressAtBottom
             };
           });
-          check(revealScroll.stuck === 0 && revealScroll.pending === 0, `${route}: reveal items remain hidden after scrolling down and back up (${revealScroll.stuck} opacity-hidden, ${revealScroll.pending} pending)`);
-          if (initial.supportsScrollTimeline) check(revealScroll.progressChanged, `${route}: scroll progress did not advance while scrolling`);
+          check(revealScroll.stuck === 0 && revealScroll.pending === 0, `${routeLabel}: reveal items remain hidden after scrolling down and back up (${revealScroll.stuck} opacity-hidden, ${revealScroll.pending} pending)`);
+          if (initial.supportsScrollTimeline) check(revealScroll.progressChanged, `${routeLabel}: scroll progress did not advance while scrolling`);
         }
       }
 
-      await page.goto(`http://${HOST}:${PORT}${prefix}/journey/`, { waitUntil: 'domcontentloaded' });
-      await page.waitForSelector('.dock-item[data-route="/"]');
-      const targets = ['/', '/packages', '/journey', '/results', '/faq'];
-      for (const target of targets) {
-        const expectedPath = `${prefix}${target === '/' ? '/' : target + '/'}`;
-        await new Promise((resolve) => setTimeout(resolve, 600));
-        await page.click(`.dock-item[data-route="${target}"]`);
-        await page.waitForFunction((pathname) => location.pathname === pathname && document.readyState !== 'loading' && document.querySelector('#appleDock[data-nsc-dock-ready="true"]'), { timeout: 10000 }, expectedPath);
-        await waitForPaint(page);
-        const state = await page.evaluate(() => {
-          const title = document.querySelector('.route-hero-banner h1') || document.querySelector('main h1');
-          const header = document.querySelector('.site-header');
-          const titleRect = title && title.getBoundingClientRect();
-          const headerRect = header && header.getBoundingClientRect();
-          const hero = document.querySelector('.route-hero-banner');
-          return {
-            pathname: location.pathname,
-            hash: location.hash,
-            scrollY,
-            titleVisible: !!titleRect && titleRect.top >= (headerRect ? headerRect.bottom : 0) && titleRect.bottom <= innerHeight,
-            heroTop: hero ? hero.getBoundingClientRect().top : null,
-            overflowX: document.documentElement.scrollWidth > innerWidth
-          };
-        });
-        check(state.pathname === expectedPath, `${prefix || '/'} Dock ${target}: expected ${expectedPath}, got ${state.pathname}`);
-        check(state.hash === '', `${prefix || '/'} Dock ${target}: unexpected hash ${state.hash}`);
-        check(state.scrollY === 0, `${prefix || '/'} Dock ${target}: expected scrollY 0, got ${state.scrollY}`);
-        check(state.titleVisible, `${prefix || '/'} Dock ${target}: H1 is not fully visible below the floating header`);
-        if (target !== '/') check(state.heroTop === 0, `${prefix || '/'} ${target}: dark hero begins at y=${state.heroTop}`);
-        check(!state.overflowX, `${prefix || '/'} Dock ${target}: horizontal overflow`);
+        await page.goto(`http://${HOST}:${PORT}${prefix}/journey/`, { waitUntil: 'domcontentloaded' });
+        await page.waitForSelector('.dock-item[data-route="/"]');
+        const targets = ['/', '/packages', '/journey', '/results', '/faq'];
+        for (const target of targets) {
+          const expectedPath = `${prefix}${target === '/' ? '/' : target + '/'}`;
+          await new Promise((resolve) => setTimeout(resolve, 600));
+          await page.click(`.dock-item[data-route="${target}"]`);
+          await page.waitForFunction((pathname) => location.pathname === pathname && document.readyState !== 'loading' && document.querySelector('#appleDock[data-nsc-dock-ready="true"]'), { timeout: 10000 }, expectedPath);
+          await waitForPaint(page);
+          const state = await page.evaluate(() => {
+            const title = document.querySelector('.route-hero-banner h1') || document.querySelector('main h1');
+            const header = document.querySelector('.site-header');
+            const titleRect = title && title.getBoundingClientRect();
+            const headerRect = header && header.getBoundingClientRect();
+            const hero = document.querySelector('.route-hero-banner');
+            return {
+              pathname: location.pathname,
+              hash: location.hash,
+              scrollY,
+              titleVisible: !!titleRect && titleRect.top >= (headerRect ? headerRect.bottom : 0) && titleRect.bottom <= innerHeight,
+              heroTop: hero ? hero.getBoundingClientRect().top : null,
+              overflowX: document.documentElement.scrollWidth > innerWidth
+            };
+          });
+          const dockLabel = `${prefix || '/'} Dock ${target} @ ${viewport.label}`;
+          check(state.pathname === expectedPath, `${dockLabel}: expected ${expectedPath}, got ${state.pathname}`);
+          check(state.hash === '', `${dockLabel}: unexpected hash ${state.hash}`);
+          check(state.scrollY === 0, `${dockLabel}: expected scrollY 0, got ${state.scrollY}`);
+          check(state.titleVisible, `${dockLabel}: H1 is not fully visible below the floating header`);
+          if (target !== '/') check(state.heroTop === 0, `${prefix || '/'} ${target} @ ${viewport.label}: dark hero begins at y=${state.heroTop}`);
+          check(!state.overflowX, `${dockLabel}: horizontal overflow`);
+        }
       }
     }
 
@@ -328,7 +385,7 @@ async function waitForPaint(page) {
     });
 
     if (failed) process.exitCode = 1;
-    else console.log('PASS UI audit v2: Dock navigation, hero clearance, RTL CTA, divider, Arabic active indicator, scroll reveals, bfcache, reduced motion, and overflow');
+    else console.log('PASS UI audit v2: 390x844 and 360x800 EN/AR routes; Dock navigation, header/search/theme, hero clearance, RTL CTA, divider, Arabic active indicator, scroll reveals, bfcache, reduced motion, and overflow');
   } catch (error) {
     console.error(error.stack || error.message);
     process.exitCode = 1;
