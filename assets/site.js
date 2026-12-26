@@ -76,7 +76,7 @@ try {
       var minUsd = parseFloat(el.getAttribute('data-price-min-usd'));
       var maxUsd = parseFloat(el.getAttribute('data-price-max-usd'));
       var separator = el.getAttribute('data-price-separator') || '–';
-      el.textContent = formatMoneyRange(minUsd, maxUsd, code, separator);
+      var rText = formatMoneyRange(minUsd, maxUsd, code, separator); if (el.hasAttribute('data-price-prefix')) rText = el.getAttribute('data-price-prefix') + rText; if (el.hasAttribute('data-price-suffix')) rText = rText + el.getAttribute('data-price-suffix'); el.textContent = rText;
       return;
     }
     if (el.hasAttribute('data-price-usd')) {

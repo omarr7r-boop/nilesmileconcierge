@@ -7503,3 +7503,33 @@ html[dir="rtl"] .dental-home-hero .hero-founding-offer { text-align: start; }
 #progress {
   inset-block-start: env(safe-area-inset-top, 0px) !important;
 }
+
+/* === Gold logoGlow animation (reduced-motion safe) === */
+@keyframes logoGlow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(232, 200, 138, 0.25), 0 0 18px rgba(174, 145, 100, 0.14);
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(232, 200, 138, 0.62), 0 0 28px rgba(174, 145, 100, 0.34);
+  }
+}
+.logo .logo-script {
+  animation: logoGlow 3.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo .logo-script {
+    animation: none;
+  }
+}
+
+/* NSC-HERO-CTA-FIT: desktop hero CTA fits content instead of stretching to 380px */
+@media (min-width: 768px) {
+  .dental-home-hero .hero-cta-group {
+    width: fit-content;
+    max-width: 100%;
+    align-items: center;
+  }
+  .dental-home-hero .hero-cta-group .btn {
+    width: fit-content;
+  }
+}

@@ -6,7 +6,8 @@ const path = require('path');
 const http = require('http');
 const puppeteer = require('puppeteer-core');
 
-const ROOT = path.resolve(__dirname, '..');
+const SOURCE_ROOT = path.resolve(__dirname, '..');
+const ROOT = process.env.QA_ROOT || path.join(SOURCE_ROOT, 'dist');
 const HOST = '127.0.0.1';
 const PORT = 8775;
 const CHROME_PATH = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
@@ -18,10 +19,10 @@ const ROUTES = [
 
 const VIEWPORTS = [
   { name: 'android-360', width: 360, height: 800, isMobile: true, hasTouch: true },
-  { name: 'iphone-390', width: 390, height: 844, isMobile: true, hasTouch: true },
-  { name: 'tablet-768', width: 768, height: 1024, isMobile: true, hasTouch: true },
-  { name: 'laptop-1280', width: 1280, height: 720, isMobile: false, hasTouch: false },
-  { name: 'laptop-1366', width: 1366, height: 768, isMobile: false, hasTouch: false },
+  { name: 'android-390', width: 390, height: 844, isMobile: true, hasTouch: true },
+  { name: 'mobile-breakpoint-767', width: 767, height: 900, isMobile: true, hasTouch: true },
+  { name: 'desktop-breakpoint-768', width: 768, height: 900, isMobile: false, hasTouch: false },
+  { name: 'desktop-1280', width: 1280, height: 800, isMobile: false, hasTouch: false },
   { name: 'desktop-1440', width: 1440, height: 900, isMobile: false, hasTouch: false }
 ];
 
@@ -34,6 +35,7 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
   '.webmanifest': 'application/manifest+json'
 };
 
@@ -41,7 +43,11 @@ function startServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const urlPath = (req.url || '/').split('?')[0];
-      let filePath = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
+      let filePath = path.resolve(ROOT, urlPath === '/' ? 'index.html' : `.${decodeURIComponent(urlPath)}`);
+      if (!filePath.startsWith(path.resolve(ROOT) + path.sep) && filePath !== path.join(path.resolve(ROOT), 'index.html')) {
+        res.writeHead(403);
+        return res.end('Forbidden');
+      }
       if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
         filePath = path.join(filePath, 'index.html');
       }

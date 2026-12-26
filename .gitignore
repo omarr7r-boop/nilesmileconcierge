@@ -32,3 +32,8 @@ scripts/diffs/
 .dev.vars
 .wrangler/
 worker/node_modules/
+
+# Build & IDE metadata
+dist/
+.nsc-pages-build-manifest.json
+.junie/
