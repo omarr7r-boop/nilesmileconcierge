@@ -11,8 +11,8 @@
 
 const MAX_FILES = 3;
 const MAX_SINGLE_BYTES = 20 * 1024 * 1024;  // 20 MB per file (safe on Free Worker 128 MB isolate + Telegram 50 MB cap)
-const MAX_TOTAL_BYTES = 25 * 1024 * 1024;   // 25 MB combined per submission
-const MAX_REQUEST_BYTES = 27 * 1024 * 1024; // Overhead buffer for multipart boundaries
+const MAX_TOTAL_BYTES = 60 * 1024 * 1024;   // 3 files × 20 MB
+const MAX_REQUEST_BYTES = 62 * 1024 * 1024; // Overhead buffer for multipart boundaries
 const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
 function parseAllowedOrigins(env) {
@@ -178,7 +178,19 @@ export default {
 
     if (request.method === 'GET' && url.pathname === '/health') {
       const mode = String(env.STORAGE_MODE || 'telegram').toLowerCase();
-      return jsonResponse({ ok: true, mode, turnstileConfigured: Boolean(env.TURNSTILE_SECRET_KEY) }, 200, headers);
+      const storageConfigured = mode === 'r2'
+        ? Boolean(env.CASES_BUCKET)
+        : mode === 'telegram'
+          ? Boolean(env.TELEGRAM_BOT_TOKEN && env.TELEGRAM_CHAT_ID)
+          : false;
+      const turnstileConfigured = Boolean(env.TURNSTILE_SECRET_KEY);
+      return jsonResponse({
+        ok: true,
+        mode,
+        storageConfigured,
+        turnstileConfigured,
+        ready: storageConfigured && turnstileConfigured,
+      }, 200, headers);
     }
 
     if (request.method !== 'POST' || url.pathname !== '/api/case-upload') {
@@ -196,7 +208,7 @@ export default {
 
     const contentLength = Number(request.headers.get('Content-Length') || '0');
     if (contentLength > MAX_REQUEST_BYTES) {
-      return jsonResponse({ ok: false, error: 'Payload too large (max 25 MB total).' }, 413, headers);
+      return jsonResponse({ ok: false, error: 'Payload too large (max 60 MB total).' }, 413, headers);
     }
 
     let formData;
@@ -244,7 +256,7 @@ export default {
       }
       totalBytes += f.size;
       if (totalBytes > MAX_TOTAL_BYTES) {
-        return jsonResponse({ ok: false, error: 'Combined files must be 25 MB or smaller.' }, 413, headers);
+        return jsonResponse({ ok: false, error: 'Combined files must be 60 MB or smaller.' }, 413, headers);
       }
       const head = new Uint8Array(await f.slice(0, 136).arrayBuffer());
       const safeName = sanitizeFilename(f.name, i);

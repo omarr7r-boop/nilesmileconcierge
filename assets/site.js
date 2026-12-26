@@ -258,11 +258,15 @@ try {
     });
   });
 
-  // Real X-ray / CBCT upload (activates when data-worker-url is set on Step 3; falls back smoothly to WhatsApp)
+  // Upload stays disabled until a configured Worker reports healthy storage and Turnstile.
   var isAr = (document.documentElement.getAttribute('dir') === 'rtl') || (document.documentElement.lang || '').toLowerCase().indexOf('ar') === 0;
   var step3El = form.querySelector('.form-step[data-step="3"]');
-  var workerUrl = step3El ? (step3El.getAttribute('data-worker-url') || '').trim().replace(/\/+$/, '') : '';
-  var turnstileSiteKey = step3El ? (step3El.getAttribute('data-turnstile-sitekey') || '').trim() : '';
+  var siteConfig = window.NSC_SITE_CONFIG || {};
+  var uploadConfig = siteConfig.upload || {};
+  var workerUrl = step3El ? (step3El.getAttribute('data-worker-url') || uploadConfig.workerUrl || '').trim().replace(/\/+$/, '') : '';
+  var turnstileSiteKey = step3El ? (step3El.getAttribute('data-turnstile-sitekey') || uploadConfig.turnstileSiteKey || '').trim() : '';
+  var uploadArea = document.getElementById('xrayUploadArea');
+  var whatsappFallback = document.getElementById('xrayWhatsAppFallback');
   var dropzone = document.getElementById('xrayDropzone');
   var fileInput = document.getElementById('formXrayFiles');
   var fileListEl = document.getElementById('xrayFileList');
@@ -275,7 +279,7 @@ try {
 
   var MAX_FILES = 3;
   var MAX_SINGLE_BYTES = 20 * 1024 * 1024;
-  var MAX_TOTAL_BYTES = 25 * 1024 * 1024;
+  var MAX_TOTAL_BYTES = 60 * 1024 * 1024;
   var ALLOWED_EXT = /\.(jpe?g|png|webp|pdf|dcm|zip)$/i;
 
   function setStatus(text, isErr){
@@ -342,7 +346,7 @@ try {
       }
       var currentTotal = selectedFiles.reduce(function(acc, it){ return acc + it.size; }, 0);
       if(currentTotal + f.size > MAX_TOTAL_BYTES){
-        setStatus(isAr ? 'إجمالي حجم الملفات يجب ألا يتجاوز 25 ميجابايت.' : 'Combined file size must be 25 MB or smaller.', true);
+        setStatus(isAr ? 'إجمالي حجم الملفات يجب ألا يتجاوز 60 ميجابايت.' : 'Combined file size must be 60 MB or smaller.', true);
         continue;
       }
       selectedFiles.push(f);
@@ -399,6 +403,24 @@ try {
     obs.observe(step3El, { attributes: true, attributeFilter: ['style', 'class'] });
   }
 
+  async function enableUploadWhenReady(){
+    if(!workerUrl || !turnstileSiteKey || !uploadArea) return;
+    try {
+      var endpoint = new URL(workerUrl);
+      if(endpoint.protocol !== 'https:' && endpoint.hostname !== 'localhost') return;
+      var healthResponse = await fetch(workerUrl + '/health', { method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store' });
+      var health = await healthResponse.json().catch(function(){ return {}; });
+      if(!healthResponse.ok || health.ready !== true || !health.storageConfigured || !health.turnstileConfigured) return;
+      uploadArea.hidden = false;
+      uploadArea.setAttribute('aria-hidden', 'false');
+      if(whatsappFallback) whatsappFallback.hidden = false;
+      if(step3El && step3El.style.display !== 'none') mountTurnstileIfReady();
+    } catch(err) {
+      // WhatsApp remains the honest default if the Worker cannot be reached.
+    }
+  }
+  enableUploadWhenReady();
+
   // Submit
   form.addEventListener('submit', async function(e){
     e.preventDefault();
@@ -439,7 +461,13 @@ try {
     var caseRef = '';
     var uploadedCount = 0;
 
-    if(workerUrl){
+    if(selectedFiles.length && (!workerUrl || !turnstileSiteKey || uploadArea.hidden)){
+      setStatus(isAr ? 'نقل الملفات يتم عبر واتساب حالياً. افتح المحادثة وأرفق الأشعة مباشرة.' : 'Direct upload is not available yet. Continue on WhatsApp and attach your scans there.', true);
+      resetBtn();
+      return;
+    }
+
+    if(selectedFiles.length && workerUrl){
       if(turnstileSiteKey && !turnstileToken){
         setStatus(isAr ? 'يرجى إتمام التحقق الأمني أولاً.' : 'Please complete the security check before submitting.', true);
         mountTurnstileIfReady();

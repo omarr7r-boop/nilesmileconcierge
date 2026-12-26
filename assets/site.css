@@ -7,7 +7,7 @@
 /* ═══ SCROLL-DRIVEN REVEAL — NATIVE CSS (with JS fallback awareness) ═══ */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .reveal:not(.visible) {
+    html.js-ready .reveal:not(.visible) {
       animation: reveal-on-scroll linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 80%;
@@ -4784,7 +4784,6 @@ body { padding-bottom: 90px !important; }
     color: #F6F3EE !important;
   }
   html.dark-mode #comfort .btn-outline-dark:hover span { color: #F6F3EE !important; }
-}
 
 /* ═══ MODERN 2026 LAYER (unlayered so it cleanly overrides legacy & styles.css) ═══ */
   @view-transition {
@@ -5716,4 +5715,183 @@ html.dark-mode #location .eyebrow { color: #E8C88A !important; background: rgba(
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.04em;
+}
+
+:root {
+  --radius-card: 18px;
+  --radius-btn: 14px;
+  --radius-pill: 999px;
+}
+
+/* No-JavaScript and reduced-motion renders stay fully visible. */
+.hero-content > *,
+.reveal,
+.stagger > * {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js-ready .hero-content > * {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: heroStagger 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  html.js-ready .reveal:not(.visible) {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  html.js-ready .reveal.visible,
+  html.js-ready .stagger.visible > * {
+    opacity: 1;
+    transform: none;
+  }
+  html.js-ready .stagger:not(.visible) > * {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content > *,
+  .reveal,
+  .stagger > *,
+  .btn,
+  #appleDock .dock-item {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.card,
+.xray-dropzone,
+.xray-fallback-card,
+.xray-status,
+.search-modal,
+.modal-content,
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  border-radius: var(--radius-card) !important;
+}
+
+.btn,
+button.btn,
+a.btn {
+  border-radius: var(--radius-btn) !important;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding-inline: clamp(1rem, 3vw, 1.5rem);
+  transition: transform 0.18s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.hero-cta-group .btn,
+#heroMainCta {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.btn:active,
+#heroMainCta:active {
+  transform: scale(0.98) !important;
+}
+
+input,
+select,
+textarea,
+button,
+.dock-item {
+  min-height: 44px;
+}
+
+.route-hero-banner h1 {
+  font-size: clamp(1.7rem, 5.2vw, 3rem) !important;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+html[dir="rtl"] .field-label,
+html[dir="rtl"] .form-step label,
+html[dir="rtl"] .form-step .field-hint,
+html[dir="rtl"] .xray-dropzone-title,
+html[dir="rtl"] .xray-dropzone-sub,
+html[dir="rtl"] .feature-list,
+html[dir="rtl"] .tier-sub,
+html[dir="rtl"] .field-error {
+  text-align: start;
+}
+
+#appleDock {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  #appleDock {
+    display: flex !important;
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    transform: translateX(-50%) !important;
+    z-index: 999 !important;
+    gap: 4px;
+    padding: 6px;
+    border: 1px solid rgba(232, 200, 138, 0.38);
+    border-radius: var(--radius-pill);
+    background: rgba(31, 42, 54, 0.78);
+    box-shadow: 0 10px 32px rgba(10, 13, 16, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  #appleDock .dock-item {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+  }
+  footer {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #cookieConsent,
+  #cookieBanner,
+  .cookie-banner,
+  .cookie-consent {
+    z-index: 10000 !important;
+  }
+}
+
+@media (min-width: 768px) {
+  #appleDock { display: none !important; }
+}
+
+/* === Gold logoGlow animation (restored, reduced-motion safe) === */
+@keyframes logoGlow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(232, 200, 138, 0.25), 0 0 18px rgba(174, 145, 100, 0.14);
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(232, 200, 138, 0.62), 0 0 28px rgba(174, 145, 100, 0.34);
+  }
+}
+.logo .logo-script {
+  animation: logoGlow 3.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo .logo-script {
+    animation: none;
+  }
 }

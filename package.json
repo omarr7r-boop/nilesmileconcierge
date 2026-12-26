@@ -2,6 +2,9 @@
   "name": "nile-smile-concierge",
   "private": true,
   "scripts": {
+    "build": "node scripts/build-pages.js",
+    "qa:full": "node scripts/qa-full-audit.js",
+    "test:worker": "node --test worker/test/index.test.js",
     "visual:baseline": "node scripts/visual-diff.js --save-baseline",
     "visual:check": "node scripts/visual-diff.js",
     "visual:dom": "node scripts/visual-diff.js --dom-only",

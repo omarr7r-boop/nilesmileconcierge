@@ -12,6 +12,8 @@
 scratch/
 
 # Build and environment
+dist/
+.nsc-pages-build-manifest.json
 tailwindcss.exe
 node_modules/
 .DS_Store
@@ -32,3 +34,6 @@ scripts/diffs/
 .dev.vars
 .wrangler/
 worker/node_modules/
+
+# IDE / AI tool metadata
+.junie/

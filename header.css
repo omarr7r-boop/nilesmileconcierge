@@ -1,4 +1,4 @@
-/* Nile Smile Concierge ? Unified Glass Header v3 (Single Source of Truth, Zero !important, EN === AR) */
+/* Nile Smile Concierge — Unified Glass Header v3 (Single Source of Truth, Zero !important, EN === AR) */
 :root {
   --nsc-h-bg-light: rgba(250, 248, 244, 0.90);
   --nsc-h-bg-light-solid: rgba(251, 250, 247, 0.96);
@@ -403,4 +403,25 @@ header.site-header .header-nav {
     background: rgba(232, 200, 138, 0.16);
     color: var(--nsc-h-gold-dark-bg);
   }
+}
+
+header.site-header .logo-concierge,
+.logo-sans {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+@keyframes logoGlow {
+  0%, 100% { text-shadow: 0 0 4px rgba(232, 200, 138, 0.16); }
+  50% { text-shadow: 0 0 12px rgba(232, 200, 138, 0.42), 0 0 22px rgba(174, 145, 100, 0.18); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .logo-script { animation: logoGlow 4.8s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-script { animation: none !important; }
 }

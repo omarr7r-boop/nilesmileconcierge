@@ -1,0 +1,5 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "nile-smile-concierge-pages",
+  "pages_build_output_dir": "./dist"
+}
