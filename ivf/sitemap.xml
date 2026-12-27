@@ -1,19 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nilesmileconcierge.com/ivf/</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/treatments.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/psychological-care.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/why-us.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/journey.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/packages.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/faqs.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/consultation.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/ar/</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/ar/treatments.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/ar/psychological-care.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/ar/why-us.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/ar/journey.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/ar/packages.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/ar/faqs.html</loc></url>
-  <url><loc>https://nilesmileconcierge.com/ivf/ar/consultation.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/treatments</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/treatments"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/treatments"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/treatments"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/ar/treatments</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/treatments"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/treatments"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/treatments"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/psychological-care</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/psychological-care"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/psychological-care"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/psychological-care"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/ar/psychological-care</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/psychological-care"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/psychological-care"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/psychological-care"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/why-us</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/why-us"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/why-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/why-us"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/ar/why-us</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/why-us"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/why-us"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/why-us"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/journey</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/journey"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/journey"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/journey"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/ar/journey</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/journey"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/journey"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/journey"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/packages</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/packages"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/packages"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/packages"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/ar/packages</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/packages"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/packages"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/packages"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/faqs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/faqs"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/faqs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/faqs"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/ar/faqs</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/faqs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/faqs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/faqs"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/consultation</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/consultation"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/consultation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/consultation"/>
+  </url>
+  <url>
+    <loc>https://nilesmileconcierge.com/ivf/ar/consultation</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nilesmileconcierge.com/ivf/ar/consultation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nilesmileconcierge.com/ivf/consultation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nilesmileconcierge.com/ivf/consultation"/>
+  </url>
 </urlset>

@@ -148,11 +148,36 @@ function canonicalizeHtml(relative, html) {
   return html;
 }
 
+function getIvfImageReferences() {
+  const references = new Set();
+  const scan = (directory) => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (/^_qa-/.test(entry.name) || /^_cand-/.test(entry.name)) continue;
+      const sourcePath = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        scan(sourcePath);
+      } else if (/\.(?:html|css|js)$/i.test(entry.name)) {
+        const content = fs.readFileSync(sourcePath, 'utf8');
+        for (const match of content.matchAll(/\/ivf\/(assets\/images\/[^"'?#\s]+)/g)) {
+          references.add(path.posix.join('ivf', match[1]));
+        }
+      }
+    }
+  };
+  scan(path.join(ROOT, 'ivf'));
+  return references;
+}
+
+const IVF_IMAGE_REFERENCES = getIvfImageReferences();
+
 function listFiles(source, relative = '') {
   const entries = fs.readdirSync(source, { withFileTypes: true });
   return entries.flatMap((entry) => {
     const sourcePath = path.join(source, entry.name);
     const relPath = path.posix.join(relative, entry.name);
+    const isIvfBuildArtifact = relPath.startsWith('ivf/') && (/^_qa-/.test(entry.name) || /^_cand-/.test(entry.name));
+    const isUnusedIvfImage = relPath.startsWith('ivf/assets/images/') && !entry.isDirectory() && !IVF_IMAGE_REFERENCES.has(relPath);
+    if (isIvfBuildArtifact || isUnusedIvfImage) return [];
     if (entry.isDirectory()) return listFiles(sourcePath, relPath);
     return [relPath];
   });

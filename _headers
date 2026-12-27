@@ -39,3 +39,16 @@
 /ar/
   ! Cache-Control
   Cache-Control: public, max-age=0, must-revalidate
+
+# IVF clean-URL pages revalidate on every visit; static IVF assets are immutable.
+/ivf/
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ivf/*
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ivf/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
