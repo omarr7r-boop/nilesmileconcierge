@@ -253,15 +253,37 @@ function startServer() {
       await page.evaluate(() => new Promise((r) => setTimeout(r, 150)));
       const cta = await page.evaluate(() => {
         const g = document.querySelector('.hero-cta-group');
-        if (!g) return null;
+        const content = document.querySelector('.dental-home-hero .hero-content');
+        if (!g || !content) return null;
         const btn = g.querySelector('.btn');
         if (!btn) return null;
         const gw = g.getBoundingClientRect().width;
-        const bw = btn.getBoundingClientRect().width;
-        return { gw: Math.round(gw), bw: Math.round(bw), full: bw >= gw - 4 };
+        const contentRect = content.getBoundingClientRect();
+        const contentStyle = getComputedStyle(content);
+        const btnRect = btn.getBoundingClientRect();
+        const bw = btnRect.width;
+        const paddingLeft = parseFloat(contentStyle.paddingLeft) || 0;
+        const paddingRight = parseFloat(contentStyle.paddingRight) || 0;
+        const borderLeft = parseFloat(contentStyle.borderLeftWidth) || 0;
+        const borderRight = parseFloat(contentStyle.borderRightWidth) || 0;
+        const contentLeft = contentRect.left + borderLeft + paddingLeft;
+        const contentRight = contentRect.right - borderRight - paddingRight;
+        const contentWidth = contentRight - contentLeft;
+        const centerOffset = Math.abs((btnRect.left + btnRect.right - contentLeft - contentRight) / 2);
+        return {
+          gw: Math.round(gw),
+          bw: Math.round(bw),
+          contentWidth: Math.round(contentWidth),
+          centerOffset: Math.round(centerOffset),
+          full: bw >= contentWidth - 4
+        };
       });
       if (!cta) failures.push(`${route}: .hero-cta-group / .btn missing`);
-      else if (cta.full) failures.push(`${route}: desktop hero CTA is full-width (${cta.bw}/${cta.gw}) — expected fit-content`);
+      else {
+        console.log(`${route} desktop hero CTA: button ${cta.bw}px, group ${cta.gw}px, hero content ${cta.contentWidth}px, center offset ${cta.centerOffset}px`);
+        if (cta.full) failures.push(`${route}: desktop hero CTA fills available hero content width (${cta.bw}/${cta.contentWidth}) — expected fit-content`);
+        if (cta.centerOffset > 4) failures.push(`${route}: desktop hero CTA is not centered in hero content (${cta.centerOffset}px offset)`);
+      }
     }
 
     // Output report
