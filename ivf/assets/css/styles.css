@@ -55,6 +55,7 @@
   a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .18em; }
   a:hover { color: var(--brand-primary-hover); }
   :focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 3px; }
+  .site-footer :focus-visible, footer :focus-visible { outline-color: var(--text-on-dark); }
   h1, h2, h3 { color: var(--brand-primary); font-family: var(--font-display); font-weight: 600; line-height: 1.2; text-wrap: balance; }
   h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); }
   h2 { font-size: clamp(1.8rem, 3.8vw, 2.65rem); }
